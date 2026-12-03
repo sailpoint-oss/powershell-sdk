@@ -17,14 +17,14 @@ tags: ['SDK', 'Software Development Kit', 'JitActivationDeactivateRequest', 'Jit
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ConnectionId** | **String** | Entitlement connection identifier for the activation to deactivate. | [required]
-**RequestOrigin** | **String** | Origin of the request. | [optional] 
+**RequestOrigin** | **String** | Origin of the request. | [optional] [default to "api"]
 **MetaData** | [**JitActivationCallerMetadata**](jit-activation-caller-metadata) |  | [optional] 
 
 ## Examples
 
 - Prepare the resource
 ```powershell
-$JitActivationDeactivateRequest = Initialize-JitActivationDeactivateRequest  -ConnectionId 757fb803-9024-5861-e510-83a56e4c5bd3 `
+$JitActivationDeactivateRequest = Initialize-JitActivationDeactivateRequest  -ConnectionId 8c190e6787aa4ed9a90bd9d5344523fb `
  -RequestOrigin slack `
  -MetaData null
 ```

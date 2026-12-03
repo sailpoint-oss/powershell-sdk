@@ -343,7 +343,7 @@ $JitActivationActivateRequest = @"{
   },
   "activationPeriodMins" : 120,
   "requestOrigin" : "slack",
-  "connectionId" : "757fb803-9024-5861-e510-83a56e4c5bd3"
+  "connectionId" : "8c190e6787aa4ed9a90bd9d5344523fb"
 }"@
 
 # Start JIT activation workflow
@@ -413,7 +413,7 @@ $JitActivationDeactivateRequest = @"{
     "workspaceId" : "T789"
   },
   "requestOrigin" : "slack",
-  "connectionId" : "757fb803-9024-5861-e510-83a56e4c5bd3"
+  "connectionId" : "8c190e6787aa4ed9a90bd9d5344523fb"
 }"@
 
 # Deactivate JIT activation workflow
@@ -485,7 +485,7 @@ $JitActivationExtendRequest = @"{
   },
   "activationPeriodExtensionMins" : 120,
   "requestOrigin" : "slack",
-  "connectionId" : "757fb803-9024-5861-e510-83a56e4c5bd3"
+  "connectionId" : "8c190e6787aa4ed9a90bd9d5344523fb"
 }"@
 
 # Extend JIT activation workflow

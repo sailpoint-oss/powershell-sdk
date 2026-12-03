@@ -38,7 +38,7 @@ function Initialize-JitActivationExtendRequest {
         ${ActivationPeriodExtensionMins},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${RequestOrigin},
+        ${RequestOrigin} = "api",
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
         ${MetaData}

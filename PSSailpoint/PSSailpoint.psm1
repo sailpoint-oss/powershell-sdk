@@ -45,6 +45,7 @@ Import-Module -Name (Join-Path $PSScriptRoot 'access-requests' 'src' 'PSSailpoin
 Import-Module -Name (Join-Path $PSScriptRoot 'account-activities' 'src' 'PSSailpoint.AccountActivities') -Force -Global
 Import-Module -Name (Join-Path $PSScriptRoot 'account-aggregations' 'src' 'PSSailpoint.AccountAggregations') -Force -Global
 Import-Module -Name (Join-Path $PSScriptRoot 'account-deletion-requests' 'src' 'PSSailpoint.AccountDeletionRequests') -Force -Global
+Import-Module -Name (Join-Path $PSScriptRoot 'account-request-config' 'src' 'PSSailpoint.AccountRequestConfig') -Force -Global
 Import-Module -Name (Join-Path $PSScriptRoot 'account-usages' 'src' 'PSSailpoint.AccountUsages') -Force -Global
 Import-Module -Name (Join-Path $PSScriptRoot 'accounts' 'src' 'PSSailpoint.Accounts') -Force -Global
 Import-Module -Name (Join-Path $PSScriptRoot 'api-usage' 'src' 'PSSailpoint.ApiUsage') -Force -Global

@@ -16,14 +16,14 @@ tags: ['SDK', 'Software Development Kit', 'IdentityPreviewRequest', 'IdentityPre
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**IdentityId** | **String** | The Identity id | [optional] 
+**IdentityId** | **String** | The Identity id | [required]
 **IdentityAttributeConfig** | [**IdentityAttributeConfig**](identity-attribute-config) |  | [optional] 
 
 ## Examples
 
 - Prepare the resource
 ```powershell
-$IdentityPreviewRequest = Initialize-IdentityPreviewRequest  -IdentityId null `
+$IdentityPreviewRequest = Initialize-IdentityPreviewRequest  -IdentityId 2c9180857893f12901789445619b0366 `
  -IdentityAttributeConfig null
 ```
 

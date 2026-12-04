@@ -16,14 +16,14 @@ tags: ['SDK', 'Software Development Kit', 'IdentityExceptionReportReference', 'I
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TaskResultId** | **String** | Task result ID. | [optional] 
-**ReportName** | **String** | Report name. | [optional] 
+**TaskResultId** | **String** | Task result ID. | [optional] [default to ""]
+**ReportName** | **String** | Report name. | [optional] [default to ""]
 
 ## Examples
 
 - Prepare the resource
 ```powershell
-$IdentityExceptionReportReference = Initialize-IdentityExceptionReportReference  -TaskResultId 2b838de9-db9b-abcf-e646-d4f274ad4238 `
+$IdentityExceptionReportReference = Initialize-IdentityExceptionReportReference  -TaskResultId 2b838de9db9babcfe646d4f274ad4238 `
  -ReportName My annual report
 ```
 

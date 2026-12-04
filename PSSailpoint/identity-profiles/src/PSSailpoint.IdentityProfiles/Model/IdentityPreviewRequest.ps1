@@ -38,6 +38,10 @@ function Initialize-IdentityPreviewRequest {
         'Creating PSCustomObject: PSSailpoint.IdentityProfiles => IdentityPreviewRequest' | Write-Debug
         $PSBoundParameters | Out-DebugParameter | Write-Debug
 
+        if (!$IdentityId) {
+            throw "invalid value for 'IdentityId', 'IdentityId' cannot be null."
+        }
+
 
         $PSO = [PSCustomObject]@{
             "identityId" = ${IdentityId}
@@ -85,8 +89,12 @@ function ConvertFrom-JsonToIdentityPreviewRequest {
             }
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "identityId"))) { #optional property not found
-            $IdentityId = $null
+        If ([string]::IsNullOrEmpty($Json) -or $Json -eq "{}") { # empty json
+            throw "Error! Empty JSON cannot be serialized due to the required property 'identityId' missing."
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "identityId"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'identityId' missing."
         } else {
             $IdentityId = $JsonParameters.PSobject.Properties["identityId"].value
         }

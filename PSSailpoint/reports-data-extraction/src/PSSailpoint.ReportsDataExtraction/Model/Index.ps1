@@ -20,14 +20,24 @@ enum Index {
     accessprofiles
     # enum value: "accountactivities"
     accountactivities
+    # enum value: "activationhistories"
+    activationhistories
+    # enum value: "connections"
+    connections
     # enum value: "entitlements"
     entitlements
     # enum value: "events"
     events
     # enum value: "identities"
     identities
+    # enum value: "machineidentities"
+    machineidentities
+    # enum value: "resources"
+    resources
     # enum value: "roles"
     roles
+    # enum value: "workflowexecutions"
+    workflowexecutions
     # enum value: "workflowsummaries"
     workflowsummaries
     # enum value: "*"

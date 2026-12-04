@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "sdk": "powershell",
-  "sdkVersion": "2.1.94",
+  "sdkVersion": "2.1.95",
   "operations": {
     "addAccessRequestRecommendationsIgnoredItemV1": {
       "resource": "iai-access-request-recommendations",
@@ -4661,6 +4661,22 @@
         "SOURCE_ADMIN",
         "SOURCE_SUBADMIN",
         "HELPDESK"
+      ]
+    },
+    "getAccountRequestConfigV2": {
+      "resource": "account-request-config",
+      "tag": "Account Request Config",
+      "sdkName": "Get-AccountRequestConfigV2",
+      "httpMethod": "GET",
+      "path": "/accounts/v2/account-request-config",
+      "userAuth": [
+        "idn:account-request-config:read"
+      ],
+      "applicationAuth": [
+        "idn:account-request-config:read"
+      ],
+      "userLevels": [
+        "ORG_ADMIN"
       ]
     },
     "getAccountV1": {
@@ -15868,6 +15884,22 @@
         "ORG_ADMIN",
         "SOURCE_ADMIN",
         "SOURCE_SUBADMIN"
+      ]
+    },
+    "updateAccountRequestConfigV2": {
+      "resource": "account-request-config",
+      "tag": "Account Request Config",
+      "sdkName": "Update-AccountRequestConfigV2",
+      "httpMethod": "PATCH",
+      "path": "/accounts/v2/account-request-config",
+      "userAuth": [
+        "idn:account-request-config:update"
+      ],
+      "applicationAuth": [
+        "idn:account-request-config:update"
+      ],
+      "userLevels": [
+        "ORG_ADMIN"
       ]
     },
     "updateAccountV1": {

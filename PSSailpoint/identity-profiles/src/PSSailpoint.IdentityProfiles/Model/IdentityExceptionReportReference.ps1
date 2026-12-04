@@ -28,10 +28,10 @@ function Initialize-IdentityExceptionReportReference {
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${TaskResultId},
+        ${TaskResultId} = "",
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${ReportName}
+        ${ReportName} = ""
     )
 
     Process {

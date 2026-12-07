@@ -17,7 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'FormInstanceCreatedBy', 'FormInstance
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **String** | ID is a unique identifier | [optional] 
-**Type** |  **Enum** [  "WORKFLOW_EXECUTION",    "SOURCE" ] | Type is a form instance created by type enum value WORKFLOW_EXECUTION FormInstanceCreatedByTypeWorkflowExecution SOURCE FormInstanceCreatedByTypeSource | [optional] 
+**Type** |  **Enum** [  "WORKFLOW_EXECUTION",    "SOURCE",    "ACCESS_REQUEST",    "CREATE_MACHINE_ACCOUNT" ] | Type is a form instance created by type enum value WORKFLOW_EXECUTION FormInstanceCreatedByTypeWorkflowExecution SOURCE FormInstanceCreatedByTypeSource ACCESS_REQUEST FormInstanceCreatedByTypeAccessRequest CREATE_MACHINE_ACCOUNT FormInstanceCreatedByTypeMachineAccount | [optional] 
 
 ## Examples
 

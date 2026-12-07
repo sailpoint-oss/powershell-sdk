@@ -6,17 +6,17 @@
 #
 
 Describe -tag 'PSSailpoint.AccountRequestConfig' -name 'AccountRequestConfigApi' {
-    Context 'Get-AccountRequestConfigV2' {
-        It 'Test Get-AccountRequestConfigV2' {
-            #$TestResult = Get-AccountRequestConfigV2 -XSailPointExperimental "TEST_VALUE"
+    Context 'Get-AccountRequestConfigV1' {
+        It 'Test Get-AccountRequestConfigV1' {
+            #$TestResult = Get-AccountRequestConfigV1 -XSailPointExperimental "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }
     }
 
-    Context 'Update-AccountRequestConfigV2' {
-        It 'Test Update-AccountRequestConfigV2' {
-            #$TestResult = Update-AccountRequestConfigV2 -XSailPointExperimental "TEST_VALUE" -JsonPatchOperation "TEST_VALUE"
+    Context 'Update-AccountRequestConfigV1' {
+        It 'Test Update-AccountRequestConfigV1' {
+            #$TestResult = Update-AccountRequestConfigV1 -XSailPointExperimental "TEST_VALUE" -JsonPatchOperation "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }

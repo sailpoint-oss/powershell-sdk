@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Sources' -name 'Static' {
     Context 'Static' {
         It 'Initialize-Static' {
             # a simple test to create an object
-            #$NewObject = Initialize-Static -Values "TEST_VALUE" -RequiresPeriodicRefresh "TEST_VALUE"
+            #$NewObject = Initialize-Static -Value "TEST_VALUE" -RequiresPeriodicRefresh "TEST_VALUE"
             #$NewObject | Should -BeOfType Static
             #$NewObject.property | Should -Be 0
         }

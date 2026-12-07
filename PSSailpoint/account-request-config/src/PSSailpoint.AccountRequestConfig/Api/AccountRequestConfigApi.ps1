@@ -25,7 +25,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 AccountRequestConfig
 #>
-function Get-AccountRequestConfigV2 {
+function Get-AccountRequestConfigV1 {
     [CmdletBinding()]
     Param (
         [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
@@ -36,7 +36,7 @@ function Get-AccountRequestConfigV2 {
     )
 
     Process {
-        'Calling method: Get-AccountRequestConfigV2' | Write-Debug
+        'Calling method: Get-AccountRequestConfigV1' | Write-Debug
         $PSBoundParameters | Out-DebugParameter | Write-Debug
 
         $LocalVarAccepts = @()
@@ -51,10 +51,10 @@ function Get-AccountRequestConfigV2 {
         # HTTP header 'Accept' (if needed)
         $LocalVarAccepts = @('application/json')
 
-        $LocalVarUri = '/accounts/v2/account-request-config'
+        $LocalVarUri = '/accounts/v1/account-request-config'
 
         if (!$XSailPointExperimental) {
-            throw "Error! The required parameter `XSailPointExperimental` missing when calling getAccountRequestConfigV2."
+            throw "Error! The required parameter `XSailPointExperimental` missing when calling getAccountRequestConfigV1."
         }
         $LocalVarHeaderParameters['X-SailPoint-Experimental'] = $XSailPointExperimental
 
@@ -101,7 +101,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 AccountRequestConfig
 #>
-function Update-AccountRequestConfigV2 {
+function Update-AccountRequestConfigV1 {
     [CmdletBinding()]
     Param (
         [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
@@ -115,7 +115,7 @@ function Update-AccountRequestConfigV2 {
     )
 
     Process {
-        'Calling method: Update-AccountRequestConfigV2' | Write-Debug
+        'Calling method: Update-AccountRequestConfigV1' | Write-Debug
         $PSBoundParameters | Out-DebugParameter | Write-Debug
 
         $LocalVarAccepts = @()
@@ -131,17 +131,17 @@ function Update-AccountRequestConfigV2 {
         $LocalVarAccepts = @('application/json')
 
         # HTTP header 'Content-Type'
-        $LocalVarContentTypes = @('application/json-patch+json')
+        $LocalVarContentTypes = @('application/json')
 
-        $LocalVarUri = '/accounts/v2/account-request-config'
+        $LocalVarUri = '/accounts/v1/account-request-config'
 
         if (!$XSailPointExperimental) {
-            throw "Error! The required parameter `XSailPointExperimental` missing when calling updateAccountRequestConfigV2."
+            throw "Error! The required parameter `XSailPointExperimental` missing when calling updateAccountRequestConfigV1."
         }
         $LocalVarHeaderParameters['X-SailPoint-Experimental'] = $XSailPointExperimental
 
         if (!$JsonPatchOperation) {
-            throw "Error! The required parameter `JsonPatchOperation` missing when calling updateAccountRequestConfigV2."
+            throw "Error! The required parameter `JsonPatchOperation` missing when calling updateAccountRequestConfigV1."
         }
 
         if ($LocalVarContentTypes.Contains('application/json-patch+json') -or ($JsonPatchOperation -is [array])) {

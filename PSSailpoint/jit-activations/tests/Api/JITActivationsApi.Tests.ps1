@@ -6,6 +6,14 @@
 #
 
 Describe -tag 'PSSailpoint.JitActivations' -name 'JITActivationsApi' {
+    Context 'Suspend-JitActivationV1' {
+        It 'Test Suspend-JitActivationV1' {
+            #$TestResult = Suspend-JitActivationV1 -XSailPointExperimental "TEST_VALUE" -JitActivationDeactivateRequest "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
     Context 'Get-JitActivationFrictionsV1' {
         It 'Test Get-JitActivationFrictionsV1' {
             #$TestResult = Get-JitActivationFrictionsV1 -ActivationId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE"

@@ -6,9 +6,81 @@
 #
 
 Describe -tag 'PSSailpoint.JitAccess' -name 'JITAccessApi' {
+    Context 'New-JitNotificationActivationConfigV1' {
+        It 'Test New-JitNotificationActivationConfigV1' {
+            #$TestResult = New-JitNotificationActivationConfigV1 -XSailPointExperimental "TEST_VALUE" -JITNotificationConfigCreateRequest "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'New-JitTicketActivationConfigV1' {
+        It 'Test New-JitTicketActivationConfigV1' {
+            #$TestResult = New-JitTicketActivationConfigV1 -XSailPointExperimental "TEST_VALUE" -JITTicketConfigCreateRequest "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Remove-JitNotificationActivationConfigV1' {
+        It 'Test Remove-JitNotificationActivationConfigV1' {
+            #$TestResult = Remove-JitNotificationActivationConfigV1 -ConfigId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Remove-JitTicketActivationConfigV1' {
+        It 'Test Remove-JitTicketActivationConfigV1' {
+            #$TestResult = Remove-JitTicketActivationConfigV1 -ConfigId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
     Context 'Get-JitActivationConfigV1' {
         It 'Test Get-JitActivationConfigV1' {
-            #$TestResult = Get-JitActivationConfigV1 -ConfigType "TEST_VALUE" -XSailPointExperimental "TEST_VALUE"
+            #$TestResult = Get-JitActivationConfigV1 -XSailPointExperimental "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Get-JitActivationConfigsV1' {
+        It 'Test Get-JitActivationConfigsV1' {
+            #$TestResult = Get-JitActivationConfigsV1 -XSailPointExperimental "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Get-JitNotificationActivationConfigByIdV1' {
+        It 'Test Get-JitNotificationActivationConfigByIdV1' {
+            #$TestResult = Get-JitNotificationActivationConfigByIdV1 -ConfigId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Get-JitNotificationActivationConfigV1' {
+        It 'Test Get-JitNotificationActivationConfigV1' {
+            #$TestResult = Get-JitNotificationActivationConfigV1 -XSailPointExperimental "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Get-JitTicketActivationConfigByIdV1' {
+        It 'Test Get-JitTicketActivationConfigByIdV1' {
+            #$TestResult = Get-JitTicketActivationConfigByIdV1 -ConfigId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Get-JitTicketActivationConfigV1' {
+        It 'Test Get-JitTicketActivationConfigV1' {
+            #$TestResult = Get-JitTicketActivationConfigV1 -XSailPointExperimental "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }
@@ -16,7 +88,39 @@ Describe -tag 'PSSailpoint.JitAccess' -name 'JITAccessApi' {
 
     Context 'Update-JitActivationConfigV1' {
         It 'Test Update-JitActivationConfigV1' {
-            #$TestResult = Update-JitActivationConfigV1 -ConfigType "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -JitAccessOperationRequest "TEST_VALUE"
+            #$TestResult = Update-JitActivationConfigV1 -XSailPointExperimental "TEST_VALUE" -JitAccessOperationRequest "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Update-JitNotificationActivationConfigV1' {
+        It 'Test Update-JitNotificationActivationConfigV1' {
+            #$TestResult = Update-JitNotificationActivationConfigV1 -ConfigId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -JITActivationConfigResourcePatchOperation "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Update-JitTicketActivationConfigV1' {
+        It 'Test Update-JitTicketActivationConfigV1' {
+            #$TestResult = Update-JitTicketActivationConfigV1 -ConfigId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -JITActivationConfigResourcePatchOperation "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Test-JitTicketConnectionV1' {
+        It 'Test Test-JitTicketConnectionV1' {
+            #$TestResult = Test-JitTicketConnectionV1 -ConfigId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Test-JitTicketReferenceV1' {
+        It 'Test Test-JitTicketReferenceV1' {
+            #$TestResult = Test-JitTicketReferenceV1 -XSailPointExperimental "TEST_VALUE" -JITTicketValidateReferenceRequest "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }

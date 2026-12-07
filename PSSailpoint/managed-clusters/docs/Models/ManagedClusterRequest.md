@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **String** | ManagedCluster name | [required]
 **Type** | **ManagedClusterTypes** |  | [optional] 
-**Configuration** | **map[string]String** | ManagedProcess configuration map | [optional] 
+**Configuration** | [**map[string]ManagedClusterRequestConfigurationValue**](managed-cluster-request-configuration-value) | ManagedProcess configuration map | [optional] 
 **Description** | **String** | ManagedCluster description | [optional] 
 
 ## Examples
@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 ```powershell
 $ManagedClusterRequest = Initialize-ManagedClusterRequest  -Name Managed Cluster Name `
  -Type null `
- -Configuration {"clusterExternalId":"externalId","ccgVersion":"77.0.0"} `
+ -Configuration {"clusterExternalId":"externalId","ccgVersion":"77.0.0","debug":false} `
  -Description A short description of the managed cluster.
 ```
 

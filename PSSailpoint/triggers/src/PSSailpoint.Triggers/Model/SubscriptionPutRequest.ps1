@@ -45,7 +45,7 @@ function Initialize-SubscriptionPutRequest {
         [String]
         ${Description},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("HTTP", "EVENTBRIDGE", "INLINE", "SCRIPT", "WORKFLOW")]
+        [ValidateSet("HTTP", "EVENTBRIDGE", "INLINE", "WORKFLOW")]
         [PSCustomObject]
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

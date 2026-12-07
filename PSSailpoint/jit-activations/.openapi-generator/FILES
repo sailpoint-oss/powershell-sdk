@@ -7,6 +7,7 @@ docs/ActivationWorkflowStatus.md
 docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
 docs/FrictionSubmittedData.md
+docs/JITActivationCancelResponse.md
 docs/JITActivationFrictionPatchRequest.md
 docs/JITActivationFrictionResponse.md
 docs/JITActivationFrictionState.md
@@ -39,6 +40,7 @@ src/PSSailpoint.JitActivations/Model/ActivationWorkflowStatus.ps1
 src/PSSailpoint.JitActivations/Model/ErrorMessageDto.ps1
 src/PSSailpoint.JitActivations/Model/ErrorResponseDto.ps1
 src/PSSailpoint.JitActivations/Model/FrictionSubmittedData.ps1
+src/PSSailpoint.JitActivations/Model/JITActivationCancelResponse.ps1
 src/PSSailpoint.JitActivations/Model/JITActivationFrictionPatchRequest.ps1
 src/PSSailpoint.JitActivations/Model/JITActivationFrictionResponse.ps1
 src/PSSailpoint.JitActivations/Model/JITActivationFrictionState.ps1
@@ -74,6 +76,7 @@ tests/Model/ActivationWorkflowStatus.Tests.ps1
 tests/Model/ErrorMessageDto.Tests.ps1
 tests/Model/ErrorResponseDto.Tests.ps1
 tests/Model/FrictionSubmittedData.Tests.ps1
+tests/Model/JITActivationCancelResponse.Tests.ps1
 tests/Model/JITActivationFrictionPatchRequest.Tests.ps1
 tests/Model/JITActivationFrictionResponse.Tests.ps1
 tests/Model/JITActivationFrictionState.Tests.ps1

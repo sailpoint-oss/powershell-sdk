@@ -1,0 +1,35 @@
+---
+id: get-account-request-config-v1401-response
+title: GetAccountRequestConfigV1401Response
+pagination_label: GetAccountRequestConfigV1401Response
+sidebar_label: GetAccountRequestConfigV1401Response
+sidebar_class_name: powershellsdk
+keywords: ['powershell', 'PowerShell', 'sdk', 'GetAccountRequestConfigV1401Response', 'GetAccountRequestConfigV1401Response'] 
+slug: /tools/sdk/powershell/accountrequestconfig/models/get-account-request-config-v1401-response
+tags: ['SDK', 'Software Development Kit', 'GetAccountRequestConfigV1401Response', 'GetAccountRequestConfigV1401Response']
+---
+
+
+# GetAccountRequestConfigV1401Response
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**VarError** | **AnyType** | A message describing the error | [optional] 
+
+## Examples
+
+- Prepare the resource
+```powershell
+$GetAccountRequestConfigV1401Response = Initialize-GetAccountRequestConfigV1401Response  -VarError JWT validation failed: JWT is expired
+```
+
+- Convert the resource to JSON
+```powershell
+$GetAccountRequestConfigV1401Response | ConvertTo-JSON
+```
+
+
+[[Back to top]](#) 
+

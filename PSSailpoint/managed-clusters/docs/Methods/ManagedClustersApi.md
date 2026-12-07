@@ -62,7 +62,8 @@ Code | Description  | Data Type
 $ManagedClusterRequest = @"{
   "configuration" : {
     "clusterExternalId" : "externalId",
-    "ccgVersion" : "77.0.0"
+    "ccgVersion" : "77.0.0",
+    "debug" : false
   },
   "name" : "Managed Cluster Name",
   "description" : "A short description of the managed cluster.",

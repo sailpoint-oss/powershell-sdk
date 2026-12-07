@@ -1,27 +1,27 @@
-- path: /accounts/v2/account-request-config
+- path: /accounts/v1/account-request-config
   method: GET
   xCodeSample:
     - lang: PowerShell
-      label: SDK_tools/sdk/powershell/accountrequestconfig/methods/account-request-config#get-account-request-config-v2
+      label: SDK_tools/sdk/powershell/accountrequestconfig/methods/account-request-config#get-account-request-config-v1
       source: |
         $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
         
         # Get account request config
         
         try {
-            Get-AccountRequestConfigV2 -XSailPointExperimental $XSailPointExperimental 
+            Get-AccountRequestConfigV1 -XSailPointExperimental $XSailPointExperimental 
     
             # Below is a request that includes all optional parameters
-            # Get-AccountRequestConfigV2 -XSailPointExperimental $XSailPointExperimental   
+            # Get-AccountRequestConfigV1 -XSailPointExperimental $XSailPointExperimental   
         } catch {
-            Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-AccountRequestConfigV2"
+            Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-AccountRequestConfigV1"
             Write-Host $_.ErrorDetails
         }
-- path: /accounts/v2/account-request-config
+- path: /accounts/v1/account-request-config
   method: PATCH
   xCodeSample:
     - lang: PowerShell
-      label: SDK_tools/sdk/powershell/accountrequestconfig/methods/account-request-config#update-account-request-config-v2
+      label: SDK_tools/sdk/powershell/accountrequestconfig/methods/account-request-config#update-account-request-config-v1
       source: |
         $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
         $JsonPatchOperation = @"{
@@ -35,11 +35,11 @@
         
         try {
             $Result = ConvertFrom-JsonToJsonPatchOperation -Json $JsonPatchOperation
-            Update-AccountRequestConfigV2 -XSailPointExperimental $XSailPointExperimental -JsonPatchOperation $Result 
+            Update-AccountRequestConfigV1 -XSailPointExperimental $XSailPointExperimental -JsonPatchOperation $Result 
     
             # Below is a request that includes all optional parameters
-            # Update-AccountRequestConfigV2 -XSailPointExperimental $XSailPointExperimental -JsonPatchOperation $Result   
+            # Update-AccountRequestConfigV1 -XSailPointExperimental $XSailPointExperimental -JsonPatchOperation $Result   
         } catch {
-            Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Update-AccountRequestConfigV2"
+            Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Update-AccountRequestConfigV1"
             Write-Host $_.ErrorDetails
         }

@@ -55,7 +55,7 @@ $Manifest = @{
     CompanyName = 'SailPoint Technologies'
     Description = 'PSSailpoint.AccountRequestConfig - the PowerShell module for SailPoint Identity Security API - Account Request Config'
 
-    ModuleVersion = '2.1.95'
+    ModuleVersion = '2.1.96'
 
     RootModule = 'PSSailpoint.AccountRequestConfig.psm1'
     Guid = 'B249004C-E24D-A7A7-95C2-8D9951A92BC4' # Has to be static, otherwise each new build will be considered different module

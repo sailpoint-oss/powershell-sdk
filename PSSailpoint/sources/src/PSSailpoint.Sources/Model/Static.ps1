@@ -14,7 +14,7 @@ No summary available.
 
 No description available.
 
-.PARAMETER Values
+.PARAMETER Value
 This must evaluate to a JSON string, either through a fixed value or through conditional logic using the Apache Velocity Template Language.
 .PARAMETER RequiresPeriodicRefresh
 A value that indicates whether the transform logic should be re-evaluated every evening as part of the identity refresh process
@@ -28,7 +28,7 @@ function Initialize-Static {
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${Values},
+        ${Value},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
         ${RequiresPeriodicRefresh} = $false
@@ -38,13 +38,13 @@ function Initialize-Static {
         'Creating PSCustomObject: PSSailpoint.Sources => Static' | Write-Debug
         $PSBoundParameters | Out-DebugParameter | Write-Debug
 
-        if (!$Values) {
-            throw "invalid value for 'Values', 'Values' cannot be null."
+        if (!$Value) {
+            throw "invalid value for 'Value', 'Value' cannot be null."
         }
 
 
         $PSO = [PSCustomObject]@{
-            "values" = ${Values}
+            "value" = ${Value}
             "requiresPeriodicRefresh" = ${RequiresPeriodicRefresh}
         }
 
@@ -82,7 +82,7 @@ function ConvertFrom-JsonToStatic {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in Static
-        $AllProperties = ("values", "requiresPeriodicRefresh")
+        $AllProperties = ("value", "requiresPeriodicRefresh")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -90,13 +90,13 @@ function ConvertFrom-JsonToStatic {
         }
 
         If ([string]::IsNullOrEmpty($Json) -or $Json -eq "{}") { # empty json
-            throw "Error! Empty JSON cannot be serialized due to the required property 'values' missing."
+            throw "Error! Empty JSON cannot be serialized due to the required property 'value' missing."
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "values"))) {
-            throw "Error! JSON cannot be serialized due to the required property 'values' missing."
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "value"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'value' missing."
         } else {
-            $Values = $JsonParameters.PSobject.Properties["values"].value
+            $Value = $JsonParameters.PSobject.Properties["value"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "requiresPeriodicRefresh"))) { #optional property not found
@@ -106,7 +106,7 @@ function ConvertFrom-JsonToStatic {
         }
 
         $PSO = [PSCustomObject]@{
-            "values" = ${Values}
+            "value" = ${Value}
             "requiresPeriodicRefresh" = ${RequiresPeriodicRefresh}
         }
 

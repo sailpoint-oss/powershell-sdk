@@ -30,6 +30,7 @@ docs/ManagedClusterKeyPair.md
 docs/ManagedClusterQueue.md
 docs/ManagedClusterRedis.md
 docs/ManagedClusterRequest.md
+docs/ManagedClusterRequestConfigurationValue.md
 docs/ManagedClusterTypes.md
 docs/ManagedClusterUpdatePreferences.md
 docs/ManagedClustersApi.md
@@ -66,6 +67,7 @@ src/PSSailpoint.ManagedClusters/Model/ManagedClusterKeyPair.ps1
 src/PSSailpoint.ManagedClusters/Model/ManagedClusterQueue.ps1
 src/PSSailpoint.ManagedClusters/Model/ManagedClusterRedis.ps1
 src/PSSailpoint.ManagedClusters/Model/ManagedClusterRequest.ps1
+src/PSSailpoint.ManagedClusters/Model/ManagedClusterRequestConfigurationValue.ps1
 src/PSSailpoint.ManagedClusters/Model/ManagedClusterTypes.ps1
 src/PSSailpoint.ManagedClusters/Model/ManagedClusterUpdatePreferences.ps1
 src/PSSailpoint.ManagedClusters/Model/PutClientLogConfigurationV1Request.ps1
@@ -105,6 +107,7 @@ tests/Model/ManagedClusterKeyPair.Tests.ps1
 tests/Model/ManagedClusterQueue.Tests.ps1
 tests/Model/ManagedClusterRedis.Tests.ps1
 tests/Model/ManagedClusterRequest.Tests.ps1
+tests/Model/ManagedClusterRequestConfigurationValue.Tests.ps1
 tests/Model/ManagedClusterTypes.Tests.ps1
 tests/Model/ManagedClusterUpdatePreferences.Tests.ps1
 tests/Model/PutClientLogConfigurationV1Request.Tests.ps1

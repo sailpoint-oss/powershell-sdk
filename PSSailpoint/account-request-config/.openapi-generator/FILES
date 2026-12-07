@@ -10,8 +10,8 @@ docs/AccountRequestConfigRequestOnBehalfOfConfig.md
 docs/ArrayInner.md
 docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
-docs/GetAccountRequestConfigV2401Response.md
-docs/GetAccountRequestConfigV2429Response.md
+docs/GetAccountRequestConfigV1401Response.md
+docs/GetAccountRequestConfigV1429Response.md
 docs/JsonPatchOperation.md
 docs/JsonPatchOperationValue.md
 docs/LocaleOrigin.md
@@ -23,8 +23,8 @@ src/PSSailpoint.AccountRequestConfig/Model/AccountRequestConfigRequestOnBehalfOf
 src/PSSailpoint.AccountRequestConfig/Model/ArrayInner.ps1
 src/PSSailpoint.AccountRequestConfig/Model/ErrorMessageDto.ps1
 src/PSSailpoint.AccountRequestConfig/Model/ErrorResponseDto.ps1
-src/PSSailpoint.AccountRequestConfig/Model/GetAccountRequestConfigV2401Response.ps1
-src/PSSailpoint.AccountRequestConfig/Model/GetAccountRequestConfigV2429Response.ps1
+src/PSSailpoint.AccountRequestConfig/Model/GetAccountRequestConfigV1401Response.ps1
+src/PSSailpoint.AccountRequestConfig/Model/GetAccountRequestConfigV1429Response.ps1
 src/PSSailpoint.AccountRequestConfig/Model/JsonPatchOperation.ps1
 src/PSSailpoint.AccountRequestConfig/Model/JsonPatchOperationValue.ps1
 src/PSSailpoint.AccountRequestConfig/Model/LocaleOrigin.ps1
@@ -41,8 +41,8 @@ tests/Model/AccountRequestConfigRequestOnBehalfOfConfig.Tests.ps1
 tests/Model/ArrayInner.Tests.ps1
 tests/Model/ErrorMessageDto.Tests.ps1
 tests/Model/ErrorResponseDto.Tests.ps1
-tests/Model/GetAccountRequestConfigV2401Response.Tests.ps1
-tests/Model/GetAccountRequestConfigV2429Response.Tests.ps1
+tests/Model/GetAccountRequestConfigV1401Response.Tests.ps1
+tests/Model/GetAccountRequestConfigV1429Response.Tests.ps1
 tests/Model/JsonPatchOperation.Tests.ps1
 tests/Model/JsonPatchOperationValue.Tests.ps1
 tests/Model/LocaleOrigin.Tests.ps1

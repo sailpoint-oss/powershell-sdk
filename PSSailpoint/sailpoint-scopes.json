@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "sdk": "powershell",
-  "sdkVersion": "2.1.95",
+  "sdkVersion": "2.1.96",
   "operations": {
     "addAccessRequestRecommendationsIgnoredItemV1": {
       "resource": "iai-access-request-recommendations",
@@ -239,6 +239,21 @@
         "ORG_ADMIN",
         "API",
         "idn:access-request-administrator"
+      ]
+    },
+    "cancelJitActivationV1": {
+      "resource": "jit-activations",
+      "tag": "JIT Activations",
+      "sdkName": "Suspend-JitActivationV1",
+      "httpMethod": "POST",
+      "path": "/jit-activations/v1/cancel",
+      "userAuth": [
+        "idn:jit-activation-workflow:deactivate",
+        "idn:jit-activation-workflow:manage"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "USER"
       ]
     },
     "cancelMachineIdentityLifecycleActionV1": {
@@ -988,6 +1003,25 @@
         "CERT_ADMIN"
       ]
     },
+    "createHumanAccountRequestV1": {
+      "resource": "human-account-requests",
+      "tag": "Human Account Requests",
+      "sdkName": "New-HumanAccountRequestV1",
+      "httpMethod": "POST",
+      "path": "/accounts/v1/account-requests/human-account-create",
+      "userAuth": [
+        "idn:account-request:create"
+      ],
+      "applicationAuth": [
+        "idn:account-request:create"
+      ],
+      "userLevels": [
+        "USER",
+        "ORG_ADMIN",
+        "SOURCE_ADMIN",
+        "HELPDESK"
+      ]
+    },
     "createHumanAccountSubtypeV2": {
       "resource": "human-account-subtypes",
       "tag": "Human Account Subtypes",
@@ -1048,6 +1082,34 @@
       "userLevels": [
         "ORG_ADMIN",
         "API"
+      ]
+    },
+    "createJitNotificationActivationConfigV1": {
+      "resource": "jit-access",
+      "tag": "JIT Access",
+      "sdkName": "New-JitNotificationActivationConfigV1",
+      "httpMethod": "POST",
+      "path": "/jit-activation-config/v1/notification",
+      "userAuth": [
+        "idn:jit-config:create"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "ORG_ADMIN"
+      ]
+    },
+    "createJitTicketActivationConfigV1": {
+      "resource": "jit-access",
+      "tag": "JIT Access",
+      "sdkName": "New-JitTicketActivationConfigV1",
+      "httpMethod": "POST",
+      "path": "/jit-activation-config/v1/ticket",
+      "userAuth": [
+        "idn:jit-config:create"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "ORG_ADMIN"
       ]
     },
     "createLauncherV1": {
@@ -2756,6 +2818,34 @@
       ],
       "applicationAuth": [
         "idn:identity:manage"
+      ]
+    },
+    "deleteJitNotificationActivationConfigV1": {
+      "resource": "jit-access",
+      "tag": "JIT Access",
+      "sdkName": "Remove-JitNotificationActivationConfigV1",
+      "httpMethod": "DELETE",
+      "path": "/jit-activation-config/v1/notification/{configId}",
+      "userAuth": [
+        "idn:jit-config:update"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "ORG_ADMIN"
+      ]
+    },
+    "deleteJitTicketActivationConfigV1": {
+      "resource": "jit-access",
+      "tag": "JIT Access",
+      "sdkName": "Remove-JitTicketActivationConfigV1",
+      "httpMethod": "DELETE",
+      "path": "/jit-activation-config/v1/ticket/{configId}",
+      "userAuth": [
+        "idn:jit-config:update"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "ORG_ADMIN"
       ]
     },
     "deleteLauncherV1": {
@@ -4663,12 +4753,12 @@
         "HELPDESK"
       ]
     },
-    "getAccountRequestConfigV2": {
+    "getAccountRequestConfigV1": {
       "resource": "account-request-config",
       "tag": "Account Request Config",
-      "sdkName": "Get-AccountRequestConfigV2",
+      "sdkName": "Get-AccountRequestConfigV1",
       "httpMethod": "GET",
-      "path": "/accounts/v2/account-request-config",
+      "path": "/accounts/v1/account-request-config",
       "userAuth": [
         "idn:account-request-config:read"
       ],
@@ -6180,6 +6270,25 @@
         "idn:identity-history:manage"
       ]
     },
+    "getHumanAccountRequestV1": {
+      "resource": "human-account-requests",
+      "tag": "Human Account Requests",
+      "sdkName": "Get-HumanAccountRequestV1",
+      "httpMethod": "GET",
+      "path": "/accounts/v1/account-requests/human-account-create/{accountRequestId}",
+      "userAuth": [
+        "idn:account-request-status:read"
+      ],
+      "applicationAuth": [
+        "idn:account-request-status:read"
+      ],
+      "userLevels": [
+        "USER",
+        "ORG_ADMIN",
+        "SOURCE_ADMIN",
+        "HELPDESK"
+      ]
+    },
     "getHumanAccountSubtypeConfigV2": {
       "resource": "human-account-subtypes",
       "tag": "Human Account Subtypes",
@@ -6659,7 +6768,7 @@
       "tag": "JIT Access",
       "sdkName": "Get-JitActivationConfigV1",
       "httpMethod": "GET",
-      "path": "/jit-activation-config/v1/{configType}",
+      "path": "/jit-activation-config/v1/policy",
       "userAuth": [
         "idn:jit-policy:read",
         "idn:jit-policy:manage"
@@ -6667,6 +6776,20 @@
       "applicationAuth": null,
       "userLevels": [
         "POLICY_ADMIN"
+      ]
+    },
+    "getJitActivationConfigsV1": {
+      "resource": "jit-access",
+      "tag": "JIT Access",
+      "sdkName": "Get-JitActivationConfigsV1",
+      "httpMethod": "GET",
+      "path": "/jit-activation-config/v1",
+      "userAuth": [
+        "idn:jit-config:read"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "ORG_ADMIN"
       ]
     },
     "getJitActivationFrictionsV1": {
@@ -6682,6 +6805,62 @@
       "applicationAuth": null,
       "userLevels": [
         "USER"
+      ]
+    },
+    "getJitNotificationActivationConfigByIdV1": {
+      "resource": "jit-access",
+      "tag": "JIT Access",
+      "sdkName": "Get-JitNotificationActivationConfigByIdV1",
+      "httpMethod": "GET",
+      "path": "/jit-activation-config/v1/notification/{configId}",
+      "userAuth": [
+        "idn:jit-config:read"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "ORG_ADMIN"
+      ]
+    },
+    "getJitNotificationActivationConfigV1": {
+      "resource": "jit-access",
+      "tag": "JIT Access",
+      "sdkName": "Get-JitNotificationActivationConfigV1",
+      "httpMethod": "GET",
+      "path": "/jit-activation-config/v1/notification",
+      "userAuth": [
+        "idn:jit-config:read"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "ORG_ADMIN"
+      ]
+    },
+    "getJitTicketActivationConfigByIdV1": {
+      "resource": "jit-access",
+      "tag": "JIT Access",
+      "sdkName": "Get-JitTicketActivationConfigByIdV1",
+      "httpMethod": "GET",
+      "path": "/jit-activation-config/v1/ticket/{configId}",
+      "userAuth": [
+        "idn:jit-config:read"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "ORG_ADMIN"
+      ]
+    },
+    "getJitTicketActivationConfigV1": {
+      "resource": "jit-access",
+      "tag": "JIT Access",
+      "sdkName": "Get-JitTicketActivationConfigV1",
+      "httpMethod": "GET",
+      "path": "/jit-activation-config/v1/ticket",
+      "userAuth": [
+        "idn:jit-config:read"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "ORG_ADMIN"
       ]
     },
     "getLatestIdentityOutlierSnapshotsV1": {
@@ -12779,7 +12958,7 @@
       "tag": "JIT Access",
       "sdkName": "Update-JitActivationConfigV1",
       "httpMethod": "PATCH",
-      "path": "/jit-activation-config/v1/{configType}",
+      "path": "/jit-activation-config/v1/policy",
       "userAuth": [
         "idn:jit-policy:update",
         "idn:jit-policy:manage"
@@ -12802,6 +12981,34 @@
       "applicationAuth": null,
       "userLevels": [
         "USER"
+      ]
+    },
+    "patchJitNotificationActivationConfigV1": {
+      "resource": "jit-access",
+      "tag": "JIT Access",
+      "sdkName": "Update-JitNotificationActivationConfigV1",
+      "httpMethod": "PATCH",
+      "path": "/jit-activation-config/v1/notification/{configId}",
+      "userAuth": [
+        "idn:jit-config:update"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "ORG_ADMIN"
+      ]
+    },
+    "patchJitTicketActivationConfigV1": {
+      "resource": "jit-access",
+      "tag": "JIT Access",
+      "sdkName": "Update-JitTicketActivationConfigV1",
+      "httpMethod": "PATCH",
+      "path": "/jit-activation-config/v1/ticket/{configId}",
+      "userAuth": [
+        "idn:jit-config:update"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "ORG_ADMIN"
       ]
     },
     "patchMachineAccountSubtypeV1": {
@@ -15534,6 +15741,34 @@
         "sp:workflow-execute:external"
       ]
     },
+    "testJitTicketConnectionV1": {
+      "resource": "jit-access",
+      "tag": "JIT Access",
+      "sdkName": "Test-JitTicketConnectionV1",
+      "httpMethod": "POST",
+      "path": "/jit-activation-config/v1/ticket/{configId}/test-connection",
+      "userAuth": [
+        "idn:jit-config:update"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "ORG_ADMIN"
+      ]
+    },
+    "testJitTicketReferenceV1": {
+      "resource": "jit-access",
+      "tag": "JIT Access",
+      "sdkName": "Test-JitTicketReferenceV1",
+      "httpMethod": "POST",
+      "path": "/jit-activation-config/v1/ticket/validate-reference",
+      "userAuth": [
+        "idn:jit-config:update"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "ORG_ADMIN"
+      ]
+    },
     "testMFAConfigV1": {
       "resource": "mfa-configuration",
       "tag": "MFA Configuration",
@@ -15886,12 +16121,12 @@
         "SOURCE_SUBADMIN"
       ]
     },
-    "updateAccountRequestConfigV2": {
+    "updateAccountRequestConfigV1": {
       "resource": "account-request-config",
       "tag": "Account Request Config",
-      "sdkName": "Update-AccountRequestConfigV2",
+      "sdkName": "Update-AccountRequestConfigV1",
       "httpMethod": "PATCH",
-      "path": "/accounts/v2/account-request-config",
+      "path": "/accounts/v1/account-request-config",
       "userAuth": [
         "idn:account-request-config:update"
       ],

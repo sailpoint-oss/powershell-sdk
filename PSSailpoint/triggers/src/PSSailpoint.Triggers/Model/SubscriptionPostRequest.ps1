@@ -50,7 +50,7 @@ function Initialize-SubscriptionPostRequest {
         [String]
         ${TriggerId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("HTTP", "EVENTBRIDGE", "INLINE", "SCRIPT", "WORKFLOW")]
+        [ValidateSet("HTTP", "EVENTBRIDGE", "INLINE", "WORKFLOW")]
         [PSCustomObject]
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

@@ -31,9 +31,9 @@ No description available.
 .PARAMETER ClusterRef
 No description available.
 .PARAMETER Cluster
-Cluster ID for the Service Desk integration (replaced by clusterRef, retained for backward compatibility).
+Deprecated. Use clusterRef instead. Cluster ID for the Service Desk integration.
 .PARAMETER ManagedSources
-Source IDs for the Service Desk integration (replaced by provisioningConfig.managedSResourceRefs, but retained here for backward compatibility).
+Deprecated. Use provisioningConfig.managedResourceRefs instead. Source IDs for the Service Desk integration.
 .PARAMETER ProvisioningConfig
 No description available.
 .PARAMETER Attributes

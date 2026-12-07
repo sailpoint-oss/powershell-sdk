@@ -1,0 +1,35 @@
+---
+id: get-jit-activation-configs-v1401-response
+title: GetJitActivationConfigsV1401Response
+pagination_label: GetJitActivationConfigsV1401Response
+sidebar_label: GetJitActivationConfigsV1401Response
+sidebar_class_name: powershellsdk
+keywords: ['powershell', 'PowerShell', 'sdk', 'GetJitActivationConfigsV1401Response', 'GetJitActivationConfigsV1401Response'] 
+slug: /tools/sdk/powershell/jitaccess/models/get-jit-activation-configs-v1401-response
+tags: ['SDK', 'Software Development Kit', 'GetJitActivationConfigsV1401Response', 'GetJitActivationConfigsV1401Response']
+---
+
+
+# GetJitActivationConfigsV1401Response
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**VarError** | **AnyType** | A message describing the error | [optional] 
+
+## Examples
+
+- Prepare the resource
+```powershell
+$GetJitActivationConfigsV1401Response = Initialize-GetJitActivationConfigsV1401Response  -VarError JWT validation failed: JWT is expired
+```
+
+- Convert the resource to JSON
+```powershell
+$GetJitActivationConfigsV1401Response | ConvertTo-JSON
+```
+
+
+[[Back to top]](#) 
+

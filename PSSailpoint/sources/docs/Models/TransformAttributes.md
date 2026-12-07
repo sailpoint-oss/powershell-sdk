@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 **AccountPropertyFilter** | **String** | This expression is used to search and filter accounts in memory. The value of this configuration is a sailpoint.object.Filter expression and used when searching against the returned resultset.  All account attributes are available for filtering as this operation is performed in memory. | [optional] 
 **RequiresPeriodicRefresh** | **Boolean** | A value that indicates whether the transform logic should be re-evaluated every evening as part of the identity refresh process | [optional] [default to $false]
 **VarInput** | **map[string]AnyType** | This is an optional attribute that can explicitly define the input data which will be fed into the transform logic. If input is not provided, the transform will take its input from the source and attribute combination configured via the UI. | [optional] 
-**Values** | **String** | This must evaluate to a JSON string, either through a fixed value or through conditional logic using the Apache Velocity Template Language. | [required]
+**Values** | **[]SystemCollectionsHashtable** | An array of attributes to evaluate for existence. | [required]
 **Expression** | **String** | A string value of the date and time components to operation on, along with the math operations to execute.  | [required]
 **PositiveCondition** | **String** | The output of the transform if the expression evalutes to true | [required]
 **NegativeCondition** | **String** | The output of the transform if the expression evalutes to false | [required]
@@ -53,6 +53,7 @@ Name | Type | Description | Notes
 **Delimiter** | **String** | This can be either a single character or a regex expression, and is used by the transform to identify the break point between two substrings in the incoming data | [required]
 **Index** | **String** | An integer value for the desired array element after the incoming data has been split into a list; the array is a 0-based object, so the first array element would be index 0, the second element would be index 1, etc. | [required]
 **Throws** | **Boolean** | A boolean (true/false) value which indicates whether an exception should be thrown and returned as an output when an index is out of bounds with the resultant array (i.e., the provided index value is larger than the size of the array)   `true` - The transform should return ""IndexOutOfBoundsException""   `false` - The transform should return null   If not provided, the transform will default to false and return a null  | [optional] [default to $false]
+**Value** | **String** | This must evaluate to a JSON string, either through a fixed value or through conditional logic using the Apache Velocity Template Language. | [required]
 **VarBegin** | **Int32** | The index of the first character to include in the returned substring.   If `begin` is set to -1, the transform will begin at character 0 of the input data  | [required]
 **BeginOffset** | **Int32** | This integer value is the number of characters to add to the begin attribute when returning a substring.   This attribute is only used if begin is not -1.  | [optional] 
 **VarEnd** | **Int32** | The index of the first character to exclude from the returned substring.  If end is -1 or not provided at all, the substring transform will return everything up to the end of the input string.  | [optional] 
@@ -71,7 +72,7 @@ $TransformAttributes = Initialize-TransformAttributes  -SourceName Workday `
  -AccountPropertyFilter (groups.containsAll({'Admin'}) || location == 'Austin') `
  -RequiresPeriodicRefresh false `
  -VarInput {type=accountAttribute, attributes={attributeName=first_name, sourceName=Source}} `
- -Values string$variable `
+ -Values [{attributes={sourceName=Active Directory, attributeName=sAMAccountName}, type=accountAttribute}, {attributes={sourceName=Okta, attributeName=login}, type=accountAttribute}, {attributes={sourceName=HR Source, attributeName=employeeID}, type=accountAttribute}] `
  -Expression now+1w `
  -PositiveCondition true `
  -NegativeCondition false `
@@ -99,6 +100,7 @@ $TransformAttributes = Initialize-TransformAttributes  -SourceName Workday `
  -Delimiter , `
  -Index 5 `
  -Throws true `
+ -Value string$variable `
  -VarBegin 1 `
  -BeginOffset 3 `
  -VarEnd 6 `

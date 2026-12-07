@@ -1,0 +1,51 @@
+- path: /accounts/v1/account-requests/human-account-create
+  method: POST
+  xCodeSample:
+    - lang: PowerShell
+      label: SDK_tools/sdk/powershell/humanaccountrequests/methods/human-account-requests#create-human-account-request-v1
+      source: |
+        $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
+        $HumanAccountCreateRequest = @"
+        {
+          "formId" : "f5dd23fe-3414-42b7-bb1c-869400ad7a10",
+          "identityId" : "2c91808568c529c60168cca6f90c1313",
+          "userInput" : {
+            "department" : "Engineering",
+            "location" : "Austin"
+          },
+          "subtypeId" : "38453251-6be2-5f8f-df93-5ce19e295838"
+        }
+        "@
+        
+        # Submit human account create request
+        
+        try {
+            $Result = ConvertFrom-JsonToHumanAccountCreateRequest -Json $HumanAccountCreateRequest
+            New-HumanAccountRequestV1 -XSailPointExperimental $XSailPointExperimental -HumanAccountCreateRequest $Result 
+    
+            # Below is a request that includes all optional parameters
+            # New-HumanAccountRequestV1 -XSailPointExperimental $XSailPointExperimental -HumanAccountCreateRequest $Result   
+        } catch {
+            Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling New-HumanAccountRequestV1"
+            Write-Host $_.ErrorDetails
+        }
+- path: /accounts/v1/account-requests/human-account-create/{accountRequestId}
+  method: GET
+  xCodeSample:
+    - lang: PowerShell
+      label: SDK_tools/sdk/powershell/humanaccountrequests/methods/human-account-requests#get-human-account-request-v1
+      source: |
+        $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
+        $AccountRequestId = "2d81808474683da6017468693c260196" # String | Id returned when the human account create request was submitted.
+        
+        # Get human account create request
+        
+        try {
+            Get-HumanAccountRequestV1 -XSailPointExperimental $XSailPointExperimental -AccountRequestId $AccountRequestId 
+    
+            # Below is a request that includes all optional parameters
+            # Get-HumanAccountRequestV1 -XSailPointExperimental $XSailPointExperimental -AccountRequestId $AccountRequestId   
+        } catch {
+            Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-HumanAccountRequestV1"
+            Write-Host $_.ErrorDetails
+        }

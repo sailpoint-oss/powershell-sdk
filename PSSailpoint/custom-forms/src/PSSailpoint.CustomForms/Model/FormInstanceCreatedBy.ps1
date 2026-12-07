@@ -17,7 +17,7 @@ No description available.
 .PARAMETER Id
 ID is a unique identifier
 .PARAMETER Type
-Type is a form instance created by type enum value WORKFLOW_EXECUTION FormInstanceCreatedByTypeWorkflowExecution SOURCE FormInstanceCreatedByTypeSource
+Type is a form instance created by type enum value WORKFLOW_EXECUTION FormInstanceCreatedByTypeWorkflowExecution SOURCE FormInstanceCreatedByTypeSource ACCESS_REQUEST FormInstanceCreatedByTypeAccessRequest CREATE_MACHINE_ACCOUNT FormInstanceCreatedByTypeMachineAccount
 .OUTPUTS
 
 FormInstanceCreatedBy<PSCustomObject>
@@ -30,7 +30,7 @@ function Initialize-FormInstanceCreatedBy {
         [String]
         ${Id},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("WORKFLOW_EXECUTION", "SOURCE")]
+        [ValidateSet("WORKFLOW_EXECUTION", "SOURCE", "ACCESS_REQUEST", "CREATE_MACHINE_ACCOUNT")]
         [String]
         ${Type}
     )

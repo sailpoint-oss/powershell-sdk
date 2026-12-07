@@ -22,8 +22,6 @@ enum SubscriptionType {
     EVENTBRIDGE
     # enum value: "INLINE"
     INLINE
-    # enum value: "SCRIPT"
-    SCRIPT
     # enum value: "WORKFLOW"
     WORKFLOW
 }

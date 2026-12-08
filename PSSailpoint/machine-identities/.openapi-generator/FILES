@@ -48,6 +48,7 @@ docs/MachineIdentityDailyCounts.md
 docs/MachineIdentityDailyCountsDay.md
 docs/MachineIdentityDiscoveredCounts.md
 docs/MachineIdentityDtoOwners.md
+docs/MachineIdentityDtoOwnersPrimaryIdentity.md
 docs/MachineIdentityEntitlementSource.md
 docs/MachineIdentityOwnersV2.md
 docs/MachineIdentityOwnersV2Primary.md
@@ -122,6 +123,7 @@ src/PSSailpoint.MachineIdentities/Model/MachineIdentityDailyCounts.ps1
 src/PSSailpoint.MachineIdentities/Model/MachineIdentityDailyCountsDay.ps1
 src/PSSailpoint.MachineIdentities/Model/MachineIdentityDiscoveredCounts.ps1
 src/PSSailpoint.MachineIdentities/Model/MachineIdentityDtoOwners.ps1
+src/PSSailpoint.MachineIdentities/Model/MachineIdentityDtoOwnersPrimaryIdentity.ps1
 src/PSSailpoint.MachineIdentities/Model/MachineIdentityEntitlementSource.ps1
 src/PSSailpoint.MachineIdentities/Model/MachineIdentityOwnersV2.ps1
 src/PSSailpoint.MachineIdentities/Model/MachineIdentityOwnersV2Primary.ps1
@@ -201,6 +203,7 @@ tests/Model/MachineIdentityDailyCounts.Tests.ps1
 tests/Model/MachineIdentityDailyCountsDay.Tests.ps1
 tests/Model/MachineIdentityDiscoveredCounts.Tests.ps1
 tests/Model/MachineIdentityDtoOwners.Tests.ps1
+tests/Model/MachineIdentityDtoOwnersPrimaryIdentity.Tests.ps1
 tests/Model/MachineIdentityEntitlementSource.Tests.ps1
 tests/Model/MachineIdentityOwnersV2.Tests.ps1
 tests/Model/MachineIdentityOwnersV2Primary.Tests.ps1

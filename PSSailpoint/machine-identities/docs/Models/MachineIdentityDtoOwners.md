@@ -16,8 +16,8 @@ tags: ['SDK', 'Software Development Kit', 'MachineIdentityDtoOwners', 'MachineId
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**PrimaryIdentity** | **SystemCollectionsHashtable** | Defines the identity which is selected as the primary owner | [required]
-**SecondaryIdentities** | [**[]BaseReferenceDto**](base-reference-dto) | Defines the identities which are selected as secondary owners | [required]
+**PrimaryIdentity** | [**MachineIdentityDtoOwnersPrimaryIdentity**](machine-identity-dto-owners-primary-identity) |  | [optional] 
+**SecondaryIdentities** | [**[]BaseReferenceDto**](base-reference-dto) | Defines the identities which are selected as secondary owners | [optional] 
 
 ## Examples
 

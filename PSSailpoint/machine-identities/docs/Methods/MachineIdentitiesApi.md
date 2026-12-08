@@ -104,7 +104,11 @@ $MachineIdentityRequest = @"{
   "description" : "",
   "attributes" : "{\"Region\":\"EU\"}",
   "owners" : {
-    "primaryIdentity" : "{}",
+    "primaryIdentity" : {
+      "name" : "William Wilson",
+      "id" : "2c91808568c529c60168cca6f90c1313",
+      "type" : "IDENTITY"
+    },
     "secondaryIdentities" : [ {
       "name" : "William Wilson",
       "id" : "2c91808568c529c60168cca6f90c1313",

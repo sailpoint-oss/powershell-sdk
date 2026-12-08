@@ -32,7 +32,7 @@ Name | Type | Description | Notes
 - Prepare the resource
 ```powershell
 $SourceSubtypeWithSource = Initialize-SourceSubtypeWithSource  -Id 38453251-6be2-5f8f-df93-5ce19e295838 `
- -SourceId null `
+ -SourceId 6d0458373bec4b4b80460992b76016da `
  -TechnicalName foo `
  -DisplayName Mr Foo `
  -Description fighters `

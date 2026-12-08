@@ -27,7 +27,7 @@ function Initialize-IdentityWithNewAccessAccessRefsInner {
     [CmdletBinding()]
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("ENTITLEMENT", "ACCESS_PROFILE", "ROLE")]
+        [ValidateSet("ENTITLEMENT", "ACCESS_PROFILE", "ROLE", "DIMENSION")]
         [String]
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

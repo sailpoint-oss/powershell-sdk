@@ -29,7 +29,7 @@ function Initialize-AccessCriteriaCriteriaListInner {
     [CmdletBinding()]
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("ENTITLEMENT")]
+        [ValidateSet("ENTITLEMENT", "ROLE", "ACCESS_PROFILE")]
         [String]
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

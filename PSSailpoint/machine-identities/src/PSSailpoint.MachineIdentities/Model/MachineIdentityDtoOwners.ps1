@@ -15,7 +15,7 @@ No summary available.
 The owner configuration associated to the machine identity
 
 .PARAMETER PrimaryIdentity
-Defines the identity which is selected as the primary owner
+No description available.
 .PARAMETER SecondaryIdentities
 Defines the identities which are selected as secondary owners
 .OUTPUTS
@@ -37,14 +37,6 @@ function Initialize-MachineIdentityDtoOwners {
     Process {
         'Creating PSCustomObject: PSSailpoint.MachineIdentities => MachineIdentityDtoOwners' | Write-Debug
         $PSBoundParameters | Out-DebugParameter | Write-Debug
-
-        if (!$PrimaryIdentity) {
-            throw "invalid value for 'PrimaryIdentity', 'PrimaryIdentity' cannot be null."
-        }
-
-        if (!$SecondaryIdentities) {
-            throw "invalid value for 'SecondaryIdentities', 'SecondaryIdentities' cannot be null."
-        }
 
 
         $PSO = [PSCustomObject]@{
@@ -93,18 +85,14 @@ function ConvertFrom-JsonToMachineIdentityDtoOwners {
             }
         }
 
-        If ([string]::IsNullOrEmpty($Json) -or $Json -eq "{}") { # empty json
-            throw "Error! Empty JSON cannot be serialized due to the required property 'primaryIdentity' missing."
-        }
-
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "primaryIdentity"))) {
-            throw "Error! JSON cannot be serialized due to the required property 'primaryIdentity' missing."
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "primaryIdentity"))) { #optional property not found
+            $PrimaryIdentity = $null
         } else {
             $PrimaryIdentity = $JsonParameters.PSobject.Properties["primaryIdentity"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "secondaryIdentities"))) {
-            throw "Error! JSON cannot be serialized due to the required property 'secondaryIdentities' missing."
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "secondaryIdentities"))) { #optional property not found
+            $SecondaryIdentities = $null
         } else {
             $SecondaryIdentities = $JsonParameters.PSobject.Properties["secondaryIdentities"].value
         }

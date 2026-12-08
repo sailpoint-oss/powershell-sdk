@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'IdentityWithNewAccessAccessRefsInner'
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** |  **Enum** [  "ENTITLEMENT",    "ACCESS_PROFILE",    "ROLE" ] | Access item DTO type. | [optional] 
+**Type** |  **Enum** [  "ENTITLEMENT",    "ACCESS_PROFILE",    "ROLE",    "DIMENSION" ] | Access item DTO type. | [optional] 
 **Id** | **String** | Access item ID. | [optional] 
 
 ## Examples

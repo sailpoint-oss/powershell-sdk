@@ -18,11 +18,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **String** | Multi-Host Integration's human-readable name. | [required]
 **Description** | **String** | Multi-Host Integration's human-readable description. | [required]
-**Owner** | [**MultiHostIntegrationsOwner**](multi-host-integrations-owner) |  | [required]
-**Cluster** | [**MultiHostIntegrationsCluster**](multi-host-integrations-cluster) |  | [optional] 
+**Owner** | [**MultiHostIntegrationsCreateOwner**](multi-host-integrations-create-owner) |  | [required]
+**Cluster** | [**MultiHostIntegrationsCreateCluster**](multi-host-integrations-create-cluster) |  | [optional] 
 **Connector** | **String** | Connector script name. | [required]
 **ConnectorAttributes** | **map[string]AnyType** | Multi-Host Integration specific configuration. User can add any number of additional attributes. e.g. maxSourcesPerAggGroup, maxAllowedSources etc. | [optional] 
-**ManagementWorkgroup** | [**MultiHostIntegrationsManagementWorkgroup**](multi-host-integrations-management-workgroup) |  | [optional] 
+**ManagementWorkgroup** | [**MultiHostIntegrationsCreateManagementWorkgroup**](multi-host-integrations-create-management-workgroup) |  | [optional] 
 **Created** | **System.DateTime** | Date-time when the source was created | [optional] 
 **Modified** | **System.DateTime** | Date-time when the source was last modified. | [optional] 
 

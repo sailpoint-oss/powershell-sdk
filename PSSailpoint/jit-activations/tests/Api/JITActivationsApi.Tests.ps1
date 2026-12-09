@@ -14,6 +14,14 @@ Describe -tag 'PSSailpoint.JitActivations' -name 'JITActivationsApi' {
         }
     }
 
+    Context 'Get-JitActivationEffectiveDurationForConnectionV1' {
+        It 'Test Get-JitActivationEffectiveDurationForConnectionV1' {
+            #$TestResult = Get-JitActivationEffectiveDurationForConnectionV1 -ConnectionId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
     Context 'Get-JitActivationFrictionsV1' {
         It 'Test Get-JitActivationFrictionsV1' {
             #$TestResult = Get-JitActivationFrictionsV1 -ActivationId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE"

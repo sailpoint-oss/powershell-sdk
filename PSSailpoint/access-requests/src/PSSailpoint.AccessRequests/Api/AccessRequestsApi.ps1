@@ -408,10 +408,6 @@ function New-AccessRequestV1 {
 
         $LocalVarUri = '/access-requests/v1'
 
-        if (!$AccessRequest) {
-            throw "Error! The required parameter `AccessRequest` missing when calling createAccessRequestV1."
-        }
-
         if ($LocalVarContentTypes.Contains('application/json-patch+json') -or ($AccessRequest -is [array])) {
             $LocalVarBodyParameter = $AccessRequest | ConvertTo-Json -AsArray -Depth 100
         } else {
@@ -435,7 +431,7 @@ function New-AccessRequestV1 {
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
                                 -ReturnType "AccessRequestResponse" `
-                                -IsBodyNullable $false
+                                -IsBodyNullable $true
 
         if ($WithHttpInfo.IsPresent) {
             return $LocalVarResult

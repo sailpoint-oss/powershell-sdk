@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "sdk": "powershell",
-  "sdkVersion": "2.1.97",
+  "sdkVersion": "2.1.98",
   "operations": {
     "addAccessRequestRecommendationsIgnoredItemV1": {
       "resource": "iai-access-request-recommendations",
@@ -6790,6 +6790,21 @@
       "applicationAuth": null,
       "userLevels": [
         "ORG_ADMIN"
+      ]
+    },
+    "getJitActivationEffectiveDurationForConnectionV1": {
+      "resource": "jit-activations",
+      "tag": "JIT Activations",
+      "sdkName": "Get-JitActivationEffectiveDurationForConnectionV1",
+      "httpMethod": "GET",
+      "path": "/jit-activations/v1/effective-duration/connection/{connectionId}",
+      "userAuth": [
+        "idn:jit-activation-workflow:activate",
+        "idn:jit-activation-workflow:manage"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "USER"
       ]
     },
     "getJitActivationFrictionsV1": {

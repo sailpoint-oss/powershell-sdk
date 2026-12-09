@@ -107,6 +107,89 @@ function Suspend-JitActivationV1 {
 <#
 .SYNOPSIS
 
+Get effective activation durations
+
+.DESCRIPTION
+
+Returns the effective activation and extension duration limits for a JIT entitlement connection. Use these values to show the allowed durations before you start or extend an activation.  Limits are resolved for the identity and entitlement of the connection. Matching JIT duration policies are evaluated and the most restrictive values are returned. When no duration policy matches, the tenant global JIT duration settings are returned.  You can only read durations for connections you are allowed to activate.  Returns HTTP 403 when JIT activation or JIT duration policies are not enabled for the tenant.  Returns HTTP 404 when the connection does not exist, is not a JIT connection, or the caller is not authorized for it. HTTP 404 is also returned when no duration policy matches and the tenant JIT activation policy configuration has not been stored. 
+
+.PARAMETER ConnectionId
+Identifier of the JIT entitlement connection.
+
+.PARAMETER XSailPointExperimental
+Use this header to enable this experimental API.
+
+.PARAMETER WithHttpInfo
+
+A switch when turned on will return a hash table of Response, StatusCode and Headers instead of just the Response
+
+.OUTPUTS
+
+JITActivationEffectiveDurationResponse
+#>
+function Get-JitActivationEffectiveDurationForConnectionV1 {
+    [CmdletBinding()]
+    Param (
+        [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        ${ConnectionId},
+        [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        $XSailPointExperimental = "true",
+        [Switch]
+        $WithHttpInfo
+    )
+
+    Process {
+        'Calling method: Get-JitActivationEffectiveDurationForConnectionV1' | Write-Debug
+        $PSBoundParameters | Out-DebugParameter | Write-Debug
+
+        $LocalVarAccepts = @()
+        $LocalVarContentTypes = @()
+        $LocalVarQueryParameters = @{}
+        $LocalVarHeaderParameters = @{}
+        $LocalVarFormParameters = @{}
+        $LocalVarPathParameters = @{}
+        $LocalVarCookieParameters = @{}
+        $LocalVarBodyParameter = $null
+
+        # HTTP header 'Accept' (if needed)
+        $LocalVarAccepts = @('application/json')
+
+        $LocalVarUri = '/jit-activations/v1/effective-duration/connection/{connectionId}'
+        if (!$ConnectionId) {
+            throw "Error! The required parameter `ConnectionId` missing when calling getJitActivationEffectiveDurationForConnectionV1."
+        }
+        $LocalVarUri = $LocalVarUri.replace('{connectionId}', [System.Web.HTTPUtility]::UrlEncode($ConnectionId))
+
+        if (!$XSailPointExperimental) {
+            throw "Error! The required parameter `XSailPointExperimental` missing when calling getJitActivationEffectiveDurationForConnectionV1."
+        }
+        $LocalVarHeaderParameters['X-SailPoint-Experimental'] = $XSailPointExperimental
+
+        $LocalVarResult = Invoke-ApiClient -Method 'GET' `
+                                -Uri $LocalVarUri `
+                                -Accepts $LocalVarAccepts `
+                                -ContentTypes $LocalVarContentTypes `
+                                -Body $LocalVarBodyParameter `
+                                -HeaderParameters $LocalVarHeaderParameters `
+                                -QueryParameters $LocalVarQueryParameters `
+                                -FormParameters $LocalVarFormParameters `
+                                -CookieParameters $LocalVarCookieParameters `
+                                -ReturnType "JITActivationEffectiveDurationResponse" `
+                                -IsBodyNullable $false
+
+        if ($WithHttpInfo.IsPresent) {
+            return $LocalVarResult
+        } else {
+            return $LocalVarResult["Response"]
+        }
+    }
+}
+
+<#
+.SYNOPSIS
+
 Get JIT activation frictions
 
 .DESCRIPTION

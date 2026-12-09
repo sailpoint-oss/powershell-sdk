@@ -521,7 +521,6 @@ $AccessRequest = @"{
 # Submit access request
 
 try {
-    $Result = ConvertFrom-JsonToAccessRequest -Json $AccessRequest
     New-AccessRequestV1 -AccessRequest $Result 
     
     # Below is a request that includes all optional parameters

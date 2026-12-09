@@ -11,7 +11,7 @@ tags: ['SDK', 'Software Development Kit', 'JITActivations', 'JITActivations']
 
 # JITActivations
   Use this API to start and manage Just-In-Time (JIT) Privileged activation workflows for entitlement connections,
-to read and submit activation frictions, and to search activation history.
+to read effective activation durations, to read and submit activation frictions, and to search activation history.
 
 OAuth scopes: **idn:jit-activation-workflow:*** (activate, extend, deactivate, manage) for workflow APIs.
 Cancel uses **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage**.
@@ -24,6 +24,7 @@ All URIs are relative to *https://sailpoint.api.identitynow.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**Suspend-JitActivationV1**](#cancel-jit-activation-v1) | **POST** `/jit-activations/v1/cancel` | Cancel JIT activation before provisioning
+[**Get-JitActivationEffectiveDurationForConnectionV1**](#get-jit-activation-effective-duration-for-connection-v1) | **GET** `/jit-activations/v1/effective-duration/connection/{connectionId}` | Get effective activation durations
 [**Get-JitActivationFrictionsV1**](#get-jit-activation-frictions-v1) | **GET** `/jit-activations/v1/{activationId}/frictions` | Get JIT activation frictions
 [**Get-JitActivationHistoryForCurrentIdentityV1**](#list-jit-activation-history-for-current-identity-v1) | **GET** `/jit-activation-history/v1/current-identity` | List JIT activation history (self)
 [**Get-JitActivationHistoryV1**](#list-jit-activation-history-v1) | **GET** `/jit-activation-history/v1` | List JIT activation history (admin)
@@ -104,6 +105,71 @@ try {
     # Suspend-JitActivationV1 -XSailPointExperimental $XSailPointExperimental -JitActivationDeactivateRequest $Result  
 } catch {
     Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Suspend-JitActivationV1"
+    Write-Host $_.ErrorDetails
+}
+```
+[[Back to top]](#) 
+
+## get-jit-activation-effective-duration-for-connection-v1
+:::warning experimental 
+This API is currently in an experimental state. The API is subject to change based on feedback and further testing. You must include the X-SailPoint-Experimental header and set it to `true` to use this endpoint.
+:::
+Returns the effective activation and extension duration limits for a JIT entitlement connection.
+Use these values to show the allowed durations before you start or extend an activation.
+
+Limits are resolved for the identity and entitlement of the connection. Matching JIT duration policies
+are evaluated and the most restrictive values are returned. When no duration policy matches, the tenant
+global JIT duration settings are returned.
+
+You can only read durations for connections you are allowed to activate.
+
+Returns HTTP 403 when JIT activation or JIT duration policies are not enabled for the tenant.
+
+Returns HTTP 404 when the connection does not exist, is not a JIT connection, or the caller is not
+authorized for it. HTTP 404 is also returned when no duration policy matches and the tenant JIT
+activation policy configuration has not been stored.
+
+
+[API Spec](https://developer.sailpoint.com/docs/api/get-jit-activation-effective-duration-for-connection-v-1)
+
+### Parameters 
+Param Type | Name | Data Type | Required  | Description
+------------- | ------------- | ------------- | ------------- | ------------- 
+Path   | ConnectionId | **String** | True  | Identifier of the JIT entitlement connection.
+   | XSailPointExperimental | **String** | True  (default to "true") | Use this header to enable this experimental API.
+
+### Return type
+[**JITActivationEffectiveDurationResponse**](../models/jit-activation-effective-duration-response)
+
+### Responses
+Code | Description  | Data Type
+------------- | ------------- | -------------
+200 | Effective activation and extension duration values for the connection. | JITActivationEffectiveDurationResponse
+400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | StartActivateWorkflowV1401Response
+403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
+429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | StartActivateWorkflowV1429Response
+500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
+
+### HTTP request headers
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### Example
+```powershell
+$ConnectionId = "8c190e6787aa4ed9a90bd9d5344523fb" # String | Identifier of the JIT entitlement connection.
+$XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
+
+# Get effective activation durations
+
+try {
+    Get-JitActivationEffectiveDurationForConnectionV1 -ConnectionId $ConnectionId -XSailPointExperimental $XSailPointExperimental 
+    
+    # Below is a request that includes all optional parameters
+    # Get-JitActivationEffectiveDurationForConnectionV1 -ConnectionId $ConnectionId -XSailPointExperimental $XSailPointExperimental  
+} catch {
+    Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-JitActivationEffectiveDurationForConnectionV1"
     Write-Host $_.ErrorDetails
 }
 ```

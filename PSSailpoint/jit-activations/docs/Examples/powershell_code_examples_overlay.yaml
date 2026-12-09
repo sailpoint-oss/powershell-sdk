@@ -33,6 +33,26 @@
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Suspend-JitActivationV1"
             Write-Host $_.ErrorDetails
         }
+- path: /jit-activations/v1/effective-duration/connection/{connectionId}
+  method: GET
+  xCodeSample:
+    - lang: PowerShell
+      label: SDK_tools/sdk/powershell/jitactivations/methods/jit-activations#get-jit-activation-effective-duration-for-connection-v1
+      source: |
+        $ConnectionId = "8c190e6787aa4ed9a90bd9d5344523fb" # String | Identifier of the JIT entitlement connection.
+        $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
+        
+        # Get effective activation durations
+        
+        try {
+            Get-JitActivationEffectiveDurationForConnectionV1 -ConnectionId $ConnectionId -XSailPointExperimental $XSailPointExperimental 
+    
+            # Below is a request that includes all optional parameters
+            # Get-JitActivationEffectiveDurationForConnectionV1 -ConnectionId $ConnectionId -XSailPointExperimental $XSailPointExperimental   
+        } catch {
+            Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-JitActivationEffectiveDurationForConnectionV1"
+            Write-Host $_.ErrorDetails
+        }
 - path: /jit-activations/v1/{activationId}/frictions
   method: GET
   xCodeSample:

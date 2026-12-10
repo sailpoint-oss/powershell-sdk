@@ -32,6 +32,8 @@ The assignmentId for a specific role assignment on the identity. This id is used
 The unique identifier for an account on the identity, designated as the account ID attribute in the source's account schema. This is used to revoke a specific attributeAssignment on the identity. * For use with REVOKE_ACCESS requests for entitlements for identities with multiple accounts on a single source. 
 .PARAMETER FormInstanceId
 Optional ID of a completed form instance for this line item. For human GRANT_ACCESS requests, include when the requested role, access profile, or entitlement has an associated `formDefinitionId` in its request configuration. An empty `formInstanceId` on a GRANT_ACCESS item is rejected with HTTP 400. Not used for REVOKE_ACCESS.
+.PARAMETER IsSODViolated
+True when the Microsoft Teams integration has already evaluated this item for separation-of-duties violations. Identity Security Cloud ignores the field. It is accepted so Cloudflare API Shield does not reject the Teams request body.
 .OUTPUTS
 
 AccessRequestItem<PSCustomObject>
@@ -67,7 +69,10 @@ function Initialize-AccessRequestItem {
         ${NativeIdentity},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${FormInstanceId}
+        ${FormInstanceId},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${IsSODViolated}
     )
 
     Process {
@@ -93,6 +98,7 @@ function Initialize-AccessRequestItem {
             "assignmentId" = ${AssignmentId}
             "nativeIdentity" = ${NativeIdentity}
             "formInstanceId" = ${FormInstanceId}
+            "isSODViolated" = ${IsSODViolated}
         }
 
         return $PSO
@@ -129,7 +135,7 @@ function ConvertFrom-JsonToAccessRequestItem {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in AccessRequestItem
-        $AllProperties = ("type", "id", "comment", "clientMetadata", "startDate", "removeDate", "assignmentId", "nativeIdentity", "formInstanceId")
+        $AllProperties = ("type", "id", "comment", "clientMetadata", "startDate", "removeDate", "assignmentId", "nativeIdentity", "formInstanceId", "isSODViolated")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -194,6 +200,12 @@ function ConvertFrom-JsonToAccessRequestItem {
             $FormInstanceId = $JsonParameters.PSobject.Properties["formInstanceId"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "isSODViolated"))) { #optional property not found
+            $IsSODViolated = $null
+        } else {
+            $IsSODViolated = $JsonParameters.PSobject.Properties["isSODViolated"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "type" = ${Type}
             "id" = ${Id}
@@ -204,6 +216,7 @@ function ConvertFrom-JsonToAccessRequestItem {
             "assignmentId" = ${AssignmentId}
             "nativeIdentity" = ${NativeIdentity}
             "formInstanceId" = ${FormInstanceId}
+            "isSODViolated" = ${IsSODViolated}
         }
 
         return $PSO

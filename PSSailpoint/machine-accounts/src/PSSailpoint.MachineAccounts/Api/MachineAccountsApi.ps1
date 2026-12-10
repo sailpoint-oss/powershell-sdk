@@ -1524,7 +1524,7 @@ Update machine account details
 
 .DESCRIPTION
 
-Use this API to update machine accounts details.  
+Use this API to update machine accounts details.  On `MACHINE_DATASET` accounts, some `attributes` keys are set by SailPoint and can't be changed with this API. A request that adds or changes one returns `400` / `ILLEGAL_UPDATE_ATTEMPT`, and the error names the key, for example `attributes.status`. Setting a key to `null` also counts as a change. Sending back the current value is allowed. Other account types are not affected.  Protected keys are `status`, `origin`, `accountSubtype`, `entroSource`, `entroId`, `permissions`, `flags`, `lifecycle`, `riskSummary`, `correlatedRisks`, `compliance`, and `tags`.  `entroId`, `permissions`, `flags`, `lifecycle`, `riskSummary`, `correlatedRisks`, `compliance`, and `tags` can't be removed once set. Other protected keys can be removed, and SailPoint sets them again on the next aggregation. `permissionLevel` and custom keys can always be changed. 
 
 .PARAMETER Id
 Machine Account ID.
@@ -1633,7 +1633,7 @@ Update machine account details
 
 .DESCRIPTION
 
-Use this API to update a machine account with a [JSON Patch](https://tools.ietf.org/html/rfc6902) document. The response is the updated machine account.  A caller who owns the machine account can update it. Other callers need the **idn:mis-account:update** right.  When this capability is not enabled for the tenant, this API returns `403`. 
+Use this API to update a machine account with a [JSON Patch](https://tools.ietf.org/html/rfc6902) document. The response is the updated machine account.  A caller who owns the machine account can update it. Other callers need the **idn:mis-account:update** right.  When this capability is not enabled for the tenant, this API returns `403`.  On `MACHINE_DATASET` accounts, some `attributes` keys are set by SailPoint and can't be changed with this API. A request that adds or changes one returns `400` / `ILLEGAL_UPDATE_ATTEMPT`, and the error names the key, for example `attributes.status`. Setting a key to `null` also counts as a change. Sending back the current value is allowed. Other account types are not affected.  Protected keys are `status`, `origin`, `accountSubtype`, `entroSource`, `entroId`, `permissions`, `flags`, `lifecycle`, `riskSummary`, `correlatedRisks`, `compliance`, and `tags`.  `entroId`, `permissions`, `flags`, `lifecycle`, `riskSummary`, `correlatedRisks`, `compliance`, and `tags` can't be removed once set. Other protected keys can be removed, and SailPoint sets them again on the next aggregation. `permissionLevel` and custom keys can always be changed. 
 
 .PARAMETER Id
 Machine Account ID.

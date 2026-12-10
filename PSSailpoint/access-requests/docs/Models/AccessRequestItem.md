@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **AssignmentId** | **String** | The assignmentId for a specific role assignment on the identity. This id is used to revoke that specific roleAssignment on that identity. * For use with REVOKE_ACCESS requests for roles for identities with multiple accounts on a single source.  | [optional] 
 **NativeIdentity** | **String** | The unique identifier for an account on the identity, designated as the account ID attribute in the source's account schema. This is used to revoke a specific attributeAssignment on the identity. * For use with REVOKE_ACCESS requests for entitlements for identities with multiple accounts on a single source.  | [optional] 
 **FormInstanceId** | **String** | Optional ID of a completed form instance for this line item. For human GRANT_ACCESS requests, include when the requested role, access profile, or entitlement has an associated `formDefinitionId` in its request configuration. An empty `formInstanceId` on a GRANT_ACCESS item is rejected with HTTP 400. Not used for REVOKE_ACCESS. | [optional] 
+**IsSODViolated** | **Boolean** | True when the Microsoft Teams integration has already evaluated this item for separation-of-duties violations. Identity Security Cloud ignores the field. It is accepted so Cloudflare API Shield does not reject the Teams request body. | [optional] 
 
 ## Examples
 
@@ -38,7 +39,8 @@ $AccessRequestItem = Initialize-AccessRequestItem  -Type ACCESS_PROFILE `
  -RemoveDate 2020-07-11T21:23:15Z `
  -AssignmentId ee48a191c00d49bf9264eb0a4fc3a9fc `
  -NativeIdentity CN=User db3377de14bf,OU=YOURCONTAINER, DC=YOURDOMAIN `
- -FormInstanceId 9f3a1d2e-3f4a-5b6c-7d8e-9f0a1b2c3d4e
+ -FormInstanceId 9f3a1d2e-3f4a-5b6c-7d8e-9f0a1b2c3d4e `
+ -IsSODViolated false
 ```
 
 - Convert the resource to JSON

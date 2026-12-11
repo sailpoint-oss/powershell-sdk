@@ -33,7 +33,7 @@ function Initialize-MachineIdentityDailyCountMetric {
     [CmdletBinding()]
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("machine_identity", "machine_account", "capability", "credential")]
+        [ValidateSet("machine_identity", "machine_account", "capability", "credential", "browser_profile")]
         [String]
         ${EntityType},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

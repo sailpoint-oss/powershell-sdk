@@ -3982,7 +3982,7 @@ Upload connector file to source
 
 .DESCRIPTION
 
-This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
+This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.  **This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
 
 .PARAMETER SourceId
 The Source id.

@@ -55,7 +55,7 @@ $Manifest = @{
     CompanyName = 'SailPoint Technologies'
     Description = 'PSSailpoint.HumanAccountRequests - the PowerShell module for SailPoint Identity Security API - Human Account Requests'
 
-    ModuleVersion = '2.1.99'
+    ModuleVersion = '2.1.100'
 
     RootModule = 'PSSailpoint.HumanAccountRequests.psm1'
     Guid = '517D8D53-C9F8-BA20-FAD4-087E493F67F5' # Has to be static, otherwise each new build will be considered different module

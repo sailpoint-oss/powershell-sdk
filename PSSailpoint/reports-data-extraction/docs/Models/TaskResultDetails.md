@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** |  **Enum** [  "QUARTZ",    "QPOC",    "MENTOS",    "QUEUED_TASK" ] | Type of the job or task underlying in the report processing. It could be a quartz task, QPOC or MENTOS jobs or a refresh/sync task. | [optional] 
 **Id** | **String** | Unique task definition identifier. | [optional] 
-**ReportType** |  **Enum** [  "ACCOUNTS",    "IDENTITIES_DETAILS",    "IDENTITIES",    "IDENTITY_PROFILE_IDENTITY_ERROR",    "ORPHAN_IDENTITIES",    "SEARCH_EXPORT",    "UNCORRELATED_ACCOUNTS" ] | Use this property to define what report should be processed in the RDE service. | [optional] 
+**ReportType** |  **Enum** [  "ACCOUNTS",    "IDENTITIES_DETAILS",    "IDENTITIES",    "IDENTITY_PROFILE_IDENTITY_ERROR",    "IDENTITIES_WITHOUT_MANAGERS",    "ORPHAN_IDENTITIES",    "OVERPERMISSIONED_IDENTITIES_REPORT",    "SEARCH_EXPORT",    "UNCORRELATED_ACCOUNTS",    "UNCORRELATED_ACCOUNTS_REPORT",    "WORK_ITEMS" ] | Use this property to define what report should be processed in the RDE service. | [optional] 
 **Description** | **String** | Description of the report purpose and/or contents. | [optional] 
 **ParentName** | **String** | Name of the parent task/report if exists. | [optional] 
 **Launcher** | **String** | Name of the report processing initiator. | [optional] 

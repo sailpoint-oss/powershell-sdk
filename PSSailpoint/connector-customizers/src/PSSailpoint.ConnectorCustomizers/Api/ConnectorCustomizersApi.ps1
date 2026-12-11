@@ -100,7 +100,7 @@ Creates a connector customizer version
 
 .DESCRIPTION
 
-Creates a new version for the customizer.
+Creates a new version for the customizer.  **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
 
 .PARAMETER Id
 The id of the connector customizer.

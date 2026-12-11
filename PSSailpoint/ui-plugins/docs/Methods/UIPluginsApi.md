@@ -48,6 +48,8 @@ Requirements:
 
 Creates a new immutable bundle record; previous active bundles are tombstoned via `cleanupAfter`. Emits the `UI_PLUGIN_ASSET_BUNDLE_CREATED` audit event.
 
+**This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
+
 [API Spec](https://developer.sailpoint.com/docs/api/create-ui-plugin-asset-bundle-v-1)
 
 ### Parameters 

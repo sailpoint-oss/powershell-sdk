@@ -12,7 +12,7 @@ Create a deploy
 
 .DESCRIPTION
 
-This API performs a deploy based on an existing daft.
+This API performs a deploy based on an existing daft.  **This endpoint has a tenant-level rate limit of 5 requests per 10 minutes.**
 
 .PARAMETER DeployRequest
 The deploy request body.
@@ -384,7 +384,7 @@ Upload a configuration
 
 .DESCRIPTION
 
-This API uploads a JSON configuration file into a tenant.  Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.  Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.
+This API uploads a JSON configuration file into a tenant.  Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.  Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
 
 .PARAMETER Data
 JSON file containing the objects to be imported.

@@ -35,6 +35,8 @@ Method | HTTP request | Description
 ## create-connector-rule-v1
 Create a connector rule from the available types.
 
+**This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
+
 [API Spec](https://developer.sailpoint.com/docs/api/create-connector-rule-v-1)
 
 ### Parameters 
@@ -105,6 +107,8 @@ try {
 
 ## delete-connector-rule-v1
 Delete the connector rule for the given ID.
+
+**This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
 
 [API Spec](https://developer.sailpoint.com/docs/api/delete-connector-rule-v-1)
 
@@ -246,6 +250,8 @@ try {
 
 ## put-connector-rule-v1
 Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
+
+**This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.**
 
 [API Spec](https://developer.sailpoint.com/docs/api/put-connector-rule-v-1)
 

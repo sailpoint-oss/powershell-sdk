@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'MachineIdentityDailyCountMetric', 'Ma
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**EntityType** |  **Enum** [  "machine_identity",    "machine_account",    "capability",    "credential" ] | Entity type the counts apply to. | [optional] 
+**EntityType** |  **Enum** [  "machine_identity",    "machine_account",    "capability",    "credential",    "browser_profile" ] | Entity type the counts apply to. | [optional] 
 **SubType** | **String** | Subtype the counts apply to. `UNKNOWN` is used for entities that have no subtype. | [optional] 
 **TotalCount** | **Int64** | Number of entities of this type and subtype that existed on the day. | [optional] 
 **CreatedCount** | **Int64** | Number of entities of this type and subtype created on the day. | [optional] 

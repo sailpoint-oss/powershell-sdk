@@ -1120,7 +1120,7 @@ Get daily non-human entity counts
 
 .DESCRIPTION
 
-This API returns daily counts of machine identities, machine accounts, capabilities, and credentials for the tenant. The window ends on the day before the current UTC date and covers the number of days set by `days`. The response contains one entry per day. Days with no recorded counts have an empty `metrics` array. 
+This API returns daily counts of machine identities, machine accounts, capabilities, credentials, and browser profiles for the tenant. The window ends on the day before the current UTC date and covers the number of days set by `days`. The response contains one entry per day. Days with no recorded counts have an empty `metrics` array. 
 
 .PARAMETER XSailPointExperimental
 Use this header to enable this experimental API.
@@ -1152,7 +1152,7 @@ function Get-MachineIdentityDailyCountsV1 {
         [System.Nullable[Int32]]
         ${Days},
         [Parameter(Position = 2, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
-        [ValidateSet("machine_identity", "machine_account", "capability", "credential")]
+        [ValidateSet("machine_identity", "machine_account", "capability", "credential", "browser_profile")]
         [String]
         ${EntityType},
         [Parameter(Position = 3, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]

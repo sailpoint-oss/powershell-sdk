@@ -12,7 +12,7 @@ Create connector rule
 
 .DESCRIPTION
 
-Create a connector rule from the available types.
+Create a connector rule from the available types.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
 
 .PARAMETER ConnectorRuleCreateRequest
 Connector rule to create.
@@ -100,7 +100,7 @@ Delete connector rule
 
 .DESCRIPTION
 
-Delete the connector rule for the given ID.
+Delete the connector rule for the given ID.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
 
 .PARAMETER Id
 ID of the connector rule to delete.
@@ -336,7 +336,7 @@ Update connector rule
 
 .DESCRIPTION
 
-Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
+Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`  **This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.**
 
 .PARAMETER Id
 ID of the connector rule to update.

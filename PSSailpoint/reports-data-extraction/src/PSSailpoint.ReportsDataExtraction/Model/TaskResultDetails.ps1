@@ -58,7 +58,7 @@ function Initialize-TaskResultDetails {
         [String]
         ${Id},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("ACCOUNTS", "IDENTITIES_DETAILS", "IDENTITIES", "IDENTITY_PROFILE_IDENTITY_ERROR", "ORPHAN_IDENTITIES", "SEARCH_EXPORT", "UNCORRELATED_ACCOUNTS")]
+        [ValidateSet("ACCOUNTS", "IDENTITIES_DETAILS", "IDENTITIES", "IDENTITY_PROFILE_IDENTITY_ERROR", "IDENTITIES_WITHOUT_MANAGERS", "ORPHAN_IDENTITIES", "OVERPERMISSIONED_IDENTITIES_REPORT", "SEARCH_EXPORT", "UNCORRELATED_ACCOUNTS", "UNCORRELATED_ACCOUNTS_REPORT", "WORK_ITEMS")]
         [String]
         ${ReportType},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

@@ -79,6 +79,8 @@ try {
 ## create-connector-customizer-version-v1
 Creates a new version for the customizer.
 
+**This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
+
 [API Spec](https://developer.sailpoint.com/docs/api/create-connector-customizer-version-v-1)
 
 ### Parameters 

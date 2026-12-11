@@ -15,7 +15,7 @@ No summary available.
 Details about report to be processed.
 
 .PARAMETER ReportType
-Use this property to define what report should be processed in the RDE service.
+Use this property to define what report should be processed in the RDE service. The enum includes every ReportType constant and the task definition name that constant maps to. RDE accepts either form. API Shield rejects any value that is not listed here.
 .PARAMETER Arguments
 No description available.
 .OUTPUTS
@@ -27,7 +27,7 @@ function Initialize-ReportDetails {
     [CmdletBinding()]
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("ACCOUNTS", "IDENTITIES_DETAILS", "IDENTITIES", "IDENTITY_PROFILE_IDENTITY_ERROR", "ORPHAN_IDENTITIES", "SEARCH_EXPORT", "UNCORRELATED_ACCOUNTS")]
+        [ValidateSet("ACCOUNTS", "IDENTITIES_DETAILS", "IDENTITIES", "IDENTITY_PROFILE_IDENTITY_ERROR", "IDENTITIES_WITHOUT_MANAGERS", "ORPHAN_IDENTITIES", "OVERPERMISSIONED_IDENTITIES_REPORT", "SEARCH_EXPORT", "UNCORRELATED_ACCOUNTS", "UNCORRELATED_ACCOUNTS_REPORT", "WORK_ITEMS", "Accounts Report", "Identities Details Report", "Identities Report", "Identity Profile Identity Error Report", "Search Export", "Work Items Report", "identities-without-managers", "orphan-identities-report", "overpermissioned-identities", "uncorrelated-accounts", "uncorrelated-accounts-report")]
         [String]
         ${ReportType},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
@@ -38,6 +38,10 @@ function Initialize-ReportDetails {
     Process {
         'Creating PSCustomObject: PSSailpoint.ReportsDataExtraction => ReportDetails' | Write-Debug
         $PSBoundParameters | Out-DebugParameter | Write-Debug
+
+        if (!$ReportType) {
+            throw "invalid value for 'ReportType', 'ReportType' cannot be null."
+        }
 
 
         $PSO = [PSCustomObject]@{
@@ -86,8 +90,12 @@ function ConvertFrom-JsonToReportDetails {
             }
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "reportType"))) { #optional property not found
-            $ReportType = $null
+        If ([string]::IsNullOrEmpty($Json) -or $Json -eq "{}") { # empty json
+            throw "Error! Empty JSON cannot be serialized due to the required property 'reportType' missing."
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "reportType"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'reportType' missing."
         } else {
             $ReportType = $JsonParameters.PSobject.Properties["reportType"].value
         }

@@ -35,7 +35,7 @@ function Initialize-Criteria {
     [CmdletBinding()]
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("COMPOSITE", "ROLE", "IDENTITY", "IDENTITY_ATTRIBUTE", "ENTITLEMENT", "ACCESS_PROFILE", "SOURCE", "ACCOUNT", "ACCOUNT_ATTRIBUTE", "IDENTITY_PROFILE", "APP", "ACCESS")]
+        [ValidateSet("COMPOSITE", "ROLE", "IDENTITY", "IDENTITY_ATTRIBUTE", "ENTITLEMENT", "ACCESS_PROFILE", "SOURCE", "ACCOUNT", "ACCOUNT_ATTRIBUTE", "IDENTITY_PROFILE", "APP", "ACCESS", "ENTITLEMENT_METADATA", "ACCESS_PROFILE_METADATA", "ROLE_METADATA", "ACCESS_METADATA")]
         [PSCustomObject]
         ${CriteriaType},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

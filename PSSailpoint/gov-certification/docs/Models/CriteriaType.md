@@ -39,6 +39,14 @@ tags: ['SDK', 'Software Development Kit', 'CriteriaType', 'CriteriaType']
 
 * `ACCESS` (value: `"ACCESS"`)
 
+* `ENTITLEMENT_METADATA` (value: `"ENTITLEMENT_METADATA"`)
+
+* `ACCESS_PROFILE_METADATA` (value: `"ACCESS_PROFILE_METADATA"`)
+
+* `ROLE_METADATA` (value: `"ROLE_METADATA"`)
+
+* `ACCESS_METADATA` (value: `"ACCESS_METADATA"`)
+
 
 [[Back to top]](#) 
 

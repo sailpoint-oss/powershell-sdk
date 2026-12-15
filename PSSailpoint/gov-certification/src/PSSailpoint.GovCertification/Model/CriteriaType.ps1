@@ -12,7 +12,7 @@ Enum CriteriaType.
 
 .DESCRIPTION
 
-Type of the criteria in the filter.
+Type of the criteria in the filter. For the Access Model Metadata types (`ENTITLEMENT_METADATA`, `ACCESS_PROFILE_METADATA`, `ROLE_METADATA`, `ACCESS_METADATA`), `criteriaProperty` is the attribute display name and `criteriaValue` is the value display name.
 #>
 
 enum CriteriaType {
@@ -40,5 +40,13 @@ enum CriteriaType {
     APP
     # enum value: "ACCESS"
     ACCESS
+    # enum value: "ENTITLEMENT_METADATA"
+    ENTITLEMENT_METADATA
+    # enum value: "ACCESS_PROFILE_METADATA"
+    ACCESS_PROFILE_METADATA
+    # enum value: "ROLE_METADATA"
+    ROLE_METADATA
+    # enum value: "ACCESS_METADATA"
+    ACCESS_METADATA
 }
 

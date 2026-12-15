@@ -35,7 +35,7 @@ Determines if comments on sunset date changes are required.
 .PARAMETER Reviewer
 No description available.
 .PARAMETER DeadlineDuration
-The time period during which the campaign should be completed, formatted as an ISO-8601 Duration. When this template generates a campaign, the campaign's deadline will be the current date plus this duration. For example, if generation occurred on 2020-01-01 and this field was ""P2W"" (two weeks), the resulting campaign's deadline would be 2020-01-15 (the current date plus 14 days).
+The time period during which the campaign should be completed, formatted as an ISO-8601 Duration. When this template generates a campaign, the campaign's deadline will be the current date plus this duration. For example, if generation occurred on 2020-01-01 and this field was ""P2W"" (two weeks), the resulting campaign's deadline would be 2020-01-15 (the current date plus 14 days). When this value is not set, generating a campaign from the template uses a deadline of 14 days after the generation date.
 .PARAMETER CampaignName
 The campaign name. Special formatting applies; see the `/campaign-templates/{id}/generate` endpoint documentation for details.
 .PARAMETER CampaignDescription

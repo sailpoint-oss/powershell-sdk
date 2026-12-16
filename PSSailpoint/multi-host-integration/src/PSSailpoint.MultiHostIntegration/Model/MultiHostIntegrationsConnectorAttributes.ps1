@@ -12,10 +12,10 @@ No summary available.
 
 .DESCRIPTION
 
-Connector specific configuration. This configuration will differ for Multi-Host Integration type.
+Connector specific configuration. This configuration will differ for Multi-Host Integration type. On create, the service copies the attributes of the connector template into this map, so values can be strings, numbers, booleans, arrays, objects or null (for example `maxAllowedSources` is the string ""250"").
 
 .PARAMETER MaxAllowedSources
-Maximum sources allowed count of a Multi-Host Integration
+Maximum sources allowed count of a Multi-Host Integration, as a string from the connector template.
 .PARAMETER LastSourceUploadCount
 Last upload sources count of a Multi-Host Integration
 .PARAMETER ConnectorFileUploadHistory
@@ -23,11 +23,19 @@ No description available.
 .PARAMETER MultihostStatus
 Multi-Host integration status.
 .PARAMETER ShowAccountSchema
-Show account schema
+Show account schema. The connector template sets this as the string ""true"" or ""false"".
 .PARAMETER ShowEntitlementSchema
-Show entitlement schema
+Show entitlement schema. The connector template sets this as the string ""true"" or ""false"".
 .PARAMETER MultiHostAttributes
 No description available.
+.PARAMETER MultiValuedAttributes
+Names of the connector attributes that are multi-valued.
+.PARAMETER SourceListAttributes
+Names of the connector attributes that each source in the Multi-Host Integration can set.
+.PARAMETER DeleteThresholdPercentage
+Percentage threshold from the connector template that specifies when to skip the delete phase.
+.PARAMETER BeforeProvisioningRule
+Name of the before provisioning rule from the connector template. Null when there is none.
 .OUTPUTS
 
 MultiHostIntegrationsConnectorAttributes<PSCustomObject>
@@ -37,7 +45,7 @@ function Initialize-MultiHostIntegrationsConnectorAttributes {
     [CmdletBinding()]
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [System.Nullable[Int32]]
+        [String]
         ${MaxAllowedSources},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Int32]]
@@ -50,14 +58,28 @@ function Initialize-MultiHostIntegrationsConnectorAttributes {
         [String]
         ${MultihostStatus},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [System.Nullable[Boolean]]
-        ${ShowAccountSchema} = $true,
+        [ValidateSet("true", "false")]
+        [String]
+        ${ShowAccountSchema} = "true",
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [System.Nullable[Boolean]]
-        ${ShowEntitlementSchema} = $true,
+        [ValidateSet("true", "false")]
+        [String]
+        ${ShowEntitlementSchema} = "true",
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${MultiHostAttributes}
+        ${MultiHostAttributes},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String[]]
+        ${MultiValuedAttributes},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String[]]
+        ${SourceListAttributes},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${DeleteThresholdPercentage},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${BeforeProvisioningRule}
     )
 
     Process {
@@ -73,6 +95,10 @@ function Initialize-MultiHostIntegrationsConnectorAttributes {
             "showAccountSchema" = ${ShowAccountSchema}
             "showEntitlementSchema" = ${ShowEntitlementSchema}
             "multiHostAttributes" = ${MultiHostAttributes}
+            "multiValuedAttributes" = ${MultiValuedAttributes}
+            "sourceListAttributes" = ${SourceListAttributes}
+            "deleteThresholdPercentage" = ${DeleteThresholdPercentage}
+            "beforeProvisioningRule" = ${BeforeProvisioningRule}
         }
 
         return $PSO
@@ -110,7 +136,7 @@ function ConvertFrom-JsonToMultiHostIntegrationsConnectorAttributes {
         $MultiHostIntegrationsConnectorAttributesAdditionalProperties = @{}
 
         # check if Json contains properties not defined in MultiHostIntegrationsConnectorAttributes
-        $AllProperties = ("maxAllowedSources", "lastSourceUploadCount", "connectorFileUploadHistory", "multihost_status", "showAccountSchema", "showEntitlementSchema", "multiHostAttributes")
+        $AllProperties = ("maxAllowedSources", "lastSourceUploadCount", "connectorFileUploadHistory", "multihost_status", "showAccountSchema", "showEntitlementSchema", "multiHostAttributes", "multiValuedAttributes", "sourceListAttributes", "deleteThresholdPercentage", "beforeProvisioningRule")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             # store undefined properties in additionalProperties
             if (!($AllProperties.Contains($name))) {
@@ -160,6 +186,30 @@ function ConvertFrom-JsonToMultiHostIntegrationsConnectorAttributes {
             $MultiHostAttributes = $JsonParameters.PSobject.Properties["multiHostAttributes"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "multiValuedAttributes"))) { #optional property not found
+            $MultiValuedAttributes = $null
+        } else {
+            $MultiValuedAttributes = $JsonParameters.PSobject.Properties["multiValuedAttributes"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "sourceListAttributes"))) { #optional property not found
+            $SourceListAttributes = $null
+        } else {
+            $SourceListAttributes = $JsonParameters.PSobject.Properties["sourceListAttributes"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "deleteThresholdPercentage"))) { #optional property not found
+            $DeleteThresholdPercentage = $null
+        } else {
+            $DeleteThresholdPercentage = $JsonParameters.PSobject.Properties["deleteThresholdPercentage"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "beforeProvisioningRule"))) { #optional property not found
+            $BeforeProvisioningRule = $null
+        } else {
+            $BeforeProvisioningRule = $JsonParameters.PSobject.Properties["beforeProvisioningRule"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "maxAllowedSources" = ${MaxAllowedSources}
             "lastSourceUploadCount" = ${LastSourceUploadCount}
@@ -168,6 +218,10 @@ function ConvertFrom-JsonToMultiHostIntegrationsConnectorAttributes {
             "showAccountSchema" = ${ShowAccountSchema}
             "showEntitlementSchema" = ${ShowEntitlementSchema}
             "multiHostAttributes" = ${MultiHostAttributes}
+            "multiValuedAttributes" = ${MultiValuedAttributes}
+            "sourceListAttributes" = ${SourceListAttributes}
+            "deleteThresholdPercentage" = ${DeleteThresholdPercentage}
+            "beforeProvisioningRule" = ${BeforeProvisioningRule}
             "AdditionalProperties" = $MultiHostIntegrationsConnectorAttributesAdditionalProperties
         }
 

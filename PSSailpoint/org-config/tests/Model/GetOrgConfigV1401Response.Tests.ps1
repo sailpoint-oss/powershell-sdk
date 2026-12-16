@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.OrgConfig' -name 'GetOrgConfigV1401Response' {
     Context 'GetOrgConfigV1401Response' {
         It 'Initialize-GetOrgConfigV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetOrgConfigV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetOrgConfigV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetOrgConfigV1401Response
             #$NewObject.property | Should -Be 0
         }

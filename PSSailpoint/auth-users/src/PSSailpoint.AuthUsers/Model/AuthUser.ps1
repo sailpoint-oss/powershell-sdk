@@ -50,6 +50,10 @@ Timestamp of the current login (long type value).
 The date and time when the user was last unlocked.
 .PARAMETER Capabilities
 Array of the auth user's capabilities.
+.PARAMETER CapabilityDetails
+Details of the auth user's capabilities, sorted by capability ID. The API returns this list only when the request has the query parameter `detailLevel=full` and the feature is enabled for the tenant. Otherwise it is null.
+.PARAMETER Enabled
+Indicates whether the auth user is enabled.
 .OUTPUTS
 
 AuthUser<PSCustomObject>
@@ -112,7 +116,13 @@ function Initialize-AuthUser {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("CERT_ADMIN", "CLOUD_GOV_ADMIN", "CLOUD_GOV_USER", "HELPDESK", "INTERNAL", "ORG_ADMIN", "POLICY_ADMIN", "REPORT_ADMIN", "ROLE_ADMIN", "ROLE_SUBADMIN", "SAAS_MANAGEMENT_ADMIN", "SAAS_MANAGEMENT_READER", "SOURCE_ADMIN", "SOURCE_SUBADMIN", "das:ui-administrator", "das:ui-compliance_manager", "das:ui-auditor", "das:ui-data-scope", "sp:aic-dashboard-read", "sp:aic-dashboard-write", "sp:ui-config-hub-admin", "sp:ui-config-hub-backup-admin", "sp:ui-config-hub-read")]
         [String[]]
-        ${Capabilities}
+        ${Capabilities},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${CapabilityDetails},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${Enabled} = $false
     )
 
     Process {
@@ -139,6 +149,8 @@ function Initialize-AuthUser {
             "currentLoginTimestamp" = ${CurrentLoginTimestamp}
             "lastUnlockTimestamp" = ${LastUnlockTimestamp}
             "capabilities" = ${Capabilities}
+            "capabilityDetails" = ${CapabilityDetails}
+            "enabled" = ${Enabled}
         }
 
         return $PSO
@@ -175,7 +187,7 @@ function ConvertFrom-JsonToAuthUser {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in AuthUser
-        $AllProperties = ("tenant", "id", "uid", "profile", "identificationNumber", "email", "phone", "workPhone", "personalEmail", "firstname", "lastname", "displayName", "alias", "lastPasswordChangeDate", "lastLoginTimestamp", "currentLoginTimestamp", "lastUnlockTimestamp", "capabilities")
+        $AllProperties = ("tenant", "id", "uid", "profile", "identificationNumber", "email", "phone", "workPhone", "personalEmail", "firstname", "lastname", "displayName", "alias", "lastPasswordChangeDate", "lastLoginTimestamp", "currentLoginTimestamp", "lastUnlockTimestamp", "capabilities", "capabilityDetails", "enabled")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -290,6 +302,18 @@ function ConvertFrom-JsonToAuthUser {
             $Capabilities = $JsonParameters.PSobject.Properties["capabilities"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "capabilityDetails"))) { #optional property not found
+            $CapabilityDetails = $null
+        } else {
+            $CapabilityDetails = $JsonParameters.PSobject.Properties["capabilityDetails"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "enabled"))) { #optional property not found
+            $Enabled = $null
+        } else {
+            $Enabled = $JsonParameters.PSobject.Properties["enabled"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "tenant" = ${Tenant}
             "id" = ${Id}
@@ -309,6 +333,8 @@ function ConvertFrom-JsonToAuthUser {
             "currentLoginTimestamp" = ${CurrentLoginTimestamp}
             "lastUnlockTimestamp" = ${LastUnlockTimestamp}
             "capabilities" = ${Capabilities}
+            "capabilityDetails" = ${CapabilityDetails}
+            "enabled" = ${Enabled}
         }
 
         return $PSO

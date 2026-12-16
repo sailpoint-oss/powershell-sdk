@@ -16,13 +16,15 @@ tags: ['SDK', 'Software Development Kit', 'TestWorkflowV1Request', 'TestWorkflow
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**VarInput** | **SystemCollectionsHashtable** | The test input for the workflow. | [required]
+**VarInput** | **SystemCollectionsHashtable** | The test input for the workflow. It should resemble the payload that the trigger sends. It is optional; without it, the workflow runs with no trigger input. | [optional] 
+**Options** | [**TestWorkflowV1RequestOptions**](test-workflow-v1-request-options) |  | [optional] 
 
 ## Examples
 
 - Prepare the resource
 ```powershell
-$TestWorkflowV1Request = Initialize-TestWorkflowV1Request  -VarInput null
+$TestWorkflowV1Request = Initialize-TestWorkflowV1Request  -VarInput null `
+ -Options null
 ```
 
 - Convert the resource to JSON

@@ -12,6 +12,9 @@ docs/AccessProfileDocuments.md
 docs/AccessProfileEntitlement.md
 docs/AccessProfileRole.md
 docs/AccessProfileSummary.md
+docs/AccessRequestConfig.md
+docs/AccessRequestConfigApprovalSchemesInner.md
+docs/Accessmodelmetadataitem.md
 docs/AccountActivityDocument.md
 docs/AccountActivityDocuments.md
 docs/AccountRequest.md
@@ -41,7 +44,9 @@ docs/DisplayReference.md
 docs/DocumentFields.md
 docs/DocumentType.md
 docs/EntitlementDocument.md
+docs/EntitlementDocumentAllOfInheritance.md
 docs/EntitlementDocumentAllOfManuallyUpdatedFields.md
+docs/EntitlementDocumentAllOfOwner.md
 docs/EntitlementDocumentAllOfPermissions.md
 docs/EntitlementDocumentAllOfSource.md
 docs/EntitlementDocuments.md
@@ -69,7 +74,9 @@ docs/MetricAggregation.md
 docs/MetricType.md
 docs/NestedAggregation.md
 docs/OriginalRequest.md
+docs/OwnerReference.md
 docs/Owns.md
+docs/Privilegelevel.md
 docs/ProcessingDetails.md
 docs/Query.md
 docs/QueryResultFilter.md
@@ -87,7 +94,6 @@ docs/Search.md
 docs/SearchAggregationSpecification.md
 docs/SearchApi.md
 docs/SearchApideveloperSite_code_examples.yaml
-docs/SearchDocument.md
 docs/SearchDocuments.md
 docs/SearchFilterType.md
 docs/SearchPostV1401Response.md
@@ -109,6 +115,9 @@ src/PSSailpoint.Search/Model/AccessProfileDocuments.ps1
 src/PSSailpoint.Search/Model/AccessProfileEntitlement.ps1
 src/PSSailpoint.Search/Model/AccessProfileRole.ps1
 src/PSSailpoint.Search/Model/AccessProfileSummary.ps1
+src/PSSailpoint.Search/Model/AccessRequestConfig.ps1
+src/PSSailpoint.Search/Model/AccessRequestConfigApprovalSchemesInner.ps1
+src/PSSailpoint.Search/Model/Accessmodelmetadataitem.ps1
 src/PSSailpoint.Search/Model/AccountActivityDocument.ps1
 src/PSSailpoint.Search/Model/AccountActivityDocuments.ps1
 src/PSSailpoint.Search/Model/AccountRequest.ps1
@@ -138,7 +147,9 @@ src/PSSailpoint.Search/Model/DisplayReference.ps1
 src/PSSailpoint.Search/Model/DocumentFields.ps1
 src/PSSailpoint.Search/Model/DocumentType.ps1
 src/PSSailpoint.Search/Model/EntitlementDocument.ps1
+src/PSSailpoint.Search/Model/EntitlementDocumentAllOfInheritance.ps1
 src/PSSailpoint.Search/Model/EntitlementDocumentAllOfManuallyUpdatedFields.ps1
+src/PSSailpoint.Search/Model/EntitlementDocumentAllOfOwner.ps1
 src/PSSailpoint.Search/Model/EntitlementDocumentAllOfPermissions.ps1
 src/PSSailpoint.Search/Model/EntitlementDocumentAllOfSource.ps1
 src/PSSailpoint.Search/Model/EntitlementDocuments.ps1
@@ -165,7 +176,9 @@ src/PSSailpoint.Search/Model/MetricType.ps1
 src/PSSailpoint.Search/Model/ModelFilter.ps1
 src/PSSailpoint.Search/Model/NestedAggregation.ps1
 src/PSSailpoint.Search/Model/OriginalRequest.ps1
+src/PSSailpoint.Search/Model/OwnerReference.ps1
 src/PSSailpoint.Search/Model/Owns.ps1
+src/PSSailpoint.Search/Model/Privilegelevel.ps1
 src/PSSailpoint.Search/Model/ProcessingDetails.ps1
 src/PSSailpoint.Search/Model/Query.ps1
 src/PSSailpoint.Search/Model/QueryResultFilter.ps1
@@ -181,7 +194,6 @@ src/PSSailpoint.Search/Model/RoleDocumentAllOfEntitlements1.ps1
 src/PSSailpoint.Search/Model/RoleDocuments.ps1
 src/PSSailpoint.Search/Model/Search.ps1
 src/PSSailpoint.Search/Model/SearchAggregationSpecification.ps1
-src/PSSailpoint.Search/Model/SearchDocument.ps1
 src/PSSailpoint.Search/Model/SearchDocuments.ps1
 src/PSSailpoint.Search/Model/SearchFilterType.ps1
 src/PSSailpoint.Search/Model/SearchPostV1401Response.ps1
@@ -209,6 +221,9 @@ tests/Model/AccessProfileDocuments.Tests.ps1
 tests/Model/AccessProfileEntitlement.Tests.ps1
 tests/Model/AccessProfileRole.Tests.ps1
 tests/Model/AccessProfileSummary.Tests.ps1
+tests/Model/AccessRequestConfig.Tests.ps1
+tests/Model/AccessRequestConfigApprovalSchemesInner.Tests.ps1
+tests/Model/Accessmodelmetadataitem.Tests.ps1
 tests/Model/AccountActivityDocument.Tests.ps1
 tests/Model/AccountActivityDocuments.Tests.ps1
 tests/Model/AccountRequest.Tests.ps1
@@ -238,7 +253,9 @@ tests/Model/DisplayReference.Tests.ps1
 tests/Model/DocumentFields.Tests.ps1
 tests/Model/DocumentType.Tests.ps1
 tests/Model/EntitlementDocument.Tests.ps1
+tests/Model/EntitlementDocumentAllOfInheritance.Tests.ps1
 tests/Model/EntitlementDocumentAllOfManuallyUpdatedFields.Tests.ps1
+tests/Model/EntitlementDocumentAllOfOwner.Tests.ps1
 tests/Model/EntitlementDocumentAllOfPermissions.Tests.ps1
 tests/Model/EntitlementDocumentAllOfSource.Tests.ps1
 tests/Model/EntitlementDocuments.Tests.ps1
@@ -265,7 +282,9 @@ tests/Model/MetricType.Tests.ps1
 tests/Model/ModelFilter.Tests.ps1
 tests/Model/NestedAggregation.Tests.ps1
 tests/Model/OriginalRequest.Tests.ps1
+tests/Model/OwnerReference.Tests.ps1
 tests/Model/Owns.Tests.ps1
+tests/Model/Privilegelevel.Tests.ps1
 tests/Model/ProcessingDetails.Tests.ps1
 tests/Model/Query.Tests.ps1
 tests/Model/QueryResultFilter.Tests.ps1
@@ -281,7 +300,6 @@ tests/Model/RoleDocumentAllOfEntitlements1.Tests.ps1
 tests/Model/RoleDocuments.Tests.ps1
 tests/Model/Search.Tests.ps1
 tests/Model/SearchAggregationSpecification.Tests.ps1
-tests/Model/SearchDocument.Tests.ps1
 tests/Model/SearchDocuments.Tests.ps1
 tests/Model/SearchFilterType.Tests.ps1
 tests/Model/SearchPostV1401Response.Tests.ps1

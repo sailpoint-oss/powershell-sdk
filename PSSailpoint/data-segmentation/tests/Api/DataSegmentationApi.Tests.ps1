@@ -32,7 +32,7 @@ Describe -tag 'PSSailpoint.DataSegmentation' -name 'DataSegmentationApi' {
 
     Context 'Get-DataSegmentV1' {
         It 'Test Get-DataSegmentV1' {
-            #$TestResult = Get-DataSegmentV1 -SegmentId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE"
+            #$TestResult = Get-DataSegmentV1 -SegmentId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -Published "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }
@@ -64,7 +64,7 @@ Describe -tag 'PSSailpoint.DataSegmentation' -name 'DataSegmentationApi' {
 
     Context 'Publish-DataSegmentV1' {
         It 'Test Publish-DataSegmentV1' {
-            #$TestResult = Publish-DataSegmentV1 -XSailPointExperimental "TEST_VALUE" -SegmentId "TEST_VALUE" -RequestBody "TEST_VALUE" -PublishAll "TEST_VALUE"
+            #$TestResult = Publish-DataSegmentV1 -XSailPointExperimental "TEST_VALUE" -RequestBody "TEST_VALUE" -PublishAll "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }

@@ -15,7 +15,7 @@ No summary available.
 No description available.
 
 .PARAMETER Value
-Technical name of the Attribute value. This is unique and cannot be changed after creation. Allowed characters are letters, numbers, dashes (-), and underscores (_). Spaces are not supported. The value cannot start or end with a dash or underscore.
+Technical name of the Attribute value. This is unique and cannot be changed after creation. Allowed characters are letters, numbers, dashes (-), and underscores (_). Spaces are not supported. The value cannot start or end with a dash or underscore. Built-in values (for example `cfr21.11`) can also contain dots (.).
 .PARAMETER Name
 The display name of the Attribute value. Allowed characters are letters, numbers, whitespace, and the following special characters: . / | , ( ) & _ -
 .PARAMETER Status
@@ -31,7 +31,7 @@ function Initialize-AttributeValueDTO {
     [CmdletBinding()]
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidatePattern("^[a-zA-Z0-9]([a-zA-Z0-9_-]*[a-zA-Z0-9])?$")]
+        [ValidatePattern("^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9])?$")]
         [String]
         ${Value},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

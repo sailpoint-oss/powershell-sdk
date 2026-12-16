@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.WorkItems' -name 'ApprovalItemDetails' {
     Context 'ApprovalItemDetails' {
         It 'Initialize-ApprovalItemDetails' {
             # a simple test to create an object
-            #$NewObject = Initialize-ApprovalItemDetails -Id "TEST_VALUE" -Account "TEST_VALUE" -Application "TEST_VALUE" -Name "TEST_VALUE" -Operation "TEST_VALUE" -Value "TEST_VALUE" -State "TEST_VALUE"
+            #$NewObject = Initialize-ApprovalItemDetails -Id "TEST_VALUE" -Account "TEST_VALUE" -Application "TEST_VALUE" -Name "TEST_VALUE" -Operation "TEST_VALUE" -Value "TEST_VALUE" -State "TEST_VALUE" -ReviewerComment "TEST_VALUE" -ReviewerCommentDate "TEST_VALUE"
             #$NewObject | Should -BeOfType ApprovalItemDetails
             #$NewObject.property | Should -Be 0
         }

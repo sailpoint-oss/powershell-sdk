@@ -32,6 +32,8 @@ Name | Type | Description | Notes
 **OriginalRequests** | [**[]OriginalRequest**](original-request) | Original actions that triggered all individual source actions related to the account action. | [optional] 
 **ExpansionItems** | [**[]ExpansionItem**](expansion-item) | Controls that translated the attribute requests into actual provisioning actions on the source. | [optional] 
 **AccountRequests** | [**[]AccountRequest**](account-request) | Account data for each individual source action triggered by the original requests. | [optional] 
+**RequestType** | **String** | Type of the request that started the account activity. | [optional] 
+**External** | **Int64** | Internal metadata field. This field is for SailPoint internal use only and is subject to change without notice. Do not rely on it in your integrations. | [optional] 
 **Sources** | **String** | Sources involved in the account activity. | [optional] 
 **Pod** | **String** | Name of the pod. | [optional] 
 **Org** | **String** | Name of the tenant. | [optional] 
@@ -59,6 +61,8 @@ $AccountActivityDocuments = Initialize-AccountActivityDocuments  -Id 2c91808375d
  -OriginalRequests null `
  -ExpansionItems null `
  -AccountRequests null `
+ -RequestType REVOKE_ACCESS `
+ -External 1788372067877283800 `
  -Sources smartsheet-test, airtable-v4, IdentityNow `
  -Pod pod01-useast1 `
  -Org org-name `

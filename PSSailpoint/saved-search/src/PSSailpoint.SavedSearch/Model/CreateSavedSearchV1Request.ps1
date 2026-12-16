@@ -35,7 +35,7 @@ Sort by index. This takes precedence over the `sort` property.
 .PARAMETER Sort
 The fields to be used to sort the search results. 
 .PARAMETER Filters
-No description available.
+The filters to be applied for each filtered field name. The key is the field name.
 .OUTPUTS
 
 CreateSavedSearchV1Request<PSCustomObject>
@@ -75,7 +75,7 @@ function Initialize-CreateSavedSearchV1Request {
         [String[]]
         ${Sort},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [PSCustomObject]
+        [System.Collections.Hashtable]
         ${Filters}
     )
 

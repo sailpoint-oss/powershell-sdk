@@ -63,7 +63,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Returns a form elements dynamic schema | FormDefinitionDynamicSchemaResponse
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 404 | An error with the item not found | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests | ModelError
@@ -118,7 +118,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 201 | Returns a new form definition file | FormDefinitionFileUploadResponse
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 404 | An error with the item not found | SearchFormDefinitionsByTenantV1400Response
 413 | An error with payload size too large | SearchFormDefinitionsByTenantV1400Response
@@ -168,7 +168,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 201 | Returns a new form definition | FormDefinitionResponse
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests | ModelError
 500 | An internal server error occurred | SearchFormDefinitionsByTenantV1400Response
@@ -182,6 +182,7 @@ Code | Description  | Data Type
 $Body = @"{
   "owner" : {
     "name" : "Grant Smith",
+    "fullName" : "Grant Smith",
     "id" : "2c9180867624cbd7017642d8c8c81f67",
     "type" : "IDENTITY"
   },
@@ -323,7 +324,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 201 | Returns a new form instance | FormInstanceResponse
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests | ModelError
 500 | An internal server error occurred | SearchFormDefinitionsByTenantV1400Response
@@ -381,14 +382,14 @@ Param Type | Name | Data Type | Required  | Description
 Path   | FormDefinitionID | **String** | True  | Form definition ID
 
 ### Return type
-[**SystemCollectionsHashtable**](https://learn.microsoft.com/en-us/dotnet/api/system.collections.hashtable?view=net-9.0)
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-204 | Returns an empty body | SystemCollectionsHashtable
+204 | No content - indicates the request was successful but there is no content to be returned in the response. | 
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 404 | An error with the item not found | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests | ModelError
@@ -438,7 +439,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Returns a list of form definition objects by tenant used by SP-Config | ExportFormDefinitionsByTenantV1200ResponseInner[]
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests | ModelError
 500 | An internal server error occurred | SearchFormDefinitionsByTenantV1400Response
@@ -488,7 +489,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Returns a file that is referred to by fileID and associated with the formDefinitionID | System.IO.FileInfo
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 404 | An error with the item not found | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests | ModelError
@@ -536,7 +537,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Returns a form definition | FormDefinitionResponse
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 404 | An error with the item not found | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests | ModelError
@@ -584,7 +585,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Returns a form instance by its key | FormInstanceResponse
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 404 | An error with the item not found | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests | ModelError
@@ -631,7 +632,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Returns a file that is referred to by fileID and associated with the formInstanceID | System.IO.FileInfo
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 404 | An error with the item not found | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests | ModelError
@@ -669,7 +670,7 @@ try {
 ### Parameters 
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
- Body  | Body | [**[]ImportFormDefinitionsV1RequestInner**](../models/import-form-definitions-v1-request-inner) |   (optional) | Body is the request payload to import form definitions
+ Body  | Body | [**[]ExportFormDefinitionsByTenantV1200ResponseInner**](../models/export-form-definitions-by-tenant-v1200-response-inner) |   (optional) | Body is the request payload to import form definitions
 
 ### Return type
 [**ImportFormDefinitionsV1202Response**](../models/import-form-definitions-v1202-response)
@@ -679,7 +680,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 202 | Returns statuses of those form definition objects imported | ImportFormDefinitionsV1202Response
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests | ModelError
 500 | An internal server error occurred | SearchFormDefinitionsByTenantV1400Response
@@ -696,7 +697,7 @@ Code | Description  | Data Type
 
 
 
- $Body = @"[{"version":1,"self":{"name":"All fields not required","id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","type":"FORM_DEFINITION"},"object":{"id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","name":"All fields not required","description":"description","owner":{"type":"IDENTITY","id":"3447d8ec2602455ab6f1e8408a0f0150"},"usedBy":[{"type":"WORKFLOW","id":"5008594c-dacc-4295-8fee-41df60477304"},{"type":"WORKFLOW","id":"97e75a75-c179-4fbc-a2da-b5fa4aaa8743"}],"formInput":[{"type":"STRING","label":"input1","description":"A single dynamic scalar value (i.e. number, string, date, etc) that can be passed into the form for use in conditional logic"}],"formElements":[{"id":"3069272797630701","elementType":"SECTION","config":{"label":"First Section","formElements":[{"id":"3069272797630700","elementType":"TEXT","key":"firstName","config":{"label":"First Name"}},{"id":"3498415402897539","elementType":"TEXT","key":"lastName","config":{"label":"Last Name"}}]}}],"formConditions":[{"ruleOperator":"AND","rules":[{"sourceType":"INPUT","source":"Department","operator":"EQ","valueType":"STRING","value":"Sales"}],"effects":[{"effectType":"HIDE","config":{"element":"2614088730489570"}}]}],"created":"2022-10-04T19:27:04.456Z","modified":"2022-11-16T20:45:02.172Z"}}]"@ # ImportFormDefinitionsV1RequestInner[] | Body is the request payload to import form definitions (optional)
+ $Body = @"[{"version":1,"self":{"name":"All fields not required","id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","type":"FORM_DEFINITION"},"object":{"id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","name":"All fields not required","description":"description","owner":{"type":"IDENTITY","id":"3447d8ec2602455ab6f1e8408a0f0150"},"usedBy":[{"type":"WORKFLOW","id":"5008594c-dacc-4295-8fee-41df60477304"},{"type":"WORKFLOW","id":"97e75a75-c179-4fbc-a2da-b5fa4aaa8743"}],"formInput":[{"type":"STRING","label":"input1","description":"A single dynamic scalar value (i.e. number, string, date, etc) that can be passed into the form for use in conditional logic"}],"formElements":[{"id":"3069272797630701","elementType":"SECTION","config":{"label":"First Section","formElements":[{"id":"3069272797630700","elementType":"TEXT","key":"firstName","config":{"label":"First Name"}},{"id":"3498415402897539","elementType":"TEXT","key":"lastName","config":{"label":"Last Name"}}]}}],"formConditions":[{"ruleOperator":"AND","rules":[{"sourceType":"INPUT","source":"Department","operator":"EQ","valueType":"STRING","value":"Sales"}],"effects":[{"effectType":"HIDE","config":{"element":"2614088730489570"}}]}],"created":"2022-10-04T19:27:04.456Z","modified":"2022-11-16T20:45:02.172Z"}}]"@ # ExportFormDefinitionsByTenantV1200ResponseInner[] | Body is the request payload to import form definitions (optional)
  
 
 # Import form definitions from export.
@@ -722,7 +723,7 @@ Parameter `{formDefinitionID}` should match a form definition ID.
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | FormDefinitionID | **String** | True  | Form definition ID
- Body  | Body | [**[]System.Collections.Hashtable**](https://learn.microsoft.com/en-us/dotnet/api/system.collections.hashtable?view=net-9.0) |   (optional) | Body is the request payload to patch a form definition, check: https://jsonpatch.com
+ Body  | Body | [**[]Operation2**](../models/operation2) |   (optional) | Body is the request payload to patch a form definition, check: https://jsonpatch.com
 
 ### Return type
 [**FormDefinitionResponse**](../models/form-definition-response)
@@ -732,7 +733,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Returns the form definition updated | FormDefinitionResponse
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 404 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests | ModelError
@@ -745,8 +746,7 @@ Code | Description  | Data Type
 ### Example
 ```powershell
 $FormDefinitionID = "00000000-0000-0000-0000-000000000000" # String | Form definition ID
-$Body = @{ key_example =  } # Map[] | Body is the request payload to patch a form definition, check: https://jsonpatch.com (optional)
- $Body = @"[{"op":"replace","path":"/description","value":"test-description"}]"@ # Map[] | Body is the request payload to patch a form definition, check: https://jsonpatch.com (optional)
+ $Body = @"[{"op":"replace","path":"/description","value":"test-description"}]"@ # Operation2[] | Body is the request payload to patch a form definition, check: https://jsonpatch.com (optional)
  
 
 # Patch a form definition.
@@ -774,7 +774,7 @@ Only the assigned recipient (`recipients[].id` when `type` is `IDENTITY`) may ca
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | FormInstanceID | **String** | True  | Form instance ID
- Body  | Body | [**[]System.Collections.Hashtable**](https://learn.microsoft.com/en-us/dotnet/api/system.collections.hashtable?view=net-9.0) |   (optional) | Body is the request payload to patch a form instance, check: https://jsonpatch.com
+ Body  | Body | [**[]Operation2**](../models/operation2) |   (optional) | Body is the request payload to patch a form instance, check: https://jsonpatch.com
 
 ### Return type
 [**FormInstanceResponse**](../models/form-instance-response)
@@ -784,7 +784,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Returns the form instance updated | FormInstanceResponse
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 404 | An error with the item not found | SearchFormDefinitionsByTenantV1400Response
 409 | An error with the request property conflicts with stored | SearchFormDefinitionsByTenantV1400Response
@@ -798,8 +798,7 @@ Code | Description  | Data Type
 ### Example
 ```powershell
 $FormInstanceID = "00000000-0000-0000-0000-000000000000" # String | Form instance ID
-$Body = @{ key_example =  } # Map[] | Body is the request payload to patch a form instance, check: https://jsonpatch.com (optional)
- $Body = @"[{"op":"replace","path":"/state","value":"SUBMITTED"},{"op":"replace","path":"/formData","value":{"a-key-1":"a-value-1","a-key-2":true,"a-key-3":1}}]"@ # Map[] | Body is the request payload to patch a form instance, check: https://jsonpatch.com (optional)
+ $Body = @"[{"op":"replace","path":"/state","value":"SUBMITTED"},{"op":"replace","path":"/formData","value":{"a-key-1":"a-value-1","a-key-2":true,"a-key-3":1}}]"@ # Operation2[] | Body is the request payload to patch a form instance, check: https://jsonpatch.com (optional)
  
 
 # Patch a form instance.
@@ -840,7 +839,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Returns a list of form definitions by tenant | ListFormDefinitionsByTenantResponse
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests | ModelError
 500 | An internal server error occurred | SearchFormDefinitionsByTenantV1400Response
@@ -893,7 +892,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Retrieves dynamic data to aid in correctly completing a valid form by form element ID from data source configuration | ListFormElementDataByElementIDResponse
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 404 | An error with the item not found | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests | ModelError
@@ -944,7 +943,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Returns a list of form instances by tenant | ListFormInstancesByTenantResponse[]
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests. The list form instances operation is limited to 50 requests per 10 seconds per tenant; reduce call frequency or wait before retrying. | ModelError
 500 | An internal server error occurred | SearchFormDefinitionsByTenantV1400Response
@@ -989,7 +988,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Returns a list of available predefined select options | ListPredefinedSelectOptionsResponse
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests | ModelError
 500 | An internal server error occurred | SearchFormDefinitionsByTenantV1400Response
@@ -1037,7 +1036,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Returns a preview of a form definition data source | PreviewDataSourceResponse
 400 | An error with the request occurred | SearchFormDefinitionsByTenantV1400Response
-401 | An error with the authorization occurred | SearchFormDefinitionsByTenantV1400Response
+401 | An error with the authorization occurred. The API gateway returns only &#x60;error&#x60; when the token is missing or not valid. | SearchFormDefinitionsByTenantV1401Response
 403 | An error with the user permissions occurred | SearchFormDefinitionsByTenantV1400Response
 404 | An error with the item not found | SearchFormDefinitionsByTenantV1400Response
 429 | Too many requests | ModelError

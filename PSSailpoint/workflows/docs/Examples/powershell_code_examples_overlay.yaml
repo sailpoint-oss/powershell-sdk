@@ -287,6 +287,7 @@
       source: |
         $Limit = 250 # Int32 | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 250)
         $Offset = 0 # Int32 | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 0)
+        $IncludeExecCount = $false # Boolean | Whether to return the daily execution counters of each workflow (`dailyExecutionCount`, `dailyExecutionCountWarningThreshold` and `dailyExecutionCountLimitThreshold`). Any value other than `false` returns them. (optional) (default to $true)
         
         # List workflows
         
@@ -294,7 +295,7 @@
             Get-WorkflowsV1 
     
             # Below is a request that includes all optional parameters
-            # Get-WorkflowsV1 -Limit $Limit -Offset $Offset   
+            # Get-WorkflowsV1 -Limit $Limit -Offset $Offset -IncludeExecCount $IncludeExecCount   
         } catch {
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-WorkflowsV1"
             Write-Host $_.ErrorDetails
@@ -366,6 +367,7 @@
             "displayName" : "displayName",
             "attributes" : {
               "attributeValue" : "IT",
+              "integrationId" : "integrationId",
               "description" : "Triggered when an identity's manager attribute changes",
               "formDefinitionId" : "49841cb8-00a5-4fbd-9888-8bbb28d48331",
               "attributeToFilter" : "department",

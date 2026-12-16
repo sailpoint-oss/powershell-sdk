@@ -27,7 +27,7 @@ The status of the Attribute.
 .PARAMETER Type
 The type of the Attribute. This can be either ""custom"" or ""governance"".
 .PARAMETER ObjectTypes
-An array of object types this attributes values can be applied to. Possible values are ""all"" or ""entitlement"". Value ""all"" means this attribute can be used with all object types that are supported.
+An array of object types this attributes values can be applied to. Possible values are ""general"" or ""entitlement"". Value ""general"" means this attribute can be used with all object types that are supported. The values ""role"" and ""accessProfile"" are also accepted when they are enabled for the tenant. Create accepts exactly one object type.
 .PARAMETER Description
 The description of the Attribute. Allowed characters are letters, numbers, whitespace, and the following special characters: . / | , ( ) & _ : -
 .PARAMETER Values

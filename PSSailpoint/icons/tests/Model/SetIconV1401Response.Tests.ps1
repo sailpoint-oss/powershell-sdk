@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Icons' -name 'SetIconV1401Response' {
     Context 'SetIconV1401Response' {
         It 'Initialize-SetIconV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-SetIconV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-SetIconV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType SetIconV1401Response
             #$NewObject.property | Should -Be 0
         }

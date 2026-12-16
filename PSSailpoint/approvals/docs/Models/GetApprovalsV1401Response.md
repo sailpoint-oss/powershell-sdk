@@ -17,12 +17,14 @@ tags: ['SDK', 'Software Development Kit', 'GetApprovalsV1401Response', 'GetAppro
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **VarError** | **AnyType** | A message describing the error | [optional] 
+**ErrorDescription** | **String** | A longer description of the error, returned by some services. | [optional] 
 
 ## Examples
 
 - Prepare the resource
 ```powershell
-$GetApprovalsV1401Response = Initialize-GetApprovalsV1401Response  -VarError JWT validation failed: JWT is expired
+$GetApprovalsV1401Response = Initialize-GetApprovalsV1401Response  -VarError JWT validation failed: JWT is expired `
+ -ErrorDescription Full authentication is required to access this resource
 ```
 
 - Convert the resource to JSON

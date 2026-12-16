@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'CreateUIPluginRequest', 'CreateUIPlug
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Alias** | **String** | Human-readable deterministic alias unique per tenant. Letters, numbers, dashes only; no leading/trailing/consecutive dashes. Normalized to lowercase on write. | [required]
+**Alias** | **String** | Human-readable deterministic alias unique per tenant. Lowercase letters, numbers and dashes only; no leading/trailing/consecutive dashes. The service rejects uppercase letters with 400. | [required]
 **Name** | **map[string]String** | Localized string keyed by locale code. At least one non-empty locale entry is required on create/update. Conventionally includes `en`. | [required]
 **Description** | **map[string]String** | Localized string keyed by locale code. At least one non-empty locale entry is required on create/update. Conventionally includes `en`. | [required]
 **ApiScopes** | **[]String** | OAuth scopes the plugin requests at registration. Defaults to `[]`. | [optional] 
@@ -35,9 +35,9 @@ $CreateUIPluginRequest = Initialize-CreateUIPluginRequest  -Alias my-custom-plug
  -Description {"en":"Example text","fr":"Texte d'exemple"} `
  -ApiScopes ["idn:account:read"] `
  -Slots null `
- -ContentSecurityPolicies {"default-src":["'self'"]} `
- -PermissionPolicy {"default-src":["'self'"]} `
- -IframeAllow {"default-src":["'self'"]} `
+ -ContentSecurityPolicies {"style-src":["'unsafe-inline'"]} `
+ -PermissionPolicy {"style-src":["'unsafe-inline'"]} `
+ -IframeAllow {"style-src":["'unsafe-inline'"]} `
  -IframeSandbox ["allow-modals","allow-popups"]
 ```
 

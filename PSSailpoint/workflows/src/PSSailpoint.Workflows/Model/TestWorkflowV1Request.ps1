@@ -15,7 +15,9 @@ No summary available.
 No description available.
 
 .PARAMETER VarInput
-The test input for the workflow.
+The test input for the workflow. It should resemble the payload that the trigger sends. It is optional; without it, the workflow runs with no trigger input.
+.PARAMETER Options
+No description available.
 .OUTPUTS
 
 TestWorkflowV1Request<PSCustomObject>
@@ -26,20 +28,20 @@ function Initialize-TestWorkflowV1Request {
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${VarInput}
+        ${VarInput},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${Options}
     )
 
     Process {
         'Creating PSCustomObject: PSSailpoint.Workflows => TestWorkflowV1Request' | Write-Debug
         $PSBoundParameters | Out-DebugParameter | Write-Debug
 
-        if (!$VarInput) {
-            throw "invalid value for 'VarInput', 'VarInput' cannot be null."
-        }
-
 
         $PSO = [PSCustomObject]@{
             "input" = ${VarInput}
+            "options" = ${Options}
         }
 
         return $PSO
@@ -76,25 +78,28 @@ function ConvertFrom-JsonToTestWorkflowV1Request {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in TestWorkflowV1Request
-        $AllProperties = ("input")
+        $AllProperties = ("input", "options")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
             }
         }
 
-        If ([string]::IsNullOrEmpty($Json) -or $Json -eq "{}") { # empty json
-            throw "Error! Empty JSON cannot be serialized due to the required property 'input' missing."
-        }
-
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "input"))) {
-            throw "Error! JSON cannot be serialized due to the required property 'input' missing."
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "input"))) { #optional property not found
+            $VarInput = $null
         } else {
             $VarInput = $JsonParameters.PSobject.Properties["input"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "options"))) { #optional property not found
+            $Options = $null
+        } else {
+            $Options = $JsonParameters.PSobject.Properties["options"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "input" = ${VarInput}
+            "options" = ${Options}
         }
 
         return $PSO

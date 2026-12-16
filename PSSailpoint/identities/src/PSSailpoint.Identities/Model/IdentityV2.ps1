@@ -43,7 +43,7 @@ Whether the identity is disabled.
 .PARAMETER Manager
 No description available.
 .PARAMETER LifecycleState
-No description available.
+Lifecycle state name and whether that state was set manually.
 .PARAMETER Created
 Creation date of the identity.
 .PARAMETER Modified
@@ -54,6 +54,54 @@ Last time the identity was synchronized to search.
 The last time the identity was refreshed by the system.
 .PARAMETER PrivilegeLevel
 No description available.
+.PARAMETER FirstName
+First name of the identity.
+.PARAMETER LastName
+Last name of the identity.
+.PARAMETER DisplayName
+Display name of the identity.
+.PARAMETER Email
+Primary email address of the identity.
+.PARAMETER Phone
+Phone number of the identity.
+.PARAMETER Status
+Status of the identity in SailPoint.
+.PARAMETER EmployeeNumber
+Employee number of the identity.
+.PARAMETER AccessCount
+Number of access items assigned to the identity.
+.PARAMETER EntitlementCount
+Number of entitlements assigned to the identity.
+.PARAMETER TagsCount
+Number of tags on the identity.
+.PARAMETER RoleCount
+Number of roles assigned to the identity.
+.PARAMETER AccountCount
+Number of accounts of the identity.
+.PARAMETER AccessProfileCount
+Number of access profiles assigned to the identity.
+.PARAMETER IdentityProfile
+No description available.
+.PARAMETER Source
+No description available.
+.PARAMETER Owns
+Objects that the identity owns, grouped by object type (for example sources, entitlements, accessProfiles, roles, apps, governanceGroups). Each group is a list of references.
+.PARAMETER Attributes
+Map of the identity attributes of the identity.
+.PARAMETER Tags
+Tags on the identity.
+.PARAMETER Pod
+Name of the pod of the tenant.
+.PARAMETER Org
+Name of the tenant.
+.PARAMETER VisibleSegments
+IDs of the segments that the identity is in.
+.PARAMETER Access
+Access items (roles, access profiles, entitlements) assigned to the identity.
+.PARAMETER Accounts
+Accounts of the identity.
+.PARAMETER Apps
+Applications that the identity has access to.
 .OUTPUTS
 
 IdentityV2<PSCustomObject>
@@ -121,7 +169,79 @@ function Initialize-IdentityV2 {
         ${LastRefresh},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${PrivilegeLevel}
+        ${PrivilegeLevel},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${FirstName},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${LastName},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${DisplayName},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Email},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Phone},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Status},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${EmployeeNumber},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${AccessCount},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${EntitlementCount},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${TagsCount},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${RoleCount},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${AccountCount},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${AccessProfileCount},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${IdentityProfile},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${Source},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable]
+        ${Owns},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable]
+        ${Attributes},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String[]]
+        ${Tags},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Pod},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Org},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String[]]
+        ${VisibleSegments},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable[]]
+        ${Access},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable[]]
+        ${Accounts},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable[]]
+        ${Apps}
     )
 
     Process {
@@ -150,6 +270,30 @@ function Initialize-IdentityV2 {
             "synced" = ${Synced}
             "lastRefresh" = ${LastRefresh}
             "privilegeLevel" = ${PrivilegeLevel}
+            "firstName" = ${FirstName}
+            "lastName" = ${LastName}
+            "displayName" = ${DisplayName}
+            "email" = ${Email}
+            "phone" = ${Phone}
+            "status" = ${Status}
+            "employeeNumber" = ${EmployeeNumber}
+            "accessCount" = ${AccessCount}
+            "entitlementCount" = ${EntitlementCount}
+            "tagsCount" = ${TagsCount}
+            "roleCount" = ${RoleCount}
+            "accountCount" = ${AccountCount}
+            "accessProfileCount" = ${AccessProfileCount}
+            "identityProfile" = ${IdentityProfile}
+            "source" = ${Source}
+            "owns" = ${Owns}
+            "attributes" = ${Attributes}
+            "tags" = ${Tags}
+            "pod" = ${Pod}
+            "org" = ${Org}
+            "visibleSegments" = ${VisibleSegments}
+            "access" = ${Access}
+            "accounts" = ${Accounts}
+            "apps" = ${Apps}
         }
 
         return $PSO
@@ -186,7 +330,7 @@ function ConvertFrom-JsonToIdentityV2 {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in IdentityV2
-        $AllProperties = ("id", "name", "alias", "type", "emailAddress", "identityStatus", "processingState", "protected", "correlated", "inactive", "isManager", "locked", "disabled", "manager", "lifecycleState", "created", "modified", "synced", "lastRefresh", "privilegeLevel")
+        $AllProperties = ("id", "name", "alias", "type", "emailAddress", "identityStatus", "processingState", "protected", "correlated", "inactive", "isManager", "locked", "disabled", "manager", "lifecycleState", "created", "modified", "synced", "lastRefresh", "privilegeLevel", "firstName", "lastName", "displayName", "email", "phone", "status", "employeeNumber", "accessCount", "entitlementCount", "tagsCount", "roleCount", "accountCount", "accessProfileCount", "identityProfile", "source", "owns", "attributes", "tags", "pod", "org", "visibleSegments", "access", "accounts", "apps")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -313,6 +457,150 @@ function ConvertFrom-JsonToIdentityV2 {
             $PrivilegeLevel = $JsonParameters.PSobject.Properties["privilegeLevel"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "firstName"))) { #optional property not found
+            $FirstName = $null
+        } else {
+            $FirstName = $JsonParameters.PSobject.Properties["firstName"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "lastName"))) { #optional property not found
+            $LastName = $null
+        } else {
+            $LastName = $JsonParameters.PSobject.Properties["lastName"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "displayName"))) { #optional property not found
+            $DisplayName = $null
+        } else {
+            $DisplayName = $JsonParameters.PSobject.Properties["displayName"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "email"))) { #optional property not found
+            $Email = $null
+        } else {
+            $Email = $JsonParameters.PSobject.Properties["email"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "phone"))) { #optional property not found
+            $Phone = $null
+        } else {
+            $Phone = $JsonParameters.PSobject.Properties["phone"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "status"))) { #optional property not found
+            $Status = $null
+        } else {
+            $Status = $JsonParameters.PSobject.Properties["status"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "employeeNumber"))) { #optional property not found
+            $EmployeeNumber = $null
+        } else {
+            $EmployeeNumber = $JsonParameters.PSobject.Properties["employeeNumber"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessCount"))) { #optional property not found
+            $AccessCount = $null
+        } else {
+            $AccessCount = $JsonParameters.PSobject.Properties["accessCount"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "entitlementCount"))) { #optional property not found
+            $EntitlementCount = $null
+        } else {
+            $EntitlementCount = $JsonParameters.PSobject.Properties["entitlementCount"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "tagsCount"))) { #optional property not found
+            $TagsCount = $null
+        } else {
+            $TagsCount = $JsonParameters.PSobject.Properties["tagsCount"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "roleCount"))) { #optional property not found
+            $RoleCount = $null
+        } else {
+            $RoleCount = $JsonParameters.PSobject.Properties["roleCount"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accountCount"))) { #optional property not found
+            $AccountCount = $null
+        } else {
+            $AccountCount = $JsonParameters.PSobject.Properties["accountCount"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessProfileCount"))) { #optional property not found
+            $AccessProfileCount = $null
+        } else {
+            $AccessProfileCount = $JsonParameters.PSobject.Properties["accessProfileCount"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "identityProfile"))) { #optional property not found
+            $IdentityProfile = $null
+        } else {
+            $IdentityProfile = $JsonParameters.PSobject.Properties["identityProfile"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "source"))) { #optional property not found
+            $Source = $null
+        } else {
+            $Source = $JsonParameters.PSobject.Properties["source"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "owns"))) { #optional property not found
+            $Owns = $null
+        } else {
+            $Owns = $JsonParameters.PSobject.Properties["owns"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "attributes"))) { #optional property not found
+            $Attributes = $null
+        } else {
+            $Attributes = $JsonParameters.PSobject.Properties["attributes"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "tags"))) { #optional property not found
+            $Tags = $null
+        } else {
+            $Tags = $JsonParameters.PSobject.Properties["tags"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "pod"))) { #optional property not found
+            $Pod = $null
+        } else {
+            $Pod = $JsonParameters.PSobject.Properties["pod"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "org"))) { #optional property not found
+            $Org = $null
+        } else {
+            $Org = $JsonParameters.PSobject.Properties["org"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "visibleSegments"))) { #optional property not found
+            $VisibleSegments = $null
+        } else {
+            $VisibleSegments = $JsonParameters.PSobject.Properties["visibleSegments"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "access"))) { #optional property not found
+            $Access = $null
+        } else {
+            $Access = $JsonParameters.PSobject.Properties["access"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accounts"))) { #optional property not found
+            $Accounts = $null
+        } else {
+            $Accounts = $JsonParameters.PSobject.Properties["accounts"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "apps"))) { #optional property not found
+            $Apps = $null
+        } else {
+            $Apps = $JsonParameters.PSobject.Properties["apps"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
@@ -334,6 +622,30 @@ function ConvertFrom-JsonToIdentityV2 {
             "synced" = ${Synced}
             "lastRefresh" = ${LastRefresh}
             "privilegeLevel" = ${PrivilegeLevel}
+            "firstName" = ${FirstName}
+            "lastName" = ${LastName}
+            "displayName" = ${DisplayName}
+            "email" = ${Email}
+            "phone" = ${Phone}
+            "status" = ${Status}
+            "employeeNumber" = ${EmployeeNumber}
+            "accessCount" = ${AccessCount}
+            "entitlementCount" = ${EntitlementCount}
+            "tagsCount" = ${TagsCount}
+            "roleCount" = ${RoleCount}
+            "accountCount" = ${AccountCount}
+            "accessProfileCount" = ${AccessProfileCount}
+            "identityProfile" = ${IdentityProfile}
+            "source" = ${Source}
+            "owns" = ${Owns}
+            "attributes" = ${Attributes}
+            "tags" = ${Tags}
+            "pod" = ${Pod}
+            "org" = ${Org}
+            "visibleSegments" = ${VisibleSegments}
+            "access" = ${Access}
+            "accounts" = ${Accounts}
+            "apps" = ${Apps}
         }
 
         return $PSO

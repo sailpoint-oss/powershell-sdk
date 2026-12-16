@@ -4,6 +4,7 @@ Index.md
 README.md
 appveyor.yml
 docs/ArrayInner.md
+docs/DeployedProcess.md
 docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
 docs/GetManagedClientsV1401Response.md
@@ -27,6 +28,7 @@ docs/Methods/Index.md
 src/PSSailpoint.ManagedClients/Api/ManagedClientsApi.ps1
 src/PSSailpoint.ManagedClients/Client/Configuration.ps1
 src/PSSailpoint.ManagedClients/Model/ArrayInner.ps1
+src/PSSailpoint.ManagedClients/Model/DeployedProcess.ps1
 src/PSSailpoint.ManagedClients/Model/ErrorMessageDto.ps1
 src/PSSailpoint.ManagedClients/Model/ErrorResponseDto.ps1
 src/PSSailpoint.ManagedClients/Model/GetManagedClientsV1401Response.ps1
@@ -53,6 +55,7 @@ src/PSSailpoint.ManagedClients/Private/RSAEncryptionProvider.cs
 src/PSSailpoint.ManagedClients/en-US/about_PSSailpoint.ManagedClients.help.txt
 tests/Api/ManagedClientsApi.Tests.ps1
 tests/Model/ArrayInner.Tests.ps1
+tests/Model/DeployedProcess.Tests.ps1
 tests/Model/ErrorMessageDto.Tests.ps1
 tests/Model/ErrorResponseDto.Tests.ps1
 tests/Model/GetManagedClientsV1401Response.Tests.ps1

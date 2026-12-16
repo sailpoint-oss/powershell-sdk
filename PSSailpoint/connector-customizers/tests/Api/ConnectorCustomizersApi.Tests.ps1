@@ -16,7 +16,7 @@ Describe -tag 'PSSailpoint.ConnectorCustomizers' -name 'ConnectorCustomizersApi'
 
     Context 'New-ConnectorCustomizerVersionV1' {
         It 'Test New-ConnectorCustomizerVersionV1' {
-            #$TestResult = New-ConnectorCustomizerVersionV1 -Id "TEST_VALUE"
+            #$TestResult = New-ConnectorCustomizerVersionV1 -Id "TEST_VALUE" -Body "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }

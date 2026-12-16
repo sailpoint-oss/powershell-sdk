@@ -17,7 +17,8 @@ tags: ['SDK', 'Software Development Kit', 'IdentityAccountSelections', 'Identity
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **RequestedItems** | [**[]RequestedItemAccountSelections**](requested-item-account-selections) | Available account selections for the identity, per requested item | [optional] 
-**AccountsSelectionRequired** | **Boolean** | A boolean indicating whether any account selections will be required for the user to raise an access request | [optional] [default to $false]
+**AccountsSelectionRequiredForUser** | **Boolean** | A boolean indicating whether any account selections will be required for the user to raise an access request | [optional] [default to $false]
+**AccessRequestBlocked** | **Boolean** | True when at least one requested item is blocked for this identity with reason `NO_ACCOUNT_ON_SOURCE` (machine identities only). An access request for this identity and these items cannot be submitted.  | [optional] [default to $false]
 **Type** | **DtoType** |  | [optional] 
 **Id** | **String** | The identity id for the requested-for identity. * `IDENTITY`: the human identity id. * `MACHINE_IDENTITY`: the machine identity id (not the correlated human identity).  | [optional] 
 **Name** | **String** | The name of the identity | [optional] 
@@ -27,7 +28,8 @@ Name | Type | Description | Notes
 - Prepare the resource
 ```powershell
 $IdentityAccountSelections = Initialize-IdentityAccountSelections  -RequestedItems null `
- -AccountsSelectionRequired false `
+ -AccountsSelectionRequiredForUser false `
+ -AccessRequestBlocked false `
  -Type null `
  -Id 70016590f2df4b879bdb1313a9e4e19e `
  -Name User name

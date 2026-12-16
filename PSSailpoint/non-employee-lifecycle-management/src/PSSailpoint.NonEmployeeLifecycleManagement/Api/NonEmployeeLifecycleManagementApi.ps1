@@ -1065,7 +1065,7 @@ function Export-NonEmployeeSourceSchemaTemplateV1 {
             $LocalVarAccepts = @($ReturnType)
         }
 
-        $LocalVarUri = '/non-employee-sources/v1/{id}/schema-attributes-template/download'
+        $LocalVarUri = '/non-employee-sources/v1/{id}/schema-attribute-template/download'
         if (!$Id) {
             throw "Error! The required parameter `Id` missing when calling exportNonEmployeeSourceSchemaTemplateV1."
         }

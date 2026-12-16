@@ -12,7 +12,7 @@ Enum NonEmployeeSchemaAttributeType.
 
 .DESCRIPTION
 
-Enum representing the type of data a schema attribute accepts.
+Enum representing the type of data a schema attribute accepts. Custom attributes can only be TEXT; the system attributes email and phone use EMAIL and PHONE.
 #>
 
 enum NonEmployeeSchemaAttributeType {
@@ -22,5 +22,9 @@ enum NonEmployeeSchemaAttributeType {
     DATE
     # enum value: "IDENTITY"
     IDENTITY
+    # enum value: "EMAIL"
+    EMAIL
+    # enum value: "PHONE"
+    PHONE
 }
 

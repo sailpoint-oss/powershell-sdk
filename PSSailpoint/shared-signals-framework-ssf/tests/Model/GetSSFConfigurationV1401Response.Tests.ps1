@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.SharedSignalsFrameworkSsf' -name 'GetSSFConfiguration
     Context 'GetSSFConfigurationV1401Response' {
         It 'Initialize-GetSSFConfigurationV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetSSFConfigurationV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetSSFConfigurationV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetSSFConfigurationV1401Response
             #$NewObject.property | Should -Be 0
         }

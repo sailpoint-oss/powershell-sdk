@@ -45,6 +45,7 @@ function Initialize-OutlierContributingFeature {
         [String]
         ${Name},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("INTEGER", "FLOAT")]
         [PSCustomObject]
         ${ValueType},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

@@ -26,6 +26,8 @@ The number of identities with this entitlement in a role.
 The % popularity of this entitlement in a role.
 .PARAMETER PopularityInOrg
 The % popularity of this entitlement in the org.
+.PARAMETER PrivilegeLevel
+The privilege level of the entitlement.
 .PARAMETER SourceId
 The ID of the source/application.
 .PARAMETER ActivitySourceState
@@ -60,6 +62,9 @@ function Initialize-RoleMiningEntitlement {
         ${PopularityInOrg},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
+        ${PrivilegeLevel},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
         ${SourceId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
@@ -81,6 +86,7 @@ function Initialize-RoleMiningEntitlement {
             "identityCount" = ${IdentityCount}
             "popularity" = ${Popularity}
             "popularityInOrg" = ${PopularityInOrg}
+            "privilegeLevel" = ${PrivilegeLevel}
             "sourceId" = ${SourceId}
             "activitySourceState" = ${ActivitySourceState}
             "sourceUsagePercent" = ${SourceUsagePercent}
@@ -120,7 +126,7 @@ function ConvertFrom-JsonToRoleMiningEntitlement {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in RoleMiningEntitlement
-        $AllProperties = ("entitlementRef", "name", "applicationName", "identityCount", "popularity", "popularityInOrg", "sourceId", "activitySourceState", "sourceUsagePercent")
+        $AllProperties = ("entitlementRef", "name", "applicationName", "identityCount", "popularity", "popularityInOrg", "privilegeLevel", "sourceId", "activitySourceState", "sourceUsagePercent")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -163,6 +169,12 @@ function ConvertFrom-JsonToRoleMiningEntitlement {
             $PopularityInOrg = $JsonParameters.PSobject.Properties["popularityInOrg"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "privilegeLevel"))) { #optional property not found
+            $PrivilegeLevel = $null
+        } else {
+            $PrivilegeLevel = $JsonParameters.PSobject.Properties["privilegeLevel"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "sourceId"))) { #optional property not found
             $SourceId = $null
         } else {
@@ -188,6 +200,7 @@ function ConvertFrom-JsonToRoleMiningEntitlement {
             "identityCount" = ${IdentityCount}
             "popularity" = ${Popularity}
             "popularityInOrg" = ${PopularityInOrg}
+            "privilegeLevel" = ${PrivilegeLevel}
             "sourceId" = ${SourceId}
             "activitySourceState" = ${ActivitySourceState}
             "sourceUsagePercent" = ${SourceUsagePercent}

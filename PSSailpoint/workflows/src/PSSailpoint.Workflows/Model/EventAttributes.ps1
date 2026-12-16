@@ -20,6 +20,8 @@ The unique ID of the trigger
 JSON path expression that will limit which events the trigger will fire on. When the trigger's `mode` is `basic`, this must match the expression compiled from `filterDefinition`.
 .PARAMETER FilterDefinition
 No description available.
+.PARAMETER IntegrationId
+Vendor integration ID of the OAuth client of an external trigger. It is null for other triggers and for external triggers that use a personal client. Always returned in responses.
 .PARAMETER Description
 Description of the event trigger
 .PARAMETER AttributeToFilter
@@ -49,6 +51,9 @@ function Initialize-EventAttributes {
         ${FilterDefinition},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
+        ${IntegrationId},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
         ${Description},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
@@ -73,6 +78,7 @@ function Initialize-EventAttributes {
             "id" = ${Id}
             "filter.$" = ${VarFilter}
             "filterDefinition" = ${FilterDefinition}
+            "integrationId" = ${IntegrationId}
             "description" = ${Description}
             "attributeToFilter" = ${AttributeToFilter}
             "operatorValue" = ${OperatorValue}
@@ -112,12 +118,14 @@ function ConvertFrom-JsonToEventAttributes {
         $PSBoundParameters | Out-DebugParameter | Write-Debug
 
         $JsonParameters = ConvertFrom-Json -InputObject $Json
+        $EventAttributesAdditionalProperties = @{}
 
         # check if Json contains properties not defined in EventAttributes
-        $AllProperties = ("id", "filter.$", "filterDefinition", "description", "attributeToFilter", "operatorValue", "attributeValue", "formDefinitionId")
+        $AllProperties = ("id", "filter.$", "filterDefinition", "integrationId", "description", "attributeToFilter", "operatorValue", "attributeValue", "formDefinitionId")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
+            # store undefined properties in additionalProperties
             if (!($AllProperties.Contains($name))) {
-                throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
+                $EventAttributesAdditionalProperties[$name] = $JsonParameters.PSobject.Properties[$name].value
             }
         }
 
@@ -141,6 +149,12 @@ function ConvertFrom-JsonToEventAttributes {
             $FilterDefinition = $null
         } else {
             $FilterDefinition = $JsonParameters.PSobject.Properties["filterDefinition"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "integrationId"))) { #optional property not found
+            $IntegrationId = $null
+        } else {
+            $IntegrationId = $JsonParameters.PSobject.Properties["integrationId"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "description"))) { #optional property not found
@@ -177,11 +191,13 @@ function ConvertFrom-JsonToEventAttributes {
             "id" = ${Id}
             "filter.$" = ${VarFilter}
             "filterDefinition" = ${FilterDefinition}
+            "integrationId" = ${IntegrationId}
             "description" = ${Description}
             "attributeToFilter" = ${AttributeToFilter}
             "operatorValue" = ${OperatorValue}
             "attributeValue" = ${AttributeValue}
             "formDefinitionId" = ${FormDefinitionId}
+            "AdditionalProperties" = $EventAttributesAdditionalProperties
         }
 
         return $PSO

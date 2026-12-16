@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Sources' -name 'SourceSchemasInner' {
     Context 'SourceSchemasInner' {
         It 'Initialize-SourceSchemasInner' {
             # a simple test to create an object
-            #$NewObject = Initialize-SourceSchemasInner -Type "TEST_VALUE" -Id "TEST_VALUE" -Name "TEST_VALUE"
+            #$NewObject = Initialize-SourceSchemasInner -Type "TEST_VALUE" -Id "TEST_VALUE" -Name "TEST_VALUE" -Configuration "TEST_VALUE"
             #$NewObject | Should -BeOfType SourceSchemasInner
             #$NewObject.property | Should -Be 0
         }

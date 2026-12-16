@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ConfigurationHub' -name 'GetObjectMappingsV1401Respon
     Context 'GetObjectMappingsV1401Response' {
         It 'Initialize-GetObjectMappingsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetObjectMappingsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetObjectMappingsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetObjectMappingsV1401Response
             #$NewObject.property | Should -Be 0
         }

@@ -12,12 +12,14 @@ No summary available.
 
 .DESCRIPTION
 
-No description available.
+Reference to an entitlement that the identity has.
 
-.PARAMETER ObjectRef
-No description available.
-.PARAMETER Tags
-Labels to be applied to object.
+.PARAMETER Type
+DTO type. Always ENTITLEMENT.
+.PARAMETER Id
+ID of the entitlement.
+.PARAMETER Name
+Name of the entitlement.
 .OUTPUTS
 
 IdentityEntitlements<PSCustomObject>
@@ -27,11 +29,15 @@ function Initialize-IdentityEntitlements {
     [CmdletBinding()]
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [PSCustomObject]
-        ${ObjectRef},
+        [ValidateSet("ENTITLEMENT")]
+        [String]
+        ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [String[]]
-        ${Tags}
+        [String]
+        ${Id},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Name}
     )
 
     Process {
@@ -40,8 +46,9 @@ function Initialize-IdentityEntitlements {
 
 
         $PSO = [PSCustomObject]@{
-            "objectRef" = ${ObjectRef}
-            "tags" = ${Tags}
+            "type" = ${Type}
+            "id" = ${Id}
+            "name" = ${Name}
         }
 
         return $PSO
@@ -78,28 +85,35 @@ function ConvertFrom-JsonToIdentityEntitlements {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in IdentityEntitlements
-        $AllProperties = ("objectRef", "tags")
+        $AllProperties = ("type", "id", "name")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
             }
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "objectRef"))) { #optional property not found
-            $ObjectRef = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "type"))) { #optional property not found
+            $Type = $null
         } else {
-            $ObjectRef = $JsonParameters.PSobject.Properties["objectRef"].value
+            $Type = $JsonParameters.PSobject.Properties["type"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "tags"))) { #optional property not found
-            $Tags = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "id"))) { #optional property not found
+            $Id = $null
         } else {
-            $Tags = $JsonParameters.PSobject.Properties["tags"].value
+            $Id = $JsonParameters.PSobject.Properties["id"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "name"))) { #optional property not found
+            $Name = $null
+        } else {
+            $Name = $JsonParameters.PSobject.Properties["name"].value
         }
 
         $PSO = [PSCustomObject]@{
-            "objectRef" = ${ObjectRef}
-            "tags" = ${Tags}
+            "type" = ${Type}
+            "id" = ${Id}
+            "name" = ${Name}
         }
 
         return $PSO

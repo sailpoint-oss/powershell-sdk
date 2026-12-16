@@ -99,6 +99,9 @@ This API bulk approves Approval Items. Either an admin, or the owning/current us
 .PARAMETER Id
 The ID of the work item
 
+.PARAMETER ApprovalItemsPayload
+No description available.
+
 .PARAMETER WithHttpInfo
 
 A switch when turned on will return a hash table of Response, StatusCode and Headers instead of just the Response
@@ -113,6 +116,9 @@ function Approve-ApprovalItemsInBulkV1 {
         [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [String]
         ${Id},
+        [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [PSCustomObject]
+        ${ApprovalItemsPayload},
         [Switch]
         $WithHttpInfo
     )
@@ -133,11 +139,31 @@ function Approve-ApprovalItemsInBulkV1 {
         # HTTP header 'Accept' (if needed)
         $LocalVarAccepts = @('application/json')
 
+        # HTTP header 'Content-Type'
+        $LocalVarContentTypes = @('application/json')
+
         $LocalVarUri = '/work-items/v1/bulk-approve/{id}'
         if (!$Id) {
             throw "Error! The required parameter `Id` missing when calling approveApprovalItemsInBulkV1."
         }
         $LocalVarUri = $LocalVarUri.replace('{id}', [System.Web.HTTPUtility]::UrlEncode($Id))
+
+        if (!$ApprovalItemsPayload) {
+            throw "Error! The required parameter `ApprovalItemsPayload` missing when calling approveApprovalItemsInBulkV1."
+        }
+
+        if ($LocalVarContentTypes.Contains('application/json-patch+json') -or ($ApprovalItemsPayload -is [array])) {
+            $LocalVarBodyParameter = $ApprovalItemsPayload | ConvertTo-Json -AsArray -Depth 100
+        } else {
+            $LocalVarBodyParameter = $ApprovalItemsPayload | ForEach-Object {
+            # Get array of names of object properties that can be cast to boolean TRUE
+            # PSObject.Properties - https://msdn.microsoft.com/en-us/library/system.management.automation.psobject.properties.aspx
+            $NonEmptyProperties = $_.psobject.Properties | Where-Object {$null -ne $_.Value} | Select-Object -ExpandProperty Name
+        
+            # Convert object to JSON with only non-empty properties
+            $_ | Select-Object -Property $NonEmptyProperties | ConvertTo-Json -Depth 100
+            }
+        }
 
         $LocalVarResult = Invoke-ApiClient -Method 'POST' `
                                 -Uri $LocalVarUri `
@@ -937,6 +963,9 @@ This API bulk rejects Approval Items. Either an admin, or the owning/current use
 .PARAMETER Id
 The ID of the work item
 
+.PARAMETER ApprovalItemsPayload
+No description available.
+
 .PARAMETER WithHttpInfo
 
 A switch when turned on will return a hash table of Response, StatusCode and Headers instead of just the Response
@@ -951,6 +980,9 @@ function Deny-ApprovalItemsInBulkV1 {
         [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [String]
         ${Id},
+        [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [PSCustomObject]
+        ${ApprovalItemsPayload},
         [Switch]
         $WithHttpInfo
     )
@@ -971,11 +1003,31 @@ function Deny-ApprovalItemsInBulkV1 {
         # HTTP header 'Accept' (if needed)
         $LocalVarAccepts = @('application/json')
 
+        # HTTP header 'Content-Type'
+        $LocalVarContentTypes = @('application/json')
+
         $LocalVarUri = '/work-items/v1/bulk-reject/{id}'
         if (!$Id) {
             throw "Error! The required parameter `Id` missing when calling rejectApprovalItemsInBulkV1."
         }
         $LocalVarUri = $LocalVarUri.replace('{id}', [System.Web.HTTPUtility]::UrlEncode($Id))
+
+        if (!$ApprovalItemsPayload) {
+            throw "Error! The required parameter `ApprovalItemsPayload` missing when calling rejectApprovalItemsInBulkV1."
+        }
+
+        if ($LocalVarContentTypes.Contains('application/json-patch+json') -or ($ApprovalItemsPayload -is [array])) {
+            $LocalVarBodyParameter = $ApprovalItemsPayload | ConvertTo-Json -AsArray -Depth 100
+        } else {
+            $LocalVarBodyParameter = $ApprovalItemsPayload | ForEach-Object {
+            # Get array of names of object properties that can be cast to boolean TRUE
+            # PSObject.Properties - https://msdn.microsoft.com/en-us/library/system.management.automation.psobject.properties.aspx
+            $NonEmptyProperties = $_.psobject.Properties | Where-Object {$null -ne $_.Value} | Select-Object -ExpandProperty Name
+        
+            # Convert object to JSON with only non-empty properties
+            $_ | Select-Object -Property $NonEmptyProperties | ConvertTo-Json -Depth 100
+            }
+        }
 
         $LocalVarResult = Invoke-ApiClient -Method 'POST' `
                                 -Uri $LocalVarUri `

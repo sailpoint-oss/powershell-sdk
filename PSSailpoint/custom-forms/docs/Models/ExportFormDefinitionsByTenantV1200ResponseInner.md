@@ -17,7 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'ExportFormDefinitionsByTenantV1200Res
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Object** | [**FormDefinitionResponse**](form-definition-response) |  | [optional] 
-**Self** | [**ExportFormDefinitionsByTenantV1200ResponseInnerSelf**](export-form-definitions-by-tenant-v1200-response-inner-self) |  | [optional] 
+**Self** | [**FormDefinitionSelfImportExportDto**](form-definition-self-import-export-dto) |  | [optional] 
 **Version** | **Int32** |  | [optional] 
 
 ## Examples

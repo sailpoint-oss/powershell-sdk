@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Identities' -name 'Identity' {
     Context 'Identity' {
         It 'Initialize-Identity' {
             # a simple test to create an object
-            #$NewObject = Initialize-Identity -Id "TEST_VALUE" -Name "TEST_VALUE" -Created "TEST_VALUE" -Modified "TEST_VALUE" -Alias "TEST_VALUE" -EmailAddress "TEST_VALUE" -ProcessingState "TEST_VALUE" -IdentityStatus "TEST_VALUE" -ManagerRef "TEST_VALUE" -IsManager "TEST_VALUE" -LastRefresh "TEST_VALUE" -Attributes "TEST_VALUE" -LifecycleState "TEST_VALUE"
+            #$NewObject = Initialize-Identity -Id "TEST_VALUE" -Name "TEST_VALUE" -Created "TEST_VALUE" -Modified "TEST_VALUE" -Alias "TEST_VALUE" -EmailAddress "TEST_VALUE" -ProcessingState "TEST_VALUE" -IdentityStatus "TEST_VALUE" -ManagerRef "TEST_VALUE" -IsManager "TEST_VALUE" -LastRefresh "TEST_VALUE" -Attributes "TEST_VALUE" -LifecycleState "TEST_VALUE" -IsProtected "TEST_VALUE" -ProcessingDetails "TEST_VALUE"
             #$NewObject | Should -BeOfType Identity
             #$NewObject.property | Should -Be 0
         }

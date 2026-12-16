@@ -21,7 +21,7 @@ Display name of the subtype.
 .PARAMETER Description
 Description of the subtype.
 .PARAMETER Type
-Entity type of the subtype. Defaults to `MACHINE` when omitted.
+Entity type of the subtype. Defaults to `MACHINE` when omitted on create. Responses can return null for subtypes that have no entity type.
 .PARAMETER TargetType
 No description available.
 .PARAMETER TargetId

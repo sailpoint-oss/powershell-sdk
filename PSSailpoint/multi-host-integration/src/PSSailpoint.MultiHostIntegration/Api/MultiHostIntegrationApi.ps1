@@ -1170,7 +1170,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 .OUTPUTS
 
-None
+MultiHostIntegrations
 #>
 function Update-MultiHostSourcesV1 {
     [CmdletBinding()]
@@ -1236,7 +1236,7 @@ function Update-MultiHostSourcesV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "" `
+                                -ReturnType "MultiHostIntegrations" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {

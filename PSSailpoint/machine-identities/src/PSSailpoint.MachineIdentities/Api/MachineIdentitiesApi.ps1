@@ -1129,7 +1129,7 @@ Use this header to enable this experimental API.
 Number of days in the window. Values outside 1 to 90 return `400`.
 
 .PARAMETER EntityType
-Return counts for this entity type only. Other values return `400`.
+Return counts for this entity type only. `credential_secret` is accepted only when Entro credential counts are enabled for the tenant. Other values return `400`.
 
 .PARAMETER SubType
 Return counts for this subtype only. The value must exactly match a recorded subtype.
@@ -1152,7 +1152,7 @@ function Get-MachineIdentityDailyCountsV1 {
         [System.Nullable[Int32]]
         ${Days},
         [Parameter(Position = 2, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
-        [ValidateSet("machine_identity", "machine_account", "capability", "credential", "browser_profile")]
+        [ValidateSet("machine_identity", "machine_account", "capability", "credential", "credential_secret")]
         [String]
         ${EntityType},
         [Parameter(Position = 3, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
@@ -1572,7 +1572,7 @@ This API returns a list of machine identities.
 Use this header to enable this experimental API.
 
 .PARAMETER Filters
-Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **displayName**: *eq, in, sw*  **cisIdentityId**: *eq, in, sw*  **nativeIdentity**: *eq, in, sw*  **attributes**: *eq*  **manuallyEdited**: *eq*  **subtype**: *eq, in*  **owners.primaryIdentity.id**: *eq, in, sw*  **owners.primaryIdentity.name**: *eq, in, isnull, pr*  **owners.secondaryIdentity.id**: *eq, in, sw*  **owners.secondaryIdentity.name**: *eq, in, isnull, pr*  **source.name**: *eq, in, sw*  **source.id**: *eq, in*  **entitlement.id**: *eq, in*  **entitlement.name**: *eq, in, sw*
+Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw*  **cisIdentityId**: *eq, in, sw*  **nativeIdentity**: *eq, in, sw*  **attributes**: *eq*  **manuallyEdited**: *eq*  **subtype**: *eq, in*  **owners.primaryIdentity.id**: *eq, in, sw*  **owners.primaryIdentity.name**: *eq, in, isnull, pr*  **owners.secondaryIdentity.id**: *eq, in, sw*  **owners.secondaryIdentity.name**: *eq, in, isnull, pr*  **source.name**: *eq, in, sw*  **source.id**: *eq, in*  **entitlement.id**: *eq, in*  **entitlement.name**: *eq, in, sw*
 
 .PARAMETER Sorters
 Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **nativeIdentity, name, owners.primaryIdentity.name, source.name, created, modified**
@@ -1695,7 +1695,7 @@ This API returns a list of machine identities.
 Use this header to enable this experimental API.
 
 .PARAMETER Filters
-Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **displayName**: *eq, in, sw*  **nativeIdentity**: *eq, in, sw*  **attributes**: *eq*  **manuallyEdited**: *eq*  **subtype**: *eq, in*  **owners.primaryIdentity.id**: *eq, in, sw*  **owners.primaryIdentity.name**: *eq, ne, in, sw, co, isnull*  **owners.secondaryIdentity.id**: *eq, in, sw*  **owners.secondaryIdentity.name**: *eq, ne, in, sw, co, isnull*  **owners.secondaryGovernanceGroup.id**: *eq, in*  **owners.secondaryGovernanceGroup.name**: *eq, ne, in, sw, co, isnull*  **source.id**: *eq, in*  **source.name**: *eq, in, sw*  **entitlement.id**: *eq, in*  **entitlement.name**: *eq, in, sw*  **risk.severity**: *eq, in*  **businessApplicationRefs.id**: *eq*  **effectiveSanctionedStatus**: *eq*  **sessionCount**: *eq, gt, ge, lt, le, isnull*  **suspiciousSessionCount**: *eq, gt, ge, lt, le, isnull*  **entroId**: *eq*  **insights**: *eq*  **attributes.hostname**: *eq, ne, in, sw, co, isnull*  **attributes.connectedServices.serviceName**: *in*  **attributes.owners**: *isnull*  Business Application filters require Business Applications to be enabled for the tenant. When Business Applications is not enabled, these filters are not allowed and return `400`.  `attributes.hostname`, `nativeIdentity`, `source.name`, `owners.primaryIdentity.name`, `owners.secondaryIdentity.name`, and `owners.secondaryGovernanceGroup.name` are compared case and accent insensitively.  There is no `notnull` operator. A field that accepts `isnull` also accepts `not (<field> isnull)`. `entroId` and `insights` do not accept `isnull`.  `sessionCount`, `suspiciousSessionCount`, `entroId`, `insights`, and `attributes.connectedServices.serviceName` require Entro enrichment to be enabled for the tenant. When it is not, those filters return `400`. `entroId` is an exact, case-sensitive match. `insights` matches one whole array element and does not match a substring. `attributes.connectedServices.serviceName` matches an object whose `serviceName` equals the value, or a legacy string element of the same text. The match is case-sensitive. `sessionCount` and `suspiciousSessionCount` treat null as not enriched; `0` is a real count.  `attributes.owners` accepts `isnull` only. `isnull` means the key is absent or json null. An empty array is not null. There is no `notnull` operator. Not-null is `not (attributes.owners isnull)`. `attributes.owners` is not gated by Entro enrichment.
+Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw*  **nativeIdentity**: *eq, in, sw*  **attributes**: *eq*  **manuallyEdited**: *eq*  **subtype**: *eq, in*  **owners.primaryIdentity.id**: *eq, in, sw*  **owners.primaryIdentity.name**: *eq, ne, in, sw, co, isnull*  **owners.secondaryIdentity.id**: *eq, in, sw*  **owners.secondaryIdentity.name**: *eq, ne, in, sw, co, isnull*  **owners.secondaryGovernanceGroup.id**: *eq, in*  **owners.secondaryGovernanceGroup.name**: *eq, ne, in, sw, co, isnull*  **source.id**: *eq, in*  **source.name**: *eq, in, sw*  **entitlement.id**: *eq, in*  **entitlement.name**: *eq, in, sw*  **risk.severity**: *eq, in*  **businessApplicationRefs.id**: *eq*  **effectiveSanctionedStatus**: *eq*  **sessionCount**: *eq, gt, ge, lt, le, isnull*  **suspiciousSessionCount**: *eq, gt, ge, lt, le, isnull*  **entroId**: *eq*  **insights**: *eq*  **attributes.hostname**: *eq, ne, in, sw, co, isnull*  **attributes.connectedServices.serviceName**: *in*  **attributes.owners**: *isnull*  Business Application filters require Business Applications to be enabled for the tenant. When Business Applications is not enabled, these filters are not allowed and return `400`.  `attributes.hostname`, `nativeIdentity`, `source.name`, `owners.primaryIdentity.name`, `owners.secondaryIdentity.name`, and `owners.secondaryGovernanceGroup.name` are compared case and accent insensitively.  There is no `notnull` operator. A field that accepts `isnull` also accepts `not (<field> isnull)`. `entroId` and `insights` do not accept `isnull`.  `sessionCount`, `suspiciousSessionCount`, `entroId`, `insights`, and `attributes.connectedServices.serviceName` require Entro enrichment to be enabled for the tenant. When it is not, those filters return `400`. `entroId` is an exact, case-sensitive match. `insights` matches one whole array element and does not match a substring. `attributes.connectedServices.serviceName` matches an object whose `serviceName` equals the value, or a legacy string element of the same text. The match is case-sensitive. `sessionCount` and `suspiciousSessionCount` treat null as not enriched; `0` is a real count.  `attributes.owners` accepts `isnull` only. `isnull` means the key is absent or json null. An empty array is not null. There is no `notnull` operator. Not-null is `not (attributes.owners isnull)`. `attributes.owners` is not gated by Entro enrichment.
 
 .PARAMETER Sorters
 Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **nativeIdentity, name, owners.primaryIdentity.name, source.name, created, modified, sessionCount, suspiciousSessionCount, attributes.hostname, attributes.lastSeen**  `entroId`, `insights`, `attributes.connectedServices.serviceName`, and `attributes.owners` are not sortable. `attributes.hostname` null order follows PostgreSQL's default. `attributes.lastSeen` is sort-only. Null `attributes.lastSeen` values, and values that are not an ISO-8601 date or date-time, sort last. The sort key is the first 19 characters of the value (`YYYY-MM-DDTHH:MM:SS`), so precision is one second and the time zone is ignored. It is not indexable. `sessionCount` and `suspiciousSessionCount` require Entro enrichment to be enabled; otherwise those sorters return `400`. Null counts sort as not enriched, distinct from `0`.
@@ -2539,7 +2539,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 .OUTPUTS
 
-CorrelationConfig[]
+ListOwnershipCorrelationConfigsV1200Response
 #>
 function Get-OwnershipCorrelationConfigsV1 {
     [CmdletBinding()]
@@ -2626,7 +2626,7 @@ function Get-OwnershipCorrelationConfigsV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "CorrelationConfig[]" `
+                                -ReturnType "ListOwnershipCorrelationConfigsV1200Response" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {

@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MachineAccountClassify' -name 'SendClassifyMachineAcc
     Context 'SendClassifyMachineAccountV1401Response' {
         It 'Initialize-SendClassifyMachineAccountV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-SendClassifyMachineAccountV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-SendClassifyMachineAccountV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType SendClassifyMachineAccountV1401Response
             #$NewObject.property | Should -Be 0
         }

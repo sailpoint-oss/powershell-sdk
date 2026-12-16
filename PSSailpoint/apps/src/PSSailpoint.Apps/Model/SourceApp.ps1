@@ -37,7 +37,7 @@ True if the app is visible in the request center
 .PARAMETER AccountSource
 No description available.
 .PARAMETER Owner
-The owner of source app
+No description available.
 .OUTPUTS
 
 SourceApp<PSCustomObject>

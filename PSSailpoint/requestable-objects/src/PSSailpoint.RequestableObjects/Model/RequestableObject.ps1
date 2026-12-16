@@ -62,6 +62,7 @@ function Initialize-RequestableObject {
         [PSCustomObject]
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("AVAILABLE", "PENDING", "ASSIGNED", "")]
         [PSCustomObject]
         ${RequestStatus},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

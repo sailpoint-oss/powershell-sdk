@@ -13,7 +13,6 @@ docs/LocaleOrigin.md
 docs/Methods/Index.md
 docs/OwnerReferenceSegments.md
 docs/Segment.md
-docs/SegmentVisibilityCriteria.md
 docs/SegmentsApi.md
 docs/SegmentsApideveloperSite_code_examples.yaml
 docs/Value.md
@@ -29,7 +28,6 @@ src/PSSailpoint.Segments/Model/ListSegmentsV1429Response.ps1
 src/PSSailpoint.Segments/Model/LocaleOrigin.ps1
 src/PSSailpoint.Segments/Model/OwnerReferenceSegments.ps1
 src/PSSailpoint.Segments/Model/Segment.ps1
-src/PSSailpoint.Segments/Model/SegmentVisibilityCriteria.ps1
 src/PSSailpoint.Segments/Model/Value.ps1
 src/PSSailpoint.Segments/Model/VisibilityCriteria.ps1
 src/PSSailpoint.Segments/PSSailpoint.Segments.psm1
@@ -49,6 +47,5 @@ tests/Model/ListSegmentsV1429Response.Tests.ps1
 tests/Model/LocaleOrigin.Tests.ps1
 tests/Model/OwnerReferenceSegments.Tests.ps1
 tests/Model/Segment.Tests.ps1
-tests/Model/SegmentVisibilityCriteria.Tests.ps1
 tests/Model/Value.Tests.ps1
 tests/Model/VisibilityCriteria.Tests.ps1

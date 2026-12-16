@@ -46,6 +46,10 @@ Original actions that triggered all individual source actions related to the acc
 Controls that translated the attribute requests into actual provisioning actions on the source.
 .PARAMETER AccountRequests
 Account data for each individual source action triggered by the original requests.
+.PARAMETER RequestType
+Type of the request that started the account activity.
+.PARAMETER External
+Internal metadata field. This field is for SailPoint internal use only and is subject to change without notice. Do not rely on it in your integrations.
 .PARAMETER Sources
 Sources involved in the account activity.
 .PARAMETER Pod
@@ -116,6 +120,12 @@ function Initialize-AccountActivityDocuments {
         ${AccountRequests},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
+        ${RequestType},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int64]]
+        ${External},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
         ${Sources},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
@@ -154,6 +164,8 @@ function Initialize-AccountActivityDocuments {
             "originalRequests" = ${OriginalRequests}
             "expansionItems" = ${ExpansionItems}
             "accountRequests" = ${AccountRequests}
+            "requestType" = ${RequestType}
+            "_external" = ${External}
             "sources" = ${Sources}
             "pod" = ${Pod}
             "org" = ${Org}
@@ -196,7 +208,7 @@ function ConvertFrom-JsonToAccountActivityDocuments {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in AccountActivityDocuments
-        $AllProperties = ("id", "action", "created", "modified", "synced", "stage", "status", "requester", "recipient", "trackingNumber", "errors", "warnings", "approvals", "originalRequests", "expansionItems", "accountRequests", "sources", "pod", "org", "_type", "type", "_index")
+        $AllProperties = ("id", "action", "created", "modified", "synced", "stage", "status", "requester", "recipient", "trackingNumber", "errors", "warnings", "approvals", "originalRequests", "expansionItems", "accountRequests", "requestType", "_external", "sources", "pod", "org", "_type", "type", "_index")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -299,6 +311,18 @@ function ConvertFrom-JsonToAccountActivityDocuments {
             $AccountRequests = $JsonParameters.PSobject.Properties["accountRequests"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "requestType"))) { #optional property not found
+            $RequestType = $null
+        } else {
+            $RequestType = $JsonParameters.PSobject.Properties["requestType"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "_external"))) { #optional property not found
+            $External = $null
+        } else {
+            $External = $JsonParameters.PSobject.Properties["_external"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "sources"))) { #optional property not found
             $Sources = $null
         } else {
@@ -352,6 +376,8 @@ function ConvertFrom-JsonToAccountActivityDocuments {
             "originalRequests" = ${OriginalRequests}
             "expansionItems" = ${ExpansionItems}
             "accountRequests" = ${AccountRequests}
+            "requestType" = ${RequestType}
+            "_external" = ${External}
             "sources" = ${Sources}
             "pod" = ${Pod}
             "org" = ${Org}

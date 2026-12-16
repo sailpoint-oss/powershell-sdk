@@ -14,9 +14,9 @@ No summary available.
 
 No description available.
 
-.PARAMETER AttributeKey
+.PARAMETER Attribute
 the key of metadata attribute
-.PARAMETER AttributeValue
+.PARAMETER Values
 the values of attribute to be updated
 .OUTPUTS
 
@@ -28,20 +28,24 @@ function Initialize-RoleMetadataBulkUpdateByQueryRequestValuesInner {
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${AttributeKey},
+        ${Attribute},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String[]]
-        ${AttributeValue}
+        ${Values}
     )
 
     Process {
         'Creating PSCustomObject: PSSailpoint.Roles => RoleMetadataBulkUpdateByQueryRequestValuesInner' | Write-Debug
         $PSBoundParameters | Out-DebugParameter | Write-Debug
 
+        if (!$Attribute) {
+            throw "invalid value for 'Attribute', 'Attribute' cannot be null."
+        }
+
 
         $PSO = [PSCustomObject]@{
-            "attributeKey" = ${AttributeKey}
-            "attributeValue" = ${AttributeValue}
+            "attribute" = ${Attribute}
+            "values" = ${Values}
         }
 
         return $PSO
@@ -78,28 +82,32 @@ function ConvertFrom-JsonToRoleMetadataBulkUpdateByQueryRequestValuesInner {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in RoleMetadataBulkUpdateByQueryRequestValuesInner
-        $AllProperties = ("attributeKey", "attributeValue")
+        $AllProperties = ("attribute", "values")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
             }
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "attributeKey"))) { #optional property not found
-            $AttributeKey = $null
-        } else {
-            $AttributeKey = $JsonParameters.PSobject.Properties["attributeKey"].value
+        If ([string]::IsNullOrEmpty($Json) -or $Json -eq "{}") { # empty json
+            throw "Error! Empty JSON cannot be serialized due to the required property 'attribute' missing."
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "attributeValue"))) { #optional property not found
-            $AttributeValue = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "attribute"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'attribute' missing."
         } else {
-            $AttributeValue = $JsonParameters.PSobject.Properties["attributeValue"].value
+            $Attribute = $JsonParameters.PSobject.Properties["attribute"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "values"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'values' missing."
+        } else {
+            $Values = $JsonParameters.PSobject.Properties["values"].value
         }
 
         $PSO = [PSCustomObject]@{
-            "attributeKey" = ${AttributeKey}
-            "attributeValue" = ${AttributeValue}
+            "attribute" = ${Attribute}
+            "values" = ${Values}
         }
 
         return $PSO

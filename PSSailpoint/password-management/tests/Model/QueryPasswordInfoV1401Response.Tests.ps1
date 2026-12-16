@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.PasswordManagement' -name 'QueryPasswordInfoV1401Resp
     Context 'QueryPasswordInfoV1401Response' {
         It 'Initialize-QueryPasswordInfoV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-QueryPasswordInfoV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-QueryPasswordInfoV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType QueryPasswordInfoV1401Response
             #$NewObject.property | Should -Be 0
         }

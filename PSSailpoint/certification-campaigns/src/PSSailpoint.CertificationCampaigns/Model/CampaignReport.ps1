@@ -21,7 +21,7 @@ SOD policy violation report result ID.
 .PARAMETER Name
 Human-readable name of the SOD policy violation report result.
 .PARAMETER Status
-Status of a SOD policy violation report.
+Status of the report. NOT_GENERATED means that the report has not been run yet for this campaign.
 .PARAMETER ReportType
 No description available.
 .OUTPUTS
@@ -43,7 +43,7 @@ function Initialize-CampaignReport {
         [String]
         ${Name},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("SUCCESS", "WARNING", "ERROR", "TERMINATED", "TEMP_ERROR", "PENDING")]
+        [ValidateSet("SUCCESS", "WARNING", "ERROR", "TERMINATED", "TEMP_ERROR", "PENDING", "NOT_GENERATED")]
         [String]
         ${Status},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

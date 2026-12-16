@@ -7,6 +7,7 @@ docs/ArrayInner.md
 docs/AuthProfile.md
 docs/AuthProfileApi.md
 docs/AuthProfileApideveloperSite_code_examples.yaml
+docs/AuthProfileAuthConfigsInner.md
 docs/AuthProfileSummary.md
 docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
@@ -20,6 +21,7 @@ src/PSSailpoint.AuthProfile/Api/AuthProfileApi.ps1
 src/PSSailpoint.AuthProfile/Client/Configuration.ps1
 src/PSSailpoint.AuthProfile/Model/ArrayInner.ps1
 src/PSSailpoint.AuthProfile/Model/AuthProfile.ps1
+src/PSSailpoint.AuthProfile/Model/AuthProfileAuthConfigsInner.ps1
 src/PSSailpoint.AuthProfile/Model/AuthProfileSummary.ps1
 src/PSSailpoint.AuthProfile/Model/ErrorMessageDto.ps1
 src/PSSailpoint.AuthProfile/Model/ErrorResponseDto.ps1
@@ -38,6 +40,7 @@ src/PSSailpoint.AuthProfile/en-US/about_PSSailpoint.AuthProfile.help.txt
 tests/Api/AuthProfileApi.Tests.ps1
 tests/Model/ArrayInner.Tests.ps1
 tests/Model/AuthProfile.Tests.ps1
+tests/Model/AuthProfileAuthConfigsInner.Tests.ps1
 tests/Model/AuthProfileSummary.Tests.ps1
 tests/Model/ErrorMessageDto.Tests.ps1
 tests/Model/ErrorResponseDto.Tests.ps1

@@ -20,6 +20,8 @@ The minimum popularity among identities in the role which an entitlement must ha
 If false, do not include entitlements that are highly popular among the entire orginization
 .PARAMETER ExportId
 ID used to reference this export
+.PARAMETER Progress
+The progress of this export, in percent.
 .PARAMETER Status
 No description available.
 .OUTPUTS
@@ -40,6 +42,9 @@ function Initialize-RoleMiningPotentialRoleExportResponse {
         [String]
         ${ExportId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${Progress},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("QUEUED", "IN_PROGRESS", "SUCCESS", "ERROR")]
         [PSCustomObject]
         ${Status}
@@ -54,6 +59,7 @@ function Initialize-RoleMiningPotentialRoleExportResponse {
             "minEntitlementPopularity" = ${MinEntitlementPopularity}
             "includeCommonAccess" = ${IncludeCommonAccess}
             "exportId" = ${ExportId}
+            "progress" = ${Progress}
             "status" = ${Status}
         }
 
@@ -91,7 +97,7 @@ function ConvertFrom-JsonToRoleMiningPotentialRoleExportResponse {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in RoleMiningPotentialRoleExportResponse
-        $AllProperties = ("minEntitlementPopularity", "includeCommonAccess", "exportId", "status")
+        $AllProperties = ("minEntitlementPopularity", "includeCommonAccess", "exportId", "progress", "status")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -116,6 +122,12 @@ function ConvertFrom-JsonToRoleMiningPotentialRoleExportResponse {
             $ExportId = $JsonParameters.PSobject.Properties["exportId"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "progress"))) { #optional property not found
+            $Progress = $null
+        } else {
+            $Progress = $JsonParameters.PSobject.Properties["progress"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "status"))) { #optional property not found
             $Status = $null
         } else {
@@ -126,6 +138,7 @@ function ConvertFrom-JsonToRoleMiningPotentialRoleExportResponse {
             "minEntitlementPopularity" = ${MinEntitlementPopularity}
             "includeCommonAccess" = ${IncludeCommonAccess}
             "exportId" = ${ExportId}
+            "progress" = ${Progress}
             "status" = ${Status}
         }
 

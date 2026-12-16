@@ -16,13 +16,13 @@ tags: ['SDK', 'Software Development Kit', 'RecommendationResponseDto', 'Recommen
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Response** | [**[]RecommendationResponse**](recommendation-response) |  | [optional] 
+**Responses** | [**[]RecommendationResponse**](recommendation-response) | The recommendations, one for each item of the request. | [optional] 
 
 ## Examples
 
 - Prepare the resource
 ```powershell
-$RecommendationResponseDto = Initialize-RecommendationResponseDto  -Response null
+$RecommendationResponseDto = Initialize-RecommendationResponseDto  -Responses null
 ```
 
 - Convert the resource to JSON

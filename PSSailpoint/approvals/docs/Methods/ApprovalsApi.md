@@ -48,12 +48,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | BulkApproveRequestDTO | [**BulkApproveRequestDTO**](../models/bulk-approve-request-dto) | True  | 
 
 ### Return type
-[**SystemCollectionsHashtable**](https://learn.microsoft.com/en-us/dotnet/api/system.collections.hashtable?view=net-9.0)
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-202 | Accepted - Returned if the request was successfully accepted into the system. | SystemCollectionsHashtable
+202 | Accepted. The approvals are processed asynchronously. The response has no body. | 
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetApprovalsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -213,12 +213,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | BulkCancelRequestDTO | [**BulkCancelRequestDTO**](../models/bulk-cancel-request-dto) | True  | 
 
 ### Return type
-[**SystemCollectionsHashtable**](https://learn.microsoft.com/en-us/dotnet/api/system.collections.hashtable?view=net-9.0)
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-202 | Accepted - Returned if the request was successfully accepted into the system. | SystemCollectionsHashtable
+202 | Accepted. The approvals are processed asynchronously. The response has no body. | 
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetApprovalsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -483,12 +483,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | BulkReassignRequestDTO | [**BulkReassignRequestDTO**](../models/bulk-reassign-request-dto) | True  | 
 
 ### Return type
-[**SystemCollectionsHashtable**](https://learn.microsoft.com/en-us/dotnet/api/system.collections.hashtable?view=net-9.0)
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-202 | Accepted - Returned if the request was successfully accepted into the system. | SystemCollectionsHashtable
+202 | Accepted. The approvals are processed asynchronously. The response has no body. | 
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetApprovalsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -565,7 +565,17 @@ $ApprovalConfig = @"{
     "enabled" : true,
     "timeoutResult" : "EXPIRED"
   },
-  "requiresComment" : "ALL",
+  "teamsConfig" : {
+    "requesteeCompletedTemplateKey" : "DEFAULT",
+    "commentedTemplateKey" : "DEFAULT",
+    "reminderTemplateKey" : "DEFAULT",
+    "requesterEscalationTemplateKey" : "DEFAULT",
+    "timeoutTemplateKey" : "OFF",
+    "requesterCompletedTemplateKey" : "DEFAULT",
+    "approverEscalationTemplateKey" : "DEFAULT",
+    "reassignedTemplateKey" : "DEFAULT",
+    "assignedTemplateKey" : "DEFAULT"
+  },
   "cronTimezone" : {
     "offset" : "",
     "location" : "America/New_York"
@@ -580,28 +590,57 @@ $ApprovalConfig = @"{
     "maxReminders" : 5,
     "enabled" : false
   },
+  "slackConfig" : {
+    "requesteeCompletedTemplateKey" : "DEFAULT",
+    "commentedTemplateKey" : "DEFAULT",
+    "reminderTemplateKey" : "DEFAULT",
+    "requesterEscalationTemplateKey" : "DEFAULT",
+    "timeoutTemplateKey" : "OFF",
+    "requesterCompletedTemplateKey" : "DEFAULT",
+    "approverEscalationTemplateKey" : "DEFAULT",
+    "reassignedTemplateKey" : "DEFAULT",
+    "assignedTemplateKey" : "DEFAULT"
+  },
+  "machineIdentityManagerAssignment" : "MACHINE_IDENTITY_OWNER",
+  "autoApprove" : "OFF",
+  "emailConfig" : {
+    "requesteeCompletedTemplateKey" : "DEFAULT",
+    "commentedTemplateKey" : "DEFAULT",
+    "reminderTemplateKey" : "DEFAULT",
+    "requesterEscalationTemplateKey" : "DEFAULT",
+    "timeoutTemplateKey" : "OFF",
+    "requesterCompletedTemplateKey" : "DEFAULT",
+    "approverEscalationTemplateKey" : "DEFAULT",
+    "reassignedTemplateKey" : "DEFAULT",
+    "assignedTemplateKey" : "DEFAULT"
+  },
+  "requiresComment" : "ALL",
+  "scope" : "DOMAIN_OBJECT",
   "circumventApprovalProcess" : false,
   "escalationConfig" : {
     "escalationCronSchedule" : "@every 72h",
     "escalationChain" : [ {
+      "tier" : 1,
       "identityType" : "IDENTITY",
       "identityId" : "fdfda352157d4cc79bb749953131b457"
     }, {
+      "tier" : 1,
       "identityType" : "IDENTITY",
       "identityId" : "fdfda352157d4cc79bb749953131b457"
     } ],
     "daysUntilFirstEscalation" : 2,
     "enabled" : true
   },
+  "id" : "2c91808568c529c60168cca6f90c1313",
   "serialChain" : [ {
+    "tier" : 1,
     "identityType" : "IDENTITY",
     "identityId" : "2c9180858090ea8801809a0465e829da"
   }, {
+    "tier" : 1,
     "identityType" : "IDENTITY",
     "identityId" : "2c9180858090ea8801809a0465e829da"
-  } ],
-  "machineIdentityManagerAssignment" : "MACHINE_IDENTITY_OWNER",
-  "autoApprove" : "OFF"
+  } ]
 }"@
 
 # Put Approval Config
@@ -630,12 +669,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | BulkRejectRequestDTO | [**BulkRejectRequestDTO**](../models/bulk-reject-request-dto) | True  | 
 
 ### Return type
-[**SystemCollectionsHashtable**](https://learn.microsoft.com/en-us/dotnet/api/system.collections.hashtable?view=net-9.0)
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-202 | Accepted - Returned if the request was successfully accepted into the system. | SystemCollectionsHashtable
+202 | Accepted. The approvals are processed asynchronously. The response has no body. | 
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetApprovalsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto

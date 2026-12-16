@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.UiPlugins' -name 'ListUiPluginsV1401Response' {
     Context 'ListUiPluginsV1401Response' {
         It 'Initialize-ListUiPluginsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListUiPluginsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListUiPluginsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListUiPluginsV1401Response
             #$NewObject.property | Should -Be 0
         }

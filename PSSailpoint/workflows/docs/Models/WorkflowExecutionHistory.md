@@ -16,9 +16,9 @@ tags: ['SDK', 'Software Development Kit', 'WorkflowExecutionHistory', 'WorkflowE
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Definition** | **SystemCollectionsHashtable** |  | [optional] 
-**History** | **SystemCollectionsHashtable** |  | [optional] 
-**Trigger** | **SystemCollectionsHashtable** |  | [optional] 
+**Definition** | [**WorkflowDefinition**](workflow-definition) |  | [optional] 
+**History** | [**[]WorkflowExecutionEvent**](workflow-execution-event) | List of workflow execution events for the given workflow execution | [optional] 
+**Trigger** | [**WorkflowTrigger**](workflow-trigger) |  | [optional] 
 
 ## Examples
 

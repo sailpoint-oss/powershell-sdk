@@ -57,6 +57,7 @@
         {
           "owner" : {
             "name" : "Grant Smith",
+            "fullName" : "Grant Smith",
             "id" : "2c9180867624cbd7017642d8c8c81f67",
             "type" : "IDENTITY"
           },
@@ -372,7 +373,6 @@
       label: SDK_tools/sdk/powershell/customforms/methods/custom-forms#patch-form-definition-v1
       source: |
         $FormDefinitionID = "00000000-0000-0000-0000-000000000000" # String | Form definition ID
-        $Body = @{ key_example =  } # Map[] | Body is the request payload to patch a form definition, check: https://jsonpatch.com (optional)
         $Body = @"[{"op":"replace","path":"/description","value":"test-description"}]"@ 
         
         
@@ -394,7 +394,6 @@
       label: SDK_tools/sdk/powershell/customforms/methods/custom-forms#patch-form-instance-v1
       source: |
         $FormInstanceID = "00000000-0000-0000-0000-000000000000" # String | Form instance ID
-        $Body = @{ key_example =  } # Map[] | Body is the request payload to patch a form instance, check: https://jsonpatch.com (optional)
         $Body = @"[{"op":"replace","path":"/state","value":"SUBMITTED"},{"op":"replace","path":"/formData","value":{"a-key-1":"a-value-1","a-key-2":true,"a-key-3":1}}]"@ 
         
         

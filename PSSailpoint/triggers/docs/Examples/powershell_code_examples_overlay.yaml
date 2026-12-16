@@ -48,7 +48,7 @@
             },
             "url" : "https://www.example.com"
           },
-          "triggerId" : "idn:access-requested",
+          "triggerId" : "idn:access-request-post-approval",
           "name" : "Access request subscription",
           "description" : "Access requested to site xyz",
           "eventBridgeConfig" : {
@@ -263,6 +263,7 @@
             },
             "url" : "https://www.example.com"
           },
+          "triggerId" : "idn:access-request-post-approval",
           "name" : "Access request subscription",
           "description" : "Access requested to site xyz",
           "eventBridgeConfig" : {

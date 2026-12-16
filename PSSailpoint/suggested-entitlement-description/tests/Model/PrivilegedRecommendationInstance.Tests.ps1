@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.SuggestedEntitlementDescription' -name 'PrivilegedRec
     Context 'PrivilegedRecommendationInstance' {
         It 'Initialize-PrivilegedRecommendationInstance' {
             # a simple test to create an object
-            #$NewObject = Initialize-PrivilegedRecommendationInstance -Id "TEST_VALUE" -Attribute "TEST_VALUE" -SourceId "TEST_VALUE" -SourceName "TEST_VALUE" -Type "TEST_VALUE" -Value "TEST_VALUE" -Status "TEST_VALUE" -PrivilegeLevel "TEST_VALUE" -Description "TEST_VALUE" -RecommendedAt "TEST_VALUE"
+            #$NewObject = Initialize-PrivilegedRecommendationInstance -Id "TEST_VALUE" -EntitlementId "TEST_VALUE" -EntitlementName "TEST_VALUE" -Attribute "TEST_VALUE" -SourceId "TEST_VALUE" -SourceName "TEST_VALUE" -Type "TEST_VALUE" -Value "TEST_VALUE" -Status "TEST_VALUE" -PrivilegeLevel "TEST_VALUE" -Description "TEST_VALUE" -RecommendedAt "TEST_VALUE" -SourceOwnerId "TEST_VALUE" -EntitlementOwnerName "TEST_VALUE"
             #$NewObject | Should -BeOfType PrivilegedRecommendationInstance
             #$NewObject.property | Should -Be 0
         }

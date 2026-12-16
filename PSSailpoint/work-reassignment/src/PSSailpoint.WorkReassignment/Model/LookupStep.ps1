@@ -16,8 +16,12 @@ The definition of an Identity according to the Reassignment Configuration servic
 
 .PARAMETER ReassignedToId
 The ID of the Identity who work is reassigned to
+.PARAMETER ReassignedToName
+The name of the Identity who work is reassigned to. Empty when the name is not known.
 .PARAMETER ReassignedFromId
 The ID of the Identity who work is reassigned from
+.PARAMETER ReassignedFromName
+The name of the Identity who work is reassigned from. Empty when the name is not known.
 .PARAMETER ReassignmentType
 No description available.
 .OUTPUTS
@@ -33,7 +37,13 @@ function Initialize-LookupStep {
         ${ReassignedToId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
+        ${ReassignedToName},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
         ${ReassignedFromId},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${ReassignedFromName},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("MANUAL_REASSIGNMENT,", "AUTOMATIC_REASSIGNMENT,", "AUTO_ESCALATION,", "SELF_REVIEW_DELEGATION")]
         [PSCustomObject]
@@ -47,7 +57,9 @@ function Initialize-LookupStep {
 
         $PSO = [PSCustomObject]@{
             "reassignedToId" = ${ReassignedToId}
+            "reassignedToName" = ${ReassignedToName}
             "reassignedFromId" = ${ReassignedFromId}
+            "reassignedFromName" = ${ReassignedFromName}
             "reassignmentType" = ${ReassignmentType}
         }
 
@@ -85,7 +97,7 @@ function ConvertFrom-JsonToLookupStep {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in LookupStep
-        $AllProperties = ("reassignedToId", "reassignedFromId", "reassignmentType")
+        $AllProperties = ("reassignedToId", "reassignedToName", "reassignedFromId", "reassignedFromName", "reassignmentType")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -98,10 +110,22 @@ function ConvertFrom-JsonToLookupStep {
             $ReassignedToId = $JsonParameters.PSobject.Properties["reassignedToId"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "reassignedToName"))) { #optional property not found
+            $ReassignedToName = $null
+        } else {
+            $ReassignedToName = $JsonParameters.PSobject.Properties["reassignedToName"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "reassignedFromId"))) { #optional property not found
             $ReassignedFromId = $null
         } else {
             $ReassignedFromId = $JsonParameters.PSobject.Properties["reassignedFromId"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "reassignedFromName"))) { #optional property not found
+            $ReassignedFromName = $null
+        } else {
+            $ReassignedFromName = $JsonParameters.PSobject.Properties["reassignedFromName"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "reassignmentType"))) { #optional property not found
@@ -112,7 +136,9 @@ function ConvertFrom-JsonToLookupStep {
 
         $PSO = [PSCustomObject]@{
             "reassignedToId" = ${ReassignedToId}
+            "reassignedToName" = ${ReassignedToName}
             "reassignedFromId" = ${ReassignedFromId}
+            "reassignedFromName" = ${ReassignedFromName}
             "reassignmentType" = ${ReassignmentType}
         }
 

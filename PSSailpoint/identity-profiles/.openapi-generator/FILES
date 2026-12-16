@@ -9,6 +9,8 @@ docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
 docs/IdentityAttributeConfig.md
 docs/IdentityAttributePreview.md
+docs/IdentityAttributePreviewPreviousValue.md
+docs/IdentityAttributePreviewValue.md
 docs/IdentityAttributeTransform.md
 docs/IdentityExceptionReportReference.md
 docs/IdentityPreviewRequest.md
@@ -30,7 +32,7 @@ docs/LocaleOrigin.md
 docs/Methods/Index.md
 docs/ObjectImportResult.md
 docs/SpConfigMessage.md
-docs/TaskResultSimplified.md
+docs/TaskResultReference.md
 docs/TransformDefinition.md
 src/PSSailpoint.IdentityProfiles/Api/IdentityProfilesApi.ps1
 src/PSSailpoint.IdentityProfiles/Client/Configuration.ps1
@@ -40,6 +42,8 @@ src/PSSailpoint.IdentityProfiles/Model/ErrorMessageDto.ps1
 src/PSSailpoint.IdentityProfiles/Model/ErrorResponseDto.ps1
 src/PSSailpoint.IdentityProfiles/Model/IdentityAttributeConfig.ps1
 src/PSSailpoint.IdentityProfiles/Model/IdentityAttributePreview.ps1
+src/PSSailpoint.IdentityProfiles/Model/IdentityAttributePreviewPreviousValue.ps1
+src/PSSailpoint.IdentityProfiles/Model/IdentityAttributePreviewValue.ps1
 src/PSSailpoint.IdentityProfiles/Model/IdentityAttributeTransform.ps1
 src/PSSailpoint.IdentityProfiles/Model/IdentityExceptionReportReference.ps1
 src/PSSailpoint.IdentityProfiles/Model/IdentityPreviewRequest.ps1
@@ -58,7 +62,7 @@ src/PSSailpoint.IdentityProfiles/Model/ListIdentityProfilesV1429Response.ps1
 src/PSSailpoint.IdentityProfiles/Model/LocaleOrigin.ps1
 src/PSSailpoint.IdentityProfiles/Model/ObjectImportResult.ps1
 src/PSSailpoint.IdentityProfiles/Model/SpConfigMessage.ps1
-src/PSSailpoint.IdentityProfiles/Model/TaskResultSimplified.ps1
+src/PSSailpoint.IdentityProfiles/Model/TaskResultReference.ps1
 src/PSSailpoint.IdentityProfiles/Model/TransformDefinition.ps1
 src/PSSailpoint.IdentityProfiles/PSSailpoint.IdentityProfiles.psm1
 src/PSSailpoint.IdentityProfiles/Private/ApiClient.ps1
@@ -74,6 +78,8 @@ tests/Model/ErrorMessageDto.Tests.ps1
 tests/Model/ErrorResponseDto.Tests.ps1
 tests/Model/IdentityAttributeConfig.Tests.ps1
 tests/Model/IdentityAttributePreview.Tests.ps1
+tests/Model/IdentityAttributePreviewPreviousValue.Tests.ps1
+tests/Model/IdentityAttributePreviewValue.Tests.ps1
 tests/Model/IdentityAttributeTransform.Tests.ps1
 tests/Model/IdentityExceptionReportReference.Tests.ps1
 tests/Model/IdentityPreviewRequest.Tests.ps1
@@ -92,5 +98,5 @@ tests/Model/ListIdentityProfilesV1429Response.Tests.ps1
 tests/Model/LocaleOrigin.Tests.ps1
 tests/Model/ObjectImportResult.Tests.ps1
 tests/Model/SpConfigMessage.Tests.ps1
-tests/Model/TaskResultSimplified.Tests.ps1
+tests/Model/TaskResultReference.Tests.ps1
 tests/Model/TransformDefinition.Tests.ps1

@@ -81,7 +81,7 @@ Note that each tenant is limited to a maximum of 100 key-value pairs.
 ### Parameters 
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
- Body  | JsonPatchOperation | [**JsonPatchOperation**](../models/json-patch-operation) | True  | 
+ Body  | JsonPatchOperation | [**[]JsonPatchOperation**](../models/json-patch-operation) | True  | 
 
 ### Return type
  (empty response body)
@@ -103,11 +103,12 @@ Code | Description  | Data Type
 
 ### Example
 ```powershell
-$JsonPatchOperation = @"{
+ $JsonPatchOperation = @"{
   "op" : "replace",
   "path" : "/description",
   "value" : "New description"
-}"@
+}"@ # JsonPatchOperation[] | 
+ 
 
 # Update tenant context
 

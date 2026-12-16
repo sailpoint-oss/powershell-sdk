@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.IaiRecommendations' -name 'RecommendationConfigDto' {
     Context 'RecommendationConfigDto' {
         It 'Initialize-RecommendationConfigDto' {
             # a simple test to create an object
-            #$NewObject = Initialize-RecommendationConfigDto -RecommenderFeatures "TEST_VALUE" -PeerGroupPercentageThreshold "TEST_VALUE" -RunAutoSelectOnce "TEST_VALUE" -OnlyTuneThreshold "TEST_VALUE"
+            #$NewObject = Initialize-RecommendationConfigDto -RecommenderFeatures "TEST_VALUE" -PeerGroupPercentageThreshold "TEST_VALUE" -RevokeOverDaysNotUsed "TEST_VALUE" -RunAutoSelectOnce "TEST_VALUE" -OnlyTuneThreshold "TEST_VALUE"
             #$NewObject | Should -BeOfType RecommendationConfigDto
             #$NewObject.property | Should -Be 0
         }

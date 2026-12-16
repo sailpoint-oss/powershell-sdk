@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.PrivilegeCriteria' -name 'ListPrivilegeCriteriaV1401R
     Context 'ListPrivilegeCriteriaV1401Response' {
         It 'Initialize-ListPrivilegeCriteriaV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListPrivilegeCriteriaV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListPrivilegeCriteriaV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListPrivilegeCriteriaV1401Response
             #$NewObject.property | Should -Be 0
         }

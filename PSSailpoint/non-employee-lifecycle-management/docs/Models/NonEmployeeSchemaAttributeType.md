@@ -21,6 +21,10 @@ tags: ['SDK', 'Software Development Kit', 'NonEmployeeSchemaAttributeType', 'Non
 
 * `IDENTITY` (value: `"IDENTITY"`)
 
+* `EMAIL` (value: `"EMAIL"`)
+
+* `PHONE` (value: `"PHONE"`)
+
 
 [[Back to top]](#) 
 

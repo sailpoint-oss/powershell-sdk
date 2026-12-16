@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.CustomUserLevels' -name 'ListUserLevelsV1401Response'
     Context 'ListUserLevelsV1401Response' {
         It 'Initialize-ListUserLevelsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListUserLevelsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListUserLevelsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListUserLevelsV1401Response
             #$NewObject.property | Should -Be 0
         }

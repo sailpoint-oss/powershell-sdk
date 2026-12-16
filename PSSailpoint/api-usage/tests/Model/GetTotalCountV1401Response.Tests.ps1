@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ApiUsage' -name 'GetTotalCountV1401Response' {
     Context 'GetTotalCountV1401Response' {
         It 'Initialize-GetTotalCountV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetTotalCountV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetTotalCountV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetTotalCountV1401Response
             #$NewObject.property | Should -Be 0
         }

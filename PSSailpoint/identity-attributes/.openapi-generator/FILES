@@ -5,6 +5,7 @@ README.md
 appveyor.yml
 docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
+docs/GetIdentityAttributeV1404Response.md
 docs/IdentityAttribute2.md
 docs/IdentityAttributeNames.md
 docs/IdentityAttributesApi.md
@@ -18,6 +19,7 @@ src/PSSailpoint.IdentityAttributes/Api/IdentityAttributesApi.ps1
 src/PSSailpoint.IdentityAttributes/Client/Configuration.ps1
 src/PSSailpoint.IdentityAttributes/Model/ErrorMessageDto.ps1
 src/PSSailpoint.IdentityAttributes/Model/ErrorResponseDto.ps1
+src/PSSailpoint.IdentityAttributes/Model/GetIdentityAttributeV1404Response.ps1
 src/PSSailpoint.IdentityAttributes/Model/IdentityAttribute2.ps1
 src/PSSailpoint.IdentityAttributes/Model/IdentityAttributeNames.ps1
 src/PSSailpoint.IdentityAttributes/Model/ListIdentityAttributesV1401Response.ps1
@@ -34,6 +36,7 @@ src/PSSailpoint.IdentityAttributes/en-US/about_PSSailpoint.IdentityAttributes.he
 tests/Api/IdentityAttributesApi.Tests.ps1
 tests/Model/ErrorMessageDto.Tests.ps1
 tests/Model/ErrorResponseDto.Tests.ps1
+tests/Model/GetIdentityAttributeV1404Response.Tests.ps1
 tests/Model/IdentityAttribute2.Tests.ps1
 tests/Model/IdentityAttributeNames.Tests.ps1
 tests/Model/ListIdentityAttributesV1401Response.Tests.ps1

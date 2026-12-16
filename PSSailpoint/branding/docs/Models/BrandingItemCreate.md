@@ -43,8 +43,8 @@ $BrandingItemCreate = Initialize-BrandingItemCreate  -Name custom-branding-item 
  -DarkNavigationColor 011E69 `
  -EmailFromAddress no-reply@sailpoint.com `
  -LoginInformationalMessage  `
- -FileStandard [B@88d6f9b `
- -DarkFileStandard [B@47d93e0d
+ -FileStandard [B@182b435b `
+ -DarkFileStandard [B@4d0402b
 ```
 
 - Convert the resource to JSON

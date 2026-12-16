@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MfaConfiguration' -name 'MfaClear1Config' {
     Context 'MfaClear1Config' {
         It 'Initialize-MfaClear1Config' {
             # a simple test to create an object
-            #$NewObject = Initialize-MfaClear1Config -MfaMethod "TEST_VALUE" -Enabled "TEST_VALUE" -ApiKey "TEST_VALUE" -KnownUserKeyFlowConfig "TEST_VALUE" -EstablishedIdentityFlowConfig "TEST_VALUE"
+            #$NewObject = Initialize-MfaClear1Config -MfaMethod "TEST_VALUE" -Enabled "TEST_VALUE" -ApiKey "TEST_VALUE" -KnownUserKeyFlowConfig "TEST_VALUE" -EstablishIdentityFlowConfig "TEST_VALUE"
             #$NewObject | Should -BeOfType MfaClear1Config
             #$NewObject.property | Should -Be 0
         }

@@ -62,9 +62,9 @@
         $Id = "8c190e6787aa4ed9a90bd9d5344523fb" # String | The identity id
         $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
         $From = "2024-03-01T13:00:00Z" # String | The optional instant until which access events are returned (optional)
-        $EventTypes = "MyEventTypes" # String[] | An optional list of event types to return.  If null or empty, all events are returned (optional)
+        $EventTypes = "MyEventTypes" # String[] | An optional list of event types to return. If null or empty, all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged, AccountStatusChanged, IdentityStatusChanged. (optional)
         
-        $EventTypes = @"["AccessAddedEvent","AccessRemovedEvent"]"@
+        $EventTypes = @"["AccessItemAssociated","AccessItemRemoved"]"@
         $AccessItemTypes = "MyAccessItemTypes" # String[] | An optional list of access item types (app, account, entitlement, etc...) to return.   If null or empty, all access items types are returned (optional)
         
         $AccessItemTypes = @"["entitlement","account"]"@

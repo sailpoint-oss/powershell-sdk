@@ -34,6 +34,14 @@ Trigger Description
 Determines whether the dynamic output schema is returned in place of the action's output schema. The dynamic schema lists non-static properties, like properties of a workflow form where each form has different fields. These will be provided dynamically based on available form fields.
 .PARAMETER InputExample
 Example trigger payload if applicable
+.PARAMETER InputSchema
+JSON schema of the trigger payload, if the trigger defines one.
+.PARAMETER OutputExample
+Example of the output that an `INTERNAL` trigger expects from the workflow, if applicable.
+.PARAMETER OutputTranslationRules
+For `INTERNAL` triggers, maps each output field of the trigger to the action and the path in the action's output that it is taken from.
+.PARAMETER RequiredActions
+For `INTERNAL` triggers, the actions that the workflow must contain.
 .PARAMETER FormFields
 One or more inputs that the trigger accepts
 .PARAMETER FilterMode
@@ -50,7 +58,7 @@ function Initialize-WorkflowLibraryTrigger {
         [String]
         ${Id},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("EVENT", "SCHEDULED", "EXTERNAL", "AccessRequestTrigger")]
+        [ValidateSet("EVENT", "SCHEDULED", "EXTERNAL", "AccessRequestTrigger", "INTERNAL")]
         [String]
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
@@ -78,6 +86,18 @@ function Initialize-WorkflowLibraryTrigger {
         [PSCustomObject]
         ${InputExample},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable]
+        ${InputSchema},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable]
+        ${OutputExample},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable]
+        ${OutputTranslationRules},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${RequiredActions},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]
         ${FormFields},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
@@ -102,6 +122,10 @@ function Initialize-WorkflowLibraryTrigger {
             "description" = ${Description}
             "isDynamicSchema" = ${IsDynamicSchema}
             "inputExample" = ${InputExample}
+            "inputSchema" = ${InputSchema}
+            "outputExample" = ${OutputExample}
+            "outputTranslationRules" = ${OutputTranslationRules}
+            "requiredActions" = ${RequiredActions}
             "formFields" = ${FormFields}
             "filterMode" = ${FilterMode}
         }
@@ -140,7 +164,7 @@ function ConvertFrom-JsonToWorkflowLibraryTrigger {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in WorkflowLibraryTrigger
-        $AllProperties = ("id", "type", "deprecated", "deprecatedBy", "isSimulationEnabled", "outputSchema", "name", "description", "isDynamicSchema", "inputExample", "formFields", "filterMode")
+        $AllProperties = ("id", "type", "deprecated", "deprecatedBy", "isSimulationEnabled", "outputSchema", "name", "description", "isDynamicSchema", "inputExample", "inputSchema", "outputExample", "outputTranslationRules", "requiredActions", "formFields", "filterMode")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -207,6 +231,30 @@ function ConvertFrom-JsonToWorkflowLibraryTrigger {
             $InputExample = $JsonParameters.PSobject.Properties["inputExample"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "inputSchema"))) { #optional property not found
+            $InputSchema = $null
+        } else {
+            $InputSchema = $JsonParameters.PSobject.Properties["inputSchema"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "outputExample"))) { #optional property not found
+            $OutputExample = $null
+        } else {
+            $OutputExample = $JsonParameters.PSobject.Properties["outputExample"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "outputTranslationRules"))) { #optional property not found
+            $OutputTranslationRules = $null
+        } else {
+            $OutputTranslationRules = $JsonParameters.PSobject.Properties["outputTranslationRules"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "requiredActions"))) { #optional property not found
+            $RequiredActions = $null
+        } else {
+            $RequiredActions = $JsonParameters.PSobject.Properties["requiredActions"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "formFields"))) { #optional property not found
             $FormFields = $null
         } else {
@@ -230,6 +278,10 @@ function ConvertFrom-JsonToWorkflowLibraryTrigger {
             "description" = ${Description}
             "isDynamicSchema" = ${IsDynamicSchema}
             "inputExample" = ${InputExample}
+            "inputSchema" = ${InputSchema}
+            "outputExample" = ${OutputExample}
+            "outputTranslationRules" = ${OutputTranslationRules}
+            "requiredActions" = ${RequiredActions}
             "formFields" = ${FormFields}
             "filterMode" = ${FilterMode}
         }

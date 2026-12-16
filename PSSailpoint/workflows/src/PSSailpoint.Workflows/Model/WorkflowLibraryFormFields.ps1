@@ -25,7 +25,21 @@ The name of the input attribute
 .PARAMETER Required
 Denotes if this field is a required attribute
 .PARAMETER Type
-The type of the form field
+The type of the form field. The list of types is defined by the workflow library data and grows over time. Known values include `text`, `textarea`, `boolean`, `email`, `url`, `number`, `json`, `checkbox`, `jsonpath`, `select`, `multiType`, `duration`, `toggle`, `formPicker`, `identityPicker`, `governanceGroupPicker`, `string`, `object`, `array`, `secret`, `keyValuePairs`, `sensitiveKeyValuePairs`, `emailPicker`, `advancedToggle`, `variableCreator`, `variableUpdater`, `htmlEditor`, `conditionBuilder`, `resultSelector`, `date`, `pagInstancePicker` and `pagCommandPicker`.
+.PARAMETER Placeholder
+Placeholder text that the UI shows in the empty form field.
+.PARAMETER Default
+Default value of the form field. Its type depends on the form field type.
+.PARAMETER ValueOnly
+Whether the field only accepts a literal value (and not a JSONPath expression).
+.PARAMETER CheckboxLabel
+Label that the UI shows next to a `checkbox` form field.
+.PARAMETER Options
+The choices of a `select` or `multiType` form field. Each choice has a `label` and a `value` (or a `name` and `subfields` for `multiType`).
+.PARAMETER Config
+Extra UI configuration of the form field, such as the subfields of an `advancedToggle` field.
+.PARAMETER DynamicConfig
+Configuration that the UI uses to load the choices of the form field from an API, such as the service, method and path of the request.
 .OUTPUTS
 
 WorkflowLibraryFormFields<PSCustomObject>
@@ -50,9 +64,29 @@ function Initialize-WorkflowLibraryFormFields {
         [System.Nullable[Boolean]]
         ${Required} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("text", "textarea", "boolean", "email", "url", "number", "json", "checkbox", "jsonpath", "select", "multiType", "duration", "toggle", "formPicker", "identityPicker", "governanceGroupPicker", "string", "object", "array", "secret", "keyValuePairs", "emailPicker", "advancedToggle", "variableCreator", "htmlEditor")]
         [String]
-        ${Type}
+        ${Type},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Placeholder},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${Default},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${ValueOnly} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${CheckboxLabel},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable[]]
+        ${Options},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable]
+        ${Config},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable]
+        ${DynamicConfig}
     )
 
     Process {
@@ -67,6 +101,13 @@ function Initialize-WorkflowLibraryFormFields {
             "name" = ${Name}
             "required" = ${Required}
             "type" = ${Type}
+            "placeholder" = ${Placeholder}
+            "default" = ${Default}
+            "valueOnly" = ${ValueOnly}
+            "checkboxLabel" = ${CheckboxLabel}
+            "options" = ${Options}
+            "config" = ${Config}
+            "dynamicConfig" = ${DynamicConfig}
         }
 
         return $PSO
@@ -103,7 +144,7 @@ function ConvertFrom-JsonToWorkflowLibraryFormFields {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in WorkflowLibraryFormFields
-        $AllProperties = ("description", "helpText", "label", "name", "required", "type")
+        $AllProperties = ("description", "helpText", "label", "name", "required", "type", "placeholder", "default", "valueOnly", "checkboxLabel", "options", "config", "dynamicConfig")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -146,6 +187,48 @@ function ConvertFrom-JsonToWorkflowLibraryFormFields {
             $Type = $JsonParameters.PSobject.Properties["type"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "placeholder"))) { #optional property not found
+            $Placeholder = $null
+        } else {
+            $Placeholder = $JsonParameters.PSobject.Properties["placeholder"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "default"))) { #optional property not found
+            $Default = $null
+        } else {
+            $Default = $JsonParameters.PSobject.Properties["default"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "valueOnly"))) { #optional property not found
+            $ValueOnly = $null
+        } else {
+            $ValueOnly = $JsonParameters.PSobject.Properties["valueOnly"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "checkboxLabel"))) { #optional property not found
+            $CheckboxLabel = $null
+        } else {
+            $CheckboxLabel = $JsonParameters.PSobject.Properties["checkboxLabel"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "options"))) { #optional property not found
+            $Options = $null
+        } else {
+            $Options = $JsonParameters.PSobject.Properties["options"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "config"))) { #optional property not found
+            $Config = $null
+        } else {
+            $Config = $JsonParameters.PSobject.Properties["config"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "dynamicConfig"))) { #optional property not found
+            $DynamicConfig = $null
+        } else {
+            $DynamicConfig = $JsonParameters.PSobject.Properties["dynamicConfig"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "description" = ${Description}
             "helpText" = ${HelpText}
@@ -153,6 +236,13 @@ function ConvertFrom-JsonToWorkflowLibraryFormFields {
             "name" = ${Name}
             "required" = ${Required}
             "type" = ${Type}
+            "placeholder" = ${Placeholder}
+            "default" = ${Default}
+            "valueOnly" = ${ValueOnly}
+            "checkboxLabel" = ${CheckboxLabel}
+            "options" = ${Options}
+            "config" = ${Config}
+            "dynamicConfig" = ${DynamicConfig}
         }
 
         return $PSO

@@ -50,6 +50,12 @@ How the recommendation was approved (e.g. ""direct"").
 The timestamp when the recommendation was approved.
 .PARAMETER LlmBatchCreatedAt
 The timestamp when the LLM batch that generated this recommendation was created.
+.PARAMETER OrgCount
+The number of organizations in which this entitlement was found to be privileged (privilege records only). It is null for SED records.
+.PARAMETER RecommendationScore
+The confidence score of the privilege recommendation, from 0 to 1 (privilege records only). It is null for SED records.
+.PARAMETER IsPrivilegeLevelEdited
+Indicates whether the privilege level was changed from the suggested value when the recommendation was approved. It is null when the recommendation has not been approved or for SED records.
 .OUTPUTS
 
 EntitlementRecommendationRecord<PSCustomObject>
@@ -112,7 +118,16 @@ function Initialize-EntitlementRecommendationRecord {
         ${ApprovedWhen},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[System.DateTime]]
-        ${LlmBatchCreatedAt}
+        ${LlmBatchCreatedAt},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${OrgCount},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Double]]
+        ${RecommendationScore},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${IsPrivilegeLevelEdited} = $false
     )
 
     Process {
@@ -135,10 +150,13 @@ function Initialize-EntitlementRecommendationRecord {
             "suggestedDescription" = ${SuggestedDescription}
             "privilege" = ${Privilege}
             "suggestedPrivilege" = ${SuggestedPrivilege}
-            "approvedBy" = ${ApprovedBy}
-            "approvedType" = ${ApprovedType}
-            "approvedWhen" = ${ApprovedWhen}
-            "llmBatchCreatedAt" = ${LlmBatchCreatedAt}
+            "approved_by" = ${ApprovedBy}
+            "approved_type" = ${ApprovedType}
+            "approved_when" = ${ApprovedWhen}
+            "llm_batch_created_at" = ${LlmBatchCreatedAt}
+            "orgCount" = ${OrgCount}
+            "recommendationScore" = ${RecommendationScore}
+            "isPrivilegeLevelEdited" = ${IsPrivilegeLevelEdited}
         }
 
         return $PSO
@@ -175,7 +193,7 @@ function ConvertFrom-JsonToEntitlementRecommendationRecord {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in EntitlementRecommendationRecord
-        $AllProperties = ("recordType", "id", "attribute", "displayName", "name", "sourceId", "sourceName", "status", "type", "value", "description", "suggestedDescription", "privilege", "suggestedPrivilege", "approvedBy", "approvedType", "approvedWhen", "llmBatchCreatedAt")
+        $AllProperties = ("recordType", "id", "attribute", "displayName", "name", "sourceId", "sourceName", "status", "type", "value", "description", "suggestedDescription", "privilege", "suggestedPrivilege", "approved_by", "approved_type", "approved_when", "llm_batch_created_at", "orgCount", "recommendationScore", "isPrivilegeLevelEdited")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -266,28 +284,46 @@ function ConvertFrom-JsonToEntitlementRecommendationRecord {
             $SuggestedPrivilege = $JsonParameters.PSobject.Properties["suggestedPrivilege"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "approvedBy"))) { #optional property not found
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "approved_by"))) { #optional property not found
             $ApprovedBy = $null
         } else {
-            $ApprovedBy = $JsonParameters.PSobject.Properties["approvedBy"].value
+            $ApprovedBy = $JsonParameters.PSobject.Properties["approved_by"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "approvedType"))) { #optional property not found
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "approved_type"))) { #optional property not found
             $ApprovedType = $null
         } else {
-            $ApprovedType = $JsonParameters.PSobject.Properties["approvedType"].value
+            $ApprovedType = $JsonParameters.PSobject.Properties["approved_type"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "approvedWhen"))) { #optional property not found
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "approved_when"))) { #optional property not found
             $ApprovedWhen = $null
         } else {
-            $ApprovedWhen = $JsonParameters.PSobject.Properties["approvedWhen"].value
+            $ApprovedWhen = $JsonParameters.PSobject.Properties["approved_when"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "llmBatchCreatedAt"))) { #optional property not found
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "llm_batch_created_at"))) { #optional property not found
             $LlmBatchCreatedAt = $null
         } else {
-            $LlmBatchCreatedAt = $JsonParameters.PSobject.Properties["llmBatchCreatedAt"].value
+            $LlmBatchCreatedAt = $JsonParameters.PSobject.Properties["llm_batch_created_at"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "orgCount"))) { #optional property not found
+            $OrgCount = $null
+        } else {
+            $OrgCount = $JsonParameters.PSobject.Properties["orgCount"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "recommendationScore"))) { #optional property not found
+            $RecommendationScore = $null
+        } else {
+            $RecommendationScore = $JsonParameters.PSobject.Properties["recommendationScore"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "isPrivilegeLevelEdited"))) { #optional property not found
+            $IsPrivilegeLevelEdited = $null
+        } else {
+            $IsPrivilegeLevelEdited = $JsonParameters.PSobject.Properties["isPrivilegeLevelEdited"].value
         }
 
         $PSO = [PSCustomObject]@{
@@ -305,10 +341,13 @@ function ConvertFrom-JsonToEntitlementRecommendationRecord {
             "suggestedDescription" = ${SuggestedDescription}
             "privilege" = ${Privilege}
             "suggestedPrivilege" = ${SuggestedPrivilege}
-            "approvedBy" = ${ApprovedBy}
-            "approvedType" = ${ApprovedType}
-            "approvedWhen" = ${ApprovedWhen}
-            "llmBatchCreatedAt" = ${LlmBatchCreatedAt}
+            "approved_by" = ${ApprovedBy}
+            "approved_type" = ${ApprovedType}
+            "approved_when" = ${ApprovedWhen}
+            "llm_batch_created_at" = ${LlmBatchCreatedAt}
+            "orgCount" = ${OrgCount}
+            "recommendationScore" = ${RecommendationScore}
+            "isPrivilegeLevelEdited" = ${IsPrivilegeLevelEdited}
         }
 
         return $PSO

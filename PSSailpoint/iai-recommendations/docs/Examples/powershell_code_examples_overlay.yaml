@@ -67,6 +67,7 @@
         $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
         $RecommendationConfigDto = @"
         {
+          "revokeOverDaysNotUsed" : 90,
           "recommenderFeatures" : [ "jobTitle", "location", "peer_group", "department", "active" ],
           "peerGroupPercentageThreshold" : 0.5,
           "runAutoSelectOnce" : false,

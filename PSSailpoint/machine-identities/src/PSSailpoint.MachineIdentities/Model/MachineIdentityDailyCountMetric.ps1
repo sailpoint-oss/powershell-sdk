@@ -15,15 +15,15 @@ No summary available.
 Counts for one entity type and subtype on a single day.
 
 .PARAMETER EntityType
-Entity type the counts apply to.
+Entity type the counts apply to. `credential_secret` metrics come from Entro and are returned only when Entro credential counts are enabled for the tenant.
 .PARAMETER SubType
 Subtype the counts apply to. `UNKNOWN` is used for entities that have no subtype.
 .PARAMETER TotalCount
 Number of entities of this type and subtype that existed on the day.
 .PARAMETER CreatedCount
-Number of entities of this type and subtype created on the day.
+Number of entities of this type and subtype created on the day. Null when the source does not report creations, for example for `credential_secret`.
 .PARAMETER CreatedCount30d
-Number of entities of this type and subtype created in the 30 days ending on the day.
+Number of entities of this type and subtype created in the 30 days ending on the day. Null when the source does not report creations, for example for `credential_secret`.
 .OUTPUTS
 
 MachineIdentityDailyCountMetric<PSCustomObject>
@@ -33,7 +33,7 @@ function Initialize-MachineIdentityDailyCountMetric {
     [CmdletBinding()]
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("machine_identity", "machine_account", "capability", "credential", "browser_profile")]
+        [ValidateSet("machine_identity", "machine_account", "capability", "credential", "credential_secret")]
         [String]
         ${EntityType},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

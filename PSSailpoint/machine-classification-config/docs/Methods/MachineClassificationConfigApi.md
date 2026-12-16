@@ -163,6 +163,7 @@ Code | Description  | Data Type
 $SourceId = "ef38f94347e94562b5bb8424a56397d8" # String | Source ID.
 $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
 $MachineClassificationConfig = @"{
+  "sourceId" : "2c9180835d191a86015d28455b4a2329",
   "criteria" : {
     "children" : [ {
       "children" : [ {

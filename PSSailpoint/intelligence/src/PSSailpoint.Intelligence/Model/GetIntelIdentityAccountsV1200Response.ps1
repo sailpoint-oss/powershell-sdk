@@ -34,48 +34,50 @@ function ConvertFrom-JsonToGetIntelIdentityAccountsV1200Response {
         $matchType = $null
         $matchInstance = $null
 
-        # try to match IntelAccountsSlice defined in the oneOf schemas
-        try {
-            $matchInstance = ConvertFrom-JsonToIntelAccountsSlice $Json
+        if ($match -ne 0) { # no match yet
+            # try to match IntelAccessAccountWire[] defined in the anyOf schemas
+            try {
+                $matchInstance = ConvertFrom-JsonToIntelAccessAccountWire[] $Json
 
-            foreach($property in $matchInstance.PsObject.Properties) {
-                if ($null -ne $property.Value) {
-                    $matchType = "IntelAccountsSlice"
-                    $match++
-                    break
+                foreach($property in $matchInstance.PsObject.Properties) {
+                    if ($null -ne $property.Value) {
+                        $matchType = "IntelAccessAccountWire[]"
+                        $match++
+                        break
+                    }
                 }
+            } catch {
+                # fail to match the schema defined in anyOf, proceed to the next one
+                Write-Debug "Failed to match 'IntelAccessAccountWire[]' defined in anyOf (GetIntelIdentityAccountsV1200Response). Proceeding to the next one if any."
             }
-        } catch {
-            # fail to match the schema defined in oneOf, proceed to the next one
-            Write-Debug "Failed to match 'IntelAccountsSlice' defined in oneOf (GetIntelIdentityAccountsV1200Response). Proceeding to the next one if any."
         }
 
-        # try to match Intelmachineaccountwire[] defined in the oneOf schemas
-        try {
-            $matchInstance = ConvertFrom-JsonToIntelmachineaccountwire[] $Json
+        if ($match -ne 0) { # no match yet
+            # try to match Intelmachineaccountwire[] defined in the anyOf schemas
+            try {
+                $matchInstance = ConvertFrom-JsonToIntelmachineaccountwire[] $Json
 
-            foreach($property in $matchInstance.PsObject.Properties) {
-                if ($null -ne $property.Value) {
-                    $matchType = "Intelmachineaccountwire[]"
-                    $match++
-                    break
+                foreach($property in $matchInstance.PsObject.Properties) {
+                    if ($null -ne $property.Value) {
+                        $matchType = "Intelmachineaccountwire[]"
+                        $match++
+                        break
+                    }
                 }
+            } catch {
+                # fail to match the schema defined in anyOf, proceed to the next one
+                Write-Debug "Failed to match 'Intelmachineaccountwire[]' defined in anyOf (GetIntelIdentityAccountsV1200Response). Proceeding to the next one if any."
             }
-        } catch {
-            # fail to match the schema defined in oneOf, proceed to the next one
-            Write-Debug "Failed to match 'Intelmachineaccountwire[]' defined in oneOf (GetIntelIdentityAccountsV1200Response). Proceeding to the next one if any."
         }
 
-        if ($match -gt 1) {
-            throw "Error! The JSON payload matches more than one type defined in oneOf schemas ([IntelAccountsSlice, Intelmachineaccountwire[]]). JSON Payload: $($Json)"
-        } elseif ($match -eq 1) {
+        if ($match -eq 1) {
             return [PSCustomObject]@{
                 "ActualType" = ${matchType}
                 "ActualInstance" = ${matchInstance}
-                "OneOfSchemas" = @("IntelAccountsSlice", "Intelmachineaccountwire[]")
+                "anyOfSchemas" = @("IntelAccessAccountWire[]", "Intelmachineaccountwire[]")
             }
         } else {
-            throw "Error! The JSON payload doesn't matches any type defined in oneOf schemas ([IntelAccountsSlice, Intelmachineaccountwire[]]). JSON Payload: $($Json)"
+            throw "Error! The JSON payload doesn't matches any type defined in anyOf schemas ([IntelAccessAccountWire[], Intelmachineaccountwire[]]). JSON Payload: $($Json)"
         }
     }
 }

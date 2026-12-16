@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ClassifySource' -name 'GetClassifyMachineAccountFromS
     Context 'GetClassifyMachineAccountFromSourceStatusV1401Response' {
         It 'Initialize-GetClassifyMachineAccountFromSourceStatusV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetClassifyMachineAccountFromSourceStatusV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetClassifyMachineAccountFromSourceStatusV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetClassifyMachineAccountFromSourceStatusV1401Response
             #$NewObject.property | Should -Be 0
         }

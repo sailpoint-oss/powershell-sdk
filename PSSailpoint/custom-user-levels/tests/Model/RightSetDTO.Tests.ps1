@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.CustomUserLevels' -name 'RightSetDTO' {
     Context 'RightSetDTO' {
         It 'Initialize-RightSetDTO' {
             # a simple test to create an object
-            #$NewObject = Initialize-RightSetDTO -Id "TEST_VALUE" -Name "TEST_VALUE" -Description "TEST_VALUE" -Category "TEST_VALUE" -Rights "TEST_VALUE" -RightSetIds "TEST_VALUE" -UiAssignableChildRightSetIds "TEST_VALUE" -UiAssignable "TEST_VALUE" -TranslatedName "TEST_VALUE" -TranslatedDescription "TEST_VALUE" -ParentId "TEST_VALUE"
+            #$NewObject = Initialize-RightSetDTO -Id "TEST_VALUE" -Name "TEST_VALUE" -Description "TEST_VALUE" -Category "TEST_VALUE" -Rights "TEST_VALUE" -RightSetIds "TEST_VALUE" -UiAssignableChildRightSetIds "TEST_VALUE" -UiAssignable "TEST_VALUE" -Deprecate "TEST_VALUE" -TranslatedName "TEST_VALUE" -TranslatedDescription "TEST_VALUE" -ParentId "TEST_VALUE"
             #$NewObject | Should -BeOfType RightSetDTO
             #$NewObject.property | Should -Be 0
         }

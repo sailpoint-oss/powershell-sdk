@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** |  **Enum** [  "IDENTITY" ] | SOD policy recipient DTO type. | [optional] 
 **Id** | **String** | SOD policy recipient's identity ID. | [optional] 
-**Name** | **String** | SOD policy recipient's display name. | [optional] 
+**Name** | **String** | SOD policy recipient's display name. Can be `null` in schedule responses, because the schedule endpoints do not always resolve the display name. | [optional] 
 
 ## Examples
 

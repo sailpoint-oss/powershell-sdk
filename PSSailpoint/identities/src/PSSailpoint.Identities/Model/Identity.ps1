@@ -33,7 +33,11 @@ The last time the identity was refreshed by the system
 .PARAMETER Attributes
 A map with the identity attributes for the identity
 .PARAMETER LifecycleState
-No description available.
+Lifecycle state details that include lifecycle state name and whether this lifecycle state has been set manually. Null when the identity has no lifecycle state.
+.PARAMETER IsProtected
+Whether the identity is protected from accidental deletion or modification.
+.PARAMETER ProcessingDetails
+Details of the last processing failure of the identity: when it failed, in which stage, how many retries were made and the error message. Null when the identity has no processing error.
 .OUTPUTS
 
 Identity<PSCustomObject>
@@ -73,7 +77,13 @@ function Initialize-Identity {
         ${Attributes},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${LifecycleState}
+        ${LifecycleState},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${IsProtected} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${ProcessingDetails}
     )
 
     Process {
@@ -96,6 +106,8 @@ function Initialize-Identity {
             "lastRefresh" = ${LastRefresh}
             "attributes" = ${Attributes}
             "lifecycleState" = ${LifecycleState}
+            "isProtected" = ${IsProtected}
+            "processingDetails" = ${ProcessingDetails}
         }
 
         return $PSO
@@ -132,7 +144,7 @@ function ConvertFrom-JsonToIdentity {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in Identity
-        $AllProperties = ("id", "name", "created", "modified", "alias", "emailAddress", "processingState", "identityStatus", "managerRef", "isManager", "lastRefresh", "attributes", "lifecycleState")
+        $AllProperties = ("id", "name", "created", "modified", "alias", "emailAddress", "processingState", "identityStatus", "managerRef", "isManager", "lastRefresh", "attributes", "lifecycleState", "isProtected", "processingDetails")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -221,6 +233,18 @@ function ConvertFrom-JsonToIdentity {
             $LifecycleState = $JsonParameters.PSobject.Properties["lifecycleState"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "isProtected"))) { #optional property not found
+            $IsProtected = $null
+        } else {
+            $IsProtected = $JsonParameters.PSobject.Properties["isProtected"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "processingDetails"))) { #optional property not found
+            $ProcessingDetails = $null
+        } else {
+            $ProcessingDetails = $JsonParameters.PSobject.Properties["processingDetails"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
@@ -235,6 +259,8 @@ function ConvertFrom-JsonToIdentity {
             "lastRefresh" = ${LastRefresh}
             "attributes" = ${Attributes}
             "lifecycleState" = ${LifecycleState}
+            "isProtected" = ${IsProtected}
+            "processingDetails" = ${ProcessingDetails}
         }
 
         return $PSO

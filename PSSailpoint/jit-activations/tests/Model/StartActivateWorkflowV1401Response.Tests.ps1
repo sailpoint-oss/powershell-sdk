@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.JitActivations' -name 'StartActivateWorkflowV1401Resp
     Context 'StartActivateWorkflowV1401Response' {
         It 'Initialize-StartActivateWorkflowV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-StartActivateWorkflowV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-StartActivateWorkflowV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType StartActivateWorkflowV1401Response
             #$NewObject.property | Should -Be 0
         }

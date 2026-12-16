@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.CustomUserLevels' -name 'UserLevelSummaryDTO' {
     Context 'UserLevelSummaryDTO' {
         It 'Initialize-UserLevelSummaryDTO' {
             # a simple test to create an object
-            #$NewObject = Initialize-UserLevelSummaryDTO -Id "TEST_VALUE" -Name "TEST_VALUE" -Description "TEST_VALUE" -LegacyGroup "TEST_VALUE" -RightSets "TEST_VALUE" -Custom "TEST_VALUE" -AdminAssignable "TEST_VALUE" -TranslatedName "TEST_VALUE" -TranslatedGrant "TEST_VALUE" -TranslatedRemove "TEST_VALUE" -Owner "TEST_VALUE" -Status "TEST_VALUE" -Created "TEST_VALUE" -Modified "TEST_VALUE" -AssociatedIdentitiesCount "TEST_VALUE"
+            #$NewObject = Initialize-UserLevelSummaryDTO -Id "TEST_VALUE" -Name "TEST_VALUE" -Description "TEST_VALUE" -LegacyGroup "TEST_VALUE" -RightSets "TEST_VALUE" -Custom "TEST_VALUE" -AdminAssignable "TEST_VALUE" -TranslatedName "TEST_VALUE" -TranslatedGrant "TEST_VALUE" -TranslatedRemove "TEST_VALUE" -Owner "TEST_VALUE" -Status "TEST_VALUE" -Created "TEST_VALUE" -Modified "TEST_VALUE" -IdentityCount "TEST_VALUE" -TranslatedDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType UserLevelSummaryDTO
             #$NewObject.property | Should -Be 0
         }

@@ -22,6 +22,8 @@ The density of a potential role.
 The description of a potential role.
 .PARAMETER EntitlementCount
 The number of entitlements in a potential role.
+.PARAMETER ExcludePopularity
+The minimum entitlement popularity (in percent) used for this potential role. Entitlements below this popularity are excluded.
 .PARAMETER ExcludedEntitlements
 The list of entitlement ids to be excluded.
 .PARAMETER Freshness
@@ -36,6 +38,8 @@ The list of ids in a potential role.
 The status for this identity group which can be OBTAINED or COMPRESSED
 .PARAMETER Name
 Name of the potential role.
+.PARAMETER NestedLouvainLayer
+The layer of the nested Louvain community detection that produced this potential role.
 .PARAMETER PotentialRoleRef
 No description available.
 .PARAMETER ProvisionState
@@ -77,6 +81,9 @@ function Initialize-RoleMiningPotentialRole {
         [System.Nullable[Int32]]
         ${EntitlementCount},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${ExcludePopularity},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String[]]
         ${ExcludedEntitlements},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
@@ -97,6 +104,9 @@ function Initialize-RoleMiningPotentialRole {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${Name},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${NestedLouvainLayer},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
         ${PotentialRoleRef},
@@ -140,6 +150,7 @@ function Initialize-RoleMiningPotentialRole {
             "density" = ${Density}
             "description" = ${Description}
             "entitlementCount" = ${EntitlementCount}
+            "excludePopularity" = ${ExcludePopularity}
             "excludedEntitlements" = ${ExcludedEntitlements}
             "freshness" = ${Freshness}
             "identityCount" = ${IdentityCount}
@@ -147,6 +158,7 @@ function Initialize-RoleMiningPotentialRole {
             "identityIds" = ${IdentityIds}
             "identityGroupStatus" = ${IdentityGroupStatus}
             "name" = ${Name}
+            "nestedLouvainLayer" = ${NestedLouvainLayer}
             "potentialRoleRef" = ${PotentialRoleRef}
             "provisionState" = ${ProvisionState}
             "quality" = ${Quality}
@@ -193,7 +205,7 @@ function ConvertFrom-JsonToRoleMiningPotentialRole {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in RoleMiningPotentialRole
-        $AllProperties = ("createdBy", "density", "description", "entitlementCount", "excludedEntitlements", "freshness", "identityCount", "identityDistribution", "identityIds", "identityGroupStatus", "name", "potentialRoleRef", "provisionState", "quality", "roleId", "saved", "session", "type", "id", "createdDate", "modifiedDate")
+        $AllProperties = ("createdBy", "density", "description", "entitlementCount", "excludePopularity", "excludedEntitlements", "freshness", "identityCount", "identityDistribution", "identityIds", "identityGroupStatus", "name", "nestedLouvainLayer", "potentialRoleRef", "provisionState", "quality", "roleId", "saved", "session", "type", "id", "createdDate", "modifiedDate")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -222,6 +234,12 @@ function ConvertFrom-JsonToRoleMiningPotentialRole {
             $EntitlementCount = $null
         } else {
             $EntitlementCount = $JsonParameters.PSobject.Properties["entitlementCount"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "excludePopularity"))) { #optional property not found
+            $ExcludePopularity = $null
+        } else {
+            $ExcludePopularity = $JsonParameters.PSobject.Properties["excludePopularity"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "excludedEntitlements"))) { #optional property not found
@@ -264,6 +282,12 @@ function ConvertFrom-JsonToRoleMiningPotentialRole {
             $Name = $null
         } else {
             $Name = $JsonParameters.PSobject.Properties["name"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "nestedLouvainLayer"))) { #optional property not found
+            $NestedLouvainLayer = $null
+        } else {
+            $NestedLouvainLayer = $JsonParameters.PSobject.Properties["nestedLouvainLayer"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "potentialRoleRef"))) { #optional property not found
@@ -331,6 +355,7 @@ function ConvertFrom-JsonToRoleMiningPotentialRole {
             "density" = ${Density}
             "description" = ${Description}
             "entitlementCount" = ${EntitlementCount}
+            "excludePopularity" = ${ExcludePopularity}
             "excludedEntitlements" = ${ExcludedEntitlements}
             "freshness" = ${Freshness}
             "identityCount" = ${IdentityCount}
@@ -338,6 +363,7 @@ function ConvertFrom-JsonToRoleMiningPotentialRole {
             "identityIds" = ${IdentityIds}
             "identityGroupStatus" = ${IdentityGroupStatus}
             "name" = ${Name}
+            "nestedLouvainLayer" = ${NestedLouvainLayer}
             "potentialRoleRef" = ${PotentialRoleRef}
             "provisionState" = ${ProvisionState}
             "quality" = ${Quality}

@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **String** | Contributing feature id | [optional] 
 **Name** | **String** | The name of the feature | [optional] 
-**ValueType** | [**OutlierValueType**](outlier-value-type) |  | [optional] 
+**ValueType** | **OutlierValueType** |  | [optional] 
 **Value** | **Double** | The feature value | [optional] 
 **Importance** | **Double** | The importance of the feature. This can also be a negative value | [optional] 
 **DisplayName** | **String** | The (translated if header is passed) displayName for the feature | [optional] 

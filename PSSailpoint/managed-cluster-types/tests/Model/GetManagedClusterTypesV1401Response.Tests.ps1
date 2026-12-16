@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ManagedClusterTypes' -name 'GetManagedClusterTypesV14
     Context 'GetManagedClusterTypesV1401Response' {
         It 'Initialize-GetManagedClusterTypesV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetManagedClusterTypesV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetManagedClusterTypesV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetManagedClusterTypesV1401Response
             #$NewObject.property | Should -Be 0
         }

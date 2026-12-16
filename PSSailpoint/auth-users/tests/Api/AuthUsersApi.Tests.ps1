@@ -8,7 +8,7 @@
 Describe -tag 'PSSailpoint.AuthUsers' -name 'AuthUsersApi' {
     Context 'Get-AuthUserV1' {
         It 'Test Get-AuthUserV1' {
-            #$TestResult = Get-AuthUserV1 -Id "TEST_VALUE"
+            #$TestResult = Get-AuthUserV1 -Id "TEST_VALUE" -DetailLevel "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }

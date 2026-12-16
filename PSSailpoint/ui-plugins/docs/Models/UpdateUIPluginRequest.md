@@ -36,9 +36,9 @@ $UpdateUIPluginRequest = Initialize-UpdateUIPluginRequest  -Alias my-custom-plug
  -Description {"en":"Example text","fr":"Texte d'exemple"} `
  -ApiScopes ["idn:account:read"] `
  -Slots null `
- -ContentSecurityPolicies {"default-src":["'self'"]} `
- -PermissionPolicy {"default-src":["'self'"]} `
- -IframeAllow {"default-src":["'self'"]} `
+ -ContentSecurityPolicies {"style-src":["'unsafe-inline'"]} `
+ -PermissionPolicy {"style-src":["'unsafe-inline'"]} `
+ -IframeAllow {"style-src":["'unsafe-inline'"]} `
  -IframeSandbox ["allow-modals","allow-popups"] `
  -State null
 ```

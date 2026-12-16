@@ -17,7 +17,7 @@ No description available.
 .PARAMETER Name
 the provisioning policy name
 .PARAMETER Description
-the description of the provisioning policy
+the description of the provisioning policy. This is null when the policy has no description.
 .PARAMETER UsageType
 No description available.
 .PARAMETER Fields
@@ -37,7 +37,7 @@ function Initialize-ProvisioningPolicyDto {
         [String]
         ${Description},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("CREATE", "UPDATE", "ENABLE", "DISABLE", "DELETE", "ASSIGN", "UNASSIGN", "CREATE_GROUP", "UPDATE_GROUP", "DELETE_GROUP", "REGISTER", "CREATE_IDENTITY", "UPDATE_IDENTITY", "EDIT_GROUP", "UNLOCK", "CHANGE_PASSWORD")]
+        [ValidateSet("CREATE", "UPDATE", "ENABLE", "DISABLE", "DELETE", "ASSIGN", "UNASSIGN", "CREATE_GROUP", "UPDATE_GROUP", "DELETE_GROUP", "REGISTER", "CREATE_IDENTITY", "UPDATE_IDENTITY", "EDIT_GROUP", "UNLOCK", "CHANGE_PASSWORD", "CREATE_MACHINE_ACCOUNT")]
         [PSCustomObject]
         ${UsageType},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

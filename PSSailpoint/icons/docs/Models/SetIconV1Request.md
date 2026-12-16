@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 
 - Prepare the resource
 ```powershell
-$SetIconV1Request = Initialize-SetIconV1Request  -Image [B@6e0ff644
+$SetIconV1Request = Initialize-SetIconV1Request  -Image [B@733037
 ```
 
 - Convert the resource to JSON

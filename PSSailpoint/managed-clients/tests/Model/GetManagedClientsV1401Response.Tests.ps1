@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ManagedClients' -name 'GetManagedClientsV1401Response
     Context 'GetManagedClientsV1401Response' {
         It 'Initialize-GetManagedClientsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetManagedClientsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetManagedClientsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetManagedClientsV1401Response
             #$NewObject.property | Should -Be 0
         }

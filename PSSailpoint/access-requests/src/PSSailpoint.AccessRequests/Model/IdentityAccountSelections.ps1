@@ -16,8 +16,10 @@ No description available.
 
 .PARAMETER RequestedItems
 Available account selections for the identity, per requested item
-.PARAMETER AccountsSelectionRequired
+.PARAMETER AccountsSelectionRequiredForUser
 A boolean indicating whether any account selections will be required for the user to raise an access request
+.PARAMETER AccessRequestBlocked
+True when at least one requested item is blocked for this identity with reason `NO_ACCOUNT_ON_SOURCE` (machine identities only). An access request for this identity and these items cannot be submitted. 
 .PARAMETER Type
 No description available.
 .PARAMETER Id
@@ -37,7 +39,10 @@ function Initialize-IdentityAccountSelections {
         ${RequestedItems},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
-        ${AccountsSelectionRequired} = $false,
+        ${AccountsSelectionRequiredForUser} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${AccessRequestBlocked} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("ACCOUNT_CORRELATION_CONFIG", "ACCESS_PROFILE", "ACCESS_REQUEST_APPROVAL", "ACCOUNT", "APPLICATION", "CAMPAIGN", "CAMPAIGN_FILTER", "CERTIFICATION", "CLUSTER", "CONNECTOR_SCHEMA", "ENTITLEMENT", "GOVERNANCE_GROUP", "IDENTITY", "IDENTITY_PROFILE", "IDENTITY_REQUEST", "MACHINE_IDENTITY", "LIFECYCLE_STATE", "PASSWORD_POLICY", "ROLE", "RULE", "SOD_POLICY", "SOURCE", "TAG", "TAG_CATEGORY", "TASK_RESULT", "REPORT_RESULT", "SOD_VIOLATION", "ACCOUNT_ACTIVITY", "WORKGROUP")]
         [PSCustomObject]
@@ -57,7 +62,8 @@ function Initialize-IdentityAccountSelections {
 
         $PSO = [PSCustomObject]@{
             "requestedItems" = ${RequestedItems}
-            "accountsSelectionRequired" = ${AccountsSelectionRequired}
+            "accountsSelectionRequiredForUser" = ${AccountsSelectionRequiredForUser}
+            "accessRequestBlocked" = ${AccessRequestBlocked}
             "type" = ${Type}
             "id" = ${Id}
             "name" = ${Name}
@@ -97,7 +103,7 @@ function ConvertFrom-JsonToIdentityAccountSelections {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in IdentityAccountSelections
-        $AllProperties = ("requestedItems", "accountsSelectionRequired", "type", "id", "name")
+        $AllProperties = ("requestedItems", "accountsSelectionRequiredForUser", "accessRequestBlocked", "type", "id", "name")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -110,10 +116,16 @@ function ConvertFrom-JsonToIdentityAccountSelections {
             $RequestedItems = $JsonParameters.PSobject.Properties["requestedItems"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accountsSelectionRequired"))) { #optional property not found
-            $AccountsSelectionRequired = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accountsSelectionRequiredForUser"))) { #optional property not found
+            $AccountsSelectionRequiredForUser = $null
         } else {
-            $AccountsSelectionRequired = $JsonParameters.PSobject.Properties["accountsSelectionRequired"].value
+            $AccountsSelectionRequiredForUser = $JsonParameters.PSobject.Properties["accountsSelectionRequiredForUser"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessRequestBlocked"))) { #optional property not found
+            $AccessRequestBlocked = $null
+        } else {
+            $AccessRequestBlocked = $JsonParameters.PSobject.Properties["accessRequestBlocked"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "type"))) { #optional property not found
@@ -136,7 +148,8 @@ function ConvertFrom-JsonToIdentityAccountSelections {
 
         $PSO = [PSCustomObject]@{
             "requestedItems" = ${RequestedItems}
-            "accountsSelectionRequired" = ${AccountsSelectionRequired}
+            "accountsSelectionRequiredForUser" = ${AccountsSelectionRequiredForUser}
+            "accessRequestBlocked" = ${AccessRequestBlocked}
             "type" = ${Type}
             "id" = ${Id}
             "name" = ${Name}

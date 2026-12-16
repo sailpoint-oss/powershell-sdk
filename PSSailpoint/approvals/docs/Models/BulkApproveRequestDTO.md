@@ -16,8 +16,8 @@ tags: ['SDK', 'Software Development Kit', 'BulkApproveRequestDTO', 'BulkApproveR
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApprovalIds** | **[]String** | Array of Approval IDs to be bulk approved | [optional] 
-**Comment** | **String** | Optional comment to include with the bulk approval request | [optional] 
+**ApprovalIds** | **[]String** | Array of Approval IDs (UUIDs) to be bulk approved. At least one ID is required (400 otherwise). | [required]
+**Comment** | **String** | Comment to include with the bulk approval request. Required; an empty or blank comment is rejected with 400. | [required]
 **AdditionalAttributes** | **map[string]AnyType** | Additional attributes to include with the bulk approval request | [optional] 
 
 ## Examples

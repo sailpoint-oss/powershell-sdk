@@ -21,7 +21,7 @@ Classification Method
 .PARAMETER Criteria
 No description available.
 .PARAMETER Created
-Date the config was created
+Date the config was created. Null when no config is saved for the source yet.
 .PARAMETER Modified
 Date the config was last updated
 .OUTPUTS
@@ -97,11 +97,17 @@ function ConvertFrom-JsonToMachineClassificationConfig {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in MachineClassificationConfig
-        $AllProperties = ("enabled", "classificationMethod", "criteria", "created", "modified")
+        $AllProperties = ("sourceId", "enabled", "classificationMethod", "criteria", "created", "modified")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
             }
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "sourceId"))) { #optional property not found
+            $SourceId = $null
+        } else {
+            $SourceId = $JsonParameters.PSobject.Properties["sourceId"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "enabled"))) { #optional property not found
@@ -135,6 +141,7 @@ function ConvertFrom-JsonToMachineClassificationConfig {
         }
 
         $PSO = [PSCustomObject]@{
+            "sourceId" = ${SourceId}
             "enabled" = ${Enabled}
             "classificationMethod" = ${ClassificationMethod}
             "criteria" = ${Criteria}

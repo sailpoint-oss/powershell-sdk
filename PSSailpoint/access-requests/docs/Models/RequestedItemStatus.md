@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **Id** | **String** | The ID of the access request. As of 2025, this is a new property. Older access requests might not have an ID. | [optional] 
 **Name** | **String** | Human-readable display name of the item being requested. | [optional] 
 **Type** |  **Enum** [  "ACCESS_PROFILE",    "ROLE",    "ENTITLEMENT" ] | Type of requested object. | [optional] 
-**CancelledRequestDetails** | [**RequestedItemStatusCancelledRequestDetails**](requested-item-status-cancelled-request-details) |  | [optional] 
+**CancelledRequestDetails** | [**CancelledRequestDetails**](cancelled-request-details) |  | [optional] 
 **ErrorMessages** | **[]ErrorMessageDto[]** | List of list of localized error messages, if any, encountered during the approval/provisioning process. | [optional] 
 **State** | **RequestedItemStatusRequestState** |  | [optional] 
 **ApprovalDetails** | [**[]ApprovalStatusDto**](approval-status-dto) | Approval details for each item. | [optional] 
@@ -32,10 +32,10 @@ Name | Type | Description | Notes
 **Requester** | [**AccessItemRequester**](access-item-requester) |  | [optional] 
 **RequestedFor** | [**RequestedItemStatusRequestedFor**](requested-item-status-requested-for) |  | [optional] 
 **IdentityType** |  **Enum** [  "HUMAN",    "MACHINE" ] | Type of identity the access was requested for. Legacy requests without a stored identity type are returned as `HUMAN`.  | [optional] 
-**RequesterComment** | [**RequestedItemStatusRequesterComment**](requested-item-status-requester-comment) |  | [optional] 
-**SodViolationContext** | [**RequestedItemStatusSodViolationContext**](requested-item-status-sod-violation-context) |  | [optional] 
-**ProvisioningDetails** | [**RequestedItemStatusProvisioningDetails**](requested-item-status-provisioning-details) |  | [optional] 
-**PreApprovalTriggerDetails** | [**RequestedItemStatusPreApprovalTriggerDetails**](requested-item-status-pre-approval-trigger-details) |  | [optional] 
+**RequesterComment** | [**CommentDto**](comment-dto) |  | [optional] 
+**SodViolationContext** | [**SodViolationContextCheckCompleted**](sod-violation-context-check-completed) |  | [optional] 
+**ProvisioningDetails** | [**ProvisioningDetails**](provisioning-details) |  | [optional] 
+**PreApprovalTriggerDetails** | [**PreApprovalTriggerDetails**](pre-approval-trigger-details) |  | [optional] 
 **AccessRequestPhases** | [**[]AccessRequestPhases**](access-request-phases) | A list of Phases that the Access Request has gone through in order, to help determine the status of the request. | [optional] 
 **Description** | **String** | Description associated to the requested object. | [optional] 
 **StartDate** | **System.DateTime** | When the role access is scheduled for provisioning. | [optional] 
@@ -47,6 +47,11 @@ Name | Type | Description | Notes
 **PrivilegeLevel** | **String** | The privilege level of the requested access item, if applicable. | [optional] 
 **JitDetails** | **[]EntitlementStateSnapshotJitDetail** | JIT (Just-In-Time) details for the requested access item, if applicable. | [optional] 
 **Form** | [**RequestedItemStatusForm**](requested-item-status-form) |  | [optional] 
+**SodViolationId** | **String** | ID of the separation of duties (SoD) violation record of this request item, if any. | [optional] 
+**SodPoliciesViolated** | **[]System.Collections.Hashtable** | Separation of duties (SoD) policies that this request item violates, if any. | [optional] 
+**AccessRequestPolicyCheckDetails** | [**RequestedItemStatusAccessRequestPolicyCheckDetails**](requested-item-status-access-request-policy-check-details) |  | [optional] 
+**AccessRequestContext** | [**AccessRequestContext**](access-request-context) |  | [optional] 
+**Privileged** | **String** | Indicates whether the requested access item is privileged, if known. | [optional] 
 
 ## Examples
 
@@ -82,7 +87,12 @@ $RequestedItemStatus = Initialize-RequestedItemStatus  -Id 2c9180926cbfbddd016cb
  -RequestedAccounts null `
  -PrivilegeLevel High `
  -JitDetails null `
- -Form null
+ -Form null `
+ -SodViolationId 2c9180835d2e5168015d32f890ca1581 `
+ -SodPoliciesViolated null `
+ -AccessRequestPolicyCheckDetails null `
+ -AccessRequestContext null `
+ -Privileged true
 ```
 
 - Convert the resource to JSON

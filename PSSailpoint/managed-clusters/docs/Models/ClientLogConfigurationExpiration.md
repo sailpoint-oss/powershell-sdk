@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'ClientLogConfigurationExpiration', 'C
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientId** | **String** | Log configuration's client ID | [optional] 
+**ClientId** | **String** | Log configuration's client ID. Null when the log configuration applies to all clients of the cluster. | [optional] 
 **Expiration** | **System.DateTime** | Expiration date-time of the log configuration request.  Can be no greater than 24 hours from current date-time. | [optional] 
 **RootLevel** | **StandardLevel** |  | [required]
 **LogLevels** | **map[string]StandardLevel** | Mapping of identifiers to Standard Log Level values | [optional] 

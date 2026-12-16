@@ -19,7 +19,7 @@ SOD policy recipient DTO type.
 .PARAMETER Id
 SOD policy recipient's identity ID.
 .PARAMETER Name
-SOD policy recipient's display name.
+SOD policy recipient's display name. Can be `null` in schedule responses, because the schedule endpoints do not always resolve the display name.
 .OUTPUTS
 
 SodRecipient<PSCustomObject>

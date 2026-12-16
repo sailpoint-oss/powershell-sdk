@@ -21,7 +21,7 @@ The name of the business the API Client should belong to
 .PARAMETER HomepageUrl
 The homepage URL associated with the owner of the API Client
 .PARAMETER Name
-A human-readable name for the API Client
+A human-readable name for the API Client. Null for API Clients that were created without a name.
 .PARAMETER Description
 A description of the API Client
 .PARAMETER AccessTokenValiditySeconds
@@ -33,7 +33,7 @@ A list of the approved redirect URIs used with the authorization_code flow
 .PARAMETER GrantTypes
 A list of OAuth 2.0 grant types this API Client can be used with
 .PARAMETER AccessType
-No description available.
+The access type (online or offline) of this API Client. Null for API Clients that were created without an access type.
 .PARAMETER Type
 No description available.
 .PARAMETER Internal
@@ -51,9 +51,15 @@ The date and time, down to the millisecond, when the API Client was last updated
 .PARAMETER Secret
 No description available.
 .PARAMETER Metadata
-No description available.
+Additional metadata of the API Client, as key-value pairs. Null when the API Client has no metadata.
 .PARAMETER LastUsed
 The date and time, down to the millisecond, when this API Client was last used to generate an access token. This timestamp does not get updated on every API Client usage, but only once a day. This property can be useful for identifying which API Clients are no longer actively used and can be removed.
+.PARAMETER ConsentRequired
+An indicator of whether users must give consent before the API Client can act for them in the authorization_code flow
+.PARAMETER ConsentNotification
+Consent notification settings of the API Client. The API returns null when no consent notification is configured.
+.PARAMETER IntegrationId
+ID of the vendor integration that the API Client belongs to. Null when the API Client does not belong to a vendor integration.
 .PARAMETER Scope
 Scopes of the API Client.
 .OUTPUTS
@@ -92,8 +98,8 @@ function Initialize-GetOAuthClientResponse {
         [PSCustomObject[]]
         ${GrantTypes},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("ONLINE", "OFFLINE")]
-        [PSCustomObject]
+        [ValidateSet("ONLINE", "OFFLINE", "")]
+        [String]
         ${AccessType},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("CONFIDENTIAL", "PUBLIC")]
@@ -121,11 +127,20 @@ function Initialize-GetOAuthClientResponse {
         [String]
         ${Secret},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [String]
+        [System.Collections.Hashtable]
         ${Metadata},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[System.DateTime]]
         ${LastUsed},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${ConsentRequired} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${ConsentNotification},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${IntegrationId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String[]]
         ${Scope}
@@ -139,24 +154,12 @@ function Initialize-GetOAuthClientResponse {
             throw "invalid value for 'Id', 'Id' cannot be null."
         }
 
-        if (!$Name) {
-            throw "invalid value for 'Name', 'Name' cannot be null."
-        }
-
         if (!$AccessTokenValiditySeconds) {
             throw "invalid value for 'AccessTokenValiditySeconds', 'AccessTokenValiditySeconds' cannot be null."
         }
 
         if (!$RefreshTokenValiditySeconds) {
             throw "invalid value for 'RefreshTokenValiditySeconds', 'RefreshTokenValiditySeconds' cannot be null."
-        }
-
-        if (!$GrantTypes) {
-            throw "invalid value for 'GrantTypes', 'GrantTypes' cannot be null."
-        }
-
-        if (!$AccessType) {
-            throw "invalid value for 'AccessType', 'AccessType' cannot be null."
         }
 
         if (!$Type) {
@@ -209,6 +212,9 @@ function Initialize-GetOAuthClientResponse {
             "secret" = ${Secret}
             "metadata" = ${Metadata}
             "lastUsed" = ${LastUsed}
+            "consentRequired" = ${ConsentRequired}
+            "consentNotification" = ${ConsentNotification}
+            "integrationId" = ${IntegrationId}
             "scope" = ${Scope}
         }
 
@@ -246,7 +252,7 @@ function ConvertFrom-JsonToGetOAuthClientResponse {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in GetOAuthClientResponse
-        $AllProperties = ("id", "businessName", "homepageUrl", "name", "description", "accessTokenValiditySeconds", "refreshTokenValiditySeconds", "redirectUris", "grantTypes", "accessType", "type", "internal", "enabled", "strongAuthSupported", "claimsSupported", "created", "modified", "secret", "metadata", "lastUsed", "scope")
+        $AllProperties = ("id", "businessName", "homepageUrl", "name", "description", "accessTokenValiditySeconds", "refreshTokenValiditySeconds", "redirectUris", "grantTypes", "accessType", "type", "internal", "enabled", "strongAuthSupported", "claimsSupported", "created", "modified", "secret", "metadata", "lastUsed", "consentRequired", "consentNotification", "integrationId", "scope")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -383,6 +389,24 @@ function ConvertFrom-JsonToGetOAuthClientResponse {
             $LastUsed = $JsonParameters.PSobject.Properties["lastUsed"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "consentRequired"))) { #optional property not found
+            $ConsentRequired = $null
+        } else {
+            $ConsentRequired = $JsonParameters.PSobject.Properties["consentRequired"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "consentNotification"))) { #optional property not found
+            $ConsentNotification = $null
+        } else {
+            $ConsentNotification = $JsonParameters.PSobject.Properties["consentNotification"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "integrationId"))) { #optional property not found
+            $IntegrationId = $null
+        } else {
+            $IntegrationId = $JsonParameters.PSobject.Properties["integrationId"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "businessName" = ${BusinessName}
@@ -404,6 +428,9 @@ function ConvertFrom-JsonToGetOAuthClientResponse {
             "secret" = ${Secret}
             "metadata" = ${Metadata}
             "lastUsed" = ${LastUsed}
+            "consentRequired" = ${ConsentRequired}
+            "consentNotification" = ${ConsentNotification}
+            "integrationId" = ${IntegrationId}
             "scope" = ${Scope}
         }
 

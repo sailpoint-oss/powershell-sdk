@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **Description** | **String** | Description for the entitlement | [optional] 
 **Attribute** | **String** | Attribute for the entitlement | [optional] 
 **Value** | **String** | Attribute value for the entitlement | [optional] 
+**PrivilegeLevel** | **String** | The privilege level of the entitlement. | [optional] 
 **Source** | **String** | Source or the application for the entitlement | [optional] 
 **Insight** | [**RoleInsightsInsight**](role-insights-insight) |  | [optional] 
 
@@ -33,6 +34,7 @@ $RoleInsightsEntitlementChanges = Initialize-RoleInsightsEntitlementChanges  -Na
  -Description Full administrative access to IdentityNow `
  -Attribute assignedGroups `
  -Value ORG_ADMIN `
+ -PrivilegeLevel HIGH `
  -Source IdentityNow `
  -Insight null
 ```

@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **Description** | **String** | Role description | [optional] 
 **OwnerName** | **String** | Role owner name | [optional] 
 **OwnerId** | **String** | Role owner id | [optional] 
+**PrivilegeLevel** | **String** | The privilege level of the role. | [optional] 
 
 ## Examples
 
@@ -30,7 +31,8 @@ $RoleInsightsRole = Initialize-RoleInsightsRole  -Name Software Engineer `
  -Id 1467e61e-f284-439c-ba2d-c6cc11cf0941 `
  -Description Person who develops software `
  -OwnerName Bob `
- -OwnerId 1467e61e-f284-439c-ba2d-c6cc11cf0941
+ -OwnerId 1467e61e-f284-439c-ba2d-c6cc11cf0941 `
+ -PrivilegeLevel HIGH
 ```
 
 - Convert the resource to JSON

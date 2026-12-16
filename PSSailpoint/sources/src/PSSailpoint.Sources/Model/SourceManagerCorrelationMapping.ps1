@@ -12,98 +12,64 @@ No summary available.
 
 .DESCRIPTION
 
-No description available.
-
-.PARAMETER AccountAttributeName
-Name of the attribute to use for manager correlation. The value found on the account attribute will be used to lookup the manager's identity.
-.PARAMETER IdentityAttributeName
-Name of the identity attribute to search when trying to find a manager using the value from the accountAttribute.
-.OUTPUTS
-
-SourceManagerCorrelationMapping<PSCustomObject>
-#>
-
-function Initialize-SourceManagerCorrelationMapping {
-    [CmdletBinding()]
-    Param (
-        [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [String]
-        ${AccountAttributeName},
-        [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [String]
-        ${IdentityAttributeName}
-    )
-
-    Process {
-        'Creating PSCustomObject: PSSailpoint.Sources => SourceManagerCorrelationMapping' | Write-Debug
-        $PSBoundParameters | Out-DebugParameter | Write-Debug
-
-
-        $PSO = [PSCustomObject]@{
-            "accountAttributeName" = ${AccountAttributeName}
-            "identityAttributeName" = ${IdentityAttributeName}
-        }
-
-        return $PSO
-    }
-}
-
-<#
-.SYNOPSIS
-
-Convert from JSON to SourceManagerCorrelationMapping<PSCustomObject>
-
-.DESCRIPTION
-
-Convert from JSON to SourceManagerCorrelationMapping<PSCustomObject>
+Filter object used during manager correlation to match incoming manager values to an existing manager's account/identity. This is null when the source has no manager correlation mapping. 
 
 .PARAMETER Json
 
-Json object
+JSON object
 
 .OUTPUTS
 
 SourceManagerCorrelationMapping<PSCustomObject>
 #>
 function ConvertFrom-JsonToSourceManagerCorrelationMapping {
-    Param(
+    [CmdletBinding()]
+    Param (
         [AllowEmptyString()]
         [string]$Json
     )
 
     Process {
-        'Converting JSON to PSCustomObject: PSSailpoint.Sources => SourceManagerCorrelationMapping' | Write-Debug
-        $PSBoundParameters | Out-DebugParameter | Write-Debug
+        $match = 0
+        $matchType = $null
+        $matchInstance = $null
 
-        $JsonParameters = ConvertFrom-Json -InputObject $Json
-
-        # check if Json contains properties not defined in SourceManagerCorrelationMapping
-        $AllProperties = ("accountAttributeName", "identityAttributeName")
-        foreach ($name in $JsonParameters.PsObject.Properties.Name) {
-            if (!($AllProperties.Contains($name))) {
-                throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
+        # nullable check
+        if ([string]::IsNullOrEmpty($Json) -or $Json -eq "{}") {
+            return [PSCustomObject]@{
+                "ActualType" = $null
+                "ActualInstance" = $null
+                "OneOfSchemas" = @("ManagerCorrelationMapping")
             }
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accountAttributeName"))) { #optional property not found
-            $AccountAttributeName = $null
+        # try to match ManagerCorrelationMapping defined in the oneOf schemas
+        try {
+            $matchInstance = ConvertFrom-JsonToManagerCorrelationMapping $Json
+
+            foreach($property in $matchInstance.PsObject.Properties) {
+                if ($null -ne $property.Value) {
+                    $matchType = "ManagerCorrelationMapping"
+                    $match++
+                    break
+                }
+            }
+        } catch {
+            # fail to match the schema defined in oneOf, proceed to the next one
+            Write-Debug "Failed to match 'ManagerCorrelationMapping' defined in oneOf (SourceManagerCorrelationMapping). Proceeding to the next one if any."
+        }
+
+        if ($match -gt 1) {
+            throw "Error! The JSON payload matches more than one type defined in oneOf schemas ([ManagerCorrelationMapping]). JSON Payload: $($Json)"
+        } elseif ($match -eq 1) {
+            return [PSCustomObject]@{
+                "ActualType" = ${matchType}
+                "ActualInstance" = ${matchInstance}
+                "OneOfSchemas" = @("ManagerCorrelationMapping")
+            }
         } else {
-            $AccountAttributeName = $JsonParameters.PSobject.Properties["accountAttributeName"].value
+            throw "Error! The JSON payload doesn't matches any type defined in oneOf schemas ([ManagerCorrelationMapping]). JSON Payload: $($Json)"
         }
-
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "identityAttributeName"))) { #optional property not found
-            $IdentityAttributeName = $null
-        } else {
-            $IdentityAttributeName = $JsonParameters.PSobject.Properties["identityAttributeName"].value
-        }
-
-        $PSO = [PSCustomObject]@{
-            "accountAttributeName" = ${AccountAttributeName}
-            "identityAttributeName" = ${IdentityAttributeName}
-        }
-
-        return $PSO
     }
-
 }
 

@@ -24,6 +24,8 @@ Role description
 Role owner name
 .PARAMETER OwnerId
 Role owner id
+.PARAMETER PrivilegeLevel
+The privilege level of the role.
 .OUTPUTS
 
 RoleInsightsRole<PSCustomObject>
@@ -46,7 +48,10 @@ function Initialize-RoleInsightsRole {
         ${OwnerName},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${OwnerId}
+        ${OwnerId},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${PrivilegeLevel}
     )
 
     Process {
@@ -60,6 +65,7 @@ function Initialize-RoleInsightsRole {
             "description" = ${Description}
             "ownerName" = ${OwnerName}
             "ownerId" = ${OwnerId}
+            "privilegeLevel" = ${PrivilegeLevel}
         }
 
         return $PSO
@@ -96,7 +102,7 @@ function ConvertFrom-JsonToRoleInsightsRole {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in RoleInsightsRole
-        $AllProperties = ("name", "id", "description", "ownerName", "ownerId")
+        $AllProperties = ("name", "id", "description", "ownerName", "ownerId", "privilegeLevel")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -133,12 +139,19 @@ function ConvertFrom-JsonToRoleInsightsRole {
             $OwnerId = $JsonParameters.PSobject.Properties["ownerId"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "privilegeLevel"))) { #optional property not found
+            $PrivilegeLevel = $null
+        } else {
+            $PrivilegeLevel = $JsonParameters.PSobject.Properties["privilegeLevel"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "name" = ${Name}
             "id" = ${Id}
             "description" = ${Description}
             "ownerName" = ${OwnerName}
             "ownerId" = ${OwnerId}
+            "privilegeLevel" = ${PrivilegeLevel}
         }
 
         return $PSO

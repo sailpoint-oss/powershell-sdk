@@ -86,6 +86,7 @@ $CampaignFilterDetails = @"{
   "isSystemFilter" : false,
   "name" : "Identity Attribute Campaign Filter",
   "description" : "Campaign filter to certify data based on an identity attribute's specified property.",
+  "migrationStatus" : "TO_BE_MIGRATED",
   "id" : "5ec18cef39020d6fd7a60ad3970aba61",
   "criteriaList" : [ {
     "type" : "IDENTITY_ATTRIBUTE",
@@ -297,6 +298,7 @@ $CampaignFilterDetails = @"{
   "isSystemFilter" : false,
   "name" : "Identity Attribute Campaign Filter",
   "description" : "Campaign filter to certify data based on an identity attribute's specified property.",
+  "migrationStatus" : "TO_BE_MIGRATED",
   "id" : "5ec18cef39020d6fd7a60ad3970aba61",
   "criteriaList" : [ {
     "type" : "IDENTITY_ATTRIBUTE",

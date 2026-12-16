@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **Description** | **String** | The description of the default template | [optional] 
 **SlackTemplate** | [**TemplateSlack**](template-slack) |  | [optional] 
 **TeamsTemplate** | [**TemplateTeams**](template-teams) |  | [optional] 
+**InboxTemplate** | **map[string]AnyType** | The in-app inbox version of the template, for the INBOX medium. It is null for templates that have no inbox version. | [optional] 
 
 ## Examples
 
@@ -46,7 +47,8 @@ $TemplateDtoDefault = Initialize-TemplateDtoDefault  -Key cloud_manual_work_item
  -ReplyTo $__global.emailFromAddress `
  -Description Daily digest - sent if number of outstanding tasks for task owner > 0 `
  -SlackTemplate null `
- -TeamsTemplate null
+ -TeamsTemplate null `
+ -InboxTemplate null
 ```
 
 - Convert the resource to JSON

@@ -16,15 +16,15 @@ tags: ['SDK', 'Software Development Kit', 'RoleMetadataBulkUpdateByQueryRequestV
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AttributeKey** | **String** | the key of metadata attribute | [optional] 
-**AttributeValue** | **[]String** | the values of attribute to be updated | [optional] 
+**Attribute** | **String** | the key of metadata attribute | [required]
+**Values** | **[]String** | the values of attribute to be updated | [required]
 
 ## Examples
 
 - Prepare the resource
 ```powershell
-$RoleMetadataBulkUpdateByQueryRequestValuesInner = Initialize-RoleMetadataBulkUpdateByQueryRequestValuesInner  -AttributeKey iscFederalClassifications `
- -AttributeValue ["topSecret"]
+$RoleMetadataBulkUpdateByQueryRequestValuesInner = Initialize-RoleMetadataBulkUpdateByQueryRequestValuesInner  -Attribute iscFederalClassifications `
+ -Values ["topSecret"]
 ```
 
 - Convert the resource to JSON

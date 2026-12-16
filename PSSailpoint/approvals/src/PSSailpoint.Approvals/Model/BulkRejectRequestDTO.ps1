@@ -15,9 +15,9 @@ No summary available.
 BulkRejectRequestDTO is the input struct that represents the request body required to facilitate a bulk reject action for a set of generic approval requests.
 
 .PARAMETER ApprovalIds
-Array of Approval IDs to be bulk rejected
+Array of Approval IDs (UUIDs) to be bulk rejected. At least one ID is required (400 otherwise).
 .PARAMETER Comment
-Optional comment to include with the bulk reject request
+Comment to include with the bulk reject request. Required; an empty or blank comment is rejected with 400.
 .OUTPUTS
 
 BulkRejectRequestDTO<PSCustomObject>
@@ -37,6 +37,14 @@ function Initialize-BulkRejectRequestDTO {
     Process {
         'Creating PSCustomObject: PSSailpoint.Approvals => BulkRejectRequestDTO' | Write-Debug
         $PSBoundParameters | Out-DebugParameter | Write-Debug
+
+        if (!$ApprovalIds) {
+            throw "invalid value for 'ApprovalIds', 'ApprovalIds' cannot be null."
+        }
+
+        if (!$Comment) {
+            throw "invalid value for 'Comment', 'Comment' cannot be null."
+        }
 
 
         $PSO = [PSCustomObject]@{
@@ -85,14 +93,18 @@ function ConvertFrom-JsonToBulkRejectRequestDTO {
             }
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "approvalIds"))) { #optional property not found
-            $ApprovalIds = $null
+        If ([string]::IsNullOrEmpty($Json) -or $Json -eq "{}") { # empty json
+            throw "Error! Empty JSON cannot be serialized due to the required property 'approvalIds' missing."
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "approvalIds"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'approvalIds' missing."
         } else {
             $ApprovalIds = $JsonParameters.PSobject.Properties["approvalIds"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "comment"))) { #optional property not found
-            $Comment = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "comment"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'comment' missing."
         } else {
             $Comment = $JsonParameters.PSobject.Properties["comment"].value
         }

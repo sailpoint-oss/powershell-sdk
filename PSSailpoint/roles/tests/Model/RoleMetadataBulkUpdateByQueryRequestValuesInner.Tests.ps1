@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Roles' -name 'RoleMetadataBulkUpdateByQueryRequestVal
     Context 'RoleMetadataBulkUpdateByQueryRequestValuesInner' {
         It 'Initialize-RoleMetadataBulkUpdateByQueryRequestValuesInner' {
             # a simple test to create an object
-            #$NewObject = Initialize-RoleMetadataBulkUpdateByQueryRequestValuesInner -AttributeKey "TEST_VALUE" -AttributeValue "TEST_VALUE"
+            #$NewObject = Initialize-RoleMetadataBulkUpdateByQueryRequestValuesInner -Attribute "TEST_VALUE" -Values "TEST_VALUE"
             #$NewObject | Should -BeOfType RoleMetadataBulkUpdateByQueryRequestValuesInner
             #$NewObject.property | Should -Be 0
         }

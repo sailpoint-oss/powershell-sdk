@@ -72,6 +72,22 @@ This is the account activity id.
 Arbitrary key-value pairs, if any were included in the corresponding access request
 .PARAMETER Form
 No description available.
+.PARAMETER SodViolationId
+ID of the separation of duties (SoD) violation record of this request item, if any.
+.PARAMETER SodPoliciesViolated
+Separation of duties (SoD) policies that this request item violates, if any.
+.PARAMETER AccessRequestPolicyCheckDetails
+No description available.
+.PARAMETER AccessRequestContext
+No description available.
+.PARAMETER Privileged
+Indicates whether the requested access item is privileged, if known.
+.PARAMETER RequestedAccounts
+The accounts selected for the access to be provisioned on, in case the requested-for identity has multiple accounts on one or more sources.
+.PARAMETER PrivilegeLevel
+The privilege level of the requested access item, if applicable.
+.PARAMETER JitDetails
+JIT (Just-In-Time) details for the requested access item, if applicable.
 .OUTPUTS
 
 AccessRequestAdminItemStatus<PSCustomObject>
@@ -170,7 +186,31 @@ function Initialize-AccessRequestAdminItemStatus {
         ${ClientMetadata},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${Form}
+        ${Form},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${SodViolationId},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable[]]
+        ${SodPoliciesViolated},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${AccessRequestPolicyCheckDetails},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${AccessRequestContext},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Privileged},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${RequestedAccounts},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${PrivilegeLevel},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${JitDetails}
     )
 
     Process {
@@ -208,6 +248,14 @@ function Initialize-AccessRequestAdminItemStatus {
             "accessRequestId" = ${AccessRequestId}
             "clientMetadata" = ${ClientMetadata}
             "form" = ${Form}
+            "sodViolationId" = ${SodViolationId}
+            "sodPoliciesViolated" = ${SodPoliciesViolated}
+            "accessRequestPolicyCheckDetails" = ${AccessRequestPolicyCheckDetails}
+            "accessRequestContext" = ${AccessRequestContext}
+            "privileged" = ${Privileged}
+            "requestedAccounts" = ${RequestedAccounts}
+            "privilegeLevel" = ${PrivilegeLevel}
+            "jitDetails" = ${JitDetails}
         }
 
         return $PSO
@@ -244,7 +292,7 @@ function ConvertFrom-JsonToAccessRequestAdminItemStatus {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in AccessRequestAdminItemStatus
-        $AllProperties = ("id", "name", "type", "cancelledRequestDetails", "errorMessages", "state", "approvalDetails", "approvalIds", "manualWorkItemDetails", "accountActivityItemId", "requestType", "modified", "created", "requester", "requestedFor", "identityType", "requesterComment", "sodViolationContext", "provisioningDetails", "preApprovalTriggerDetails", "accessRequestPhases", "description", "startDate", "removeDate", "cancelable", "reauthorizationRequired", "accessRequestId", "clientMetadata", "form")
+        $AllProperties = ("id", "name", "type", "cancelledRequestDetails", "errorMessages", "state", "approvalDetails", "approvalIds", "manualWorkItemDetails", "accountActivityItemId", "requestType", "modified", "created", "requester", "requestedFor", "identityType", "requesterComment", "sodViolationContext", "provisioningDetails", "preApprovalTriggerDetails", "accessRequestPhases", "description", "startDate", "removeDate", "cancelable", "reauthorizationRequired", "accessRequestId", "clientMetadata", "form", "sodViolationId", "sodPoliciesViolated", "accessRequestPolicyCheckDetails", "accessRequestContext", "privileged", "requestedAccounts", "privilegeLevel", "jitDetails")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -425,6 +473,54 @@ function ConvertFrom-JsonToAccessRequestAdminItemStatus {
             $Form = $JsonParameters.PSobject.Properties["form"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "sodViolationId"))) { #optional property not found
+            $SodViolationId = $null
+        } else {
+            $SodViolationId = $JsonParameters.PSobject.Properties["sodViolationId"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "sodPoliciesViolated"))) { #optional property not found
+            $SodPoliciesViolated = $null
+        } else {
+            $SodPoliciesViolated = $JsonParameters.PSobject.Properties["sodPoliciesViolated"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessRequestPolicyCheckDetails"))) { #optional property not found
+            $AccessRequestPolicyCheckDetails = $null
+        } else {
+            $AccessRequestPolicyCheckDetails = $JsonParameters.PSobject.Properties["accessRequestPolicyCheckDetails"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessRequestContext"))) { #optional property not found
+            $AccessRequestContext = $null
+        } else {
+            $AccessRequestContext = $JsonParameters.PSobject.Properties["accessRequestContext"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "privileged"))) { #optional property not found
+            $Privileged = $null
+        } else {
+            $Privileged = $JsonParameters.PSobject.Properties["privileged"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "requestedAccounts"))) { #optional property not found
+            $RequestedAccounts = $null
+        } else {
+            $RequestedAccounts = $JsonParameters.PSobject.Properties["requestedAccounts"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "privilegeLevel"))) { #optional property not found
+            $PrivilegeLevel = $null
+        } else {
+            $PrivilegeLevel = $JsonParameters.PSobject.Properties["privilegeLevel"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "jitDetails"))) { #optional property not found
+            $JitDetails = $null
+        } else {
+            $JitDetails = $JsonParameters.PSobject.Properties["jitDetails"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
@@ -455,6 +551,14 @@ function ConvertFrom-JsonToAccessRequestAdminItemStatus {
             "accessRequestId" = ${AccessRequestId}
             "clientMetadata" = ${ClientMetadata}
             "form" = ${Form}
+            "sodViolationId" = ${SodViolationId}
+            "sodPoliciesViolated" = ${SodPoliciesViolated}
+            "accessRequestPolicyCheckDetails" = ${AccessRequestPolicyCheckDetails}
+            "accessRequestContext" = ${AccessRequestContext}
+            "privileged" = ${Privileged}
+            "requestedAccounts" = ${RequestedAccounts}
+            "privilegeLevel" = ${PrivilegeLevel}
+            "jitDetails" = ${JitDetails}
         }
 
         return $PSO

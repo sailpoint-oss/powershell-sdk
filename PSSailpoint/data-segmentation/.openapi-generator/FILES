@@ -11,6 +11,7 @@ docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
 docs/Expression.md
 docs/ExpressionChildrenInner.md
+docs/ExpressionMetadata.md
 docs/GetDataSegmentIdentityMembershipV1401Response.md
 docs/GetDataSegmentIdentityMembershipV1429Response.md
 docs/LocaleOrigin.md
@@ -31,6 +32,7 @@ src/PSSailpoint.DataSegmentation/Model/ErrorMessageDto.ps1
 src/PSSailpoint.DataSegmentation/Model/ErrorResponseDto.ps1
 src/PSSailpoint.DataSegmentation/Model/Expression.ps1
 src/PSSailpoint.DataSegmentation/Model/ExpressionChildrenInner.ps1
+src/PSSailpoint.DataSegmentation/Model/ExpressionMetadata.ps1
 src/PSSailpoint.DataSegmentation/Model/GetDataSegmentIdentityMembershipV1401Response.ps1
 src/PSSailpoint.DataSegmentation/Model/GetDataSegmentIdentityMembershipV1429Response.ps1
 src/PSSailpoint.DataSegmentation/Model/LocaleOrigin.ps1
@@ -56,6 +58,7 @@ tests/Model/ErrorMessageDto.Tests.ps1
 tests/Model/ErrorResponseDto.Tests.ps1
 tests/Model/Expression.Tests.ps1
 tests/Model/ExpressionChildrenInner.Tests.ps1
+tests/Model/ExpressionMetadata.Tests.ps1
 tests/Model/GetDataSegmentIdentityMembershipV1401Response.Tests.ps1
 tests/Model/GetDataSegmentIdentityMembershipV1429Response.Tests.ps1
 tests/Model/LocaleOrigin.Tests.ps1

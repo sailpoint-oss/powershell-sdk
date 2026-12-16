@@ -35,6 +35,7 @@ Return the specified user's authentication system details.
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | Id | **String** | True  | Identity ID
+  Query | DetailLevel | **String** |   (optional) | Use `full` to also get `capabilityDetails` in the response. This works only when the feature is enabled for the tenant. Other values are ignored.
 
 ### Return type
 [**AuthUser**](../models/auth-user)
@@ -57,6 +58,7 @@ Code | Description  | Data Type
 ### Example
 ```powershell
 $Id = "ef38f94347e94562b5bb8424a56397d8" # String | Identity ID
+$DetailLevel = "full" # String | Use `full` to also get `capabilityDetails` in the response. This works only when the feature is enabled for the tenant. Other values are ignored. (optional)
 
 # Auth user details
 
@@ -64,7 +66,7 @@ try {
     Get-AuthUserV1 -Id $Id 
     
     # Below is a request that includes all optional parameters
-    # Get-AuthUserV1 -Id $Id  
+    # Get-AuthUserV1 -Id $Id -DetailLevel $DetailLevel  
 } catch {
     Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-AuthUserV1"
     Write-Host $_.ErrorDetails

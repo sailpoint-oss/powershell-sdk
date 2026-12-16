@@ -17,7 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'Rolepropagationconfigresponse', 'Role
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enabled** | **Boolean** | Indicates if the Role Change Propagation process is enabled for the tenant | [optional] [default to $false]
-**EnabledDate** | **System.DateTime** | The time when Role Change Propagation Process was last enabled on the tenant | [optional] 
+**EnabledDate** | **System.DateTime** | The time when Role Change Propagation Process was last enabled on the tenant. It is null when the process has never been enabled. | [optional] 
 **CreatedDate** | **System.DateTime** | The time when Role Change Propagation Configuration was first created for the tenant | [optional] 
 **ModifiedDate** | **System.DateTime** | The time when Role Change Propagation Config was updated on the tenant | [optional] 
 

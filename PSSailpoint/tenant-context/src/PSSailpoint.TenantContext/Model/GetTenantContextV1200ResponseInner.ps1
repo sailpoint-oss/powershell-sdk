@@ -15,9 +15,9 @@ No summary available.
 No description available.
 
 .PARAMETER Key
-No description available.
+The name of the context key.
 .PARAMETER Value
-No description available.
+The value of the context key.
 .OUTPUTS
 
 GetTenantContextV1200ResponseInner<PSCustomObject>

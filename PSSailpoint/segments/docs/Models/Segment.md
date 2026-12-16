@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **Modified** | **System.DateTime** | The time when the segment is modified. | [optional] 
 **Description** | **String** | The segment's optional description. | [optional] 
 **Owner** | [**OwnerReferenceSegments**](owner-reference-segments) |  | [optional] 
-**VisibilityCriteria** | [**SegmentVisibilityCriteria**](segment-visibility-criteria) |  | [optional] 
+**VisibilityCriteria** | [**VisibilityCriteria**](visibility-criteria) |  | [optional] 
 **Active** | **Boolean** | This boolean indicates whether the segment is currently active. Inactive segments have no effect. | [optional] [default to $false]
 
 ## Examples

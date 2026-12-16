@@ -37,7 +37,7 @@ No description available.
 .PARAMETER ClientType
 No description available.
 .PARAMETER CcgVersion
-CCG version used by the ManagedCluster
+CCG version used by the ManagedCluster. Null for a new cluster that has no clients yet.
 .PARAMETER PinnedConfig
 boolean flag indicating whether or not the cluster configuration is pinned
 .PARAMETER LogConfiguration
@@ -45,7 +45,7 @@ No description available.
 .PARAMETER Operational
 Whether or not the cluster is operational or not
 .PARAMETER Status
-Cluster status
+Cluster status. Null for a new cluster that has no clients yet.
 .PARAMETER PublicKeyCertificate
 Public key certificate
 .PARAMETER PublicKeyThumbprint
@@ -55,7 +55,7 @@ Public key
 .PARAMETER EncryptionConfiguration
 No description available.
 .PARAMETER AlertKey
-Key describing any immediate cluster alerts
+Key describing any immediate cluster alerts. Null for a new cluster that has no clients yet.
 .PARAMETER ClientIds
 List of clients in a cluster
 .PARAMETER ServiceCount
@@ -134,7 +134,7 @@ function Initialize-ManagedCluster {
         [System.Nullable[Boolean]]
         ${Operational} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("CONFIGURING", "FAILED", "NO_CLIENTS", "NORMAL", "WARNING")]
+        [ValidateSet("CONFIGURING", "FAILED", "NO_CLIENTS", "NORMAL", "WARNING", "")]
         [String]
         ${Status},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
@@ -194,10 +194,6 @@ function Initialize-ManagedCluster {
 
         if (!$Id) {
             throw "invalid value for 'Id', 'Id' cannot be null."
-        }
-
-        if (!$CcgVersion) {
-            throw "invalid value for 'CcgVersion', 'CcgVersion' cannot be null."
         }
 
 

@@ -16,6 +16,8 @@ An object containing a listing of the SOD violation reasons detected by this che
 
 .PARAMETER ViolationContexts
 List of Violation Contexts
+.PARAMETER PreventSetting
+The preventive setting that applies to the predicted violations. It tells the caller how to handle the access request, for example `ALLOW` or `ALLOW_WITH_JUSTIFICATION`. The value is `NONE` when no preventive setting applies, for example when no violation is predicted.
 .OUTPUTS
 
 ViolationPrediction<PSCustomObject>
@@ -26,7 +28,10 @@ function Initialize-ViolationPrediction {
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]
-        ${ViolationContexts}
+        ${ViolationContexts},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${PreventSetting}
     )
 
     Process {
@@ -36,6 +41,7 @@ function Initialize-ViolationPrediction {
 
         $PSO = [PSCustomObject]@{
             "violationContexts" = ${ViolationContexts}
+            "preventSetting" = ${PreventSetting}
         }
 
         return $PSO
@@ -72,7 +78,7 @@ function ConvertFrom-JsonToViolationPrediction {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ViolationPrediction
-        $AllProperties = ("violationContexts")
+        $AllProperties = ("violationContexts", "preventSetting")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -85,8 +91,15 @@ function ConvertFrom-JsonToViolationPrediction {
             $ViolationContexts = $JsonParameters.PSobject.Properties["violationContexts"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "preventSetting"))) { #optional property not found
+            $PreventSetting = $null
+        } else {
+            $PreventSetting = $JsonParameters.PSobject.Properties["preventSetting"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "violationContexts" = ${ViolationContexts}
+            "preventSetting" = ${PreventSetting}
         }
 
         return $PSO

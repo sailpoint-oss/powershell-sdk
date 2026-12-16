@@ -17,7 +17,7 @@ No description available.
 .PARAMETER Id
 ID of the OAuth client
 .PARAMETER Secret
-Secret of the OAuth client (This field is only returned on the intial create call.)
+**Secret.** Secret of the OAuth client. This field is only returned on the initial create call. Store it in a safe place.
 .PARAMETER BusinessName
 The name of the business the API Client should belong to
 .PARAMETER HomepageUrl
@@ -50,6 +50,16 @@ An indicator of whether the API Client supports the serialization of SAML claims
 The date and time, down to the millisecond, when the API Client was created
 .PARAMETER Modified
 The date and time, down to the millisecond, when the API Client was last updated
+.PARAMETER LastUsed
+The date and time, down to the millisecond, when this API Client was last used to generate an access token. This timestamp does not get updated on every API Client usage, but only once a day. This property can be useful for identifying which API Clients are no longer actively used and can be removed.
+.PARAMETER Metadata
+Additional metadata of the API Client, as key-value pairs. Null when the API Client has no metadata.
+.PARAMETER ConsentRequired
+An indicator of whether users must give consent before the API Client can act for them in the authorization_code flow
+.PARAMETER ConsentNotification
+Consent notification settings of the API Client. The API returns null when no consent notification is configured.
+.PARAMETER IntegrationId
+ID of the vendor integration that the API Client belongs to. Null when the API Client does not belong to a vendor integration.
 .PARAMETER Scope
 Scopes of the API Client.
 .OUTPUTS
@@ -117,6 +127,21 @@ function Initialize-CreateOAuthClientResponse {
         [System.DateTime]
         ${Modified},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[System.DateTime]]
+        ${LastUsed},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable]
+        ${Metadata},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${ConsentRequired} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${ConsentNotification},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${IntegrationId},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String[]]
         ${Scope}
     )
@@ -133,20 +158,8 @@ function Initialize-CreateOAuthClientResponse {
             throw "invalid value for 'Secret', 'Secret' cannot be null."
         }
 
-        if (!$BusinessName) {
-            throw "invalid value for 'BusinessName', 'BusinessName' cannot be null."
-        }
-
-        if (!$HomepageUrl) {
-            throw "invalid value for 'HomepageUrl', 'HomepageUrl' cannot be null."
-        }
-
         if (!$Name) {
             throw "invalid value for 'Name', 'Name' cannot be null."
-        }
-
-        if (!$Description) {
-            throw "invalid value for 'Description', 'Description' cannot be null."
         }
 
         if (!$AccessTokenValiditySeconds) {
@@ -155,10 +168,6 @@ function Initialize-CreateOAuthClientResponse {
 
         if (!$RefreshTokenValiditySeconds) {
             throw "invalid value for 'RefreshTokenValiditySeconds', 'RefreshTokenValiditySeconds' cannot be null."
-        }
-
-        if (!$RedirectUris) {
-            throw "invalid value for 'RedirectUris', 'RedirectUris' cannot be null."
         }
 
         if (!$GrantTypes) {
@@ -217,6 +226,11 @@ function Initialize-CreateOAuthClientResponse {
             "claimsSupported" = ${ClaimsSupported}
             "created" = ${Created}
             "modified" = ${Modified}
+            "lastUsed" = ${LastUsed}
+            "metadata" = ${Metadata}
+            "consentRequired" = ${ConsentRequired}
+            "consentNotification" = ${ConsentNotification}
+            "integrationId" = ${IntegrationId}
             "scope" = ${Scope}
         }
 
@@ -254,7 +268,7 @@ function ConvertFrom-JsonToCreateOAuthClientResponse {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in CreateOAuthClientResponse
-        $AllProperties = ("id", "secret", "businessName", "homepageUrl", "name", "description", "accessTokenValiditySeconds", "refreshTokenValiditySeconds", "redirectUris", "grantTypes", "accessType", "type", "internal", "enabled", "strongAuthSupported", "claimsSupported", "created", "modified", "scope")
+        $AllProperties = ("id", "secret", "businessName", "homepageUrl", "name", "description", "accessTokenValiditySeconds", "refreshTokenValiditySeconds", "redirectUris", "grantTypes", "accessType", "type", "internal", "enabled", "strongAuthSupported", "claimsSupported", "created", "modified", "lastUsed", "metadata", "consentRequired", "consentNotification", "integrationId", "scope")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -379,6 +393,36 @@ function ConvertFrom-JsonToCreateOAuthClientResponse {
             $Scope = $JsonParameters.PSobject.Properties["scope"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "lastUsed"))) { #optional property not found
+            $LastUsed = $null
+        } else {
+            $LastUsed = $JsonParameters.PSobject.Properties["lastUsed"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "metadata"))) { #optional property not found
+            $Metadata = $null
+        } else {
+            $Metadata = $JsonParameters.PSobject.Properties["metadata"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "consentRequired"))) { #optional property not found
+            $ConsentRequired = $null
+        } else {
+            $ConsentRequired = $JsonParameters.PSobject.Properties["consentRequired"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "consentNotification"))) { #optional property not found
+            $ConsentNotification = $null
+        } else {
+            $ConsentNotification = $JsonParameters.PSobject.Properties["consentNotification"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "integrationId"))) { #optional property not found
+            $IntegrationId = $null
+        } else {
+            $IntegrationId = $JsonParameters.PSobject.Properties["integrationId"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "secret" = ${Secret}
@@ -398,6 +442,11 @@ function ConvertFrom-JsonToCreateOAuthClientResponse {
             "claimsSupported" = ${ClaimsSupported}
             "created" = ${Created}
             "modified" = ${Modified}
+            "lastUsed" = ${LastUsed}
+            "metadata" = ${Metadata}
+            "consentRequired" = ${ConsentRequired}
+            "consentNotification" = ${ConsentNotification}
+            "integrationId" = ${IntegrationId}
             "scope" = ${Scope}
         }
 

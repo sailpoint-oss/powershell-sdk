@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **ObjectType** | **String** | Object type the configuration is for. | [optional] 
 **ReferenceExtractors** | **[]String** | List of JSON paths within an exported object of this type, representing references that must be resolved. | [optional] 
 **SignatureRequired** | **Boolean** | Indicates whether this type of object will be JWS signed and cannot be modified before import. | [optional] [default to $false]
+**InternalImportAllowed** | **Boolean** | Indicates whether internal import is allowed for this object type. | [optional] [default to $false]
 **AlwaysResolveById** | **Boolean** | Indicates whether this object type must be always be resolved by ID. | [optional] [default to $false]
 **LegacyObject** | **Boolean** | Indicates whether this is a legacy object. | [optional] [default to $false]
 **OnePerTenant** | **Boolean** | Indicates whether there is only one object of this type. | [optional] [default to $false]
@@ -32,6 +33,7 @@ Name | Type | Description | Notes
 $SpConfigObject = Initialize-SpConfigObject  -ObjectType TRIGGER_SUBSCRIPTION `
  -ReferenceExtractors ["$.owner"] `
  -SignatureRequired false `
+ -InternalImportAllowed false `
  -AlwaysResolveById true `
  -LegacyObject false `
  -OnePerTenant false `

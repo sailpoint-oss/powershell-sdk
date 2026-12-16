@@ -14,8 +14,8 @@ No summary available.
 
 No description available.
 
-.PARAMETER AccessItemDiff
-Arbitrary key-value pairs. They will never be processed by the IdentityNow system but will be returned on completion of the violation check.
+.PARAMETER AccessItemsDiff
+A map with the number of added and removed access items between the two snapshots, for each access item type (for example app, role, accessProfile, entitlement, account).
 .OUTPUTS
 
 IdentityCompareResponse<PSCustomObject>
@@ -26,7 +26,7 @@ function Initialize-IdentityCompareResponse {
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Collections.Hashtable]
-        ${AccessItemDiff}
+        ${AccessItemsDiff}
     )
 
     Process {
@@ -35,7 +35,7 @@ function Initialize-IdentityCompareResponse {
 
 
         $PSO = [PSCustomObject]@{
-            "accessItemDiff" = ${AccessItemDiff}
+            "accessItemsDiff" = ${AccessItemsDiff}
         }
 
         return $PSO
@@ -72,21 +72,21 @@ function ConvertFrom-JsonToIdentityCompareResponse {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in IdentityCompareResponse
-        $AllProperties = ("accessItemDiff")
+        $AllProperties = ("accessItemsDiff")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
             }
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessItemDiff"))) { #optional property not found
-            $AccessItemDiff = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessItemsDiff"))) { #optional property not found
+            $AccessItemsDiff = $null
         } else {
-            $AccessItemDiff = $JsonParameters.PSobject.Properties["accessItemDiff"].value
+            $AccessItemsDiff = $JsonParameters.PSobject.Properties["accessItemsDiff"].value
         }
 
         $PSO = [PSCustomObject]@{
-            "accessItemDiff" = ${AccessItemDiff}
+            "accessItemsDiff" = ${AccessItemsDiff}
         }
 
         return $PSO

@@ -91,7 +91,7 @@ function Update-TenantContextV1 {
     [CmdletBinding()]
     Param (
         [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
-        [PSCustomObject]
+        [PSCustomObject[]]
         ${JsonPatchOperation},
         [Switch]
         $WithHttpInfo

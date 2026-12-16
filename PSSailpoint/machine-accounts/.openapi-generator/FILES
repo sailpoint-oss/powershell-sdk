@@ -16,7 +16,10 @@ docs/ListMachineAccountsV1429Response.md
 docs/LocaleOrigin.md
 docs/MachineAccount.md
 docs/MachineAccountAllOfCompliance.md
+docs/MachineAccountAllOfOwners.md
+docs/MachineAccountAllOfResource.md
 docs/MachineAccountAllOfRisk.md
+docs/MachineAccountAllOfSubtype.md
 docs/MachineAccountBulkRequest.md
 docs/MachineAccountBulkResult.md
 docs/MachineAccountBulkUpdateRequest.md
@@ -31,10 +34,7 @@ docs/MachineAccountRequestAsyncResult.md
 docs/MachineAccountV2.md
 docs/MachineAccountV2AllOfCompliance.md
 docs/MachineAccountV2AllOfMachineIdentities.md
-docs/MachineAccountV2AllOfOwners.md
-docs/MachineAccountV2AllOfResource.md
 docs/MachineAccountV2AllOfRisk.md
-docs/MachineAccountV2AllOfSubtype.md
 docs/MachineAccountsApi.md
 docs/MachineAccountsApideveloperSite_code_examples.yaml
 docs/MachineAccountsAsyncResult.md
@@ -55,7 +55,10 @@ src/PSSailpoint.MachineAccounts/Model/ListMachineAccountsV1429Response.ps1
 src/PSSailpoint.MachineAccounts/Model/LocaleOrigin.ps1
 src/PSSailpoint.MachineAccounts/Model/MachineAccount.ps1
 src/PSSailpoint.MachineAccounts/Model/MachineAccountAllOfCompliance.ps1
+src/PSSailpoint.MachineAccounts/Model/MachineAccountAllOfOwners.ps1
+src/PSSailpoint.MachineAccounts/Model/MachineAccountAllOfResource.ps1
 src/PSSailpoint.MachineAccounts/Model/MachineAccountAllOfRisk.ps1
+src/PSSailpoint.MachineAccounts/Model/MachineAccountAllOfSubtype.ps1
 src/PSSailpoint.MachineAccounts/Model/MachineAccountBulkRequest.ps1
 src/PSSailpoint.MachineAccounts/Model/MachineAccountBulkResult.ps1
 src/PSSailpoint.MachineAccounts/Model/MachineAccountBulkUpdateRequest.ps1
@@ -70,10 +73,7 @@ src/PSSailpoint.MachineAccounts/Model/MachineAccountRequestAsyncResult.ps1
 src/PSSailpoint.MachineAccounts/Model/MachineAccountV2.ps1
 src/PSSailpoint.MachineAccounts/Model/MachineAccountV2AllOfCompliance.ps1
 src/PSSailpoint.MachineAccounts/Model/MachineAccountV2AllOfMachineIdentities.ps1
-src/PSSailpoint.MachineAccounts/Model/MachineAccountV2AllOfOwners.ps1
-src/PSSailpoint.MachineAccounts/Model/MachineAccountV2AllOfResource.ps1
 src/PSSailpoint.MachineAccounts/Model/MachineAccountV2AllOfRisk.ps1
-src/PSSailpoint.MachineAccounts/Model/MachineAccountV2AllOfSubtype.ps1
 src/PSSailpoint.MachineAccounts/Model/MachineAccountsAsyncResult.ps1
 src/PSSailpoint.MachineAccounts/Model/MachineAccountsSummary.ps1
 src/PSSailpoint.MachineAccounts/PSSailpoint.MachineAccounts.psm1
@@ -97,7 +97,10 @@ tests/Model/ListMachineAccountsV1429Response.Tests.ps1
 tests/Model/LocaleOrigin.Tests.ps1
 tests/Model/MachineAccount.Tests.ps1
 tests/Model/MachineAccountAllOfCompliance.Tests.ps1
+tests/Model/MachineAccountAllOfOwners.Tests.ps1
+tests/Model/MachineAccountAllOfResource.Tests.ps1
 tests/Model/MachineAccountAllOfRisk.Tests.ps1
+tests/Model/MachineAccountAllOfSubtype.Tests.ps1
 tests/Model/MachineAccountBulkRequest.Tests.ps1
 tests/Model/MachineAccountBulkResult.Tests.ps1
 tests/Model/MachineAccountBulkUpdateRequest.Tests.ps1
@@ -112,9 +115,6 @@ tests/Model/MachineAccountRequestAsyncResult.Tests.ps1
 tests/Model/MachineAccountV2.Tests.ps1
 tests/Model/MachineAccountV2AllOfCompliance.Tests.ps1
 tests/Model/MachineAccountV2AllOfMachineIdentities.Tests.ps1
-tests/Model/MachineAccountV2AllOfOwners.Tests.ps1
-tests/Model/MachineAccountV2AllOfResource.Tests.ps1
 tests/Model/MachineAccountV2AllOfRisk.Tests.ps1
-tests/Model/MachineAccountV2AllOfSubtype.Tests.ps1
 tests/Model/MachineAccountsAsyncResult.Tests.ps1
 tests/Model/MachineAccountsSummary.Tests.ps1

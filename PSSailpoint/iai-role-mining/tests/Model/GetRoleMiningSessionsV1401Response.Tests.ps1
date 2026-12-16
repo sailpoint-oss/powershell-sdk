@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.IaiRoleMining' -name 'GetRoleMiningSessionsV1401Respo
     Context 'GetRoleMiningSessionsV1401Response' {
         It 'Initialize-GetRoleMiningSessionsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetRoleMiningSessionsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetRoleMiningSessionsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetRoleMiningSessionsV1401Response
             #$NewObject.property | Should -Be 0
         }

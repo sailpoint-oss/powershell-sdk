@@ -28,6 +28,10 @@ The attribute's operation
 The attribute's value
 .PARAMETER State
 No description available.
+.PARAMETER ReviewerComment
+Comment that the reviewer added when deciding this approval item. Null when there is no comment.
+.PARAMETER ReviewerCommentDate
+When the reviewer added the comment. Null when there is no comment.
 .OUTPUTS
 
 ApprovalItemDetails<PSCustomObject>
@@ -56,7 +60,13 @@ function Initialize-ApprovalItemDetails {
         ${Value},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${State}
+        ${State},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${ReviewerComment},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[System.DateTime]]
+        ${ReviewerCommentDate}
     )
 
     Process {
@@ -72,6 +82,8 @@ function Initialize-ApprovalItemDetails {
             "operation" = ${Operation}
             "value" = ${Value}
             "state" = ${State}
+            "reviewerComment" = ${ReviewerComment}
+            "reviewerCommentDate" = ${ReviewerCommentDate}
         }
 
         return $PSO
@@ -108,7 +120,7 @@ function ConvertFrom-JsonToApprovalItemDetails {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ApprovalItemDetails
-        $AllProperties = ("id", "account", "application", "name", "operation", "value", "state")
+        $AllProperties = ("id", "account", "application", "name", "operation", "value", "state", "reviewerComment", "reviewerCommentDate")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -157,6 +169,18 @@ function ConvertFrom-JsonToApprovalItemDetails {
             $State = $JsonParameters.PSobject.Properties["state"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "reviewerComment"))) { #optional property not found
+            $ReviewerComment = $null
+        } else {
+            $ReviewerComment = $JsonParameters.PSobject.Properties["reviewerComment"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "reviewerCommentDate"))) { #optional property not found
+            $ReviewerCommentDate = $null
+        } else {
+            $ReviewerCommentDate = $JsonParameters.PSobject.Properties["reviewerCommentDate"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "account" = ${Account}
@@ -165,6 +189,8 @@ function ConvertFrom-JsonToApprovalItemDetails {
             "operation" = ${Operation}
             "value" = ${Value}
             "state" = ${State}
+            "reviewerComment" = ${ReviewerComment}
+            "reviewerCommentDate" = ${ReviewerCommentDate}
         }
 
         return $PSO

@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **Operator** |  **Enum** [  "AND",    "EQUALS" ] | Operator for the expression | [optional] 
 **Attribute** | **String** | Name for the attribute | [optional] 
 **Value** | [**Value**](value) |  | [optional] 
+**Metadata** | [**ExpressionMetadata**](expression-metadata) |  | [optional] 
 **Children** | [**[]ExpressionChildrenInner**](expression-children-inner) | List of expressions | [optional] 
 
 ## Examples
@@ -28,6 +29,7 @@ Name | Type | Description | Notes
 $Expression = Initialize-Expression  -Operator EQUALS `
  -Attribute location `
  -Value null `
+ -Metadata null `
  -Children []
 ```
 

@@ -19,7 +19,7 @@ The id for the Role
 .PARAMETER Name
 The name of the Role
 .PARAMETER Description
-Information about the Role
+Information about the Role. It is null when the Role has no description.
 .PARAMETER Privileged
 Deprecated. Replaced by effectivePrivilege (HIGH, MEDIUM, LOW, NONE). Indicates if the role contains any access profiles that are privileged. Retained for backward compatibility.
 .PARAMETER Owner
@@ -29,7 +29,7 @@ Indicates whether the Role can be revoked or requested
 .PARAMETER AssignmentId
 the ID of the role assignment
 .PARAMETER EndDate
-The date when a user's access expires.
+The date when a user's access expires. It is null when the access has no end date.
 .PARAMETER Entitlements
 A list of entitlement references associated to this Role.
 .PARAMETER AccessProfiles

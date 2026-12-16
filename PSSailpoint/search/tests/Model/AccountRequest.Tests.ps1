@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Search' -name 'AccountRequest' {
     Context 'AccountRequest' {
         It 'Initialize-AccountRequest' {
             # a simple test to create an object
-            #$NewObject = Initialize-AccountRequest -AccountId "TEST_VALUE" -AttributeRequests "TEST_VALUE" -Op "TEST_VALUE" -ProvisioningTarget "TEST_VALUE" -Result "TEST_VALUE" -Source "TEST_VALUE"
+            #$NewObject = Initialize-AccountRequest -AccountUuid "TEST_VALUE" -AccountId "TEST_VALUE" -AttributeRequests "TEST_VALUE" -Op "TEST_VALUE" -ProvisioningTarget "TEST_VALUE" -Result "TEST_VALUE" -Source "TEST_VALUE"
             #$NewObject | Should -BeOfType AccountRequest
             #$NewObject.property | Should -Be 0
         }

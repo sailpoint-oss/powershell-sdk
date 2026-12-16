@@ -19,7 +19,7 @@ Whether the requester of the containing object must provide comments justifying 
 .PARAMETER DenialCommentsRequired
 Whether an approver must provide comments when denying the request
 .PARAMETER ApprovalSchemes
-List describing the steps in approving the revocation request
+List describing the steps in approving the revocation request. It can be null in responses from the v2 (Search Lite) APIs when there are no approval schemes.
 .OUTPUTS
 
 RevocabilityForRole<PSCustomObject>

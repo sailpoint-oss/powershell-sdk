@@ -9,6 +9,13 @@
         {
           "memberFilter" : {
             "expression" : {
+              "metadata" : {
+                "sourceId" : "2c9180835d2e5168015d32f890ca1581",
+                "schemaId" : "2c9180835d2e5168015d32f890ca1582",
+                "isAMM" : false,
+                "schemaName" : "account",
+                "extraExpression" : ""
+              },
               "children" : [ ],
               "attribute" : "location",
               "value" : {
@@ -41,6 +48,7 @@
           } ],
           "membership" : "ALL",
           "published" : true,
+          "hasCounterpart" : false,
           "enabled" : true
         }
         "@
@@ -106,6 +114,7 @@
       source: |
         $SegmentId = "ef38f943-47e9-4562-b5bb-8424a56397d8" # String | The segment ID to retrieve.
         $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
+        $Published = $true # Boolean | This determines which version of the segment to return: the published version (`true`) or the unpublished draft (`false`). A segment that was never published has only a draft, so it returns 404 unless this is `false`. (optional) (default to $true)
         
         # Get segment by id
         
@@ -113,7 +122,7 @@
             Get-DataSegmentV1 -SegmentId $SegmentId -XSailPointExperimental $XSailPointExperimental 
     
             # Below is a request that includes all optional parameters
-            # Get-DataSegmentV1 -SegmentId $SegmentId -XSailPointExperimental $XSailPointExperimental   
+            # Get-DataSegmentV1 -SegmentId $SegmentId -XSailPointExperimental $XSailPointExperimental -Published $Published   
         } catch {
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-DataSegmentV1"
             Write-Host $_.ErrorDetails
@@ -148,10 +157,10 @@
         $Enabled = $true # Boolean | This boolean indicates whether the segment is currently active. Inactive segments have no effect. (optional) (default to $true)
         $Unique = $false # Boolean | This returns only one record if set to true and that would be the published record if exists. (optional) (default to $false)
         $Published = $true # Boolean | This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified until published (optional) (default to $true)
-        $Limit = 250 # Int32 | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 250)
+        $Limit = 50 # Int32 | Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 50)
         $Offset = 0 # Int32 | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 0)
         $Count = $true # Boolean | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to $false)
-        $Filters = "name eq """ # String | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw* (optional)
+        $Filters = "name eq """ # String | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le* (optional)
         
         # Get segments
         
@@ -188,27 +197,26 @@
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Update-DataSegmentV1"
             Write-Host $_.ErrorDetails
         }
-- path: /data-segments/v1/{segmentId}
+- path: /data-segments/v1/publish
   method: POST
   xCodeSample:
     - lang: PowerShell
       label: SDK_tools/sdk/powershell/datasegmentation/methods/data-segmentation#publish-data-segment-v1
       source: |
         $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
-        $SegmentId = "MySegmentId" # String | The segmentId.
-        $RequestBody = "MyRequestBody" # String[] | A list of segment ids that you wish to publish
-        $RequestBody = @""@ 
+        $RequestBody = "MyRequestBody" # String[] | A list of segment ids that you wish to publish. Send an empty list when `PublishAll` is `true`.
+        $RequestBody = @"["ef38f943-47e9-4562-b5bb-8424a56397d8"]"@ 
         
-        $PublishAll = $true # Boolean | This flag decides whether you want to publish all unpublished or a list of specific segment ids (optional) (default to $true)
+        $PublishAll = $false # Boolean | This flag decides whether you want to publish all unpublished segments (`true`) or only the segment IDs in the request body (`false`). When it is `true`, the request body must be an empty list. When it is `false`, the request body must hold at least one segment ID. (optional) (default to $false)
         
-        # Publish segment by id
+        # Publish segments
         
         try {
             $Result = ConvertFrom-JsonToRequestBody -Json $RequestBody
-            Publish-DataSegmentV1 -XSailPointExperimental $XSailPointExperimental -SegmentId $SegmentId -RequestBody $Result 
+            Publish-DataSegmentV1 -XSailPointExperimental $XSailPointExperimental -RequestBody $Result 
     
             # Below is a request that includes all optional parameters
-            # Publish-DataSegmentV1 -XSailPointExperimental $XSailPointExperimental -SegmentId $SegmentId -RequestBody $Result -PublishAll $PublishAll   
+            # Publish-DataSegmentV1 -XSailPointExperimental $XSailPointExperimental -RequestBody $Result -PublishAll $PublishAll   
         } catch {
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Publish-DataSegmentV1"
             Write-Host $_.ErrorDetails

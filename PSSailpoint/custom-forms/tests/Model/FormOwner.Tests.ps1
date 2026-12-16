@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.CustomForms' -name 'FormOwner' {
     Context 'FormOwner' {
         It 'Initialize-FormOwner' {
             # a simple test to create an object
-            #$NewObject = Initialize-FormOwner -Type "TEST_VALUE" -Id "TEST_VALUE" -Name "TEST_VALUE"
+            #$NewObject = Initialize-FormOwner -Type "TEST_VALUE" -Id "TEST_VALUE" -Name "TEST_VALUE" -FullName "TEST_VALUE"
             #$NewObject | Should -BeOfType FormOwner
             #$NewObject.property | Should -Be 0
         }

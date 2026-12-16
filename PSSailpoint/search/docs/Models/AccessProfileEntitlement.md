@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **DisplayName** | **String** |  | [optional] 
 **Description** | **String** | Description of access item. | [optional] 
 **Source** | [**Reference**](reference) |  | [optional] 
-**Type** | **String** | Type of the access item. | [optional] 
+**Type** |  **Enum** [  "ENTITLEMENT" ] | Type of the access item. | [optional] 
 **Privileged** | **Boolean** |  | [optional] 
 **Attribute** | **String** |  | [optional] 
 **Value** | **String** |  | [optional] 

@@ -22,6 +22,8 @@ Name | Type | Description | Notes
 **EntitlementRequestConfig** | [**EntitlementRequestConfig2**](entitlement-request-config2) |  | [optional] 
 **GovGroupVisibilityEnabled** | **Boolean** | If this is true, requesters and requested-for users will be able to see the names of governance group members when a request is awaiting the group's approval. Up to the first 10 members of the group will be listed. | [optional] [default to $false]
 **MachineIdentityAccessRequestEnabled** | **Boolean** | If this is false, machine identity access requests and machine accounts-selection are rejected with 403 (for example, ""Machine identity access request is disabled in access request configuration.""). Defaults to true. Exposed on access-request-config v2 only.  | [optional] [default to $true]
+**FallbackAccessDurationInDays** | **Int32** | Number of days after which access is removed when a requested item needs a remove date and the request does not give one. Null means that no fallback duration is set. | [optional] 
+**SodConfig** | [**AccessRequestConfig2SodConfig**](access-request-config2-sod-config) |  | [optional] 
 
 ## Examples
 
@@ -32,7 +34,9 @@ $AccessRequestConfig2 = Initialize-AccessRequestConfig2  -ApprovalsMustBeExterna
  -RequestOnBehalfOfConfig null `
  -EntitlementRequestConfig null `
  -GovGroupVisibilityEnabled true `
- -MachineIdentityAccessRequestEnabled true
+ -MachineIdentityAccessRequestEnabled true `
+ -FallbackAccessDurationInDays 30 `
+ -SodConfig null
 ```
 
 - Convert the resource to JSON

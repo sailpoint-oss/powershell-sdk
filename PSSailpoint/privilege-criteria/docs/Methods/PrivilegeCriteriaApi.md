@@ -61,26 +61,30 @@ $CreatePrivilegeCriteriaRequest = @"{
     "criteriaItems" : [ {
       "ignoreCase" : true,
       "values" : [ "admin", "superuser" ],
+      "property" : "displayName",
       "targetType" : "group",
-      "operator" : "displayName"
+      "operator" : "EQUALS"
     }, {
       "ignoreCase" : true,
       "values" : [ "admin", "superuser" ],
+      "property" : "displayName",
       "targetType" : "group",
-      "operator" : "displayName"
+      "operator" : "EQUALS"
     } ],
     "operator" : "AND"
   }, {
     "criteriaItems" : [ {
       "ignoreCase" : true,
       "values" : [ "admin", "superuser" ],
+      "property" : "displayName",
       "targetType" : "group",
-      "operator" : "displayName"
+      "operator" : "EQUALS"
     }, {
       "ignoreCase" : true,
       "values" : [ "admin", "superuser" ],
+      "property" : "displayName",
       "targetType" : "group",
-      "operator" : "displayName"
+      "operator" : "EQUALS"
     } ],
     "operator" : "AND"
   } ],

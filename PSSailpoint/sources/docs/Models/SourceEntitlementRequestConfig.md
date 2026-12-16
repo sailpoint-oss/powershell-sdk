@@ -17,7 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'SourceEntitlementRequestConfig', 'Sou
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AccessRequestConfig** | [**SourceEntitlementAccessRequestConfig**](source-entitlement-access-request-config) |  | [optional] 
-**RevocationRequestConfig** | [**SourceEntitlementRevocationRequestConfig**](source-entitlement-revocation-request-config) |  | [optional] 
+**RevocationRequestConfig** | [**SourceEntitlementRequestConfigRevocationRequestConfig**](source-entitlement-request-config-revocation-request-config) |  | [optional] 
 
 ## Examples
 

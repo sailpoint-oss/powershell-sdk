@@ -56,7 +56,7 @@ If true, then the request is to change the remove date or sunset date.
 The remove date or sunset date that was assigned at the time of the request.
 .PARAMETER StartDate
 The date the role or access profile or entitlement is/will assigned to the specified identity.
-.PARAMETER StartUpdateRequested
+.PARAMETER StartDateUpdateRequested
 If true, then the request is to change the start date or sunrise date.
 .PARAMETER CurrentStartDate
 The start date or sunrise date that was assigned at the time of the request.
@@ -73,6 +73,10 @@ No description available.
 .PARAMETER JitDetails
 JIT (Just-In-Time) details for the requested access item, if applicable.
 .PARAMETER Form
+No description available.
+.PARAMETER Privileged
+Indicates whether the requested access item is privileged, if known.
+.PARAMETER AssignmentContext
 No description available.
 .OUTPUTS
 
@@ -150,7 +154,7 @@ function Initialize-PendingApproval {
         ${StartDate},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
-        ${StartUpdateRequested} = $false,
+        ${StartDateUpdateRequested} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[System.DateTime]]
         ${CurrentStartDate},
@@ -174,7 +178,13 @@ function Initialize-PendingApproval {
         ${JitDetails},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${Form}
+        ${Form},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Privileged},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${AssignmentContext}
     )
 
     Process {
@@ -204,7 +214,7 @@ function Initialize-PendingApproval {
             "removeDateUpdateRequested" = ${RemoveDateUpdateRequested}
             "currentRemoveDate" = ${CurrentRemoveDate}
             "startDate" = ${StartDate}
-            "startUpdateRequested" = ${StartUpdateRequested}
+            "startDateUpdateRequested" = ${StartDateUpdateRequested}
             "currentStartDate" = ${CurrentStartDate}
             "sodViolationContext" = ${SodViolationContext}
             "clientMetadata" = ${ClientMetadata}
@@ -213,6 +223,8 @@ function Initialize-PendingApproval {
             "maxPermittedAccessDuration" = ${MaxPermittedAccessDuration}
             "jitDetails" = ${JitDetails}
             "form" = ${Form}
+            "privileged" = ${Privileged}
+            "assignmentContext" = ${AssignmentContext}
         }
 
         return $PSO
@@ -249,7 +261,7 @@ function ConvertFrom-JsonToPendingApproval {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in PendingApproval
-        $AllProperties = ("id", "accessRequestId", "name", "created", "modified", "requestCreated", "requestType", "identityType", "requester", "requestedFor", "owner", "requestedObject", "requesterComment", "previousReviewersComments", "forwardHistory", "commentRequiredWhenRejected", "actionInProcess", "removeDate", "removeDateUpdateRequested", "currentRemoveDate", "startDate", "startUpdateRequested", "currentStartDate", "sodViolationContext", "clientMetadata", "requestedAccounts", "privilegeLevel", "maxPermittedAccessDuration", "jitDetails", "form")
+        $AllProperties = ("id", "accessRequestId", "name", "created", "modified", "requestCreated", "requestType", "identityType", "requester", "requestedFor", "owner", "requestedObject", "requesterComment", "previousReviewersComments", "forwardHistory", "commentRequiredWhenRejected", "actionInProcess", "removeDate", "removeDateUpdateRequested", "currentRemoveDate", "startDate", "startDateUpdateRequested", "currentStartDate", "sodViolationContext", "clientMetadata", "requestedAccounts", "privilegeLevel", "maxPermittedAccessDuration", "jitDetails", "form", "privileged", "assignmentContext")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -382,10 +394,10 @@ function ConvertFrom-JsonToPendingApproval {
             $StartDate = $JsonParameters.PSobject.Properties["startDate"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "startUpdateRequested"))) { #optional property not found
-            $StartUpdateRequested = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "startDateUpdateRequested"))) { #optional property not found
+            $StartDateUpdateRequested = $null
         } else {
-            $StartUpdateRequested = $JsonParameters.PSobject.Properties["startUpdateRequested"].value
+            $StartDateUpdateRequested = $JsonParameters.PSobject.Properties["startDateUpdateRequested"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "currentStartDate"))) { #optional property not found
@@ -436,6 +448,18 @@ function ConvertFrom-JsonToPendingApproval {
             $Form = $JsonParameters.PSobject.Properties["form"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "privileged"))) { #optional property not found
+            $Privileged = $null
+        } else {
+            $Privileged = $JsonParameters.PSobject.Properties["privileged"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "assignmentContext"))) { #optional property not found
+            $AssignmentContext = $null
+        } else {
+            $AssignmentContext = $JsonParameters.PSobject.Properties["assignmentContext"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "accessRequestId" = ${AccessRequestId}
@@ -458,7 +482,7 @@ function ConvertFrom-JsonToPendingApproval {
             "removeDateUpdateRequested" = ${RemoveDateUpdateRequested}
             "currentRemoveDate" = ${CurrentRemoveDate}
             "startDate" = ${StartDate}
-            "startUpdateRequested" = ${StartUpdateRequested}
+            "startDateUpdateRequested" = ${StartDateUpdateRequested}
             "currentStartDate" = ${CurrentStartDate}
             "sodViolationContext" = ${SodViolationContext}
             "clientMetadata" = ${ClientMetadata}
@@ -467,6 +491,8 @@ function ConvertFrom-JsonToPendingApproval {
             "maxPermittedAccessDuration" = ${MaxPermittedAccessDuration}
             "jitDetails" = ${JitDetails}
             "form" = ${Form}
+            "privileged" = ${Privileged}
+            "assignmentContext" = ${AssignmentContext}
         }
 
         return $PSO

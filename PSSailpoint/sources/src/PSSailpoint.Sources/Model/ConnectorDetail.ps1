@@ -48,6 +48,14 @@ A map containing translation attributes by loacale key
 A map containing metadata pertinent to the UI to be used
 .PARAMETER Status
 The connector status
+.PARAMETER MachineClassificationCriteria
+Criteria from the connector that classify accounts of the source as machine accounts. This is a tree of conditions (operation, attribute, value and children). This is null when the connector has no machine classification criteria.
+.PARAMETER FeatureDependentSchemaAttributes
+Schema attributes that the connector adds when some features are enabled, as configured in the connector. This is null when the connector has none.
+.PARAMETER ExpressSetupConfig
+Express setup configuration of the connector. This is null when the connector has no express setup.
+.PARAMETER AccountCorrelationConfig
+Default account correlation configuration of the connector. This is null when the connector has no default account correlation configuration.
 .OUTPUTS
 
 ConnectorDetail<PSCustomObject>
@@ -107,7 +115,19 @@ function Initialize-ConnectorDetail {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("DEPRECATED", "DEVELOPMENT", "DEMO", "RELEASED")]
         [String]
-        ${Status}
+        ${Status},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${MachineClassificationCriteria},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${FeatureDependentSchemaAttributes},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${ExpressSetupConfig},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${AccountCorrelationConfig}
     )
 
     Process {
@@ -133,6 +153,10 @@ function Initialize-ConnectorDetail {
             "translationProperties" = ${TranslationProperties}
             "connectorMetadata" = ${ConnectorMetadata}
             "status" = ${Status}
+            "machineClassificationCriteria" = ${MachineClassificationCriteria}
+            "featureDependentSchemaAttributes" = ${FeatureDependentSchemaAttributes}
+            "expressSetupConfig" = ${ExpressSetupConfig}
+            "accountCorrelationConfig" = ${AccountCorrelationConfig}
         }
 
         return $PSO
@@ -169,7 +193,7 @@ function ConvertFrom-JsonToConnectorDetail {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ConnectorDetail
-        $AllProperties = ("name", "type", "className", "scriptName", "applicationXml", "provisioningPolicies", "correlationConfigXml", "sourceConfigXml", "sourceConfig", "sourceConfigFrom", "s3Location", "uploadedFiles", "fileUpload", "directConnect", "translationProperties", "connectorMetadata", "status")
+        $AllProperties = ("name", "type", "className", "scriptName", "applicationXml", "provisioningPolicies", "correlationConfigXml", "sourceConfigXml", "sourceConfig", "sourceConfigFrom", "s3Location", "uploadedFiles", "fileUpload", "directConnect", "translationProperties", "connectorMetadata", "status", "machineClassificationCriteria", "featureDependentSchemaAttributes", "expressSetupConfig", "accountCorrelationConfig")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -278,6 +302,30 @@ function ConvertFrom-JsonToConnectorDetail {
             $Status = $JsonParameters.PSobject.Properties["status"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "machineClassificationCriteria"))) { #optional property not found
+            $MachineClassificationCriteria = $null
+        } else {
+            $MachineClassificationCriteria = $JsonParameters.PSobject.Properties["machineClassificationCriteria"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "featureDependentSchemaAttributes"))) { #optional property not found
+            $FeatureDependentSchemaAttributes = $null
+        } else {
+            $FeatureDependentSchemaAttributes = $JsonParameters.PSobject.Properties["featureDependentSchemaAttributes"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "expressSetupConfig"))) { #optional property not found
+            $ExpressSetupConfig = $null
+        } else {
+            $ExpressSetupConfig = $JsonParameters.PSobject.Properties["expressSetupConfig"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accountCorrelationConfig"))) { #optional property not found
+            $AccountCorrelationConfig = $null
+        } else {
+            $AccountCorrelationConfig = $JsonParameters.PSobject.Properties["accountCorrelationConfig"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "name" = ${Name}
             "type" = ${Type}
@@ -296,6 +344,10 @@ function ConvertFrom-JsonToConnectorDetail {
             "translationProperties" = ${TranslationProperties}
             "connectorMetadata" = ${ConnectorMetadata}
             "status" = ${Status}
+            "machineClassificationCriteria" = ${MachineClassificationCriteria}
+            "featureDependentSchemaAttributes" = ${FeatureDependentSchemaAttributes}
+            "expressSetupConfig" = ${ExpressSetupConfig}
+            "accountCorrelationConfig" = ${AccountCorrelationConfig}
         }
 
         return $PSO

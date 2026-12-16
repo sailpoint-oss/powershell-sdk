@@ -23,7 +23,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 .OUTPUTS
 
-SystemCollectionsHashtable
+None
 #>
 function Approve-BulkAccessRequestV1 {
     [CmdletBinding()]
@@ -82,7 +82,7 @@ function Approve-BulkAccessRequestV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "SystemCollectionsHashtable" `
+                                -ReturnType "" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {
@@ -111,7 +111,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 .OUTPUTS
 
-SystemCollectionsHashtable
+None
 #>
 function Suspend-AccessRequestInBulkV1 {
     [CmdletBinding()]
@@ -170,7 +170,7 @@ function Suspend-AccessRequestInBulkV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "SystemCollectionsHashtable" `
+                                -ReturnType "" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {
@@ -199,7 +199,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 .OUTPUTS
 
-SystemCollectionsHashtable
+None
 #>
 function Suspend-AccessRequestV1 {
     [CmdletBinding()]
@@ -258,7 +258,7 @@ function Suspend-AccessRequestV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "SystemCollectionsHashtable" `
+                                -ReturnType "" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {
@@ -617,7 +617,7 @@ function Get-EntitlementDetailsForIdentityV1 {
         # HTTP header 'Accept' (if needed)
         $LocalVarAccepts = @('application/json')
 
-        $LocalVarUri = '/revocable-objects/v1'
+        $LocalVarUri = '/revocable-objects/v1/identityId/{identityId}/entitlementId/{entitlementId}'
         if (!$IdentityId) {
             throw "Error! The required parameter `IdentityId` missing when calling getEntitlementDetailsForIdentityV1."
         }
@@ -989,7 +989,7 @@ Get accounts selections for identity
 
 .DESCRIPTION
 
-Use this API to fetch account information for an identity against the items in an access request.  Used to fetch accountSelection for the AccessRequest prior to submitting for async processing.  __Machine identities__  * Must use `requestedForWithRequestedItems` with `identityType: MACHINE` on each entry.  * Fields `requestedFor` / `requestedItems` are not supported and should be omitted.  * Only `ENTITLEMENT` items are supported.  * Mixed human and machine identities in one request are not supported.  * Response identities use `type: MACHINE_IDENTITY`. Use the returned account `accountUuid` / `nativeIdentity` values when submitting the access request; invalid or mismatched account details are rejected on create.  * If the machine has no account on a requested source, the item may be returned with `accountsSelectionBlocked: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the response in that blocked case is expected).  * Same licensing, `machineIdentityAccessRequestEnabled`, and request-on-behalf-of rules as create access request apply. 
+Use this API to fetch account information for an identity against the items in an access request.  Used to fetch accountSelection for the AccessRequest prior to submitting for async processing.  __Machine identities__  * Must use `requestedForWithRequestedItems` with `identityType: MACHINE` on each entry.  * Fields `requestedFor` / `requestedItems` are not supported and should be omitted.  * Only `ENTITLEMENT` items are supported.  * Mixed human and machine identities in one request are not supported.  * Response identities use `type: MACHINE_IDENTITY`. Use the returned account `accountUuid` / `nativeIdentity` values when submitting the access request; invalid or mismatched account details are rejected on create.  * If the machine has no account on a requested source, the item may be returned with `accountsSelectionBlockedForItem: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the response in that blocked case is expected).  * Same licensing, `machineIdentityAccessRequestEnabled`, and request-on-behalf-of rules as create access request apply. 
 
 .PARAMETER XSailPointExperimental
 Use this header to enable this experimental API.

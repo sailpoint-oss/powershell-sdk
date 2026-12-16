@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.PublicIdentitiesConfig' -name 'GetPublicIdentityConfi
     Context 'GetPublicIdentityConfigV1401Response' {
         It 'Initialize-GetPublicIdentityConfigV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetPublicIdentityConfigV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetPublicIdentityConfigV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetPublicIdentityConfigV1401Response
             #$NewObject.property | Should -Be 0
         }

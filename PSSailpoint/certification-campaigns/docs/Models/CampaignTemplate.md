@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **OwnerRef** | [**CampaignTemplateOwnerRef**](campaign-template-owner-ref) |  | [optional] 
 **DeadlineDuration** | **String** | The time period during which the campaign should be completed, formatted as an ISO-8601 Duration. When this template generates a campaign, the campaign's deadline will be the current date plus this duration. For example, if generation occurred on 2020-01-01 and this field was ""P2W"" (two weeks), the resulting campaign's deadline would be 2020-01-15 (the current date plus 14 days). | [optional] 
 **Campaign** | [**Campaign2**](campaign2) |  | [required]
+**MigrationStatus** |  **Enum** [  "MIGRATION_FAILED",    "MIGRATED",    "TO_BE_MIGRATED" ] | Migration status of a legacy campaign template. Only returned for legacy templates that have not been migrated to the new certification service yet. Possible values are MIGRATION_FAILED, MIGRATED and TO_BE_MIGRATED. Read-only. | [optional] [readonly] 
 
 ## Examples
 
@@ -38,7 +39,8 @@ $CampaignTemplate = Initialize-CampaignTemplate  -Id 2c9079b270a266a60170a277bb9
  -Scheduled false `
  -OwnerRef null `
  -DeadlineDuration P2W `
- -Campaign null
+ -Campaign null `
+ -MigrationStatus TO_BE_MIGRATED
 ```
 
 - Convert the resource to JSON

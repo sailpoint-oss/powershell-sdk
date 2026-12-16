@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.AccountRequestConfig' -name 'GetAccountRequestConfigV
     Context 'GetAccountRequestConfigV1401Response' {
         It 'Initialize-GetAccountRequestConfigV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetAccountRequestConfigV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetAccountRequestConfigV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetAccountRequestConfigV1401Response
             #$NewObject.property | Should -Be 0
         }

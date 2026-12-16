@@ -237,10 +237,8 @@ $MfaClear1Config = @"{
     "enabled" : true,
     "identityAttribute" : "identityAttribute"
   },
-  "apiKey" : "sk123Y3QlA5UqocYpdU3rEkzrK2D497O",
-  "mfaMethod" : "clear1",
-  "enabled" : true,
-  "establishedIdentityFlowConfig" : {
+  "apiKey" : "s******O",
+  "establishIdentityFlowConfig" : {
     "projectId" : "projectId",
     "enabled" : true,
     "userProfileMatchingAttributes" : {
@@ -256,7 +254,9 @@ $MfaClear1Config = @"{
       "email" : "email",
       "line1" : "line1"
     }
-  }
+  },
+  "mfaMethod" : "clear1",
+  "enabled" : true
 }"@
 
 # Set CLEAR1 mfa configuration
@@ -304,15 +304,13 @@ Code | Description  | Data Type
 ### Example
 ```powershell
 $MfaDuoConfig = @"{
-  "accessKey" : "qw123Y3QlA5UqocYpdU3rEkzrK2D497y",
+  "secretKey" : "1******B",
+  "accessKey" : "q******y",
   "host" : "example.com",
-  "configProperties" : {
-    "skey" : "qwERttyZx1CdlQye2Vwtbsjr3HKddy4BAiCXjc5x",
-    "ikey" : "Q123WE45R6TY7890ZXCV"
-  },
   "mfaMethod" : "duo-web",
   "enabled" : true,
-  "identityAttribute" : "email"
+  "identityAttribute" : "email",
+  "integrationKey" : "DI1234567890ABCDEFGH"
 }"@
 
 # Set duo mfa configuration

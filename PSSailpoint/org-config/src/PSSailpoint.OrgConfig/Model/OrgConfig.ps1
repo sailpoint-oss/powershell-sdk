@@ -32,6 +32,30 @@ ARM database name
 ARM SSO URL
 .PARAMETER IaiEnableCertificationRecommendations
 Flag to determine whether IAI Certification Recommendations are enabled for the current org
+.PARAMETER IaiEnableAccessRequestRecommendations
+Flag to determine whether IAI Access Request Recommendations are enabled for the current org.
+.PARAMETER SegmentationEnabled
+Flag to determine whether segmentation is enabled for the current org.
+.PARAMETER SegmentationScopes
+The object types that segmentation can apply to, and whether segmentation is enabled for each type.
+.PARAMETER HarborPilotEnabled
+Flag to determine whether Harbor Pilot is enabled for the current org.
+.PARAMETER NaturalLanguageSearchEnabled
+Flag to determine whether natural language search is enabled for the current org.
+.PARAMETER EntitlementStickinessDisabled
+Flag to determine whether entitlement stickiness is disabled for the current org.
+.PARAMETER NonOrgAdminsCanManageIscEntitlements
+Flag to determine whether users who are not org admins can manage Identity Security Cloud entitlements.
+.PARAMETER MachineAccountDiscoveryEnabled
+Flag to determine whether machine account discovery is enabled for the current org.
+.PARAMETER SafActivated
+Flag to determine whether SAF is activated for the current org.
+.PARAMETER RequestableAccessDefaultFilterConfig
+No description available.
+.PARAMETER RevokeRequestRemovesDirectEntitlementAssignments
+Flag to determine whether a revoke access request also removes direct entitlement assignments.
+.PARAMETER CertificationRevokeRemovesDirectEntitlementAssignments
+Flag to determine whether a certification revocation also removes direct entitlement assignments.
 .PARAMETER AiAgentDeleteRequestEnabled
 Org opt-in flag that enables AI Agent delete-at-source lifecycle requests for the current org.
 .PARAMETER ProvisioningMaxRetries
@@ -79,6 +103,42 @@ function Initialize-OrgConfig {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
         ${IaiEnableCertificationRecommendations} = $true,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${IaiEnableAccessRequestRecommendations} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${SegmentationEnabled} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${SegmentationScopes},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${HarborPilotEnabled} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${NaturalLanguageSearchEnabled} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${EntitlementStickinessDisabled} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${NonOrgAdminsCanManageIscEntitlements} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${MachineAccountDiscoveryEnabled} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${SafActivated} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${RequestableAccessDefaultFilterConfig},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${RevokeRequestRemovesDirectEntitlementAssignments} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${CertificationRevokeRemovesDirectEntitlementAssignments} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
         ${AiAgentDeleteRequestEnabled} = $false,
@@ -146,6 +206,18 @@ function Initialize-OrgConfig {
             "armDb" = ${ArmDb}
             "armSsoUrl" = ${ArmSsoUrl}
             "iaiEnableCertificationRecommendations" = ${IaiEnableCertificationRecommendations}
+            "iaiEnableAccessRequestRecommendations" = ${IaiEnableAccessRequestRecommendations}
+            "segmentationEnabled" = ${SegmentationEnabled}
+            "segmentationScopes" = ${SegmentationScopes}
+            "harborPilotEnabled" = ${HarborPilotEnabled}
+            "naturalLanguageSearchEnabled" = ${NaturalLanguageSearchEnabled}
+            "entitlementStickinessDisabled" = ${EntitlementStickinessDisabled}
+            "nonOrgAdminsCanManageIscEntitlements" = ${NonOrgAdminsCanManageIscEntitlements}
+            "machineAccountDiscoveryEnabled" = ${MachineAccountDiscoveryEnabled}
+            "safActivated" = ${SafActivated}
+            "requestableAccessDefaultFilterConfig" = ${RequestableAccessDefaultFilterConfig}
+            "revokeRequestRemovesDirectEntitlementAssignments" = ${RevokeRequestRemovesDirectEntitlementAssignments}
+            "certificationRevokeRemovesDirectEntitlementAssignments" = ${CertificationRevokeRemovesDirectEntitlementAssignments}
             "aiAgentDeleteRequestEnabled" = ${AiAgentDeleteRequestEnabled}
             "provisioningMaxRetries" = ${ProvisioningMaxRetries}
             "provisioningRetryThreshold" = ${ProvisioningRetryThreshold}
@@ -188,7 +260,7 @@ function ConvertFrom-JsonToOrgConfig {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in OrgConfig
-        $AllProperties = ("orgName", "timeZone", "lcsChangeHonorsSourceEnableFeature", "armCustomerId", "armSapSystemIdMappings", "armAuth", "armDb", "armSsoUrl", "iaiEnableCertificationRecommendations", "aiAgentDeleteRequestEnabled", "provisioningMaxRetries", "provisioningRetryThreshold", "provisioningStatusCheckInterval", "provisioningMaxStatusChecks", "sodReportConfigs")
+        $AllProperties = ("orgName", "timeZone", "lcsChangeHonorsSourceEnableFeature", "armCustomerId", "armSapSystemIdMappings", "armAuth", "armDb", "armSsoUrl", "iaiEnableCertificationRecommendations", "iaiEnableAccessRequestRecommendations", "segmentationEnabled", "segmentationScopes", "harborPilotEnabled", "naturalLanguageSearchEnabled", "entitlementStickinessDisabled", "nonOrgAdminsCanManageIscEntitlements", "machineAccountDiscoveryEnabled", "safActivated", "requestableAccessDefaultFilterConfig", "revokeRequestRemovesDirectEntitlementAssignments", "certificationRevokeRemovesDirectEntitlementAssignments", "aiAgentDeleteRequestEnabled", "provisioningMaxRetries", "provisioningRetryThreshold", "provisioningStatusCheckInterval", "provisioningMaxStatusChecks", "sodReportConfigs")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -249,6 +321,78 @@ function ConvertFrom-JsonToOrgConfig {
             $IaiEnableCertificationRecommendations = $JsonParameters.PSobject.Properties["iaiEnableCertificationRecommendations"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "iaiEnableAccessRequestRecommendations"))) { #optional property not found
+            $IaiEnableAccessRequestRecommendations = $null
+        } else {
+            $IaiEnableAccessRequestRecommendations = $JsonParameters.PSobject.Properties["iaiEnableAccessRequestRecommendations"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "segmentationEnabled"))) { #optional property not found
+            $SegmentationEnabled = $null
+        } else {
+            $SegmentationEnabled = $JsonParameters.PSobject.Properties["segmentationEnabled"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "segmentationScopes"))) { #optional property not found
+            $SegmentationScopes = $null
+        } else {
+            $SegmentationScopes = $JsonParameters.PSobject.Properties["segmentationScopes"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "harborPilotEnabled"))) { #optional property not found
+            $HarborPilotEnabled = $null
+        } else {
+            $HarborPilotEnabled = $JsonParameters.PSobject.Properties["harborPilotEnabled"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "naturalLanguageSearchEnabled"))) { #optional property not found
+            $NaturalLanguageSearchEnabled = $null
+        } else {
+            $NaturalLanguageSearchEnabled = $JsonParameters.PSobject.Properties["naturalLanguageSearchEnabled"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "entitlementStickinessDisabled"))) { #optional property not found
+            $EntitlementStickinessDisabled = $null
+        } else {
+            $EntitlementStickinessDisabled = $JsonParameters.PSobject.Properties["entitlementStickinessDisabled"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "nonOrgAdminsCanManageIscEntitlements"))) { #optional property not found
+            $NonOrgAdminsCanManageIscEntitlements = $null
+        } else {
+            $NonOrgAdminsCanManageIscEntitlements = $JsonParameters.PSobject.Properties["nonOrgAdminsCanManageIscEntitlements"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "machineAccountDiscoveryEnabled"))) { #optional property not found
+            $MachineAccountDiscoveryEnabled = $null
+        } else {
+            $MachineAccountDiscoveryEnabled = $JsonParameters.PSobject.Properties["machineAccountDiscoveryEnabled"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "safActivated"))) { #optional property not found
+            $SafActivated = $null
+        } else {
+            $SafActivated = $JsonParameters.PSobject.Properties["safActivated"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "requestableAccessDefaultFilterConfig"))) { #optional property not found
+            $RequestableAccessDefaultFilterConfig = $null
+        } else {
+            $RequestableAccessDefaultFilterConfig = $JsonParameters.PSobject.Properties["requestableAccessDefaultFilterConfig"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "revokeRequestRemovesDirectEntitlementAssignments"))) { #optional property not found
+            $RevokeRequestRemovesDirectEntitlementAssignments = $null
+        } else {
+            $RevokeRequestRemovesDirectEntitlementAssignments = $JsonParameters.PSobject.Properties["revokeRequestRemovesDirectEntitlementAssignments"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "certificationRevokeRemovesDirectEntitlementAssignments"))) { #optional property not found
+            $CertificationRevokeRemovesDirectEntitlementAssignments = $null
+        } else {
+            $CertificationRevokeRemovesDirectEntitlementAssignments = $JsonParameters.PSobject.Properties["certificationRevokeRemovesDirectEntitlementAssignments"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "aiAgentDeleteRequestEnabled"))) { #optional property not found
             $AiAgentDeleteRequestEnabled = $null
         } else {
@@ -295,6 +439,18 @@ function ConvertFrom-JsonToOrgConfig {
             "armDb" = ${ArmDb}
             "armSsoUrl" = ${ArmSsoUrl}
             "iaiEnableCertificationRecommendations" = ${IaiEnableCertificationRecommendations}
+            "iaiEnableAccessRequestRecommendations" = ${IaiEnableAccessRequestRecommendations}
+            "segmentationEnabled" = ${SegmentationEnabled}
+            "segmentationScopes" = ${SegmentationScopes}
+            "harborPilotEnabled" = ${HarborPilotEnabled}
+            "naturalLanguageSearchEnabled" = ${NaturalLanguageSearchEnabled}
+            "entitlementStickinessDisabled" = ${EntitlementStickinessDisabled}
+            "nonOrgAdminsCanManageIscEntitlements" = ${NonOrgAdminsCanManageIscEntitlements}
+            "machineAccountDiscoveryEnabled" = ${MachineAccountDiscoveryEnabled}
+            "safActivated" = ${SafActivated}
+            "requestableAccessDefaultFilterConfig" = ${RequestableAccessDefaultFilterConfig}
+            "revokeRequestRemovesDirectEntitlementAssignments" = ${RevokeRequestRemovesDirectEntitlementAssignments}
+            "certificationRevokeRemovesDirectEntitlementAssignments" = ${CertificationRevokeRemovesDirectEntitlementAssignments}
             "aiAgentDeleteRequestEnabled" = ${AiAgentDeleteRequestEnabled}
             "provisioningMaxRetries" = ${ProvisioningMaxRetries}
             "provisioningRetryThreshold" = ${ProvisioningRetryThreshold}

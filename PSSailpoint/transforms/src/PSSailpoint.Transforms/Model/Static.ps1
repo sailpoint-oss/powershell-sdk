@@ -80,12 +80,14 @@ function ConvertFrom-JsonToStatic {
         $PSBoundParameters | Out-DebugParameter | Write-Debug
 
         $JsonParameters = ConvertFrom-Json -InputObject $Json
+        $StaticAdditionalProperties = @{}
 
         # check if Json contains properties not defined in Static
         $AllProperties = ("value", "requiresPeriodicRefresh")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
+            # store undefined properties in additionalProperties
             if (!($AllProperties.Contains($name))) {
-                throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
+                $StaticAdditionalProperties[$name] = $JsonParameters.PSobject.Properties[$name].value
             }
         }
 
@@ -108,6 +110,7 @@ function ConvertFrom-JsonToStatic {
         $PSO = [PSCustomObject]@{
             "value" = ${Value}
             "requiresPeriodicRefresh" = ${RequiresPeriodicRefresh}
+            "AdditionalProperties" = $StaticAdditionalProperties
         }
 
         return $PSO

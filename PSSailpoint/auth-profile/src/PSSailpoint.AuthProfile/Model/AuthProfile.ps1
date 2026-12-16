@@ -14,6 +14,10 @@ No summary available.
 
 No description available.
 
+.PARAMETER Tenant
+Name of the tenant that the Authentication Profile belongs to.
+.PARAMETER Id
+ID of the Authentication Profile.
 .PARAMETER Name
 Authentication Profile name.
 .PARAMETER OffNetwork
@@ -28,6 +32,8 @@ Application name.
 Type of the Authentication Profile.
 .PARAMETER StrongAuthLogin
 Use it to enable strong authentication.
+.PARAMETER AuthConfigs
+The authentication configurations of the Authentication Profile. Each item has a `type`. The other fields of an item depend on its type. This field cannot be changed with PATCH.
 .OUTPUTS
 
 AuthProfile<PSCustomObject>
@@ -36,6 +42,12 @@ AuthProfile<PSCustomObject>
 function Initialize-AuthProfile {
     [CmdletBinding()]
     Param (
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Tenant},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Id},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${Name},
@@ -57,7 +69,10 @@ function Initialize-AuthProfile {
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
-        ${StrongAuthLogin} = $false
+        ${StrongAuthLogin} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${AuthConfigs}
     )
 
     Process {
@@ -66,6 +81,8 @@ function Initialize-AuthProfile {
 
 
         $PSO = [PSCustomObject]@{
+            "tenant" = ${Tenant}
+            "id" = ${Id}
             "name" = ${Name}
             "offNetwork" = ${OffNetwork}
             "untrustedGeography" = ${UntrustedGeography}
@@ -73,6 +90,7 @@ function Initialize-AuthProfile {
             "applicationName" = ${ApplicationName}
             "type" = ${Type}
             "strongAuthLogin" = ${StrongAuthLogin}
+            "authConfigs" = ${AuthConfigs}
         }
 
         return $PSO
@@ -109,11 +127,23 @@ function ConvertFrom-JsonToAuthProfile {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in AuthProfile
-        $AllProperties = ("name", "offNetwork", "untrustedGeography", "applicationId", "applicationName", "type", "strongAuthLogin")
+        $AllProperties = ("tenant", "id", "name", "offNetwork", "untrustedGeography", "applicationId", "applicationName", "type", "strongAuthLogin", "authConfigs")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
             }
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "tenant"))) { #optional property not found
+            $Tenant = $null
+        } else {
+            $Tenant = $JsonParameters.PSobject.Properties["tenant"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "id"))) { #optional property not found
+            $Id = $null
+        } else {
+            $Id = $JsonParameters.PSobject.Properties["id"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "name"))) { #optional property not found
@@ -158,7 +188,15 @@ function ConvertFrom-JsonToAuthProfile {
             $StrongAuthLogin = $JsonParameters.PSobject.Properties["strongAuthLogin"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "authConfigs"))) { #optional property not found
+            $AuthConfigs = $null
+        } else {
+            $AuthConfigs = $JsonParameters.PSobject.Properties["authConfigs"].value
+        }
+
         $PSO = [PSCustomObject]@{
+            "tenant" = ${Tenant}
+            "id" = ${Id}
             "name" = ${Name}
             "offNetwork" = ${OffNetwork}
             "untrustedGeography" = ${UntrustedGeography}
@@ -166,6 +204,7 @@ function ConvertFrom-JsonToAuthProfile {
             "applicationName" = ${ApplicationName}
             "type" = ${Type}
             "strongAuthLogin" = ${StrongAuthLogin}
+            "authConfigs" = ${AuthConfigs}
         }
 
         return $PSO

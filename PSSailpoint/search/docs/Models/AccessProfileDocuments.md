@@ -26,6 +26,11 @@ Name | Type | Description | Notes
 **Owner** | [**BaseAccessOwner**](base-access-owner) |  | [optional] 
 **Id** | **String** | Access profile's ID. | [required]
 **Name** | **String** | Access profile's name. | [required]
+**AccessModelMetadata** | [**[]Accessmodelmetadataitem**](accessmodelmetadataitem) | Access model metadata values assigned to the object. | [optional] 
+**GlobalSegment** | **Boolean** | Indicates whether the object is visible to all identities, regardless of segments. | [optional] [default to $false]
+**Owners** | [**[]OwnerReference**](owner-reference) | Owners of the object. | [optional] 
+**AdditionalOwners** | [**[]OwnerReference**](owner-reference) | Additional owners of the access profile. | [optional] 
+**AccessRequestConfig** | [**AccessRequestConfig**](access-request-config) |  | [optional] 
 **Source** | [**AccessProfileDocumentAllOfSource**](access-profile-document-all-of-source) |  | [optional] 
 **Entitlements** | [**[]BaseEntitlement**](base-entitlement) | Entitlements the access profile has access to. | [optional] 
 **EntitlementCount** | **Int32** | Number of entitlements. | [optional] 
@@ -53,6 +58,11 @@ $AccessProfileDocuments = Initialize-AccessProfileDocuments  -Description Admin 
  -Owner null `
  -Id 2c9180825a6c1adc015a71c9023f0818 `
  -Name Cloud Eng `
+ -AccessModelMetadata [{"key":"iscFederalClassifications","name":"Federal Classifications","type":"governance","multiselect":false,"objectTypes":["general"],"description":"Classification used by government organizations to specify the level of confidentiality for an access item.","value":"topSecret","valueName":"Top Secret"}] `
+ -GlobalSegment true `
+ -Owners [{"id":"2c9180a46faadee4016fb4e018c20639","type":"IDENTITY","name":"Support"}] `
+ -AdditionalOwners null `
+ -AccessRequestConfig null `
  -Source null `
  -Entitlements null `
  -EntitlementCount 5 `

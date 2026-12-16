@@ -31,7 +31,7 @@ Name | Type | Description | Notes
 **Name** | **String** | The work item name | [optional] 
 **Completed** | **System.DateTime** | The time at which the work item completed | [optional] 
 **NumItems** | **Int32** | The number of items in the work item | [optional] 
-**Form** | [**WorkItemsForm**](work-items-form) |  | [optional] 
+**Form** | [**FormDetails**](form-details) |  | [optional] 
 **Errors** | **[]String** | An array of errors that ocurred during the work item | [optional] 
 
 ## Examples

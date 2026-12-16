@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 **Fields** | **[]String** | The fields to be searched against in a multi-field query.  | [optional] 
 **OrderBy** | **map[string]String[]** | Sort by index. This takes precedence over the `sort` property.  | [optional] 
 **Sort** | **[]String** | The fields to be used to sort the search results.  | [optional] 
-**Filters** | [**SavedSearchDetailFilters**](saved-search-detail-filters) |  | [optional] 
+**Filters** | [**map[string]Savedsearchfilter**](savedsearchfilter) | The filters to be applied for each filtered field name. The key is the field name. | [optional] 
 **Id** | **String** | The saved search ID.  | [optional] 
 **Owner** | [**TypedReference**](typed-reference) |  | [optional] 
 **OwnerId** | **String** | The ID of the identity that owns this saved search. | [optional] 
@@ -46,7 +46,7 @@ $SavedSearch = Initialize-SavedSearch  -Name Disabled accounts `
  -Fields [disabled] `
  -OrderBy {identity=[lastName, firstName], role=[name]} `
  -Sort [displayName] `
- -Filters null `
+ -Filters {attributes.cloudAuthoritativeSource={type=EXISTS, exclude=true}, accessCount={type=RANGE, range={lower={value=3}}}, created={type=RANGE, range={lower={value=2019-12-01, inclusive=true}, upper={value=2020-01-01}}}, source.name={type=TERMS, terms=[HR Employees, Corporate Active Directory], exclude=true}, protected={type=TERMS, terms=[true]}} `
  -Id 0de46054-fe90-434a-b84e-c6b3359d0c64 `
  -Owner null `
  -OwnerId 2c91808568c529c60168cca6f90c1313 `

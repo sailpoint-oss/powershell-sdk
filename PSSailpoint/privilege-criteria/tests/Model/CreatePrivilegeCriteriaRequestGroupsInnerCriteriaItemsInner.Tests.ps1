@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.PrivilegeCriteria' -name 'CreatePrivilegeCriteriaRequ
     Context 'CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner' {
         It 'Initialize-CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner' {
             # a simple test to create an object
-            #$NewObject = Initialize-CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner -TargetType "TEST_VALUE" -Operator "TEST_VALUE" -Values "TEST_VALUE" -IgnoreCase "TEST_VALUE"
+            #$NewObject = Initialize-CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner -TargetType "TEST_VALUE" -Operator "TEST_VALUE" -Property "TEST_VALUE" -Values "TEST_VALUE" -IgnoreCase "TEST_VALUE"
             #$NewObject | Should -BeOfType CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner
             #$NewObject.property | Should -Be 0
         }

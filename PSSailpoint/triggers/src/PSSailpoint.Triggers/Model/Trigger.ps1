@@ -25,11 +25,11 @@ Trigger Description.
 .PARAMETER InputSchema
 The JSON schema of the payload that will be sent by the trigger to the subscribed service.
 .PARAMETER ExampleInput
-No description available.
+An example of the JSON payload that will be sent by the trigger to the subscribed service. The shape of the payload depends on the trigger; it matches the trigger's `inputSchema`. The per-trigger payloads are documented in the webhooks section of this API (for example, `accessrequestdynamicapprover.yaml`, `identitycreated.yaml`).
 .PARAMETER OutputSchema
 The JSON schema of the response that will be sent by the subscribed service to the trigger in response to an event.  This only applies to a trigger type of `REQUEST_RESPONSE`.
 .PARAMETER ExampleOutput
-No description available.
+An example of the JSON payload that will be sent by the subscribed service to the trigger in response to an event. This only applies to a trigger type of `REQUEST_RESPONSE`; it is null for `FIRE_AND_FORGET` triggers.
 .OUTPUTS
 
 Trigger<PSCustomObject>
@@ -55,13 +55,13 @@ function Initialize-Trigger {
         [String]
         ${InputSchema},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [PSCustomObject]
+        [System.Collections.Hashtable]
         ${ExampleInput},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${OutputSchema},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [PSCustomObject]
+        [System.Collections.Hashtable]
         ${ExampleOutput}
     )
 

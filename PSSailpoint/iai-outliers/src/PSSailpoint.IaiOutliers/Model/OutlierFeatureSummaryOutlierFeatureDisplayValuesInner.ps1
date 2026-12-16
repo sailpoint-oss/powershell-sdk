@@ -35,6 +35,7 @@ function Initialize-OutlierFeatureSummaryOutlierFeatureDisplayValuesInner {
         [String]
         ${Value},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("INTEGER", "FLOAT")]
         [PSCustomObject]
         ${ValueType}
     )

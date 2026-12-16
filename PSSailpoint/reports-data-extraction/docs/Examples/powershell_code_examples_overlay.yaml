@@ -44,14 +44,14 @@
       label: SDK_tools/sdk/powershell/reportsdataextraction/methods/reports-data-extraction#get-report-v1
       source: |
         $TaskResultId = "ef38f94347e94562b5bb8424a56397d8" # String | Unique identifier of the task result which handled report
-        $FileFormat = "csv" # String | Output format of the requested report file
+        $FileFormat = "csv" # String | Output format of the requested report file. The default is `csv`. (optional) (default to "csv")
         $Name = "Identities Details Report" # String | preferred Report file name, by default will be used report name from task result. (optional)
         $Auditable = $true # Boolean | Enables auditing for current report download. Will create an audit event and sent it to the REPORT cloud-audit kafka topic.  Event will be created if there is any result present by requested taskResultId. (optional) (default to $false)
         
         # Get report file
         
         try {
-            Get-ReportV1 -TaskResultId $TaskResultId -FileFormat $FileFormat 
+            Get-ReportV1 -TaskResultId $TaskResultId 
     
             # Below is a request that includes all optional parameters
             # Get-ReportV1 -TaskResultId $TaskResultId -FileFormat $FileFormat -Name $Name -Auditable $Auditable   

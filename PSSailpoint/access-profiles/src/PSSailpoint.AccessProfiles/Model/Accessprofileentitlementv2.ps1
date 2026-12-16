@@ -54,8 +54,8 @@ List of IDs of segments, if any, to which this Entitlement is assigned.
 No description available.
 .PARAMETER Tags
 List of tags assigned to the entitlement
-.PARAMETER PrivilegeLevel
-No description available.
+.PARAMETER Jit
+Indicates whether the entitlement is granted just in time (JIT). Omitted when this information is not available.
 .OUTPUTS
 
 Accessprofileentitlementv2<PSCustomObject>
@@ -125,8 +125,8 @@ function Initialize-Accessprofileentitlementv2 {
         [String[]]
         ${Tags},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [PSCustomObject]
-        ${PrivilegeLevel}
+        [System.Nullable[Boolean]]
+        ${Jit} = $false
     )
 
     Process {
@@ -155,7 +155,7 @@ function Initialize-Accessprofileentitlementv2 {
             "segments" = ${Segments}
             "directPermissions" = ${DirectPermissions}
             "tags" = ${Tags}
-            "privilegeLevel" = ${PrivilegeLevel}
+            "jit" = ${Jit}
         }
 
         return $PSO
@@ -192,7 +192,7 @@ function ConvertFrom-JsonToAccessprofileentitlementv2 {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in Accessprofileentitlementv2
-        $AllProperties = ("id", "name", "attribute", "value", "sourceSchemaObjectType", "description", "privileged", "cloudGoverned", "requestable", "owner", "additionalOwners", "manuallyUpdatedFields", "accessModelMetadata", "created", "modified", "source", "attributes", "segments", "directPermissions", "tags", "privilegeLevel")
+        $AllProperties = ("id", "name", "attribute", "value", "sourceSchemaObjectType", "description", "privileged", "cloudGoverned", "requestable", "owner", "additionalOwners", "manuallyUpdatedFields", "accessModelMetadata", "created", "modified", "source", "attributes", "segments", "directPermissions", "tags", "privilegeLevel", "jit")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -325,6 +325,12 @@ function ConvertFrom-JsonToAccessprofileentitlementv2 {
             $PrivilegeLevel = $JsonParameters.PSobject.Properties["privilegeLevel"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "jit"))) { #optional property not found
+            $Jit = $null
+        } else {
+            $Jit = $JsonParameters.PSobject.Properties["jit"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
@@ -347,6 +353,7 @@ function ConvertFrom-JsonToAccessprofileentitlementv2 {
             "directPermissions" = ${DirectPermissions}
             "tags" = ${Tags}
             "privilegeLevel" = ${PrivilegeLevel}
+            "jit" = ${Jit}
         }
 
         return $PSO

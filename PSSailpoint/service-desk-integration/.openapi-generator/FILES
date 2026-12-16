@@ -4,7 +4,6 @@ Index.md
 README.md
 appveyor.yml
 docs/ArrayInner.md
-docs/BaseCommonDto.md
 docs/BeforeProvisioningRuleDto.md
 docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
@@ -28,7 +27,6 @@ docs/SourceClusterDto.md
 src/PSSailpoint.ServiceDeskIntegration/Api/ServiceDeskIntegrationApi.ps1
 src/PSSailpoint.ServiceDeskIntegration/Client/Configuration.ps1
 src/PSSailpoint.ServiceDeskIntegration/Model/ArrayInner.ps1
-src/PSSailpoint.ServiceDeskIntegration/Model/BaseCommonDto.ps1
 src/PSSailpoint.ServiceDeskIntegration/Model/BeforeProvisioningRuleDto.ps1
 src/PSSailpoint.ServiceDeskIntegration/Model/ErrorMessageDto.ps1
 src/PSSailpoint.ServiceDeskIntegration/Model/ErrorResponseDto.ps1
@@ -55,7 +53,6 @@ src/PSSailpoint.ServiceDeskIntegration/Private/RSAEncryptionProvider.cs
 src/PSSailpoint.ServiceDeskIntegration/en-US/about_PSSailpoint.ServiceDeskIntegration.help.txt
 tests/Api/ServiceDeskIntegrationApi.Tests.ps1
 tests/Model/ArrayInner.Tests.ps1
-tests/Model/BaseCommonDto.Tests.ps1
 tests/Model/BeforeProvisioningRuleDto.Tests.ps1
 tests/Model/ErrorMessageDto.Tests.ps1
 tests/Model/ErrorResponseDto.Tests.ps1

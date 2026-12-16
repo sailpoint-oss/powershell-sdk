@@ -48,6 +48,22 @@ A map containing translation attributes by loacale key
 A map containing metadata pertinent to the UI to be used
 .PARAMETER Status
 The connector status
+.PARAMETER Licenses
+License information for the connector. Each item maps a license key to the product flag name that the source needs (for example `integrations`).
+.PARAMETER PrivilegeCriteria
+Recommended criteria that mark entitlements or roles of this connector as privileged. Null when the connector defines none.
+.PARAMETER MachineClassificationCriteria
+Criteria (a tree of filter operations) used to classify accounts of this connector as machine accounts. Null when the connector defines none.
+.PARAMETER FeatureDependentSchemaAttributes
+A JSON document, as a string, that lists schema attributes that are added when a connector feature is turned on. Null when the connector defines none.
+.PARAMETER AccountCorrelationConfig
+The default account correlation configuration of the connector, as a JSON string. Null when the connector defines none.
+.PARAMETER ExpressSetupConfig
+The configuration of the express source setup form of the connector. Null when the connector has no express setup.
+.PARAMETER Datasets
+The datasets from the sp-connect connector specification, when present. Always null for connectors that are not sp-connect connectors.
+.PARAMETER Resources
+The resources from the sp-connect connector specification, when present. Null for most connectors.
 .OUTPUTS
 
 ConnectorDetail<PSCustomObject>
@@ -107,7 +123,31 @@ function Initialize-ConnectorDetail {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("DEPRECATED", "DEVELOPMENT", "DEMO", "RELEASED")]
         [String]
-        ${Status}
+        ${Status},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable[]]
+        ${Licenses},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${PrivilegeCriteria},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable]
+        ${MachineClassificationCriteria},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${FeatureDependentSchemaAttributes},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${AccountCorrelationConfig},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable]
+        ${ExpressSetupConfig},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${Datasets},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable[]]
+        ${Resources}
     )
 
     Process {
@@ -133,6 +173,14 @@ function Initialize-ConnectorDetail {
             "translationProperties" = ${TranslationProperties}
             "connectorMetadata" = ${ConnectorMetadata}
             "status" = ${Status}
+            "licenses" = ${Licenses}
+            "privilegeCriteria" = ${PrivilegeCriteria}
+            "machineClassificationCriteria" = ${MachineClassificationCriteria}
+            "featureDependentSchemaAttributes" = ${FeatureDependentSchemaAttributes}
+            "accountCorrelationConfig" = ${AccountCorrelationConfig}
+            "expressSetupConfig" = ${ExpressSetupConfig}
+            "datasets" = ${Datasets}
+            "resources" = ${Resources}
         }
 
         return $PSO
@@ -169,7 +217,7 @@ function ConvertFrom-JsonToConnectorDetail {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ConnectorDetail
-        $AllProperties = ("name", "type", "className", "scriptName", "applicationXml", "provisioningPolicies", "correlationConfigXml", "sourceConfigXml", "sourceConfig", "sourceConfigFrom", "s3Location", "uploadedFiles", "fileUpload", "directConnect", "translationProperties", "connectorMetadata", "status")
+        $AllProperties = ("name", "type", "className", "scriptName", "applicationXml", "provisioningPolicies", "correlationConfigXml", "sourceConfigXml", "sourceConfig", "sourceConfigFrom", "s3Location", "uploadedFiles", "fileUpload", "directConnect", "translationProperties", "connectorMetadata", "status", "licenses", "privilegeCriteria", "machineClassificationCriteria", "featureDependentSchemaAttributes", "accountCorrelationConfig", "expressSetupConfig", "datasets", "resources")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -278,6 +326,54 @@ function ConvertFrom-JsonToConnectorDetail {
             $Status = $JsonParameters.PSobject.Properties["status"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "licenses"))) { #optional property not found
+            $Licenses = $null
+        } else {
+            $Licenses = $JsonParameters.PSobject.Properties["licenses"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "privilegeCriteria"))) { #optional property not found
+            $PrivilegeCriteria = $null
+        } else {
+            $PrivilegeCriteria = $JsonParameters.PSobject.Properties["privilegeCriteria"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "machineClassificationCriteria"))) { #optional property not found
+            $MachineClassificationCriteria = $null
+        } else {
+            $MachineClassificationCriteria = $JsonParameters.PSobject.Properties["machineClassificationCriteria"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "featureDependentSchemaAttributes"))) { #optional property not found
+            $FeatureDependentSchemaAttributes = $null
+        } else {
+            $FeatureDependentSchemaAttributes = $JsonParameters.PSobject.Properties["featureDependentSchemaAttributes"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accountCorrelationConfig"))) { #optional property not found
+            $AccountCorrelationConfig = $null
+        } else {
+            $AccountCorrelationConfig = $JsonParameters.PSobject.Properties["accountCorrelationConfig"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "expressSetupConfig"))) { #optional property not found
+            $ExpressSetupConfig = $null
+        } else {
+            $ExpressSetupConfig = $JsonParameters.PSobject.Properties["expressSetupConfig"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "datasets"))) { #optional property not found
+            $Datasets = $null
+        } else {
+            $Datasets = $JsonParameters.PSobject.Properties["datasets"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "resources"))) { #optional property not found
+            $Resources = $null
+        } else {
+            $Resources = $JsonParameters.PSobject.Properties["resources"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "name" = ${Name}
             "type" = ${Type}
@@ -296,6 +392,14 @@ function ConvertFrom-JsonToConnectorDetail {
             "translationProperties" = ${TranslationProperties}
             "connectorMetadata" = ${ConnectorMetadata}
             "status" = ${Status}
+            "licenses" = ${Licenses}
+            "privilegeCriteria" = ${PrivilegeCriteria}
+            "machineClassificationCriteria" = ${MachineClassificationCriteria}
+            "featureDependentSchemaAttributes" = ${FeatureDependentSchemaAttributes}
+            "accountCorrelationConfig" = ${AccountCorrelationConfig}
+            "expressSetupConfig" = ${ExpressSetupConfig}
+            "datasets" = ${Datasets}
+            "resources" = ${Resources}
         }
 
         return $PSO

@@ -17,7 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'AccountDeleteConfigDto', 'AccountDele
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ApprovalRequired** | **Boolean** | Specifies if an account deletion request requires approval. | [optional] [default to $false]
-**ApprovalConfig** | [**ApprovalConfig**](approval-config) |  | [optional] 
+**ApprovalConfig** | [**AccountDeleteConfigDtoApprovalConfig**](account-delete-config-dto-approval-config) |  | [optional] 
 
 ## Examples
 

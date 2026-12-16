@@ -40,8 +40,6 @@ No description available.
 No description available.
 .PARAMETER AdditionalOwners
 List of additional owner references beyond the primary owner. Each entry may be an identity (IDENTITY) or a governance group (GOVERNANCE_GROUP).
-.PARAMETER PrivilegeLevel
-No description available.
 .OUTPUTS
 
 Accessprofilev2<PSCustomObject>
@@ -88,10 +86,7 @@ function Initialize-Accessprofilev2 {
         ${ProvisioningCriteria},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]
-        ${AdditionalOwners},
-        [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [PSCustomObject]
-        ${PrivilegeLevel}
+        ${AdditionalOwners}
     )
 
     Process {
@@ -121,7 +116,6 @@ function Initialize-Accessprofilev2 {
             "accessModelMetadata" = ${AccessModelMetadata}
             "provisioningCriteria" = ${ProvisioningCriteria}
             "additionalOwners" = ${AdditionalOwners}
-            "privilegeLevel" = ${PrivilegeLevel}
         }
 
         return $PSO

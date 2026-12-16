@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.SuggestedEntitlementDescription' -name 'GetAutoWriteS
     Context 'GetAutoWriteSettingsV1401Response' {
         It 'Initialize-GetAutoWriteSettingsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetAutoWriteSettingsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetAutoWriteSettingsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetAutoWriteSettingsV1401Response
             #$NewObject.property | Should -Be 0
         }

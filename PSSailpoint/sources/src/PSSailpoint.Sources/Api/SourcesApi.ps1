@@ -813,7 +813,7 @@ Delete native change detection configuration
 
 .DESCRIPTION
 
-Deletes the native change detection configuration for the source specified by the given ID.
+Deletes the native change detection configuration for the source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
 .PARAMETER SourceId
 The source id
@@ -1685,7 +1685,7 @@ Human Account Deletion Approval Config
 
 .DESCRIPTION
 
-The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object. 
+The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object. The API does not check that the source exists: for an unknown source it returns the default configuration. 
 
 .PARAMETER SourceId
 The Source id
@@ -2079,7 +2079,7 @@ Native change detection configuration
 
 .DESCRIPTION
 
-This API returns the existing native change detection configuration for a source specified by the given ID.
+This API returns the existing native change detection configuration for a source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
 .PARAMETER SourceId
 The source id
@@ -2432,7 +2432,7 @@ function Get-SourceConfigV1 {
         [String]
         ${Id},
         [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
-        [ValidateSet("de", "false", "fi", "sv", "ru", "pt", "ko", "zh-TW", "en", "it", "fr", "zh-CN", "hu", "es", "cs", "ja", "pl", "da", "nl")]
+        [ValidateSet("de", "no", "fi", "sv", "ru", "pt", "ko", "zh-TW", "en", "it", "fr", "zh-CN", "hu", "es", "cs", "ja", "pl", "da", "nl")]
         [String]
         ${Locale},
         [Switch]
@@ -3982,7 +3982,7 @@ Upload connector file to source
 
 .DESCRIPTION
 
-This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.  **This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
+This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
 
 .PARAMETER SourceId
 The Source id.
@@ -4447,7 +4447,7 @@ Get Password Policy for source
 
 .DESCRIPTION
 
-This API can be used to get Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. 
+This API can be used to get Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. If the source does not exist, the API returns an empty list. 
 
 .PARAMETER SourceId
 The Source id
@@ -6560,7 +6560,7 @@ Update password policy
 
 .DESCRIPTION
 
-This API can be used to set up or update Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. 
+This API can be used to set up or update Password Policy in IdentityNow for the specified Source. Source must support PASSWORD feature. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found). 
 
 .PARAMETER SourceId
 The Source id

@@ -209,28 +209,21 @@
       source: |
         $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
         $Id = "6e110911-5984-491b-be74-2707980a46a7" # String | The unique identifier of the user level.
-        $JsonPatch = @"
-        {
-          "operations" : [ {
-            "op" : "replace",
-            "path" : "/description",
-            "value" : "New description"
-          }, {
-            "op" : "replace",
-            "path" : "/description",
-            "value" : "New description"
-          } ]
-        }
-        "@
+        $JsonPatchOperation = @"{
+          "op" : "replace",
+          "path" : "/description",
+          "value" : "New description"
+        }"@ 
+        
         
         # Update a user level
         
         try {
-            $Result = ConvertFrom-JsonToJsonPatch -Json $JsonPatch
-            Update-UserLevelV1 -XSailPointExperimental $XSailPointExperimental -Id $Id -JsonPatch $Result 
+            $Result = ConvertFrom-JsonToJsonPatchOperation -Json $JsonPatchOperation
+            Update-UserLevelV1 -XSailPointExperimental $XSailPointExperimental -Id $Id -JsonPatchOperation $Result 
     
             # Below is a request that includes all optional parameters
-            # Update-UserLevelV1 -XSailPointExperimental $XSailPointExperimental -Id $Id -JsonPatch $Result   
+            # Update-UserLevelV1 -XSailPointExperimental $XSailPointExperimental -Id $Id -JsonPatchOperation $Result   
         } catch {
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Update-UserLevelV1"
             Write-Host $_.ErrorDetails

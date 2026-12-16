@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **IdentityCount** | **Int32** | The number of identities with this entitlement in a role. | [optional] 
 **Popularity** | **Double** | The % popularity of this entitlement in a role. | [optional] 
 **PopularityInOrg** | **Double** | The % popularity of this entitlement in the org. | [optional] 
+**PrivilegeLevel** | **String** | The privilege level of the entitlement. | [optional] 
 **SourceId** | **String** | The ID of the source/application. | [optional] 
 **ActivitySourceState** | **String** | The status of activity data for the source.   Value is complete or notComplete. | [optional] 
 **SourceUsagePercent** | **Double** | The percentage of identities in the potential role that have usage of the source/application of this entitlement. | [optional] 
@@ -36,6 +37,7 @@ $RoleMiningEntitlement = Initialize-RoleMiningEntitlement  -EntitlementRef null 
  -IdentityCount 45 `
  -Popularity 65.2 `
  -PopularityInOrg 35.8 `
+ -PrivilegeLevel HIGH `
  -SourceId 2c9180877620c1460176267f336a106f `
  -ActivitySourceState complete `
  -SourceUsagePercent 65.6

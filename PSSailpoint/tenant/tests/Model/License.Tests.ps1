@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Tenant' -name 'License' {
     Context 'License' {
         It 'Initialize-License' {
             # a simple test to create an object
-            #$NewObject = Initialize-License -LicenseId "TEST_VALUE" -LegacyFeatureName "TEST_VALUE"
+            #$NewObject = Initialize-License -LicenseId "TEST_VALUE" -LegacyFeatureName "TEST_VALUE" -TierId "TEST_VALUE"
             #$NewObject | Should -BeOfType License
             #$NewObject.property | Should -Be 0
         }

@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Identities' -name 'IdentityEntitlements' {
     Context 'IdentityEntitlements' {
         It 'Initialize-IdentityEntitlements' {
             # a simple test to create an object
-            #$NewObject = Initialize-IdentityEntitlements -ObjectRef "TEST_VALUE" -Tags "TEST_VALUE"
+            #$NewObject = Initialize-IdentityEntitlements -Type "TEST_VALUE" -Id "TEST_VALUE" -Name "TEST_VALUE"
             #$NewObject | Should -BeOfType IdentityEntitlements
             #$NewObject.property | Should -Be 0
         }

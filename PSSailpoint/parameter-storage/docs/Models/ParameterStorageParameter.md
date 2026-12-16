@@ -23,10 +23,13 @@ Name | Type | Description | Notes
 **PrimaryField** | **String** | The name of the primary field in the public fields. | [optional] 
 **PublicFields** | **SystemCollectionsHashtable** | The public fields stored for this parameter. See the types document for information about what can be stored. | [required]
 **Description** | **String** | Describe the parameter | [optional] 
-**LastModifiedAt** | **String** | ISO8606 format datetime of the last time any field of the parameter was changed. | [optional] 
+**LastModifiedAt** | **System.DateTime** | ISO8606 format datetime of the last time any field of the parameter was changed. | [optional] 
 **LastModifiedBy** | **String** | The ID of the user who last modified the parameter. Empty when identity is not known. | [optional] 
-**PrivateFieldsLastModifiedAt** | **String** | ISO8606 format datetime of the time the secret fields were changed on the parameter. | [optional] 
+**PrivateFieldsLastModifiedAt** | **System.DateTime** | ISO8606 format datetime of the time the secret fields were changed on the parameter. | [optional] 
 **PrivateFieldsLastModifiedBy** | **String** | The ID of the user who last modified the private fields. Empty when identity is not known. | [optional] 
+**Enabled** | **Boolean** | Whether the parameter is enabled and can be used by consumers. | [optional] [default to $false]
+**HasReferences** | **Boolean** | Whether one or more consumers (for example, sources) reference the parameter. | [optional] [default to $false]
+**Owner** | [**ParameterStorageParameterOwner**](parameter-storage-parameter-owner) |  | [optional] 
 
 ## Examples
 
@@ -42,7 +45,10 @@ $ParameterStorageParameter = Initialize-ParameterStorageParameter  -Id 58de858b-
  -LastModifiedAt 2025-09-16T12:47:08Z `
  -LastModifiedBy c0b4568a4fe7458c434ee77d1fbt156b `
  -PrivateFieldsLastModifiedAt 2025-09-16T12:47:08Z `
- -PrivateFieldsLastModifiedBy c0b4568a4fe7458c434ee77d1fbt156b
+ -PrivateFieldsLastModifiedBy c0b4568a4fe7458c434ee77d1fbt156b `
+ -Enabled true `
+ -HasReferences false `
+ -Owner null
 ```
 
 - Convert the resource to JSON

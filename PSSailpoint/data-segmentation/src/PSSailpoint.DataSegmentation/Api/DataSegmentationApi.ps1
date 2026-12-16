@@ -295,6 +295,9 @@ The segment ID to retrieve.
 .PARAMETER XSailPointExperimental
 Use this header to enable this experimental API.
 
+.PARAMETER Published
+This determines which version of the segment to return: the published version (`true`) or the unpublished draft (`false`). A segment that was never published has only a draft, so it returns 404 unless this is `false`.
+
 .PARAMETER WithHttpInfo
 
 A switch when turned on will return a hash table of Response, StatusCode and Headers instead of just the Response
@@ -312,6 +315,9 @@ function Get-DataSegmentV1 {
         [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [String]
         $XSailPointExperimental = "true",
+        [Parameter(Position = 2, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [System.Nullable[Boolean]]
+        ${Published},
         [Switch]
         $WithHttpInfo
     )
@@ -342,6 +348,10 @@ function Get-DataSegmentV1 {
             throw "Error! The required parameter `XSailPointExperimental` missing when calling getDataSegmentV1."
         }
         $LocalVarHeaderParameters['X-SailPoint-Experimental'] = $XSailPointExperimental
+
+        if ($Published) {
+            $LocalVarQueryParameters['published'] = $Published
+        }
 
         $LocalVarResult = Invoke-ApiClient -Method 'GET' `
                                 -Uri $LocalVarUri `
@@ -468,7 +478,7 @@ This returns only one record if set to true and that would be the published reco
 This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified until published
 
 .PARAMETER Limit
-Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
 
 .PARAMETER Offset
 Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
@@ -477,7 +487,7 @@ Offset into the full result set. Usually specified with *limit* to paginate thro
 If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
 
 .PARAMETER Filters
-Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw*
+Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le*
 
 .PARAMETER WithHttpInfo
 
@@ -701,7 +711,7 @@ function Update-DataSegmentV1 {
 <#
 .SYNOPSIS
 
-Publish segment by id
+Publish segments
 
 .DESCRIPTION
 
@@ -710,14 +720,11 @@ This will publish the segment so that it starts applying the segmentation to the
 .PARAMETER XSailPointExperimental
 Use this header to enable this experimental API.
 
-.PARAMETER SegmentId
-The segmentId.
-
 .PARAMETER RequestBody
-A list of segment ids that you wish to publish
+A list of segment ids that you wish to publish. Send an empty list when `PublishAll` is `true`.
 
 .PARAMETER PublishAll
-This flag decides whether you want to publish all unpublished or a list of specific segment ids
+This flag decides whether you want to publish all unpublished segments (`true`) or only the segment IDs in the request body (`false`). When it is `true`, the request body must be an empty list. When it is `false`, the request body must hold at least one segment ID.
 
 .PARAMETER WithHttpInfo
 
@@ -734,12 +741,9 @@ function Publish-DataSegmentV1 {
         [String]
         $XSailPointExperimental = "true",
         [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
-        [String]
-        ${SegmentId},
-        [Parameter(Position = 2, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [String[]]
         ${RequestBody},
-        [Parameter(Position = 3, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [Parameter(Position = 2, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [System.Nullable[Boolean]]
         ${PublishAll},
         [Switch]
@@ -765,11 +769,7 @@ function Publish-DataSegmentV1 {
         # HTTP header 'Content-Type'
         $LocalVarContentTypes = @('application/json')
 
-        $LocalVarUri = '/data-segments/v1/{segmentId}'
-        if (!$SegmentId) {
-            throw "Error! The required parameter `SegmentId` missing when calling publishDataSegmentV1."
-        }
-        $LocalVarUri = $LocalVarUri.replace('{segmentId}', [System.Web.HTTPUtility]::UrlEncode($SegmentId))
+        $LocalVarUri = '/data-segments/v1/publish'
 
         if (!$XSailPointExperimental) {
             throw "Error! The required parameter `XSailPointExperimental` missing when calling publishDataSegmentV1."
@@ -777,7 +777,7 @@ function Publish-DataSegmentV1 {
         $LocalVarHeaderParameters['X-SailPoint-Experimental'] = $XSailPointExperimental
 
         if ($PublishAll) {
-            $LocalVarQueryParameters['publishAll'] = $PublishAll
+            $LocalVarQueryParameters['PublishAll'] = $PublishAll
         }
 
         if (!$RequestBody) {

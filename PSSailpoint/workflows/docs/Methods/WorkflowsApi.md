@@ -104,7 +104,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | The Workflow object | CreateExternalExecuteWorkflowV1200Response
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
-401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListWorkflowsV1401Response
+401 | Unauthorized - Returned if there is no authorization header or the JWT token is expired (gateway error body), or if the client ID of the token is not the OAuth client of the workflow&#39;s external trigger (standard error body). | CreateExternalExecuteWorkflowV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListWorkflowsV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
@@ -152,6 +152,7 @@ Code | Description  | Data Type
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListWorkflowsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListWorkflowsV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
@@ -194,7 +195,7 @@ Param Type | Name | Data Type | Required  | Description
 Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | The Workflow object | Workflow
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+400 | Client Error - Returned if the request body is invalid. Workflow validation errors (for example a duplicate name or an invalid trigger or step) use the workflow validation error body; other errors use the standard error body. | CreateWorkflowV1400Response
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListWorkflowsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListWorkflowsV1429Response
@@ -243,6 +244,7 @@ Code | Description  | Data Type
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListWorkflowsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListWorkflowsV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
@@ -719,6 +721,7 @@ Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
   Query | Limit | **Int32** |   (optional) (default to 250) | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
   Query | Offset | **Int32** |   (optional) (default to 0) | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+  Query | IncludeExecCount | **Boolean** |   (optional) (default to $true) | Whether to return the daily execution counters of each workflow (`dailyExecutionCount`, `dailyExecutionCountWarningThreshold` and `dailyExecutionCountLimitThreshold`). Any value other than `false` returns them.
 
 ### Return type
 [**Workflow[]**](../models/workflow)
@@ -741,6 +744,7 @@ Code | Description  | Data Type
 ```powershell
 $Limit = 250 # Int32 | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 250)
 $Offset = 0 # Int32 | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 0)
+$IncludeExecCount = $false # Boolean | Whether to return the daily execution counters of each workflow (`dailyExecutionCount`, `dailyExecutionCountWarningThreshold` and `dailyExecutionCountLimitThreshold`). Any value other than `false` returns them. (optional) (default to $true)
 
 # List workflows
 
@@ -748,7 +752,7 @@ try {
     Get-WorkflowsV1 
     
     # Below is a request that includes all optional parameters
-    # Get-WorkflowsV1 -Limit $Limit -Offset $Offset  
+    # Get-WorkflowsV1 -Limit $Limit -Offset $Offset -IncludeExecCount $IncludeExecCount  
 } catch {
     Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-WorkflowsV1"
     Write-Host $_.ErrorDetails
@@ -774,9 +778,10 @@ Path   | Id | **String** | True  | Id of the Workflow
 Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | The Workflow object | Workflow
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+400 | Client Error - Returned if the request body is invalid. Workflow validation errors (for example a duplicate name or an invalid trigger or step) use the workflow validation error body; other errors use the standard error body. | CreateWorkflowV1400Response
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListWorkflowsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListWorkflowsV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
@@ -827,9 +832,10 @@ Path   | Id | **String** | True  | Id of the Workflow
 Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | The Workflow object | Workflow
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+400 | Client Error - Returned if the request body is invalid. Workflow validation errors (for example a duplicate name or an invalid trigger or step) use the workflow validation error body; other errors use the standard error body. | CreateWorkflowV1400Response
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListWorkflowsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListWorkflowsV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
@@ -873,6 +879,7 @@ $WorkflowBody = @"{
     "displayName" : "displayName",
     "attributes" : {
       "attributeValue" : "IT",
+      "integrationId" : "integrationId",
       "description" : "Triggered when an identity's manager attribute changes",
       "formDefinitionId" : "49841cb8-00a5-4fbd-9888-8bbb28d48331",
       "attributeToFilter" : "department",
@@ -949,7 +956,7 @@ Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Responds with the test input | TestExternalExecuteWorkflowV1200Response
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
-401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListWorkflowsV1401Response
+401 | Unauthorized - Returned if there is no authorization header or the JWT token is expired (gateway error body), or if the client ID of the token is not the OAuth client of the workflow&#39;s external trigger (standard error body). | CreateExternalExecuteWorkflowV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListWorkflowsV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto

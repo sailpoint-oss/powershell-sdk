@@ -21,7 +21,7 @@ the provisioning policy name
 .PARAMETER SubtypeId
 Subtype ID for which provisioning policy will be created when usageType is CREATE_MACHINE_ACCOUNT.
 .PARAMETER Description
-the description of the provisioning policy
+the description of the provisioning policy. This is null when the policy has no description.
 .PARAMETER UsageType
 No description available.
 .PARAMETER Fields

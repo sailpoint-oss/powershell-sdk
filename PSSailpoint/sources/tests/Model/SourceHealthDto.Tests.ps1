@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Sources' -name 'SourceHealthDto' {
     Context 'SourceHealthDto' {
         It 'Initialize-SourceHealthDto' {
             # a simple test to create an object
-            #$NewObject = Initialize-SourceHealthDto -Id "TEST_VALUE" -Type "TEST_VALUE" -Name "TEST_VALUE" -Org "TEST_VALUE" -IsAuthoritative "TEST_VALUE" -IsCluster "TEST_VALUE" -Hostname "TEST_VALUE" -Pod "TEST_VALUE" -IqServiceVersion "TEST_VALUE" -Status "TEST_VALUE"
+            #$NewObject = Initialize-SourceHealthDto -Id "TEST_VALUE" -ExternalId "TEST_VALUE" -Type "TEST_VALUE" -Name "TEST_VALUE" -Org "TEST_VALUE" -IsAuthoritative "TEST_VALUE" -IsCluster "TEST_VALUE" -Hostname "TEST_VALUE" -Pod "TEST_VALUE" -IqServiceVersion "TEST_VALUE" -Status "TEST_VALUE" -Since "TEST_VALUE"
             #$NewObject | Should -BeOfType SourceHealthDto
             #$NewObject.property | Should -Be 0
         }

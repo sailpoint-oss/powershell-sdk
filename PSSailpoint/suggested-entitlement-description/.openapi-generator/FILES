@@ -10,6 +10,7 @@ docs/AutoWriteSettingPatchValue.md
 docs/AutoWriteSettingResponse.md
 docs/BulkApproveEntitlementRecommendationItem.md
 docs/BulkApproveEntitlementRecommendationRequest.md
+docs/BulkApproveEntitlementRecommendationResponse.md
 docs/BulkApproveEntitlementRecommendationResult.md
 docs/CreateAutoWriteSettingsV1409Response.md
 docs/EntitlementRecommendationAssignRequest.md
@@ -26,6 +27,7 @@ docs/JsonPatchOperation.md
 docs/JsonPatchOperationValue.md
 docs/LocaleOrigin.md
 docs/Methods/Index.md
+docs/PatchEntitlementRecommendationV1404Response.md
 docs/PrivilegedRecommendationGroup.md
 docs/PrivilegedRecommendationInstance.md
 docs/SearchCriteria.md
@@ -37,6 +39,7 @@ docs/SearchCriteriaQuery.md
 docs/SearchCriteriaTextQuery.md
 docs/Sed.md
 docs/SedApproval.md
+docs/SedApprovalItems.md
 docs/SedApprovalStatus.md
 docs/SedAssignee.md
 docs/SedAssignment.md
@@ -46,6 +49,7 @@ docs/SedBatchRequest.md
 docs/SedBatchResponse.md
 docs/SedBatchStats.md
 docs/SedPatch.md
+docs/SubmitSedApprovalV1501Response.md
 docs/SuggestedEntitlementDescriptionApi.md
 docs/SuggestedEntitlementDescriptionApideveloperSite_code_examples.yaml
 src/PSSailpoint.SuggestedEntitlementDescription/Api/SuggestedEntitlementDescriptionApi.ps1
@@ -57,6 +61,7 @@ src/PSSailpoint.SuggestedEntitlementDescription/Model/AutoWriteSettingPatchValue
 src/PSSailpoint.SuggestedEntitlementDescription/Model/AutoWriteSettingResponse.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/BulkApproveEntitlementRecommendationItem.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/BulkApproveEntitlementRecommendationRequest.ps1
+src/PSSailpoint.SuggestedEntitlementDescription/Model/BulkApproveEntitlementRecommendationResponse.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/BulkApproveEntitlementRecommendationResult.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/CreateAutoWriteSettingsV1409Response.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/EntitlementRecommendationAssignRequest.ps1
@@ -72,6 +77,7 @@ src/PSSailpoint.SuggestedEntitlementDescription/Model/GetAutoWriteSettingsV1429R
 src/PSSailpoint.SuggestedEntitlementDescription/Model/JsonPatchOperation.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/JsonPatchOperationValue.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/LocaleOrigin.ps1
+src/PSSailpoint.SuggestedEntitlementDescription/Model/PatchEntitlementRecommendationV1404Response.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/PrivilegedRecommendationGroup.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/PrivilegedRecommendationInstance.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/SearchCriteria.ps1
@@ -83,6 +89,7 @@ src/PSSailpoint.SuggestedEntitlementDescription/Model/SearchCriteriaQuery.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/SearchCriteriaTextQuery.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/Sed.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/SedApproval.ps1
+src/PSSailpoint.SuggestedEntitlementDescription/Model/SedApprovalItems.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/SedApprovalStatus.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/SedAssignee.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/SedAssignment.ps1
@@ -92,6 +99,7 @@ src/PSSailpoint.SuggestedEntitlementDescription/Model/SedBatchRequest.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/SedBatchResponse.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/SedBatchStats.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Model/SedPatch.ps1
+src/PSSailpoint.SuggestedEntitlementDescription/Model/SubmitSedApprovalV1501Response.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/PSSailpoint.SuggestedEntitlementDescription.psm1
 src/PSSailpoint.SuggestedEntitlementDescription/Private/ApiClient.ps1
 src/PSSailpoint.SuggestedEntitlementDescription/Private/Get-CommonParameters.ps1
@@ -107,6 +115,7 @@ tests/Model/AutoWriteSettingPatchValue.Tests.ps1
 tests/Model/AutoWriteSettingResponse.Tests.ps1
 tests/Model/BulkApproveEntitlementRecommendationItem.Tests.ps1
 tests/Model/BulkApproveEntitlementRecommendationRequest.Tests.ps1
+tests/Model/BulkApproveEntitlementRecommendationResponse.Tests.ps1
 tests/Model/BulkApproveEntitlementRecommendationResult.Tests.ps1
 tests/Model/CreateAutoWriteSettingsV1409Response.Tests.ps1
 tests/Model/EntitlementRecommendationAssignRequest.Tests.ps1
@@ -122,6 +131,7 @@ tests/Model/GetAutoWriteSettingsV1429Response.Tests.ps1
 tests/Model/JsonPatchOperation.Tests.ps1
 tests/Model/JsonPatchOperationValue.Tests.ps1
 tests/Model/LocaleOrigin.Tests.ps1
+tests/Model/PatchEntitlementRecommendationV1404Response.Tests.ps1
 tests/Model/PrivilegedRecommendationGroup.Tests.ps1
 tests/Model/PrivilegedRecommendationInstance.Tests.ps1
 tests/Model/SearchCriteria.Tests.ps1
@@ -133,6 +143,7 @@ tests/Model/SearchCriteriaQuery.Tests.ps1
 tests/Model/SearchCriteriaTextQuery.Tests.ps1
 tests/Model/Sed.Tests.ps1
 tests/Model/SedApproval.Tests.ps1
+tests/Model/SedApprovalItems.Tests.ps1
 tests/Model/SedApprovalStatus.Tests.ps1
 tests/Model/SedAssignee.Tests.ps1
 tests/Model/SedAssignment.Tests.ps1
@@ -142,3 +153,4 @@ tests/Model/SedBatchRequest.Tests.ps1
 tests/Model/SedBatchResponse.Tests.ps1
 tests/Model/SedBatchStats.Tests.ps1
 tests/Model/SedPatch.Tests.ps1
+tests/Model/SubmitSedApprovalV1501Response.Tests.ps1

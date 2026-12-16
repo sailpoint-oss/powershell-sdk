@@ -26,8 +26,9 @@ Name | Type | Description | Notes
 **ClassificationMethod** |  **Enum** [  "SOURCE",    "CRITERIA",    "DISCOVERY",    "MANUAL" ] | Classification Method | [required]
 **MachineIdentity** | **AnyType** | The machine identity this account is associated with | [optional] 
 **OwnerIdentity** | **AnyType** | The identity who owns this account. | [optional] 
-**AccessType** | **String** | The connection type of the source this account is from | [optional] 
-**Subtype** | **String** | The sub-type | [optional] 
+**AccessType** | **String** | The connection type of the source this account is from. | [optional] 
+**Owners** | [**MachineAccountAllOfOwners**](machine-account-all-of-owners) |  | [optional] 
+**Subtype** | [**MachineAccountAllOfSubtype**](machine-account-all-of-subtype) |  | [optional] 
 **Environment** | **String** | Environment | [optional] 
 **Attributes** | **map[string]AnyType** | Custom attributes specific to the machine account | [optional] 
 **ConnectorAttributes** | **map[string]AnyType** | The connector attributes for the account | [required]
@@ -41,6 +42,10 @@ Name | Type | Description | Notes
 **PermissionLevel** |  **Enum** [  "PRIVILEGED",    "ELEVATED",    "BASIC",    "UNKNOWN" ] | Entro permission level. Null when not enriched. Read-only; written only by aggregation. | [optional] [readonly] 
 **Compliance** | [**[]MachineAccountAllOfCompliance**](machine-account-all-of-compliance) | Entro compliance control ids. Null when absent; empty when Entro recorded no violations. A violations count is the length of this array. There is no `complianceViolationsCount` field, and `compliance` is not a list filter or sort field. Read-only; written only by aggregation. | [optional] [readonly] 
 **LastUsedAt** | **System.DateTime** | When the machine account was last used, from Entro. Null when not enriched. Read-only; written only by aggregation. | [optional] [readonly] 
+**Resource** | [**MachineAccountAllOfResource**](machine-account-all-of-resource) |  | [optional] 
+**DatasetId** | **String** | ID of the dataset the machine account was aggregated from. Null for accounts that were not aggregated from a dataset. | [optional] 
+**Type** |  **Enum** [  "MACHINE",    "MACHINE_DATASET",    "CANDIDATE",    "CANDIDATE_BY_SOURCE",    "DISCOVERED",    "AGENT" ] | The classification of the machine account. | [optional] 
+**AccountType** |  **Enum** [  "MACHINE",    "MACHINE_DATASET",    "CANDIDATE",    "CANDIDATE_BY_SOURCE",    "DISCOVERED",    "AGENT" ] | Deprecated. Use `type`, which always has the same value. | [optional] 
 
 ## Examples
 
@@ -57,6 +62,7 @@ $MachineAccount = Initialize-MachineAccount  -Id id12345 `
  -MachineIdentity {"id":"1540e5a4-6c2e-4bf1-b88e-c08cae0696e9","type":"MACHINE_IDENTITY","name":"SVC_ADService"} `
  -OwnerIdentity {"id":"2c918084660f45d6016617daa9210584","type":"IDENTITY","name":"Adam Kennedy"} `
  -AccessType direct `
+ -Owners null `
  -Subtype null `
  -Environment TEST `
  -Attributes {"firstName":"SailPoint","lastName":"Support","displayName":"SailPoint Support"} `
@@ -70,7 +76,11 @@ $MachineAccount = Initialize-MachineAccount  -Id id12345 `
  -Risk null `
  -PermissionLevel PRIVILEGED `
  -Compliance null `
- -LastUsedAt 2026-03-10T21:38:25Z
+ -LastUsedAt 2026-03-10T21:38:25Z `
+ -Resource null `
+ -DatasetId aws-iam-roles `
+ -Type MACHINE `
+ -AccountType MACHINE
 ```
 
 - Convert the resource to JSON

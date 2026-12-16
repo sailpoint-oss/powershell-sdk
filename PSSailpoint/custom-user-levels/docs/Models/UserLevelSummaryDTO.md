@@ -26,11 +26,12 @@ Name | Type | Description | Notes
 **TranslatedName** | **String** | The translated name of the UserLevel. | [optional] 
 **TranslatedGrant** | **String** | The translated grant message for the UserLevel. | [optional] 
 **TranslatedRemove** | **String** | The translated remove message for the UserLevel. | [optional] 
-**Owner** | [**PublicIdentity**](public-identity) |  | [optional] 
+**Owner** | [**OwnerReference**](owner-reference) |  | [optional] 
 **Status** |  **Enum** [  "ACTIVE",    "DRAFT" ] | The status of the UserLevel. | [optional] 
 **Created** | **System.DateTime** | The creation timestamp of the UserLevel. | [optional] 
 **Modified** | **System.DateTime** | The last modification timestamp of the UserLevel. | [optional] 
-**AssociatedIdentitiesCount** | **Int32** | The count of associated identities for the UserLevel. | [optional] 
+**IdentityCount** | **Int32** | The number of identities that have the UserLevel. | [optional] 
+**TranslatedDescription** | **String** | The translated description of the UserLevel. | [optional] 
 
 ## Examples
 
@@ -50,7 +51,8 @@ $UserLevelSummaryDTO = Initialize-UserLevelSummaryDTO  -Id beb02a57-010f-4c29-a6
  -Status Active `
  -Created 2023-01-01T12:00Z `
  -Modified 2023-01-02T12:00Z `
- -AssociatedIdentitiesCount 10
+ -IdentityCount 10 `
+ -TranslatedDescription Translated description of the custom user level.
 ```
 
 - Convert the resource to JSON

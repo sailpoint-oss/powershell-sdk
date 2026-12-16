@@ -7,6 +7,7 @@ docs/AccessModelMetadata.md
 docs/AccessModelMetadataValuesInner.md
 docs/Account.md
 docs/AccountAllOfIdentity.md
+docs/AccountAllOfOwnerGroup.md
 docs/AccountAllOfOwnerIdentity.md
 docs/AccountAllOfRecommendation.md
 docs/AccountAllOfSourceOwner.md
@@ -51,6 +52,7 @@ src/PSSailpoint.Accounts/Model/AccessModelMetadata.ps1
 src/PSSailpoint.Accounts/Model/AccessModelMetadataValuesInner.ps1
 src/PSSailpoint.Accounts/Model/Account.ps1
 src/PSSailpoint.Accounts/Model/AccountAllOfIdentity.ps1
+src/PSSailpoint.Accounts/Model/AccountAllOfOwnerGroup.ps1
 src/PSSailpoint.Accounts/Model/AccountAllOfOwnerIdentity.ps1
 src/PSSailpoint.Accounts/Model/AccountAllOfRecommendation.ps1
 src/PSSailpoint.Accounts/Model/AccountAllOfSourceOwner.ps1
@@ -98,6 +100,7 @@ tests/Model/AccessModelMetadata.Tests.ps1
 tests/Model/AccessModelMetadataValuesInner.Tests.ps1
 tests/Model/Account.Tests.ps1
 tests/Model/AccountAllOfIdentity.Tests.ps1
+tests/Model/AccountAllOfOwnerGroup.Tests.ps1
 tests/Model/AccountAllOfOwnerIdentity.Tests.ps1
 tests/Model/AccountAllOfRecommendation.Tests.ps1
 tests/Model/AccountAllOfSourceOwner.Tests.ps1

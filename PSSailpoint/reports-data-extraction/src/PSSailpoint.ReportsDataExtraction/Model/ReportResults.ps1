@@ -12,7 +12,7 @@ No summary available.
 
 .DESCRIPTION
 
-Details about report result or current state.
+Details about report result or current state. For an unknown task result ID, the API returns this object with every property null (and duration and rows 0).
 
 .PARAMETER ReportType
 Use this property to define what report should be processed in the RDE service.
@@ -39,7 +39,7 @@ function Initialize-ReportResults {
     [CmdletBinding()]
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("ACCOUNTS", "IDENTITIES_DETAILS", "IDENTITIES", "IDENTITY_PROFILE_IDENTITY_ERROR", "IDENTITIES_WITHOUT_MANAGERS", "ORPHAN_IDENTITIES", "OVERPERMISSIONED_IDENTITIES_REPORT", "SEARCH_EXPORT", "UNCORRELATED_ACCOUNTS", "UNCORRELATED_ACCOUNTS_REPORT", "WORK_ITEMS")]
+        [ValidateSet("ACCOUNTS", "IDENTITIES_DETAILS", "IDENTITIES", "IDENTITY_PROFILE_IDENTITY_ERROR", "IDENTITIES_WITHOUT_MANAGERS", "ORPHAN_IDENTITIES", "OVERPERMISSIONED_IDENTITIES_REPORT", "SEARCH_EXPORT", "UNCORRELATED_ACCOUNTS", "UNCORRELATED_ACCOUNTS_REPORT", "WORK_ITEMS", "")]
         [String]
         ${ReportType},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
@@ -52,7 +52,7 @@ function Initialize-ReportResults {
         [System.Nullable[System.DateTime]]
         ${Created},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("SUCCESS", "FAILURE", "WARNING", "TERMINATED")]
+        [ValidateSet("SUCCESS", "FAILURE", "WARNING", "TERMINATED", "")]
         [String]
         ${Status},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

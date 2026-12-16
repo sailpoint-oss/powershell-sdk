@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.IaiOutliers' -name 'GetIdentityOutlierSnapshotsV1401R
     Context 'GetIdentityOutlierSnapshotsV1401Response' {
         It 'Initialize-GetIdentityOutlierSnapshotsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetIdentityOutlierSnapshotsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetIdentityOutlierSnapshotsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetIdentityOutlierSnapshotsV1401Response
             #$NewObject.property | Should -Be 0
         }

@@ -98,7 +98,7 @@ function ConvertFrom-JsonToPreferencesDto {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in PreferencesDto
-        $AllProperties = ("key", "mediums", "modified", "ccList", "bccList")
+        $AllProperties = ("key", "mediums", "modified", "value", "ccList", "bccList")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -123,6 +123,12 @@ function ConvertFrom-JsonToPreferencesDto {
             $Modified = $JsonParameters.PSobject.Properties["modified"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "value"))) { #optional property not found
+            $Value = $null
+        } else {
+            $Value = $JsonParameters.PSobject.Properties["value"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "ccList"))) { #optional property not found
             $CcList = $null
         } else {
@@ -139,6 +145,7 @@ function ConvertFrom-JsonToPreferencesDto {
             "key" = ${Key}
             "mediums" = ${Mediums}
             "modified" = ${Modified}
+            "value" = ${Value}
             "ccList" = ${CcList}
             "bccList" = ${BccList}
         }

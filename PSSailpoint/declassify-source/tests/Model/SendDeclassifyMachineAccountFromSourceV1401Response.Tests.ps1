@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.DeclassifySource' -name 'SendDeclassifyMachineAccount
     Context 'SendDeclassifyMachineAccountFromSourceV1401Response' {
         It 'Initialize-SendDeclassifyMachineAccountFromSourceV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-SendDeclassifyMachineAccountFromSourceV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-SendDeclassifyMachineAccountFromSourceV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType SendDeclassifyMachineAccountFromSourceV1401Response
             #$NewObject.property | Should -Be 0
         }

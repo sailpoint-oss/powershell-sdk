@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ConnectorRuleManagement' -name 'ConnectorRuleValidati
     Context 'ConnectorRuleValidationResponseDetailsInner' {
         It 'Initialize-ConnectorRuleValidationResponseDetailsInner' {
             # a simple test to create an object
-            #$NewObject = Initialize-ConnectorRuleValidationResponseDetailsInner -Line "TEST_VALUE" -Column "TEST_VALUE" -Messsage "TEST_VALUE"
+            #$NewObject = Initialize-ConnectorRuleValidationResponseDetailsInner -Line "TEST_VALUE" -Column "TEST_VALUE" -Message "TEST_VALUE"
             #$NewObject | Should -BeOfType ConnectorRuleValidationResponseDetailsInner
             #$NewObject.property | Should -Be 0
         }

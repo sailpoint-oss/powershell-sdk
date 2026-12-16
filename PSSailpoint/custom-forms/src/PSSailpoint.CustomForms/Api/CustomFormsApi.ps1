@@ -361,7 +361,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 .OUTPUTS
 
-SystemCollectionsHashtable
+None
 #>
 function Remove-FormDefinitionV1 {
     [CmdletBinding()]
@@ -404,7 +404,7 @@ function Remove-FormDefinitionV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "SystemCollectionsHashtable" `
+                                -ReturnType "" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {
@@ -973,7 +973,7 @@ function Update-FormDefinitionV1 {
         [String]
         ${FormDefinitionID},
         [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
-        [System.Collections.Hashtable[]]
+        [PSCustomObject[]]
         ${Body},
         [Switch]
         $WithHttpInfo
@@ -1067,7 +1067,7 @@ function Update-FormInstanceV1 {
         [String]
         ${FormInstanceID},
         [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
-        [System.Collections.Hashtable[]]
+        [PSCustomObject[]]
         ${Body},
         [Switch]
         $WithHttpInfo

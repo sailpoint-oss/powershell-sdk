@@ -18,7 +18,7 @@ No description available.
 System-generated unique ID of the task this taskStatus represents
 .PARAMETER Type
 Type of task this task represents
-.PARAMETER UniqueName
+.PARAMETER Name
 The name of the task
 .PARAMETER Description
 The description of the task
@@ -26,6 +26,20 @@ The description of the task
 The user who initiated the task
 .PARAMETER Created
 The creation date of the task
+.PARAMETER Launched
+The date when the task was started. This is null when the task has not started.
+.PARAMETER Completed
+The date when the task completed. This is null when the task has not completed.
+.PARAMETER ParentName
+Name of the parent task. This is null when the task has no parent.
+.PARAMETER Progress
+Current state of the task. This is null when no progress is reported.
+.PARAMETER CompletionStatus
+Completion status of the task (for example SUCCESS or ERROR). This is null when the task has not completed.
+.PARAMETER Messages
+Messages of the task, usually warnings or errors.
+.PARAMETER Attributes
+Extra attributes of the task.
 .PARAMETER Returns
 Return values from the task
 .OUTPUTS
@@ -44,7 +58,7 @@ function Initialize-LoadEntitlementTask {
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${UniqueName},
+        ${Name},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${Description},
@@ -54,6 +68,27 @@ function Initialize-LoadEntitlementTask {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[System.DateTime]]
         ${Created},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[System.DateTime]]
+        ${Launched},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[System.DateTime]]
+        ${Completed},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${ParentName},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Progress},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${CompletionStatus},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable[]]
+        ${Messages},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable]
+        ${Attributes},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]
         ${Returns}
@@ -67,10 +102,17 @@ function Initialize-LoadEntitlementTask {
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "type" = ${Type}
-            "uniqueName" = ${UniqueName}
+            "name" = ${Name}
             "description" = ${Description}
             "launcher" = ${Launcher}
             "created" = ${Created}
+            "launched" = ${Launched}
+            "completed" = ${Completed}
+            "parentName" = ${ParentName}
+            "progress" = ${Progress}
+            "completionStatus" = ${CompletionStatus}
+            "messages" = ${Messages}
+            "attributes" = ${Attributes}
             "returns" = ${Returns}
         }
 
@@ -108,7 +150,7 @@ function ConvertFrom-JsonToLoadEntitlementTask {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in LoadEntitlementTask
-        $AllProperties = ("id", "type", "uniqueName", "description", "launcher", "created", "returns")
+        $AllProperties = ("id", "type", "name", "description", "launcher", "created", "launched", "completed", "parentName", "progress", "completionStatus", "messages", "attributes", "returns")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -127,10 +169,10 @@ function ConvertFrom-JsonToLoadEntitlementTask {
             $Type = $JsonParameters.PSobject.Properties["type"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "uniqueName"))) { #optional property not found
-            $UniqueName = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "name"))) { #optional property not found
+            $Name = $null
         } else {
-            $UniqueName = $JsonParameters.PSobject.Properties["uniqueName"].value
+            $Name = $JsonParameters.PSobject.Properties["name"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "description"))) { #optional property not found
@@ -151,6 +193,48 @@ function ConvertFrom-JsonToLoadEntitlementTask {
             $Created = $JsonParameters.PSobject.Properties["created"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "launched"))) { #optional property not found
+            $Launched = $null
+        } else {
+            $Launched = $JsonParameters.PSobject.Properties["launched"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "completed"))) { #optional property not found
+            $Completed = $null
+        } else {
+            $Completed = $JsonParameters.PSobject.Properties["completed"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "parentName"))) { #optional property not found
+            $ParentName = $null
+        } else {
+            $ParentName = $JsonParameters.PSobject.Properties["parentName"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "progress"))) { #optional property not found
+            $Progress = $null
+        } else {
+            $Progress = $JsonParameters.PSobject.Properties["progress"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "completionStatus"))) { #optional property not found
+            $CompletionStatus = $null
+        } else {
+            $CompletionStatus = $JsonParameters.PSobject.Properties["completionStatus"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "messages"))) { #optional property not found
+            $Messages = $null
+        } else {
+            $Messages = $JsonParameters.PSobject.Properties["messages"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "attributes"))) { #optional property not found
+            $Attributes = $null
+        } else {
+            $Attributes = $JsonParameters.PSobject.Properties["attributes"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "returns"))) { #optional property not found
             $Returns = $null
         } else {
@@ -160,10 +244,17 @@ function ConvertFrom-JsonToLoadEntitlementTask {
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "type" = ${Type}
-            "uniqueName" = ${UniqueName}
+            "name" = ${Name}
             "description" = ${Description}
             "launcher" = ${Launcher}
             "created" = ${Created}
+            "launched" = ${Launched}
+            "completed" = ${Completed}
+            "parentName" = ${ParentName}
+            "progress" = ${Progress}
+            "completionStatus" = ${CompletionStatus}
+            "messages" = ${Messages}
+            "attributes" = ${Attributes}
             "returns" = ${Returns}
         }
 

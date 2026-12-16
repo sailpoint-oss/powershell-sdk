@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.GovCertification' -name 'ReviewItem' {
     Context 'ReviewItem' {
         It 'Initialize-ReviewItem' {
             # a simple test to create an object
-            #$NewObject = Initialize-ReviewItem -Id "TEST_VALUE" -Type "TEST_VALUE" -Completed "TEST_VALUE" -NewAccess "TEST_VALUE" -Decision "TEST_VALUE" -ProposedEndDate "TEST_VALUE" -Comments "TEST_VALUE" -ReviewData "TEST_VALUE" -CertificationSubjectSummary "TEST_VALUE" -Actor "TEST_VALUE" -AccountName "TEST_VALUE" -SourceName "TEST_VALUE" -ReauthRequired "TEST_VALUE"
+            #$NewObject = Initialize-ReviewItem -Id "TEST_VALUE" -Type "TEST_VALUE" -Completed "TEST_VALUE" -NewAccess "TEST_VALUE" -Decision "TEST_VALUE" -ProposedEndDate "TEST_VALUE" -Comments "TEST_VALUE" -ReviewData "TEST_VALUE" -CertificationSubjectSummary "TEST_VALUE" -Actor "TEST_VALUE" -AccountName "TEST_VALUE" -SourceName "TEST_VALUE" -ReauthRequired "TEST_VALUE" -EffectivePrivilege "TEST_VALUE"
             #$NewObject | Should -BeOfType ReviewItem
             #$NewObject.property | Should -Be 0
         }

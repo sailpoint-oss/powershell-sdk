@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MultiHostIntegration' -name 'GetMultiHostIntegrations
     Context 'GetMultiHostIntegrationsListV1401Response' {
         It 'Initialize-GetMultiHostIntegrationsListV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetMultiHostIntegrationsListV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetMultiHostIntegrationsListV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetMultiHostIntegrationsListV1401Response
             #$NewObject.property | Should -Be 0
         }

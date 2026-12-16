@@ -24,7 +24,7 @@ Describe -tag 'PSSailpoint.WorkReassignment' -name 'WorkReassignmentApi' {
 
     Context 'Get-EvaluateReassignmentConfigurationV1' {
         It 'Test Get-EvaluateReassignmentConfigurationV1' {
-            #$TestResult = Get-EvaluateReassignmentConfigurationV1 -IdentityId "TEST_VALUE" -ConfigType "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -ExclusionFilters "TEST_VALUE"
+            #$TestResult = Get-EvaluateReassignmentConfigurationV1 -IdentityId "TEST_VALUE" -ConfigType "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -ExclusionFilters "TEST_VALUE" -RequestedBy "TEST_VALUE" -RequestedFor "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }

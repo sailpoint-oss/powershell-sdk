@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.DataSegmentation' -name 'GetDataSegmentIdentityMember
     Context 'GetDataSegmentIdentityMembershipV1401Response' {
         It 'Initialize-GetDataSegmentIdentityMembershipV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetDataSegmentIdentityMembershipV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetDataSegmentIdentityMembershipV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetDataSegmentIdentityMembershipV1401Response
             #$NewObject.property | Should -Be 0
         }

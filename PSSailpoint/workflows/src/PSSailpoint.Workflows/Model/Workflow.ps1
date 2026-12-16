@@ -38,6 +38,12 @@ The date and time the workflow was created.
 The date and time the workflow was modified.
 .PARAMETER ModifiedBy
 No description available.
+.PARAMETER DailyExecutionCount
+The number of times this workflow has been executed today. Only returned by the list endpoint, unless `includeExecCount` is `false`.
+.PARAMETER DailyExecutionCountWarningThreshold
+The daily execution count at which a runaway-workflow warning is raised. Only returned by the list endpoint, unless `includeExecCount` is `false`.
+.PARAMETER DailyExecutionCountLimitThreshold
+The daily execution count at which the workflow is stopped. Only returned by the list endpoint, unless `includeExecCount` is `false`.
 .PARAMETER Creator
 No description available.
 .OUTPUTS
@@ -85,6 +91,15 @@ function Initialize-Workflow {
         [PSCustomObject]
         ${ModifiedBy},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int64]]
+        ${DailyExecutionCount},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int64]]
+        ${DailyExecutionCountWarningThreshold},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int64]]
+        ${DailyExecutionCountLimitThreshold},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
         ${Creator}
     )
@@ -107,6 +122,9 @@ function Initialize-Workflow {
             "created" = ${Created}
             "modified" = ${Modified}
             "modifiedBy" = ${ModifiedBy}
+            "dailyExecutionCount" = ${DailyExecutionCount}
+            "dailyExecutionCountWarningThreshold" = ${DailyExecutionCountWarningThreshold}
+            "dailyExecutionCountLimitThreshold" = ${DailyExecutionCountLimitThreshold}
             "creator" = ${Creator}
         }
 
@@ -144,7 +162,7 @@ function ConvertFrom-JsonToWorkflow {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in Workflow
-        $AllProperties = ("name", "owner", "description", "definition", "enabled", "trigger", "id", "executionCount", "failureCount", "created", "modified", "modifiedBy", "creator")
+        $AllProperties = ("name", "owner", "description", "definition", "enabled", "trigger", "id", "executionCount", "failureCount", "created", "modified", "modifiedBy", "dailyExecutionCount", "dailyExecutionCountWarningThreshold", "dailyExecutionCountLimitThreshold", "creator")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -223,6 +241,24 @@ function ConvertFrom-JsonToWorkflow {
             $ModifiedBy = $JsonParameters.PSobject.Properties["modifiedBy"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "dailyExecutionCount"))) { #optional property not found
+            $DailyExecutionCount = $null
+        } else {
+            $DailyExecutionCount = $JsonParameters.PSobject.Properties["dailyExecutionCount"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "dailyExecutionCountWarningThreshold"))) { #optional property not found
+            $DailyExecutionCountWarningThreshold = $null
+        } else {
+            $DailyExecutionCountWarningThreshold = $JsonParameters.PSobject.Properties["dailyExecutionCountWarningThreshold"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "dailyExecutionCountLimitThreshold"))) { #optional property not found
+            $DailyExecutionCountLimitThreshold = $null
+        } else {
+            $DailyExecutionCountLimitThreshold = $JsonParameters.PSobject.Properties["dailyExecutionCountLimitThreshold"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "creator"))) { #optional property not found
             $Creator = $null
         } else {
@@ -242,6 +278,9 @@ function ConvertFrom-JsonToWorkflow {
             "created" = ${Created}
             "modified" = ${Modified}
             "modifiedBy" = ${ModifiedBy}
+            "dailyExecutionCount" = ${DailyExecutionCount}
+            "dailyExecutionCountWarningThreshold" = ${DailyExecutionCountWarningThreshold}
+            "dailyExecutionCountLimitThreshold" = ${DailyExecutionCountLimitThreshold}
             "creator" = ${Creator}
         }
 

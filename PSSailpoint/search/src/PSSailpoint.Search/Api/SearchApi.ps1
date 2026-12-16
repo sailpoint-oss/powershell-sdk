@@ -244,7 +244,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 .OUTPUTS
 
-SearchDocument
+SearchDocuments
 #>
 function Search-GetV1 {
     [CmdletBinding()]
@@ -295,11 +295,11 @@ function Search-GetV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "SearchDocument" `
+                                -ReturnType "SearchDocuments" `
                                 -IsBodyNullable $false
 
-        # process oneOf response
-        $LocalVarResult["Response"] = ConvertFrom-JsonToSearchDocument (ConvertTo-Json $LocalVarResult["Response"] -Depth 100)
+        # process anyOf response
+        $LocalVarResult["Response"] = ConvertFrom-JsonToSearchDocuments (ConvertTo-Json $LocalVarResult["Response"] -Depth 100)
 
         if ($WithHttpInfo.IsPresent) {
             return $LocalVarResult

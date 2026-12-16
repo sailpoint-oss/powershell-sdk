@@ -35,11 +35,13 @@ No description available.
 .PARAMETER Actor
 No description available.
 .PARAMETER AccountName
-The name of the account to which this access profile belongs
+The name of the account to which this access profile belongs. It can be null.
 .PARAMETER SourceName
-The name of the source for which this access profile belongs
+The name of the source for which this access profile belongs. It can be null.
 .PARAMETER ReauthRequired
 Indicates whether the review item requires a reauthentication for the approver
+.PARAMETER EffectivePrivilege
+The effective privilege level of the access being reviewed. Possible values are HIGH, MEDIUM, LOW and NONE. Replaces the deprecated `privileged` flag of the reviewed access. Null when the privilege level is not known.
 .OUTPUTS
 
 ReviewItem<PSCustomObject>
@@ -88,7 +90,10 @@ function Initialize-ReviewItem {
         ${SourceName},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
-        ${ReauthRequired} = $false
+        ${ReauthRequired} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${EffectivePrivilege}
     )
 
     Process {
@@ -110,6 +115,7 @@ function Initialize-ReviewItem {
             "accountName" = ${AccountName}
             "sourceName" = ${SourceName}
             "reauthRequired" = ${ReauthRequired}
+            "effectivePrivilege" = ${EffectivePrivilege}
         }
 
         return $PSO
@@ -146,7 +152,7 @@ function ConvertFrom-JsonToReviewItem {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ReviewItem
-        $AllProperties = ("id", "type", "completed", "newAccess", "decision", "proposedEndDate", "comments", "reviewData", "certificationSubjectSummary", "actor", "accountName", "sourceName", "reauthRequired")
+        $AllProperties = ("id", "type", "completed", "newAccess", "decision", "proposedEndDate", "comments", "reviewData", "certificationSubjectSummary", "actor", "accountName", "sourceName", "reauthRequired", "effectivePrivilege")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -231,6 +237,12 @@ function ConvertFrom-JsonToReviewItem {
             $ReauthRequired = $JsonParameters.PSobject.Properties["reauthRequired"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "effectivePrivilege"))) { #optional property not found
+            $EffectivePrivilege = $null
+        } else {
+            $EffectivePrivilege = $JsonParameters.PSobject.Properties["effectivePrivilege"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "type" = ${Type}
@@ -245,6 +257,7 @@ function ConvertFrom-JsonToReviewItem {
             "accountName" = ${AccountName}
             "sourceName" = ${SourceName}
             "reauthRequired" = ${ReauthRequired}
+            "effectivePrivilege" = ${EffectivePrivilege}
         }
 
         return $PSO

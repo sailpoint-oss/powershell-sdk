@@ -14,6 +14,10 @@ No summary available.
 
 Attributes related to an external trigger
 
+.PARAMETER Id
+The ID of the external trigger. It is always `idn:external-http` in responses.
+.PARAMETER IntegrationId
+Vendor integration ID of the OAuth client of an external trigger. It is null for other triggers and for external triggers that use a personal client. Always returned in responses.
 .PARAMETER Name
 A unique name for the external trigger
 .PARAMETER Description
@@ -30,6 +34,12 @@ ExternalAttributes<PSCustomObject>
 function Initialize-ExternalAttributes {
     [CmdletBinding()]
     Param (
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Id},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${IntegrationId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${Name},
@@ -50,6 +60,8 @@ function Initialize-ExternalAttributes {
 
 
         $PSO = [PSCustomObject]@{
+            "id" = ${Id}
+            "integrationId" = ${IntegrationId}
             "name" = ${Name}
             "description" = ${Description}
             "clientId" = ${ClientId}
@@ -90,11 +102,23 @@ function ConvertFrom-JsonToExternalAttributes {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ExternalAttributes
-        $AllProperties = ("name", "description", "clientId", "url")
+        $AllProperties = ("id", "integrationId", "name", "description", "clientId", "url")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
             }
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "id"))) { #optional property not found
+            $Id = $null
+        } else {
+            $Id = $JsonParameters.PSobject.Properties["id"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "integrationId"))) { #optional property not found
+            $IntegrationId = $null
+        } else {
+            $IntegrationId = $JsonParameters.PSobject.Properties["integrationId"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "name"))) { #optional property not found
@@ -122,6 +146,8 @@ function ConvertFrom-JsonToExternalAttributes {
         }
 
         $PSO = [PSCustomObject]@{
+            "id" = ${Id}
+            "integrationId" = ${IntegrationId}
             "name" = ${Name}
             "description" = ${Description}
             "clientId" = ${ClientId}

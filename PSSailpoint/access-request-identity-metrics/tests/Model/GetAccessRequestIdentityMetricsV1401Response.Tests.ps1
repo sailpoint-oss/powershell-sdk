@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.AccessRequestIdentityMetrics' -name 'GetAccessRequest
     Context 'GetAccessRequestIdentityMetricsV1401Response' {
         It 'Initialize-GetAccessRequestIdentityMetricsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetAccessRequestIdentityMetricsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetAccessRequestIdentityMetricsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetAccessRequestIdentityMetricsV1401Response
             #$NewObject.property | Should -Be 0
         }

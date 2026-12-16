@@ -14,6 +14,10 @@ No summary available.
 
 Approval config Object
 
+.PARAMETER Id
+ID of the object that this configuration applies to. It depends on `scope`: the approval ID, the domain object ID (role, access profile, entitlement or other object), the approval type, or the tenant ID. Returned in lower case.
+.PARAMETER Scope
+Level that this configuration applies to. Configurations put with scope ROLE, ACCESS_PROFILE or ENTITLEMENT are stored and returned as DOMAIN_OBJECT.
 .PARAMETER ReminderConfig
 No description available.
 .PARAMETER EscalationConfig
@@ -29,11 +33,17 @@ Determines whether a comment is required when approving or rejecting the approva
 .PARAMETER FallbackApprover
 No description available.
 .PARAMETER MachineIdentityManagerAssignment
-Specifies how to treat the identity type ""MANAGER_OF"" when the requestee is a machine identity.
+Specifies how to treat the identity type ""MANAGER_OF"" when the requestee is a machine identity. If it is not set, the default is MANAGER_OF_REQUESTER.
 .PARAMETER CircumventApprovalProcess
 When true, all approvals will be created with the status ""PASSED"" effectively skipping the approval process. Note this field should only be used for Machine Account or Machine related approvals.
 .PARAMETER AutoApprove
 OFF will prevent the approval request from being assigned to the requester or requestee by assigning it to their manager instead. DIRECT when the requester != requestee this will cause steps assigned directly to the requester to be auto-approved. INDIRECT when the requester != requestee this will cause steps assigned to the requester or a group containing the requester to be auto-approved. SELF_REQUEST will cause steps assigned to the requester or a group containing the requester to be auto-approved whether or not the requester is the same as the requestee. This field will only be effective if requestedTarget.reauthRequired is set to false, otherwise the approval will have to be manually approved.
+.PARAMETER EmailConfig
+No description available.
+.PARAMETER TeamsConfig
+No description available.
+.PARAMETER SlackConfig
+No description available.
 .OUTPUTS
 
 ApprovalConfig<PSCustomObject>
@@ -42,6 +52,13 @@ ApprovalConfig<PSCustomObject>
 function Initialize-ApprovalConfig {
     [CmdletBinding()]
     Param (
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Id},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("APPROVAL_REQUEST", "DOMAIN_OBJECT", "APPROVAL_TYPE", "TENANT")]
+        [String]
+        ${Scope},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
         ${ReminderConfig},
@@ -67,14 +84,23 @@ function Initialize-ApprovalConfig {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("MANAGER_OF_REQUESTER", "MACHINE_IDENTITY_OWNER", "MANAGER_OF_MACHINE_IDENTITY_OWNER", "REQUESTED_TARGET_OWNER", "MANAGER_OF_REQUESTED_TARGET_OWNER", "ACCOUNT_OWNER", "MANAGER_OF_ACCOUNT_OWNER")]
         [String]
-        ${MachineIdentityManagerAssignment} = "MANAGER_OF_REQUESTER",
+        ${MachineIdentityManagerAssignment},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
         ${CircumventApprovalProcess} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("OFF", "DIRECT", "INDIRECT", "SELF_REQUEST")]
         [String]
-        ${AutoApprove}
+        ${AutoApprove},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${EmailConfig},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${TeamsConfig},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${SlackConfig}
     )
 
     Process {
@@ -83,6 +109,8 @@ function Initialize-ApprovalConfig {
 
 
         $PSO = [PSCustomObject]@{
+            "id" = ${Id}
+            "scope" = ${Scope}
             "reminderConfig" = ${ReminderConfig}
             "escalationConfig" = ${EscalationConfig}
             "timeoutConfig" = ${TimeoutConfig}
@@ -93,6 +121,9 @@ function Initialize-ApprovalConfig {
             "machineIdentityManagerAssignment" = ${MachineIdentityManagerAssignment}
             "circumventApprovalProcess" = ${CircumventApprovalProcess}
             "autoApprove" = ${AutoApprove}
+            "emailConfig" = ${EmailConfig}
+            "teamsConfig" = ${TeamsConfig}
+            "slackConfig" = ${SlackConfig}
         }
 
         return $PSO
@@ -129,11 +160,23 @@ function ConvertFrom-JsonToApprovalConfig {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ApprovalConfig
-        $AllProperties = ("reminderConfig", "escalationConfig", "timeoutConfig", "cronTimezone", "serialChain", "requiresComment", "fallbackApprover", "machineIdentityManagerAssignment", "circumventApprovalProcess", "autoApprove")
+        $AllProperties = ("id", "scope", "reminderConfig", "escalationConfig", "timeoutConfig", "cronTimezone", "serialChain", "requiresComment", "fallbackApprover", "machineIdentityManagerAssignment", "circumventApprovalProcess", "autoApprove", "emailConfig", "teamsConfig", "slackConfig")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
             }
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "id"))) { #optional property not found
+            $Id = $null
+        } else {
+            $Id = $JsonParameters.PSobject.Properties["id"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "scope"))) { #optional property not found
+            $Scope = $null
+        } else {
+            $Scope = $JsonParameters.PSobject.Properties["scope"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "reminderConfig"))) { #optional property not found
@@ -196,7 +239,27 @@ function ConvertFrom-JsonToApprovalConfig {
             $AutoApprove = $JsonParameters.PSobject.Properties["autoApprove"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "emailConfig"))) { #optional property not found
+            $EmailConfig = $null
+        } else {
+            $EmailConfig = $JsonParameters.PSobject.Properties["emailConfig"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "teamsConfig"))) { #optional property not found
+            $TeamsConfig = $null
+        } else {
+            $TeamsConfig = $JsonParameters.PSobject.Properties["teamsConfig"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "slackConfig"))) { #optional property not found
+            $SlackConfig = $null
+        } else {
+            $SlackConfig = $JsonParameters.PSobject.Properties["slackConfig"].value
+        }
+
         $PSO = [PSCustomObject]@{
+            "id" = ${Id}
+            "scope" = ${Scope}
             "reminderConfig" = ${ReminderConfig}
             "escalationConfig" = ${EscalationConfig}
             "timeoutConfig" = ${TimeoutConfig}
@@ -207,6 +270,9 @@ function ConvertFrom-JsonToApprovalConfig {
             "machineIdentityManagerAssignment" = ${MachineIdentityManagerAssignment}
             "circumventApprovalProcess" = ${CircumventApprovalProcess}
             "autoApprove" = ${AutoApprove}
+            "emailConfig" = ${EmailConfig}
+            "teamsConfig" = ${TeamsConfig}
+            "slackConfig" = ${SlackConfig}
         }
 
         return $PSO

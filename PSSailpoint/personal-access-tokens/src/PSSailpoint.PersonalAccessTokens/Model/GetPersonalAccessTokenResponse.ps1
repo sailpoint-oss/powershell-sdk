@@ -17,7 +17,7 @@ No description available.
 .PARAMETER Id
 The ID of the personal access token (to be used as the username for Basic Auth).
 .PARAMETER Name
-The name of the personal access token. Cannot be the same as other personal access tokens owned by a user.
+The name of the personal access token. Cannot be the same as other personal access tokens owned by a user. Null for old tokens that were created without a name.
 .PARAMETER Scope
 Scopes of the personal  access token.
 .PARAMETER Owner
@@ -34,6 +34,10 @@ Number of seconds an access token is valid when generated using this Personal Ac
 Date and time, down to the millisecond, when this personal access token will expire. **Important:** When `expirationDate` is `null` or empty, the token will never expire (and `userAwareTokenNeverExpires` will be `true`). When `expirationDate` is provided, this value must be a future date. There is no upper limit on how far in the future the expiration date can be set.
 .PARAMETER UserAwareTokenNeverExpires
 Indicates that the user who created or updated this Personal Access Token is aware of and acknowledges the security implications of creating a token that will never expire. When `true`, this flag confirms that the user understood the security risks associated with non-expiring tokens at the time of creation or update. **Security Awareness:** This field serves as a record that the user acknowledged: * Tokens that never expire pose a greater security risk if compromised * Non-expiring tokens should be used only when necessary and with appropriate security measures * Regular rotation and monitoring of non-expiring tokens is recommended **Behavior:** * When `true`: Indicates that the user acknowledged they were creating a token that will never expire. When `expirationDate` is `null`, the token will never expire. * When `false`: The token follows normal expiration rules based on the `expirationDate` field and `accessTokenValiditySeconds` setting.
+.PARAMETER IntegrationId
+ID of the vendor integration that the personal access token belongs to. Null when the token does not belong to a vendor integration.
+.PARAMETER SendNotifications
+Indicates whether notifications are sent about this personal access token, for example before it expires.
 .OUTPUTS
 
 GetPersonalAccessTokenResponse<PSCustomObject>
@@ -71,7 +75,13 @@ function Initialize-GetPersonalAccessTokenResponse {
         ${ExpirationDate},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
-        ${UserAwareTokenNeverExpires} = $false
+        ${UserAwareTokenNeverExpires} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${IntegrationId},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${SendNotifications} = $false
     )
 
     Process {
@@ -80,10 +90,6 @@ function Initialize-GetPersonalAccessTokenResponse {
 
         if (!$Id) {
             throw "invalid value for 'Id', 'Id' cannot be null."
-        }
-
-        if (!$Name) {
-            throw "invalid value for 'Name', 'Name' cannot be null."
         }
 
         if (!$Owner) {
@@ -106,6 +112,8 @@ function Initialize-GetPersonalAccessTokenResponse {
             "accessTokenValiditySeconds" = ${AccessTokenValiditySeconds}
             "expirationDate" = ${ExpirationDate}
             "userAwareTokenNeverExpires" = ${UserAwareTokenNeverExpires}
+            "integrationId" = ${IntegrationId}
+            "sendNotifications" = ${SendNotifications}
         }
 
         return $PSO
@@ -142,7 +150,7 @@ function ConvertFrom-JsonToGetPersonalAccessTokenResponse {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in GetPersonalAccessTokenResponse
-        $AllProperties = ("id", "name", "scope", "owner", "created", "lastUsed", "managed", "accessTokenValiditySeconds", "expirationDate", "userAwareTokenNeverExpires")
+        $AllProperties = ("id", "name", "scope", "owner", "created", "lastUsed", "managed", "accessTokenValiditySeconds", "expirationDate", "userAwareTokenNeverExpires", "integrationId", "sendNotifications")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -213,6 +221,18 @@ function ConvertFrom-JsonToGetPersonalAccessTokenResponse {
             $UserAwareTokenNeverExpires = $JsonParameters.PSobject.Properties["userAwareTokenNeverExpires"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "integrationId"))) { #optional property not found
+            $IntegrationId = $null
+        } else {
+            $IntegrationId = $JsonParameters.PSobject.Properties["integrationId"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "sendNotifications"))) { #optional property not found
+            $SendNotifications = $null
+        } else {
+            $SendNotifications = $JsonParameters.PSobject.Properties["sendNotifications"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
@@ -224,6 +244,8 @@ function ConvertFrom-JsonToGetPersonalAccessTokenResponse {
             "accessTokenValiditySeconds" = ${AccessTokenValiditySeconds}
             "expirationDate" = ${ExpirationDate}
             "userAwareTokenNeverExpires" = ${UserAwareTokenNeverExpires}
+            "integrationId" = ${IntegrationId}
+            "sendNotifications" = ${SendNotifications}
         }
 
         return $PSO

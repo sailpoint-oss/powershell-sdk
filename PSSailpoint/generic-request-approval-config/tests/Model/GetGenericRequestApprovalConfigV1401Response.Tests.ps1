@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.GenericRequestApprovalConfig' -name 'GetGenericReques
     Context 'GetGenericRequestApprovalConfigV1401Response' {
         It 'Initialize-GetGenericRequestApprovalConfigV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetGenericRequestApprovalConfigV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetGenericRequestApprovalConfigV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetGenericRequestApprovalConfigV1401Response
             #$NewObject.property | Should -Be 0
         }

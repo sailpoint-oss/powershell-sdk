@@ -41,9 +41,9 @@ $CreateUIPluginResponse = Initialize-CreateUIPluginResponse  -PluginInstanceId 2
  -Name {en=Example text, fr=Texte d'exemple} `
  -Description {en=Example text, fr=Texte d'exemple} `
  -ApiScopes [idn:account:read] `
- -ContentSecurityPolicies {default-src=['self']} `
- -PermissionPolicy {default-src=['self']} `
- -IframeAllow {default-src=['self']} `
+ -ContentSecurityPolicies {style-src=['unsafe-inline']} `
+ -PermissionPolicy {style-src=['unsafe-inline']} `
+ -IframeAllow {style-src=['unsafe-inline']} `
  -IframeSandbox ["allow-modals","allow-popups"] `
  -ActiveAssetBundleId null `
  -Slots null `

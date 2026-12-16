@@ -14,6 +14,8 @@ No summary available.
 
 No description available.
 
+.PARAMETER AccountUuid
+Unique ID of the account on the source, when the source has one.
 .PARAMETER AccountId
 Unique ID of the account
 .PARAMETER AttributeRequests
@@ -34,6 +36,9 @@ AccountRequest<PSCustomObject>
 function Initialize-AccountRequest {
     [CmdletBinding()]
     Param (
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${AccountUuid},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${AccountId},
@@ -60,6 +65,7 @@ function Initialize-AccountRequest {
 
 
         $PSO = [PSCustomObject]@{
+            "accountUuid" = ${AccountUuid}
             "accountId" = ${AccountId}
             "attributeRequests" = ${AttributeRequests}
             "op" = ${Op}
@@ -102,11 +108,17 @@ function ConvertFrom-JsonToAccountRequest {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in AccountRequest
-        $AllProperties = ("accountId", "attributeRequests", "op", "provisioningTarget", "result", "source")
+        $AllProperties = ("accountUuid", "accountId", "attributeRequests", "op", "provisioningTarget", "result", "source")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
             }
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accountUuid"))) { #optional property not found
+            $AccountUuid = $null
+        } else {
+            $AccountUuid = $JsonParameters.PSobject.Properties["accountUuid"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "accountId"))) { #optional property not found
@@ -146,6 +158,7 @@ function ConvertFrom-JsonToAccountRequest {
         }
 
         $PSO = [PSCustomObject]@{
+            "accountUuid" = ${AccountUuid}
             "accountId" = ${AccountId}
             "attributeRequests" = ${AttributeRequests}
             "op" = ${Op}

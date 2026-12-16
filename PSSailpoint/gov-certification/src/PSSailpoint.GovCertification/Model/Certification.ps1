@@ -70,7 +70,7 @@ function Initialize-Certification {
         [PSCustomObject]
         ${ReviewProgress},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [System.DateTime]
+        [System.Nullable[System.DateTime]]
         ${DueDate},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[System.DateTime]]
@@ -126,10 +126,6 @@ function Initialize-Certification {
 
         if (!$Phase) {
             throw "invalid value for 'Phase', 'Phase' cannot be null."
-        }
-
-        if (!$DueDate) {
-            throw "invalid value for 'DueDate', 'DueDate' cannot be null."
         }
 
         if (!$Reviewer) {

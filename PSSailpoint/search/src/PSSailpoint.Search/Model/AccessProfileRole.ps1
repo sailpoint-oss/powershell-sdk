@@ -51,6 +51,7 @@ function Initialize-AccessProfileRole {
         [String]
         ${Description},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("ROLE")]
         [String]
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

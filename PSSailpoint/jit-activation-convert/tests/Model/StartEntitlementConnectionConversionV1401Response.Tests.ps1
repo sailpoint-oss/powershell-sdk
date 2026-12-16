@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.JitActivationConvert' -name 'StartEntitlementConnecti
     Context 'StartEntitlementConnectionConversionV1401Response' {
         It 'Initialize-StartEntitlementConnectionConversionV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-StartEntitlementConnectionConversionV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-StartEntitlementConnectionConversionV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType StartEntitlementConnectionConversionV1401Response
             #$NewObject.property | Should -Be 0
         }

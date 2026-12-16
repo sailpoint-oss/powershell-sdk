@@ -32,7 +32,7 @@ Name | Type | Description | Notes
 **AccessModelMetadata** | [**AttributeDTOList**](attribute-dto-list) |  | [optional] 
 **ProvisioningCriteria** | [**ProvisioningCriteriaLevel1**](provisioning-criteria-level1) |  | [optional] 
 **AdditionalOwners** | [**[]AdditionalOwnerRef**](additional-owner-ref) | List of additional owner references beyond the primary owner. Each entry may be an identity (IDENTITY) or a governance group (GOVERNANCE_GROUP). | [optional] 
-**PrivilegeLevel** | [**Accessprofilev2PrivilegeLevel**](accessprofilev2-privilege-level) |  | [optional] 
+**PrivilegeLevel** | [**AccessProfilePrivilegeLevel**](access-profile-privilege-level) | Effective privilege level of the access profile. Read-only. It is null when the privilege level has not been calculated. | [optional] [readonly] 
 
 ## Examples
 

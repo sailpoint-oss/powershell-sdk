@@ -40,7 +40,7 @@ Describe -tag 'PSSailpoint.SimIntegrations' -name 'SIMIntegrationsApi' {
 
     Context 'Update-BeforeProvisioningRuleV1' {
         It 'Test Update-BeforeProvisioningRuleV1' {
-            #$TestResult = Update-BeforeProvisioningRuleV1 -Id "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -JsonPatch "TEST_VALUE"
+            #$TestResult = Update-BeforeProvisioningRuleV1 -Id "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -JsonPatchOperation "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }
@@ -48,7 +48,7 @@ Describe -tag 'PSSailpoint.SimIntegrations' -name 'SIMIntegrationsApi' {
 
     Context 'Update-SIMAttributesV1' {
         It 'Test Update-SIMAttributesV1' {
-            #$TestResult = Update-SIMAttributesV1 -Id "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -JsonPatch "TEST_VALUE"
+            #$TestResult = Update-SIMAttributesV1 -Id "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -JsonPatchOperation "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }

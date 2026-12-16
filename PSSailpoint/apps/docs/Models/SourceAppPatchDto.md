@@ -28,7 +28,7 @@ Name | Type | Description | Notes
 **AppCenterEnabled** | **Boolean** | True if the app is visible in the request center | [optional] [default to $true]
 **AccessProfiles** | **[]String** | List of IDs of access profiles | [optional] 
 **AccountSource** | [**SourceAppAccountSource**](source-app-account-source) |  | [optional] 
-**Owner** | [**BaseReferenceDto**](base-reference-dto) | The owner of source app | [optional] 
+**Owner** | [**BaseReferenceDto**](base-reference-dto) |  | [optional] 
 
 ## Examples
 

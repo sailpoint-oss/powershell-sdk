@@ -12,7 +12,7 @@ Create transform
 
 .DESCRIPTION
 
-Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.  **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
+Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.
 
 .PARAMETER Transform
 The transform to be created.
@@ -356,7 +356,7 @@ Update a transform
 
 .DESCRIPTION
 
-Replaces the transform specified by the given ID with the transform provided in the request body. Only the ""attributes"" field is mutable. Attempting to change other properties (ex. ""name"" and ""type"") will result in an error.  **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
+Replaces the transform specified by the given ID with the transform provided in the request body. Only the ""attributes"" field is mutable. Attempting to change other properties (ex. ""name"" and ""type"") will result in an error.
 
 .PARAMETER Id
 ID of the transform to update

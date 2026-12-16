@@ -17,7 +17,7 @@ No description available.
 .PARAMETER Definition
 No description available.
 .PARAMETER History
-No description available.
+List of workflow execution events for the given workflow execution
 .PARAMETER Trigger
 No description available.
 .OUTPUTS
@@ -32,7 +32,7 @@ function Initialize-WorkflowExecutionHistory {
         [PSCustomObject]
         ${Definition},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [PSCustomObject]
+        [PSCustomObject[]]
         ${History},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]

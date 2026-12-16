@@ -693,7 +693,7 @@ Use this header to enable this experimental API.
 Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate, identityCount, entitlementCount, freshness, quality**
 
 .PARAMETER Filters
-Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*
+Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdBy**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*
 
 .PARAMETER Offset
 Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
@@ -1424,7 +1424,7 @@ function Get-PotentialRoleApplicationsV1 {
         # HTTP header 'Accept' (if needed)
         $LocalVarAccepts = @('application/json')
 
-        $LocalVarUri = '/role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/applications'
+        $LocalVarUri = '/role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/applications'
         if (!$SessionId) {
             throw "Error! The required parameter `SessionId` missing when calling getPotentialRoleApplicationsV1."
         }
@@ -1557,7 +1557,7 @@ function Get-PotentialRoleEntitlementsV1 {
         # HTTP header 'Accept' (if needed)
         $LocalVarAccepts = @('application/json')
 
-        $LocalVarUri = '/role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/entitlements'
+        $LocalVarUri = '/role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/entitlements'
         if (!$SessionId) {
             throw "Error! The required parameter `SessionId` missing when calling getPotentialRoleEntitlementsV1."
         }
@@ -1760,7 +1760,7 @@ Use this header to enable this experimental API.
 Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **createdDate**
 
 .PARAMETER Filters
-Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq*
+Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **freshness**: *eq, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*
 
 .PARAMETER Offset
 Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
@@ -2249,7 +2249,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 .OUTPUTS
 
-RoleMiningSessionDto[]
+RoleMiningSessionResponse[]
 #>
 function Get-RoleMiningSessionsV1 {
     [CmdletBinding()]
@@ -2328,7 +2328,7 @@ function Get-RoleMiningSessionsV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "RoleMiningSessionDto[]" `
+                                -ReturnType "RoleMiningSessionResponse[]" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {
@@ -2580,9 +2580,6 @@ Update a potential role
 
 The method updates an existing potential role using.  The following fields can be modified:  * `description`  * `name`  * `saved`   >**NOTE: All other fields cannot be modified.** 
 
-.PARAMETER SessionId
-The role mining session id
-
 .PARAMETER PotentialRoleId
 The potential role summary id
 
@@ -2605,14 +2602,11 @@ function Update-PotentialRoleV1 {
     Param (
         [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [String]
-        ${SessionId},
+        ${PotentialRoleId},
         [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [String]
-        ${PotentialRoleId},
-        [Parameter(Position = 2, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
-        [String]
         $XSailPointExperimental = "true",
-        [Parameter(Position = 3, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [Parameter(Position = 2, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [PSCustomObject[]]
         ${JsonPatchOperationRoleMining},
         [Switch]
@@ -2639,10 +2633,6 @@ function Update-PotentialRoleV1 {
         $LocalVarContentTypes = @('application/json-patch+json')
 
         $LocalVarUri = '/role-mining-potential-roles/v1/{potentialRoleId}'
-        if (!$SessionId) {
-            throw "Error! The required parameter `SessionId` missing when calling patchPotentialRoleV1."
-        }
-        $LocalVarUri = $LocalVarUri.replace('{sessionId}', [System.Web.HTTPUtility]::UrlEncode($SessionId))
         if (!$PotentialRoleId) {
             throw "Error! The required parameter `PotentialRoleId` missing when calling patchPotentialRoleV1."
         }

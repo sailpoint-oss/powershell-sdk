@@ -17,7 +17,7 @@ Role Change Propagation Config Response
 .PARAMETER Enabled
 Indicates if the Role Change Propagation process is enabled for the tenant
 .PARAMETER EnabledDate
-The time when Role Change Propagation Process was last enabled on the tenant
+The time when Role Change Propagation Process was last enabled on the tenant. It is null when the process has never been enabled.
 .PARAMETER CreatedDate
 The time when Role Change Propagation Configuration was first created for the tenant
 .PARAMETER ModifiedDate

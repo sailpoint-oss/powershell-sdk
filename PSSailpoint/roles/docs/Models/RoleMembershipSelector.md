@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'RoleMembershipSelector', 'RoleMembers
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** | **RoleMembershipSelectorType** |  | [optional] 
+**Type** | **RoleMembershipSelectorType** | Type of the Role's membership selector. It can be null in responses from the v2 (Search Lite) APIs when the role has no membership selector. | [optional] 
 **Criteria** | [**RoleCriteriaLevel1**](role-criteria-level1) |  | [optional] 
 **Identities** | [**[]RoleMembershipIdentity**](role-membership-identity) | Defines role membership as being exclusive to the specified Identities, when type is IDENTITY_LIST. | [optional] 
 

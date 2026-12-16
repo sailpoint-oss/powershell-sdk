@@ -20,6 +20,8 @@ Policy Business Name
 Optional description of the SOD policy
 .PARAMETER OwnerRef
 No description available.
+.PARAMETER CreatorRef
+No description available.
 .PARAMETER SecondaryOwnerRefs
 Additional owners of the SOD policy.(Max 10). Applicable only to Conflicting Access Based policies.
 .PARAMETER AllowedControls
@@ -46,6 +48,10 @@ defines whether a policy has been scheduled or not
 whether a policy is query based or conflicting access based
 .PARAMETER ConflictingAccessCriteria
 No description available.
+.PARAMETER PreventSetting
+Preventive setting of the policy. It controls what happens to an access request that would cause a violation of this policy, for example `ALLOW` or `ALLOW_WITH_JUSTIFICATION`. `null` when no preventive setting is configured for the policy.
+.PARAMETER ApprovalGuidance
+Guidance text that is shown to approvers of an access request that would cause a violation of this policy. `null` when no guidance is configured.
 .OUTPUTS
 
 SodPolicy<PSCustomObject>
@@ -63,6 +69,9 @@ function Initialize-SodPolicy {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
         ${OwnerRef},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${CreatorRef},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]
         ${SecondaryOwnerRefs},
@@ -104,7 +113,13 @@ function Initialize-SodPolicy {
         ${Type} = "GENERAL",
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${ConflictingAccessCriteria}
+        ${ConflictingAccessCriteria},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${PreventSetting},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${ApprovalGuidance}
     )
 
     Process {
@@ -116,6 +131,7 @@ function Initialize-SodPolicy {
             "name" = ${Name}
             "description" = ${Description}
             "ownerRef" = ${OwnerRef}
+            "creatorRef" = ${CreatorRef}
             "secondaryOwnerRefs" = ${SecondaryOwnerRefs}
             "allowedControls" = ${AllowedControls}
             "level" = ${Level}
@@ -129,6 +145,8 @@ function Initialize-SodPolicy {
             "scheduled" = ${Scheduled}
             "type" = ${Type}
             "conflictingAccessCriteria" = ${ConflictingAccessCriteria}
+            "preventSetting" = ${PreventSetting}
+            "approvalGuidance" = ${ApprovalGuidance}
         }
 
         return $PSO
@@ -165,7 +183,7 @@ function ConvertFrom-JsonToSodPolicy {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in SodPolicy
-        $AllProperties = ("id", "name", "created", "modified", "description", "ownerRef", "secondaryOwnerRefs", "allowedControls", "level", "externalPolicyReference", "policyQuery", "compensatingControls", "correctionAdvice", "state", "tags", "creatorId", "modifierId", "violationOwnerAssignmentConfig", "scheduled", "type", "conflictingAccessCriteria")
+        $AllProperties = ("id", "name", "created", "modified", "description", "ownerRef", "creatorRef", "secondaryOwnerRefs", "allowedControls", "level", "externalPolicyReference", "policyQuery", "compensatingControls", "correctionAdvice", "state", "tags", "creatorId", "modifierId", "violationOwnerAssignmentConfig", "scheduled", "type", "conflictingAccessCriteria", "preventSetting", "approvalGuidance")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -206,6 +224,12 @@ function ConvertFrom-JsonToSodPolicy {
             $OwnerRef = $null
         } else {
             $OwnerRef = $JsonParameters.PSobject.Properties["ownerRef"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "creatorRef"))) { #optional property not found
+            $CreatorRef = $null
+        } else {
+            $CreatorRef = $JsonParameters.PSobject.Properties["creatorRef"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "secondaryOwnerRefs"))) { #optional property not found
@@ -298,6 +322,18 @@ function ConvertFrom-JsonToSodPolicy {
             $ConflictingAccessCriteria = $JsonParameters.PSobject.Properties["conflictingAccessCriteria"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "preventSetting"))) { #optional property not found
+            $PreventSetting = $null
+        } else {
+            $PreventSetting = $JsonParameters.PSobject.Properties["preventSetting"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "approvalGuidance"))) { #optional property not found
+            $ApprovalGuidance = $null
+        } else {
+            $ApprovalGuidance = $JsonParameters.PSobject.Properties["approvalGuidance"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
@@ -305,6 +341,7 @@ function ConvertFrom-JsonToSodPolicy {
             "modified" = ${Modified}
             "description" = ${Description}
             "ownerRef" = ${OwnerRef}
+            "creatorRef" = ${CreatorRef}
             "secondaryOwnerRefs" = ${SecondaryOwnerRefs}
             "allowedControls" = ${AllowedControls}
             "level" = ${Level}
@@ -320,6 +357,8 @@ function ConvertFrom-JsonToSodPolicy {
             "scheduled" = ${Scheduled}
             "type" = ${Type}
             "conflictingAccessCriteria" = ${ConflictingAccessCriteria}
+            "preventSetting" = ${PreventSetting}
+            "approvalGuidance" = ${ApprovalGuidance}
         }
 
         return $PSO

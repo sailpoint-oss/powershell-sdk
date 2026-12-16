@@ -21,9 +21,9 @@ Name | Type | Description | Notes
 **Name** | **String** | The name of the aggregation process | [optional] 
 **Description** | **String** | The description of the task | [optional] 
 **Launcher** | **String** | The user who initiated the task | [optional] 
-**Created** | **System.DateTime** | The Task creation date | [optional] 
-**Launched** | **System.DateTime** | The task start date | [optional] 
-**Completed** | **System.DateTime** | The task completion date | [optional] 
+**Created** | **Int64** | The task creation date, in milliseconds since the Unix epoch. | [optional] 
+**Launched** | **Int64** | The task start date, in milliseconds since the Unix epoch. This is null when the task has not started. | [optional] 
+**Completed** | **Int64** | The task completion date, in milliseconds since the Unix epoch. This is null when the task has not completed. | [optional] 
 **CompletionStatus** |  **Enum** [  "SUCCESS",    "WARNING",    "ERROR",    "TERMINATED",    "TEMP_ERROR" ] | Task completion status. | [optional] 
 **ParentName** | **String** | Name of the parent task if exists. | [optional] 
 **Messages** | [**[]LoadAccountsTaskTaskMessagesInner**](load-accounts-task-task-messages-inner) | List of the messages dedicated to the report.  From task definition perspective here usually should be warnings or errors. | [optional] 
@@ -40,9 +40,9 @@ $LoadAccountsTaskTask = Initialize-LoadAccountsTaskTask  -Id ef38f94347e94562b5b
  -Name Cloud Account Aggregation `
  -Description Aggregate from the specified application `
  -Launcher John Doe `
- -Created null `
- -Launched null `
- -Completed null `
+ -Created 1599516840364 `
+ -Launched 1599516840521 `
+ -Completed 1599516841137 `
  -CompletionStatus Success `
  -ParentName Audit Report `
  -Messages [] `

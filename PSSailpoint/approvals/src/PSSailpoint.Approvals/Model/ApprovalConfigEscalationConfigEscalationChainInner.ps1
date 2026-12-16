@@ -14,6 +14,8 @@ No summary available.
 
 No description available.
 
+.PARAMETER Tier
+Position of this entry in the chain, starting at 1. Entries are assigned in this order.
 .PARAMETER IdentityId
 Optional Identity ID of the type of identity defined in the 'identityType' field.
 .PARAMETER IdentityType
@@ -26,6 +28,9 @@ ApprovalConfigEscalationConfigEscalationChainInner<PSCustomObject>
 function Initialize-ApprovalConfigEscalationConfigEscalationChainInner {
     [CmdletBinding()]
     Param (
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${Tier},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${IdentityId},
@@ -41,6 +46,7 @@ function Initialize-ApprovalConfigEscalationConfigEscalationChainInner {
 
 
         $PSO = [PSCustomObject]@{
+            "tier" = ${Tier}
             "identityId" = ${IdentityId}
             "identityType" = ${IdentityType}
         }
@@ -79,11 +85,17 @@ function ConvertFrom-JsonToApprovalConfigEscalationConfigEscalationChainInner {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ApprovalConfigEscalationConfigEscalationChainInner
-        $AllProperties = ("identityId", "identityType")
+        $AllProperties = ("tier", "identityId", "identityType")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
             }
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "tier"))) { #optional property not found
+            $Tier = $null
+        } else {
+            $Tier = $JsonParameters.PSobject.Properties["tier"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "identityId"))) { #optional property not found
@@ -99,6 +111,7 @@ function ConvertFrom-JsonToApprovalConfigEscalationConfigEscalationChainInner {
         }
 
         $PSO = [PSCustomObject]@{
+            "tier" = ${Tier}
             "identityId" = ${IdentityId}
             "identityType" = ${IdentityType}
         }

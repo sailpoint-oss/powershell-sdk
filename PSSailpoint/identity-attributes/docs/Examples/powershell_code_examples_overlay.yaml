@@ -40,14 +40,15 @@
             Write-Host $_.ErrorDetails
         }
 - path: /identity-attributes/v1/bulk-delete
-  method: DELETE
+  method: POST
   xCodeSample:
     - lang: PowerShell
       label: SDK_tools/sdk/powershell/identityattributes/methods/identity-attributes#delete-identity-attributes-in-bulk-v1
       source: |
         $IdentityAttributeNames = @"
         {
-          "ids" : [ "name", "displayName" ]
+          "ids" : [ "name", "displayName" ],
+          "ensureNotUsedInCorrelation" : false
         }
         "@
         

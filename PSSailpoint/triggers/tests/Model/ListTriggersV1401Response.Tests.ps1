@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Triggers' -name 'ListTriggersV1401Response' {
     Context 'ListTriggersV1401Response' {
         It 'Initialize-ListTriggersV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListTriggersV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListTriggersV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListTriggersV1401Response
             #$NewObject.property | Should -Be 0
         }

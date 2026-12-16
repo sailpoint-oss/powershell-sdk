@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.CertificationCampaignFilters' -name 'ListCampaignFilt
     Context 'ListCampaignFiltersV1401Response' {
         It 'Initialize-ListCampaignFiltersV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListCampaignFiltersV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListCampaignFiltersV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListCampaignFiltersV1401Response
             #$NewObject.property | Should -Be 0
         }

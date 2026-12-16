@@ -172,7 +172,7 @@ Gets a report in file format.
 Unique identifier of the task result which handled report
 
 .PARAMETER FileFormat
-Output format of the requested report file
+Output format of the requested report file. The default is `csv`.
 
 .PARAMETER Name
 preferred Report file name, by default will be used report name from task result.
@@ -182,7 +182,7 @@ Enables auditing for current report download. Will create an audit event and sen
 
 .PARAMETER ReturnType
 
-Select the return type (optional): application/csv, application/pdf, application/json
+Select the return type (optional): application/csv, application/pdf, application/zip, application/json
 
 .PARAMETER WithHttpInfo
 
@@ -209,7 +209,7 @@ function Get-ReportV1 {
         [System.Nullable[Boolean]]
         ${Auditable},
         [String]
-        [ValidateSet("application/csv", "application/pdf", "application/json")]
+        [ValidateSet("application/csv", "application/pdf", "application/zip", "application/json")]
         $ReturnType,
         [Switch]
         $WithHttpInfo
@@ -229,7 +229,7 @@ function Get-ReportV1 {
         $LocalVarBodyParameter = $null
 
         # HTTP header 'Accept' (if needed)
-        $LocalVarAccepts = @('application/csv', 'application/pdf', 'application/json')
+        $LocalVarAccepts = @('application/csv', 'application/pdf', 'application/zip', 'application/json')
 
         if ($ReturnType) {
             # use the return type (MIME) provided by the user
@@ -242,10 +242,9 @@ function Get-ReportV1 {
         }
         $LocalVarUri = $LocalVarUri.replace('{taskResultId}', [System.Web.HTTPUtility]::UrlEncode($TaskResultId))
 
-        if (!$FileFormat) {
-            throw "Error! The required parameter `FileFormat` missing when calling getReportV1."
+        if ($FileFormat) {
+            $LocalVarQueryParameters['fileFormat'] = $FileFormat
         }
-        $LocalVarQueryParameters['fileFormat'] = $FileFormat
 
         if ($Name) {
             $LocalVarQueryParameters['name'] = $Name

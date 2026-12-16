@@ -20,6 +20,10 @@ This is the name of the type.
 This is the type value for the type.
 .PARAMETER ScriptName
 This is the scriptName attribute value for the type.
+.PARAMETER Licenses
+Licenses that the tenant needs to use this type. Each item maps a license category to a license name. An empty list means that no license is needed.
+.PARAMETER ConnectorMetadata
+Metadata of the connector that implements this type.
 .OUTPUTS
 
 ServiceDeskIntegrationTemplateType<PSCustomObject>
@@ -36,7 +40,13 @@ function Initialize-ServiceDeskIntegrationTemplateType {
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${ScriptName}
+        ${ScriptName},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable[]]
+        ${Licenses},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable]
+        ${ConnectorMetadata}
     )
 
     Process {
@@ -56,6 +66,8 @@ function Initialize-ServiceDeskIntegrationTemplateType {
             "name" = ${Name}
             "type" = ${Type}
             "scriptName" = ${ScriptName}
+            "licenses" = ${Licenses}
+            "connectorMetadata" = ${ConnectorMetadata}
         }
 
         return $PSO
@@ -92,7 +104,7 @@ function ConvertFrom-JsonToServiceDeskIntegrationTemplateType {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ServiceDeskIntegrationTemplateType
-        $AllProperties = ("name", "type", "scriptName")
+        $AllProperties = ("name", "type", "scriptName", "licenses", "connectorMetadata")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -121,10 +133,24 @@ function ConvertFrom-JsonToServiceDeskIntegrationTemplateType {
             $Name = $JsonParameters.PSobject.Properties["name"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "licenses"))) { #optional property not found
+            $Licenses = $null
+        } else {
+            $Licenses = $JsonParameters.PSobject.Properties["licenses"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "connectorMetadata"))) { #optional property not found
+            $ConnectorMetadata = $null
+        } else {
+            $ConnectorMetadata = $JsonParameters.PSobject.Properties["connectorMetadata"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "name" = ${Name}
             "type" = ${Type}
             "scriptName" = ${ScriptName}
+            "licenses" = ${Licenses}
+            "connectorMetadata" = ${ConnectorMetadata}
         }
 
         return $PSO

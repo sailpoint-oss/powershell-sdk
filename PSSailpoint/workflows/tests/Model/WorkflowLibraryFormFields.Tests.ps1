@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Workflows' -name 'WorkflowLibraryFormFields' {
     Context 'WorkflowLibraryFormFields' {
         It 'Initialize-WorkflowLibraryFormFields' {
             # a simple test to create an object
-            #$NewObject = Initialize-WorkflowLibraryFormFields -Description "TEST_VALUE" -HelpText "TEST_VALUE" -Label "TEST_VALUE" -Name "TEST_VALUE" -Required "TEST_VALUE" -Type "TEST_VALUE"
+            #$NewObject = Initialize-WorkflowLibraryFormFields -Description "TEST_VALUE" -HelpText "TEST_VALUE" -Label "TEST_VALUE" -Name "TEST_VALUE" -Required "TEST_VALUE" -Type "TEST_VALUE" -Placeholder "TEST_VALUE" -Default "TEST_VALUE" -ValueOnly "TEST_VALUE" -CheckboxLabel "TEST_VALUE" -Options "TEST_VALUE" -Config "TEST_VALUE" -DynamicConfig "TEST_VALUE"
             #$NewObject | Should -BeOfType WorkflowLibraryFormFields
             #$NewObject.property | Should -Be 0
         }

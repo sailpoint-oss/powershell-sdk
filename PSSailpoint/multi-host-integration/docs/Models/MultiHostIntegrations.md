@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 **Cluster** | [**MultiHostIntegrationsCluster**](multi-host-integrations-cluster) |  | [optional] 
 **AccountCorrelationConfig** | [**MultiHostIntegrationsAccountCorrelationConfig**](multi-host-integrations-account-correlation-config) |  | [optional] 
 **AccountCorrelationRule** | [**MultiHostIntegrationsAccountCorrelationRule**](multi-host-integrations-account-correlation-rule) |  | [optional] 
-**ManagerCorrelationMapping** | [**MultiHostIntegrationsManagerCorrelationMapping**](multi-host-integrations-manager-correlation-mapping) |  | [optional] 
+**ManagerCorrelationMapping** | [**ManagerCorrelationMapping**](manager-correlation-mapping) | Filter object used during manager correlation to match incoming manager values to an existing manager's account/identity. Null when no manager correlation is configured. | [optional] 
 **ManagerCorrelationRule** | [**MultiHostIntegrationsManagerCorrelationRule**](multi-host-integrations-manager-correlation-rule) |  | [optional] 
 **BeforeProvisioningRule** | [**MultiHostIntegrationsBeforeProvisioningRule**](multi-host-integrations-before-provisioning-rule) |  | [optional] 
 **Schemas** | [**[]MultiHostIntegrationsSchemasInner**](multi-host-integrations-schemas-inner) | List of references to schema objects. | [optional] 
@@ -37,7 +37,7 @@ Name | Type | Description | Notes
 **Authoritative** | **Boolean** | When this is true, it indicates that the source is referenced by an identity profile. | [optional] [default to $false]
 **ManagementWorkgroup** | [**MultiHostIntegrationsManagementWorkgroup**](multi-host-integrations-management-workgroup) |  | [optional] 
 **Healthy** | **Boolean** | When this is true, it indicates that the source is healthy. | [optional] [default to $false]
-**Status** |  **Enum** [  "SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT",    "SOURCE_STATE_ERROR_CLUSTER",    "SOURCE_STATE_ERROR_SOURCE",    "SOURCE_STATE_ERROR_VA",    "SOURCE_STATE_FAILURE_CLUSTER",    "SOURCE_STATE_FAILURE_SOURCE",    "SOURCE_STATE_HEALTHY",    "SOURCE_STATE_UNCHECKED_CLUSTER",    "SOURCE_STATE_UNCHECKED_CLUSTER_NO_SOURCES",    "SOURCE_STATE_UNCHECKED_SOURCE",    "SOURCE_STATE_UNCHECKED_SOURCE_NO_ACCOUNTS" ] | Status identifier that gives specific information about why a source is or isn't healthy. | [optional] 
+**Status** |  **Enum** [  "READY",    "PROCESSING",    "FILE_UPLOAD_IN_PROCESS",    "SOURCE_CREATION_IN_PROCESS",    "AGGREGATION_GROUPING_IN_PROCESS",    "AGGREGATION_SCHEDULE_IN_PROCESS",    "DELETE_IN_PROGRESS",    "DELETE_FAILED",    "ACCOUNT_CORRELATION_UPDATE_IN_PROCESS",    "ACCOUNT_PROVISIONING_POLICY_UPDATE_IN_PROCESS",    "ACCOUNT_SCHEMA_UPDATE_IN_PROCESS",    "OPERATION_FAILED",    "DELETE_SOURCES_IN_PROGRESS",    "CLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS",    "DECLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS",    "SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT",    "SOURCE_STATE_ERROR_CLUSTER",    "SOURCE_STATE_ERROR_SOURCE",    "SOURCE_STATE_ERROR_VA",    "SOURCE_STATE_FAILURE_CLUSTER",    "SOURCE_STATE_FAILURE_SOURCE",    "SOURCE_STATE_HEALTHY",    "SOURCE_STATE_UNCHECKED_CLUSTER",    "SOURCE_STATE_UNCHECKED_CLUSTER_NO_SOURCES",    "SOURCE_STATE_UNCHECKED_SOURCE",    "SOURCE_STATE_UNCHECKED_SOURCE_NO_ACCOUNTS" ] | Status of the Multi-Host Integration. The service sets the Multi-Host status (for example `READY`, `PROCESSING` or `DELETE_IN_PROGRESS`); the `SOURCE_STATE_*` values are source health status identifiers. | [optional] 
 **Since** | **System.DateTime** | Timestamp that shows when a source health check was last performed. | [optional] 
 **ConnectorId** | **String** | Connector ID | [optional] 
 **ConnectorName** | **String** | Name of the connector that was chosen during source creation. | [optional] 
@@ -48,6 +48,8 @@ Name | Type | Description | Notes
 **CredentialProviderEnabled** | **Boolean** | If this is true, it enables a credential provider for the source. If credentialProvider is turned on,  then the source can use credential provider(s) to fetch credentials. | [optional] [default to $false]
 **Category** | **String** | Source category (e.g. null, CredentialProvider). | [optional] 
 **AccountsFile** | [**MultiHostIntegrationsAccountsFile**](multi-host-integrations-accounts-file) |  | [optional] 
+**EntitlementFiles** | [**map[string]AggregationFile**](aggregation-file) | The last entitlements files that were uploaded for a delimited file aggregation, by entitlement type (schema object type). This is null when no entitlements file was uploaded. | [optional] [readonly] 
+**Meta** | [**MultiHostIntegrationsMeta**](multi-host-integrations-meta) |  | [optional] 
 
 ## Examples
 
@@ -74,7 +76,7 @@ $MultiHostIntegrations = Initialize-MultiHostIntegrations  -Id 2c91808568c529c60
  -Authoritative false `
  -ManagementWorkgroup null `
  -Healthy true `
- -Status SOURCE_STATE_HEALTHY `
+ -Status READY `
  -Since null `
  -ConnectorId multihost-microsoft-sql-server `
  -ConnectorName Multi-Host Microsoft SQL Server `
@@ -84,7 +86,9 @@ $MultiHostIntegrations = Initialize-MultiHostIntegrations  -Id 2c91808568c529c60
  -Modified 2024-01-23T18:08:50.897Z `
  -CredentialProviderEnabled false `
  -Category CredentialProvider `
- -AccountsFile null
+ -AccountsFile null `
+ -EntitlementFiles null `
+ -Meta null
 ```
 
 - Convert the resource to JSON

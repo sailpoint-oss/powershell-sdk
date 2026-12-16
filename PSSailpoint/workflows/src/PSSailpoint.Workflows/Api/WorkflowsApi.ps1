@@ -1156,6 +1156,9 @@ Max number of results to return. See [API Standard Collection Parameters](https:
 .PARAMETER Offset
 Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
 
+.PARAMETER IncludeExecCount
+Whether to return the daily execution counters of each workflow (`dailyExecutionCount`, `dailyExecutionCountWarningThreshold` and `dailyExecutionCountLimitThreshold`). Any value other than `false` returns them.
+
 .PARAMETER WithHttpInfo
 
 A switch when turned on will return a hash table of Response, StatusCode and Headers instead of just the Response
@@ -1173,6 +1176,9 @@ function Get-WorkflowsV1 {
         [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [System.Nullable[Int32]]
         ${Offset},
+        [Parameter(Position = 2, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [System.Nullable[Boolean]]
+        ${IncludeExecCount},
         [Switch]
         $WithHttpInfo
     )
@@ -1201,6 +1207,10 @@ function Get-WorkflowsV1 {
 
         if ($Offset) {
             $LocalVarQueryParameters['offset'] = $Offset
+        }
+
+        if ($IncludeExecCount) {
+            $LocalVarQueryParameters['includeExecCount'] = $IncludeExecCount
         }
 
         $LocalVarResult = Invoke-ApiClient -Method 'GET' `

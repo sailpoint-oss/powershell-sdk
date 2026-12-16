@@ -46,6 +46,8 @@ The time when this template was last modified. This is auto-generated.
 No description available.
 .PARAMETER TeamsTemplate
 No description available.
+.PARAMETER InboxTemplate
+The in-app inbox version of the template, for the INBOX medium. It is null for templates that have no inbox version.
 .OUTPUTS
 
 TemplateDto<PSCustomObject>
@@ -102,7 +104,10 @@ function Initialize-TemplateDto {
         ${SlackTemplate},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${TeamsTemplate}
+        ${TeamsTemplate},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable]
+        ${InboxTemplate}
     )
 
     Process {
@@ -139,6 +144,7 @@ function Initialize-TemplateDto {
             "modified" = ${Modified}
             "slackTemplate" = ${SlackTemplate}
             "teamsTemplate" = ${TeamsTemplate}
+            "inboxTemplate" = ${InboxTemplate}
         }
 
         return $PSO
@@ -175,7 +181,7 @@ function ConvertFrom-JsonToTemplateDto {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in TemplateDto
-        $AllProperties = ("key", "name", "medium", "locale", "subject", "header", "body", "footer", "from", "replyTo", "description", "id", "created", "modified", "slackTemplate", "teamsTemplate")
+        $AllProperties = ("key", "name", "medium", "locale", "subject", "header", "body", "footer", "from", "replyTo", "description", "id", "created", "modified", "slackTemplate", "teamsTemplate", "inboxTemplate")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -282,6 +288,12 @@ function ConvertFrom-JsonToTemplateDto {
             $TeamsTemplate = $JsonParameters.PSobject.Properties["teamsTemplate"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "inboxTemplate"))) { #optional property not found
+            $InboxTemplate = $null
+        } else {
+            $InboxTemplate = $JsonParameters.PSobject.Properties["inboxTemplate"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "key" = ${Key}
             "name" = ${Name}
@@ -299,6 +311,7 @@ function ConvertFrom-JsonToTemplateDto {
             "modified" = ${Modified}
             "slackTemplate" = ${SlackTemplate}
             "teamsTemplate" = ${TeamsTemplate}
+            "inboxTemplate" = ${InboxTemplate}
         }
 
         return $PSO

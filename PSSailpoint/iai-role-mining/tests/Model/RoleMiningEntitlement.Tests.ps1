@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.IaiRoleMining' -name 'RoleMiningEntitlement' {
     Context 'RoleMiningEntitlement' {
         It 'Initialize-RoleMiningEntitlement' {
             # a simple test to create an object
-            #$NewObject = Initialize-RoleMiningEntitlement -EntitlementRef "TEST_VALUE" -Name "TEST_VALUE" -ApplicationName "TEST_VALUE" -IdentityCount "TEST_VALUE" -Popularity "TEST_VALUE" -PopularityInOrg "TEST_VALUE" -SourceId "TEST_VALUE" -ActivitySourceState "TEST_VALUE" -SourceUsagePercent "TEST_VALUE"
+            #$NewObject = Initialize-RoleMiningEntitlement -EntitlementRef "TEST_VALUE" -Name "TEST_VALUE" -ApplicationName "TEST_VALUE" -IdentityCount "TEST_VALUE" -Popularity "TEST_VALUE" -PopularityInOrg "TEST_VALUE" -PrivilegeLevel "TEST_VALUE" -SourceId "TEST_VALUE" -ActivitySourceState "TEST_VALUE" -SourceUsagePercent "TEST_VALUE"
             #$NewObject | Should -BeOfType RoleMiningEntitlement
             #$NewObject.property | Should -Be 0
         }

@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.CertificationCampaigns' -name 'CampaignTemplate' {
     Context 'CampaignTemplate' {
         It 'Initialize-CampaignTemplate' {
             # a simple test to create an object
-            #$NewObject = Initialize-CampaignTemplate -Id "TEST_VALUE" -Name "TEST_VALUE" -Description "TEST_VALUE" -Created "TEST_VALUE" -Modified "TEST_VALUE" -Scheduled "TEST_VALUE" -OwnerRef "TEST_VALUE" -DeadlineDuration "TEST_VALUE" -Campaign "TEST_VALUE"
+            #$NewObject = Initialize-CampaignTemplate -Id "TEST_VALUE" -Name "TEST_VALUE" -Description "TEST_VALUE" -Created "TEST_VALUE" -Modified "TEST_VALUE" -Scheduled "TEST_VALUE" -OwnerRef "TEST_VALUE" -DeadlineDuration "TEST_VALUE" -Campaign "TEST_VALUE" -MigrationStatus "TEST_VALUE"
             #$NewObject | Should -BeOfType CampaignTemplate
             #$NewObject.property | Should -Be 0
         }

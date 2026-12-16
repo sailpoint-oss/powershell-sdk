@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.IaiRecommendations' -name 'RecommendationResponseDto'
     Context 'RecommendationResponseDto' {
         It 'Initialize-RecommendationResponseDto' {
             # a simple test to create an object
-            #$NewObject = Initialize-RecommendationResponseDto -Response "TEST_VALUE"
+            #$NewObject = Initialize-RecommendationResponseDto -Responses "TEST_VALUE"
             #$NewObject | Should -BeOfType RecommendationResponseDto
             #$NewObject.property | Should -Be 0
         }

@@ -16,7 +16,7 @@ Represents the IdentityNow as Service Provider Configuration allowing customers 
 
 .PARAMETER Enabled
 This determines whether or not the SAML authentication flow is enabled for an org
-.PARAMETER BypassIdp
+.PARAMETER BypassIDP
 This allows basic login with the parameter prompt=true. This is often toggled on when debugging SAML authentication setup. When false, only org admins with MFA-enabled can bypass the IDP.
 .PARAMETER SamlConfigurationValid
 This indicates whether or not the SAML configuration is valid.
@@ -35,7 +35,7 @@ function Initialize-ServiceProviderConfiguration {
         ${Enabled} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
-        ${BypassIdp} = $false,
+        ${BypassIDP} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
         ${SamlConfigurationValid} = $false,
@@ -51,7 +51,7 @@ function Initialize-ServiceProviderConfiguration {
 
         $PSO = [PSCustomObject]@{
             "enabled" = ${Enabled}
-            "bypassIdp" = ${BypassIdp}
+            "bypassIDP" = ${BypassIDP}
             "samlConfigurationValid" = ${SamlConfigurationValid}
             "federationProtocolDetails" = ${FederationProtocolDetails}
         }
@@ -90,7 +90,7 @@ function ConvertFrom-JsonToServiceProviderConfiguration {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ServiceProviderConfiguration
-        $AllProperties = ("enabled", "bypassIdp", "samlConfigurationValid", "federationProtocolDetails")
+        $AllProperties = ("enabled", "bypassIDP", "samlConfigurationValid", "federationProtocolDetails")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -103,10 +103,10 @@ function ConvertFrom-JsonToServiceProviderConfiguration {
             $Enabled = $JsonParameters.PSobject.Properties["enabled"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "bypassIdp"))) { #optional property not found
-            $BypassIdp = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "bypassIDP"))) { #optional property not found
+            $BypassIDP = $null
         } else {
-            $BypassIdp = $JsonParameters.PSobject.Properties["bypassIdp"].value
+            $BypassIDP = $JsonParameters.PSobject.Properties["bypassIDP"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "samlConfigurationValid"))) { #optional property not found
@@ -123,7 +123,7 @@ function ConvertFrom-JsonToServiceProviderConfiguration {
 
         $PSO = [PSCustomObject]@{
             "enabled" = ${Enabled}
-            "bypassIdp" = ${BypassIdp}
+            "bypassIDP" = ${BypassIDP}
             "samlConfigurationValid" = ${SamlConfigurationValid}
             "federationProtocolDetails" = ${FederationProtocolDetails}
         }

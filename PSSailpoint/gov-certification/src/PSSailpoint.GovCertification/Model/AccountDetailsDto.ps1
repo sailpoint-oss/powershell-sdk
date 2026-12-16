@@ -51,7 +51,7 @@ No description available.
 .PARAMETER SourceOwner
 No description available.
 .PARAMETER Features
-A string list containing the owning source's features
+A comma-separated list of the features of the owning source. It is null when the source has no features.
 .PARAMETER Created
 Creation date of the Object
 .PARAMETER Modified

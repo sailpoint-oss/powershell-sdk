@@ -15,8 +15,8 @@ No summary available.
 No description available.
 
 .PARAMETER Description
-The description for this requested item
-.PARAMETER AccountsSelectionBlocked
+The description for this requested item. Null when the item has no description.
+.PARAMETER AccountsSelectionBlockedForItem
 This field indicates if account selections are not allowed for this requested item. * If true, this field indicates that account selections will not be available for this item and identity combination. In this case, no account selections should be provided in the access request for this item and identity combination, irrespective of whether the identity has single or multiple accounts on a source. * An example is where a user is requesting an access profile that is already assigned to one of their accounts. * For machine identities, this can be true with reason `NO_ACCOUNT_ON_SOURCE` when the machine has no account on a requested source. Empty `sources[].accounts` on the accounts-selection response is valid in that blocked case; submitting empty accounts on create is not valid. 
 .PARAMETER AccountsSelectionBlockedReason
 If account selections are not allowed for an item, this field will denote the reason. * `ACCESS_PROFILE_ALREADY_ASSIGNED_TO_AN_ACCOUNT` - access profile already assigned on an account. * `NO_ACCOUNT_ON_SOURCE` - no account found on at least one requested source (only for machine identities). 
@@ -41,7 +41,7 @@ function Initialize-RequestedItemAccountSelections {
         ${Description},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
-        ${AccountsSelectionBlocked} = $false,
+        ${AccountsSelectionBlockedForItem} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${AccountsSelectionBlockedReason},
@@ -67,7 +67,7 @@ function Initialize-RequestedItemAccountSelections {
 
         $PSO = [PSCustomObject]@{
             "description" = ${Description}
-            "accountsSelectionBlocked" = ${AccountsSelectionBlocked}
+            "accountsSelectionBlockedForItem" = ${AccountsSelectionBlockedForItem}
             "accountsSelectionBlockedReason" = ${AccountsSelectionBlockedReason}
             "type" = ${Type}
             "id" = ${Id}
@@ -109,7 +109,7 @@ function ConvertFrom-JsonToRequestedItemAccountSelections {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in RequestedItemAccountSelections
-        $AllProperties = ("description", "accountsSelectionBlocked", "accountsSelectionBlockedReason", "type", "id", "name", "sources")
+        $AllProperties = ("description", "accountsSelectionBlockedForItem", "accountsSelectionBlockedReason", "type", "id", "name", "sources")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -122,10 +122,10 @@ function ConvertFrom-JsonToRequestedItemAccountSelections {
             $Description = $JsonParameters.PSobject.Properties["description"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accountsSelectionBlocked"))) { #optional property not found
-            $AccountsSelectionBlocked = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accountsSelectionBlockedForItem"))) { #optional property not found
+            $AccountsSelectionBlockedForItem = $null
         } else {
-            $AccountsSelectionBlocked = $JsonParameters.PSobject.Properties["accountsSelectionBlocked"].value
+            $AccountsSelectionBlockedForItem = $JsonParameters.PSobject.Properties["accountsSelectionBlockedForItem"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "accountsSelectionBlockedReason"))) { #optional property not found
@@ -160,7 +160,7 @@ function ConvertFrom-JsonToRequestedItemAccountSelections {
 
         $PSO = [PSCustomObject]@{
             "description" = ${Description}
-            "accountsSelectionBlocked" = ${AccountsSelectionBlocked}
+            "accountsSelectionBlockedForItem" = ${AccountsSelectionBlockedForItem}
             "accountsSelectionBlockedReason" = ${AccountsSelectionBlockedReason}
             "type" = ${Type}
             "id" = ${Id}

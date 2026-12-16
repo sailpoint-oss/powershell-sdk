@@ -21,11 +21,13 @@ If MFA method is enabled.
 .PARAMETER VarHost
 The server host name or IP address of the MFA provider.
 .PARAMETER AccessKey
-The secret key for authenticating requests to the MFA provider.
+**Secret.** The secret key for authenticating requests to the MFA provider. Responses always mask this value: they show only its first and last character, for example `q******y`. In a PUT request, a masked value keeps the access key that is stored already. If the value is missing, the service generates one.
 .PARAMETER IdentityAttribute
 Optional. The name of the attribute for mapping IdentityNow identity to the MFA provider.
-.PARAMETER ConfigProperties
-A map with additional config properties for the given MFA method - duo-web.
+.PARAMETER SecretKey
+**Secret.** The Duo secret key (skey) of the Duo Web SDK application. Required in a PUT request. Responses always mask this value: they show only its first and last character, for example `1******B`. In a PUT request, a masked value keeps the secret key that is stored already.
+.PARAMETER IntegrationKey
+The Duo integration key (ikey) of the Duo Web SDK application. Required in a PUT request.
 .OUTPUTS
 
 MfaDuoConfig<PSCustomObject>
@@ -50,8 +52,11 @@ function Initialize-MfaDuoConfig {
         [String]
         ${IdentityAttribute},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [System.Collections.Hashtable]
-        ${ConfigProperties}
+        [String]
+        ${SecretKey},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${IntegrationKey}
     )
 
     Process {
@@ -65,7 +70,8 @@ function Initialize-MfaDuoConfig {
             "host" = ${VarHost}
             "accessKey" = ${AccessKey}
             "identityAttribute" = ${IdentityAttribute}
-            "configProperties" = ${ConfigProperties}
+            "secretKey" = ${SecretKey}
+            "integrationKey" = ${IntegrationKey}
         }
 
         return $PSO
@@ -102,7 +108,7 @@ function ConvertFrom-JsonToMfaDuoConfig {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in MfaDuoConfig
-        $AllProperties = ("mfaMethod", "enabled", "host", "accessKey", "identityAttribute", "configProperties")
+        $AllProperties = ("mfaMethod", "enabled", "host", "accessKey", "identityAttribute", "secretKey", "integrationKey")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -139,10 +145,16 @@ function ConvertFrom-JsonToMfaDuoConfig {
             $IdentityAttribute = $JsonParameters.PSobject.Properties["identityAttribute"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "configProperties"))) { #optional property not found
-            $ConfigProperties = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "secretKey"))) { #optional property not found
+            $SecretKey = $null
         } else {
-            $ConfigProperties = $JsonParameters.PSobject.Properties["configProperties"].value
+            $SecretKey = $JsonParameters.PSobject.Properties["secretKey"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "integrationKey"))) { #optional property not found
+            $IntegrationKey = $null
+        } else {
+            $IntegrationKey = $JsonParameters.PSobject.Properties["integrationKey"].value
         }
 
         $PSO = [PSCustomObject]@{
@@ -151,7 +163,8 @@ function ConvertFrom-JsonToMfaDuoConfig {
             "host" = ${VarHost}
             "accessKey" = ${AccessKey}
             "identityAttribute" = ${IdentityAttribute}
-            "configProperties" = ${ConfigProperties}
+            "secretKey" = ${SecretKey}
+            "integrationKey" = ${IntegrationKey}
         }
 
         return $PSO

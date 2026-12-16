@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MachineAccountSubtypes' -name 'MachineAccountSubtypeC
     Context 'MachineAccountSubtypeConfigDtoMachineAccountCreate' {
         It 'Initialize-MachineAccountSubtypeConfigDtoMachineAccountCreate' {
             # a simple test to create an object
-            #$NewObject = Initialize-MachineAccountSubtypeConfigDtoMachineAccountCreate -AccountCreateEnabled "TEST_VALUE" -ApprovalRequired "TEST_VALUE" -FormId "TEST_VALUE" -EntitlementId "TEST_VALUE" -PasswordSetting "TEST_VALUE" -PasswordAttribute "TEST_VALUE" -ApprovalConfig "TEST_VALUE"
+            #$NewObject = Initialize-MachineAccountSubtypeConfigDtoMachineAccountCreate -AccountCreateEnabled "TEST_VALUE" -ApprovalRequired "TEST_VALUE" -FormId "TEST_VALUE" -EntitlementId "TEST_VALUE" -PasswordSetting "TEST_VALUE" -PasswordAttribute "TEST_VALUE" -ApprovalConfig "TEST_VALUE" -Policy "TEST_VALUE"
             #$NewObject | Should -BeOfType MachineAccountSubtypeConfigDtoMachineAccountCreate
             #$NewObject.property | Should -Be 0
         }

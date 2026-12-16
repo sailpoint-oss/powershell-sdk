@@ -16,6 +16,8 @@ docs/Methods/Index.md
 docs/OrgConfig.md
 docs/OrgConfigApi.md
 docs/OrgConfigApideveloperSite_code_examples.yaml
+docs/OrgConfigRequestableAccessDefaultFilterConfig.md
+docs/OrgConfigSegmentationScopesInner.md
 docs/ReportConfigDTO.md
 src/PSSailpoint.OrgConfig/Api/OrgConfigApi.ps1
 src/PSSailpoint.OrgConfig/Client/Configuration.ps1
@@ -29,6 +31,8 @@ src/PSSailpoint.OrgConfig/Model/JsonPatchOperation.ps1
 src/PSSailpoint.OrgConfig/Model/JsonPatchOperationValue.ps1
 src/PSSailpoint.OrgConfig/Model/LocaleOrigin.ps1
 src/PSSailpoint.OrgConfig/Model/OrgConfig.ps1
+src/PSSailpoint.OrgConfig/Model/OrgConfigRequestableAccessDefaultFilterConfig.ps1
+src/PSSailpoint.OrgConfig/Model/OrgConfigSegmentationScopesInner.ps1
 src/PSSailpoint.OrgConfig/Model/ReportConfigDTO.ps1
 src/PSSailpoint.OrgConfig/PSSailpoint.OrgConfig.psm1
 src/PSSailpoint.OrgConfig/Private/ApiClient.ps1
@@ -48,4 +52,6 @@ tests/Model/JsonPatchOperation.Tests.ps1
 tests/Model/JsonPatchOperationValue.Tests.ps1
 tests/Model/LocaleOrigin.Tests.ps1
 tests/Model/OrgConfig.Tests.ps1
+tests/Model/OrgConfigRequestableAccessDefaultFilterConfig.Tests.ps1
+tests/Model/OrgConfigSegmentationScopesInner.Tests.ps1
 tests/Model/ReportConfigDTO.Tests.ps1

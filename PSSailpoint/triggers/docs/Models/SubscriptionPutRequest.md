@@ -18,7 +18,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **String** | Subscription name. | [optional] 
 **Description** | **String** | Subscription description. | [optional] 
-**Type** | **SubscriptionType** |  | [optional] 
+**TriggerId** | **String** | ID of the trigger that the subscription is for. It is required, and it must be the same as the trigger ID of the existing subscription, because the trigger of a subscription cannot be changed. | [required]
+**Type** | **SubscriptionType** |  | [required]
 **ResponseDeadline** | **String** | Deadline for completing REQUEST_RESPONSE trigger invocation, represented in ISO-8601 duration format. | [optional] [default to "PT1H"]
 **HttpConfig** | [**HttpConfig**](http-config) |  | [optional] 
 **EventBridgeConfig** | [**EventBridgeConfig**](event-bridge-config) |  | [optional] 
@@ -31,6 +32,7 @@ Name | Type | Description | Notes
 ```powershell
 $SubscriptionPutRequest = Initialize-SubscriptionPutRequest  -Name Access request subscription `
  -Description Access requested to site xyz `
+ -TriggerId idn:access-request-post-approval `
  -Type null `
  -ResponseDeadline PT1H `
  -HttpConfig null `

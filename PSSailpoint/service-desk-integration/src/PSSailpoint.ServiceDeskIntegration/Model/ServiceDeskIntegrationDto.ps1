@@ -27,7 +27,7 @@ Service Desk integration's description.
 .PARAMETER Type
 Service Desk integration types:  - ServiceNowSDIM - ServiceNow 
 .PARAMETER OwnerRef
-No description available.
+Owner of the Service Desk integration. This is null when the integration has no owner.
 .PARAMETER ClusterRef
 No description available.
 .PARAMETER Cluster
@@ -40,6 +40,8 @@ No description available.
 Service Desk integration's attributes. Validation constraints enforced by the implementation.
 .PARAMETER BeforeProvisioningRule
 No description available.
+.PARAMETER CredentialProviderEnabled
+Indicates whether a credential provider is used for this Service Desk integration.
 .OUTPUTS
 
 ServiceDeskIntegrationDto<PSCustomObject>
@@ -86,7 +88,10 @@ function Initialize-ServiceDeskIntegrationDto {
         ${Attributes},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${BeforeProvisioningRule}
+        ${BeforeProvisioningRule},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${CredentialProviderEnabled} = $false
     )
 
     Process {
@@ -124,6 +129,7 @@ function Initialize-ServiceDeskIntegrationDto {
             "provisioningConfig" = ${ProvisioningConfig}
             "attributes" = ${Attributes}
             "beforeProvisioningRule" = ${BeforeProvisioningRule}
+            "credentialProviderEnabled" = ${CredentialProviderEnabled}
         }
 
         return $PSO
@@ -160,7 +166,7 @@ function ConvertFrom-JsonToServiceDeskIntegrationDto {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ServiceDeskIntegrationDto
-        $AllProperties = ("id", "name", "created", "modified", "description", "type", "ownerRef", "clusterRef", "cluster", "managedSources", "provisioningConfig", "attributes", "beforeProvisioningRule")
+        $AllProperties = ("id", "name", "created", "modified", "description", "type", "ownerRef", "clusterRef", "cluster", "managedSources", "provisioningConfig", "attributes", "beforeProvisioningRule", "credentialProviderEnabled")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -249,6 +255,12 @@ function ConvertFrom-JsonToServiceDeskIntegrationDto {
             $BeforeProvisioningRule = $JsonParameters.PSobject.Properties["beforeProvisioningRule"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "credentialProviderEnabled"))) { #optional property not found
+            $CredentialProviderEnabled = $null
+        } else {
+            $CredentialProviderEnabled = $JsonParameters.PSobject.Properties["credentialProviderEnabled"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
@@ -263,6 +275,7 @@ function ConvertFrom-JsonToServiceDeskIntegrationDto {
             "provisioningConfig" = ${ProvisioningConfig}
             "attributes" = ${Attributes}
             "beforeProvisioningRule" = ${BeforeProvisioningRule}
+            "credentialProviderEnabled" = ${CredentialProviderEnabled}
         }
 
         return $PSO

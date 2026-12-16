@@ -20,10 +20,11 @@ Name | Type | Description | Notes
 **NativeName** | **String** | Attribute name in the native system. | [optional] 
 **Type** | **AttributeDefinitionType** |  | [optional] 
 **Schema** | [**AttributeDefinitionSchema**](attribute-definition-schema) |  | [optional] 
-**Description** | **String** | A human-readable description of the attribute. | [optional] 
+**Description** | **String** | A human-readable description of the attribute. This is null when the attribute has no description. | [optional] 
 **IsMulti** | **Boolean** | Flag indicating whether or not the attribute is multi-valued. | [optional] [default to $false]
 **IsEntitlement** | **Boolean** | Flag indicating whether or not the attribute is an entitlement. | [optional] [default to $false]
 **IsGroup** | **Boolean** | Flag indicating whether or not the attribute represents a group. This can only be `true` if `isEntitlement` is also `true` **and** there is a schema defined for the attribute..  | [optional] [default to $false]
+**IsManaged** | **Boolean** | Flag indicating whether or not the attribute is a managed attribute (its values are kept as entitlements). | [optional] [default to $false]
 
 ## Examples
 
@@ -36,7 +37,8 @@ $AttributeDefinition = Initialize-AttributeDefinition  -Name sAMAccountName `
  -Description SAM Account Name `
  -IsMulti false `
  -IsEntitlement false `
- -IsGroup false
+ -IsGroup false `
+ -IsManaged false
 ```
 
 - Convert the resource to JSON

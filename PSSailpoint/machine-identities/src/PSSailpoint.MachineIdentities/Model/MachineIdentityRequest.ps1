@@ -29,7 +29,7 @@ No description available.
 .PARAMETER SourceId
 The source id associated to the machine identity
 .PARAMETER Uuid
-The UUID associated to the machine identity directly aggregated from a source
+The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually.
 .PARAMETER UserEntitlements
 The user entitlements associated to the machine identity
 .OUTPUTS

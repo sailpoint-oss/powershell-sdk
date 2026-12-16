@@ -85,7 +85,7 @@ function ConvertFrom-JsonToMultiHostIntegrationsSchemasInner {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in MultiHostIntegrationsSchemasInner
-        $AllProperties = ("type", "id", "name")
+        $AllProperties = ("type", "id", "name", "configuration")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -110,10 +110,17 @@ function ConvertFrom-JsonToMultiHostIntegrationsSchemasInner {
             $Name = $JsonParameters.PSobject.Properties["name"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "configuration"))) { #optional property not found
+            $Configuration = $null
+        } else {
+            $Configuration = $JsonParameters.PSobject.Properties["configuration"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "type" = ${Type}
             "id" = ${Id}
             "name" = ${Name}
+            "configuration" = ${Configuration}
         }
 
         return $PSO

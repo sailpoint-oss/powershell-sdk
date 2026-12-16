@@ -16,15 +16,15 @@ tags: ['SDK', 'Software Development Kit', 'GetTenantContextV1200ResponseInner', 
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Key** | **String** |  | [optional] 
-**Value** | **String** |  | [optional] 
+**Key** | **String** | The name of the context key. | [optional] 
+**Value** | **String** | The value of the context key. | [optional] 
 
 ## Examples
 
 - Prepare the resource
 ```powershell
-$GetTenantContextV1200ResponseInner = Initialize-GetTenantContextV1200ResponseInner  -Key null `
- -Value null
+$GetTenantContextV1200ResponseInner = Initialize-GetTenantContextV1200ResponseInner  -Key IAS `
+ -Value International Accounting Standards
 ```
 
 - Convert the resource to JSON

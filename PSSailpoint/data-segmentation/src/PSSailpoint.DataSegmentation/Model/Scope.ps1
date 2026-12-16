@@ -19,9 +19,9 @@ No description available.
 .PARAMETER Visibility
 No description available.
 .PARAMETER ScopeFilter
-No description available.
+The filter that selects the objects of the scope. `null` when the visibility is not `FILTER`.
 .PARAMETER ScopeSelection
-List of Identities that are assigned to the segment
+The objects selected for the scope. `null` when the visibility is not `SELECTION`.
 .OUTPUTS
 
 Scope<PSCustomObject>

@@ -12,7 +12,7 @@ Create a deploy
 
 .DESCRIPTION
 
-This API performs a deploy based on an existing daft.  **This endpoint has a tenant-level rate limit of 5 requests per 10 minutes.**
+This API performs a deploy based on an existing daft.
 
 .PARAMETER DeployRequest
 The deploy request body.
@@ -384,7 +384,7 @@ Upload a configuration
 
 .DESCRIPTION
 
-This API uploads a JSON configuration file into a tenant.  Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.  Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.  **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
+This API uploads a JSON configuration file into a tenant.  Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.  Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.
 
 .PARAMETER Data
 JSON file containing the objects to be imported.
@@ -615,7 +615,7 @@ Deletes an object mapping
 
 .DESCRIPTION
 
-This deletes an existing object mapping. Source org should be ""default"" when deleting an object mapping that is not associated to any particular org. The request will need the following security scope: - sp:config-object-mapping:manage
+This deletes an existing object mapping. Source org should be ""default"" when deleting an object mapping that is not associated to any particular org. The request will need the following security scope: - sp:config-object-mapping:manage  If no object mapping with the given ID exists, the API returns 400 with detail code ""400.1.409 Reference conflict"" (not 404). The API returns 404 when no connection to the source org exists.
 
 .PARAMETER SourceOrg
 The name of the source org.
@@ -1500,7 +1500,7 @@ This API updates an existing scheduled action using JSON Patch format.
 .PARAMETER Id
 The ID of the scheduled action.
 
-.PARAMETER JsonPatch
+.PARAMETER JsonPatchOperation
 The JSON Patch document containing the changes to apply to the scheduled action.
 
 .PARAMETER WithHttpInfo
@@ -1518,8 +1518,8 @@ function Update-ScheduledActionV1 {
         [String]
         ${Id},
         [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
-        [PSCustomObject]
-        ${JsonPatch},
+        [PSCustomObject[]]
+        ${JsonPatchOperation},
         [Switch]
         $WithHttpInfo
     )
@@ -1541,7 +1541,7 @@ function Update-ScheduledActionV1 {
         $LocalVarAccepts = @('application/json')
 
         # HTTP header 'Content-Type'
-        $LocalVarContentTypes = @('application/json-patch+json')
+        $LocalVarContentTypes = @('application/json')
 
         $LocalVarUri = '/configuration-hub/v1/scheduled-actions/{id}'
         if (!$Id) {
@@ -1549,14 +1549,14 @@ function Update-ScheduledActionV1 {
         }
         $LocalVarUri = $LocalVarUri.replace('{id}', [System.Web.HTTPUtility]::UrlEncode($Id))
 
-        if (!$JsonPatch) {
-            throw "Error! The required parameter `JsonPatch` missing when calling updateScheduledActionV1."
+        if (!$JsonPatchOperation) {
+            throw "Error! The required parameter `JsonPatchOperation` missing when calling updateScheduledActionV1."
         }
 
-        if ($LocalVarContentTypes.Contains('application/json-patch+json') -or ($JsonPatch -is [array])) {
-            $LocalVarBodyParameter = $JsonPatch | ConvertTo-Json -AsArray -Depth 100
+        if ($LocalVarContentTypes.Contains('application/json-patch+json') -or ($JsonPatchOperation -is [array])) {
+            $LocalVarBodyParameter = $JsonPatchOperation | ConvertTo-Json -AsArray -Depth 100
         } else {
-            $LocalVarBodyParameter = $JsonPatch | ForEach-Object {
+            $LocalVarBodyParameter = $JsonPatchOperation | ForEach-Object {
             # Get array of names of object properties that can be cast to boolean TRUE
             # PSObject.Properties - https://msdn.microsoft.com/en-us/library/system.management.automation.psobject.properties.aspx
             $NonEmptyProperties = $_.psobject.Properties | Where-Object {$null -ne $_.Value} | Select-Object -ExpandProperty Name

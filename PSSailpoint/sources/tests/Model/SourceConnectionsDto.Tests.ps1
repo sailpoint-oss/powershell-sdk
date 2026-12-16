@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Sources' -name 'SourceConnectionsDto' {
     Context 'SourceConnectionsDto' {
         It 'Initialize-SourceConnectionsDto' {
             # a simple test to create an object
-            #$NewObject = Initialize-SourceConnectionsDto -IdentityProfiles "TEST_VALUE" -CredentialProfiles "TEST_VALUE" -SourceAttributes "TEST_VALUE" -MappingProfiles "TEST_VALUE" -DependentCustomTransforms "TEST_VALUE" -DependentApps "TEST_VALUE" -MissingDependents "TEST_VALUE"
+            #$NewObject = Initialize-SourceConnectionsDto -IdentityProfiles "TEST_VALUE" -CredentialProfiles "TEST_VALUE" -SourceAttributes "TEST_VALUE" -MappingProfiles "TEST_VALUE" -DependentCustomTransforms "TEST_VALUE" -DependentApps "TEST_VALUE" -MissingDependents "TEST_VALUE" -AccessProfiles "TEST_VALUE" -PendingCisTasks "TEST_VALUE" -ProvisioningPolicies "TEST_VALUE" -ActiveCertifications "TEST_VALUE"
             #$NewObject | Should -BeOfType SourceConnectionsDto
             #$NewObject.property | Should -Be 0
         }

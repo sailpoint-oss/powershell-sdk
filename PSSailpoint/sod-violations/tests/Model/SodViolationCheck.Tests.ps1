@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.SodViolations' -name 'SodViolationCheck' {
     Context 'SodViolationCheck' {
         It 'Initialize-SodViolationCheck' {
             # a simple test to create an object
-            #$NewObject = Initialize-SodViolationCheck -RequestId "TEST_VALUE" -Created "TEST_VALUE"
+            #$NewObject = Initialize-SodViolationCheck -RequestId "TEST_VALUE" -Timestamp "TEST_VALUE"
             #$NewObject | Should -BeOfType SodViolationCheck
             #$NewObject.property | Should -Be 0
         }

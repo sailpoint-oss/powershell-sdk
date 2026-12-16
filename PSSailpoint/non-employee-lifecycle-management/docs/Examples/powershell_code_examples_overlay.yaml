@@ -307,7 +307,7 @@
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Export-NonEmployeeRecordsV1"
             Write-Host $_.ErrorDetails
         }
-- path: /non-employee-sources/v1/{id}/schema-attributes-template/download
+- path: /non-employee-sources/v1/{id}/schema-attribute-template/download
   method: GET
   xCodeSample:
     - lang: PowerShell

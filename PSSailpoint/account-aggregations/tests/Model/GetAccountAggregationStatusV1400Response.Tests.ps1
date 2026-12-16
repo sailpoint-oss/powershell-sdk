@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.AccountAggregations' -name 'GetAccountAggregationStat
     Context 'GetAccountAggregationStatusV1400Response' {
         It 'Initialize-GetAccountAggregationStatusV1400Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetAccountAggregationStatusV1400Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetAccountAggregationStatusV1400Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetAccountAggregationStatusV1400Response
             #$NewObject.property | Should -Be 0
         }

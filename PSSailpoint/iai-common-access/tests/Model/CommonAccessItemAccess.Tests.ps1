@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.IaiCommonAccess' -name 'CommonAccessItemAccess' {
     Context 'CommonAccessItemAccess' {
         It 'Initialize-CommonAccessItemAccess' {
             # a simple test to create an object
-            #$NewObject = Initialize-CommonAccessItemAccess -Id "TEST_VALUE" -Type "TEST_VALUE" -Name "TEST_VALUE" -Description "TEST_VALUE" -OwnerName "TEST_VALUE" -OwnerId "TEST_VALUE"
+            #$NewObject = Initialize-CommonAccessItemAccess -Id "TEST_VALUE" -Type "TEST_VALUE" -CommonAccessType "TEST_VALUE" -Name "TEST_VALUE" -Description "TEST_VALUE" -OwnerName "TEST_VALUE" -OwnerId "TEST_VALUE"
             #$NewObject | Should -BeOfType CommonAccessItemAccess
             #$NewObject.property | Should -Be 0
         }

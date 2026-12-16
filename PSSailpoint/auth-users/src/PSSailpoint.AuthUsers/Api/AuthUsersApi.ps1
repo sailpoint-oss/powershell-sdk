@@ -17,6 +17,9 @@ Return the specified user's authentication system details.
 .PARAMETER Id
 Identity ID
 
+.PARAMETER DetailLevel
+Use `full` to also get `capabilityDetails` in the response. This works only when the feature is enabled for the tenant. Other values are ignored.
+
 .PARAMETER WithHttpInfo
 
 A switch when turned on will return a hash table of Response, StatusCode and Headers instead of just the Response
@@ -31,6 +34,9 @@ function Get-AuthUserV1 {
         [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [String]
         ${Id},
+        [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        ${DetailLevel},
         [Switch]
         $WithHttpInfo
     )
@@ -56,6 +62,10 @@ function Get-AuthUserV1 {
             throw "Error! The required parameter `Id` missing when calling getAuthUserV1."
         }
         $LocalVarUri = $LocalVarUri.replace('{id}', [System.Web.HTTPUtility]::UrlEncode($Id))
+
+        if ($DetailLevel) {
+            $LocalVarQueryParameters['detailLevel'] = $DetailLevel
+        }
 
         $LocalVarResult = Invoke-ApiClient -Method 'GET' `
                                 -Uri $LocalVarUri `

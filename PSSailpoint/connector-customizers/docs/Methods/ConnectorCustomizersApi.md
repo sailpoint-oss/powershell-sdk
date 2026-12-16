@@ -44,7 +44,7 @@ Param Type | Name | Data Type | Required  | Description
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-201 | Created connector customizer. | ConnectorCustomizerCreateResponse
+200 | Created connector customizer. | ConnectorCustomizerCreateResponse
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListConnectorCustomizersV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -79,14 +79,13 @@ try {
 ## create-connector-customizer-version-v1
 Creates a new version for the customizer.
 
-**This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/create-connector-customizer-version-v-1)
 
 ### Parameters 
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | Id | **String** | True  | The id of the connector customizer.
+ Body  | Body | **System.IO.FileInfo** | True  | A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime.
 
 ### Return type
 [**ConnectorCustomizerVersionCreateResponse**](../models/connector-customizer-version-create-response)
@@ -103,20 +102,22 @@ Code | Description  | Data Type
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
 ### HTTP request headers
-- **Content-Type**: Not defined
+- **Content-Type**: application/zip
 - **Accept**: application/json
 
 ### Example
 ```powershell
 $Id = "b07dc46a-1498-4de8-bfbb-259a68e70c8a" # String | The id of the connector customizer.
+$Body =  # System.IO.FileInfo | A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime.
 
 # Creates a connector customizer version
 
 try {
-    New-ConnectorCustomizerVersionV1 -Id $Id 
+    $Result = ConvertFrom-JsonToBody -Json $Body
+    New-ConnectorCustomizerVersionV1 -Id $Id -Body $Result 
     
     # Below is a request that includes all optional parameters
-    # New-ConnectorCustomizerVersionV1 -Id $Id  
+    # New-ConnectorCustomizerVersionV1 -Id $Id -Body $Result  
 } catch {
     Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling New-ConnectorCustomizerVersionV1"
     Write-Host $_.ErrorDetails

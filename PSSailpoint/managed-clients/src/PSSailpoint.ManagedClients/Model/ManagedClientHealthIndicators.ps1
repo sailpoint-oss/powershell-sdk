@@ -34,7 +34,7 @@ function Initialize-ManagedClientHealthIndicators {
         [PSCustomObject]
         ${Body},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("NORMAL", "UNDEFINED", "WARNING", "ERROR", "FAILED")]
+        [ValidateSet("NORMAL", "UNDEFINED", "NOT_CONFIGURED", "NO_CLIENTS", "CONFIGURING", "WARNING", "ERROR", "FAILED", "BUSY")]
         [String]
         ${Status},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

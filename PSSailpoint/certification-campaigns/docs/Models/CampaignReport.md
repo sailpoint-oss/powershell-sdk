@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **Type** |  **Enum** [  "REPORT_RESULT" ] | SOD policy violation report result DTO type. | [optional] 
 **Id** | **String** | SOD policy violation report result ID. | [optional] 
 **Name** | **String** | Human-readable name of the SOD policy violation report result. | [optional] 
-**Status** |  **Enum** [  "SUCCESS",    "WARNING",    "ERROR",    "TERMINATED",    "TEMP_ERROR",    "PENDING" ] | Status of a SOD policy violation report. | [optional] 
+**Status** |  **Enum** [  "SUCCESS",    "WARNING",    "ERROR",    "TERMINATED",    "TEMP_ERROR",    "PENDING",    "NOT_GENERATED" ] | Status of the report. NOT_GENERATED means that the report has not been run yet for this campaign. | [optional] 
 **ReportType** | **ReportType** |  | [required]
 **LastRunAt** | **System.DateTime** | The most recent date and time this report was run | [optional] [readonly] 
 

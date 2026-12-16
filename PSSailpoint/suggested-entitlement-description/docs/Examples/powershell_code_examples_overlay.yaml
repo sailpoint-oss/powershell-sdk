@@ -212,7 +212,7 @@
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Update-EntitlementRecommendationV1"
             Write-Host $_.ErrorDetails
         }
-- path: /suggested-entitlement-descriptions/v1
+- path: /suggested-entitlement-descriptions/v1/{id}
   method: PATCH
   xCodeSample:
     - lang: PowerShell
@@ -273,10 +273,11 @@
     - lang: PowerShell
       label: SDK_tools/sdk/powershell/suggestedentitlementdescription/methods/suggested-entitlement-description#submit-sed-approval-v1
       source: |
-        $SedApproval = @"{
-          "items" : "016629d1-1d25-463f-97f3-c6686846650"
-        }"@ 
-        
+        $SedApproval = @"
+        {
+          "items" : [ "016629d1-1d25-463f-97f3-c66868466502" ]
+        }
+        "@
         
         # Submit bulk approval request
         

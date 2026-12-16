@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.CertificationSummaries' -name 'GetIdentityDecisionSum
     Context 'GetIdentityDecisionSummaryV1401Response' {
         It 'Initialize-GetIdentityDecisionSummaryV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetIdentityDecisionSummaryV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetIdentityDecisionSummaryV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetIdentityDecisionSummaryV1401Response
             #$NewObject.property | Should -Be 0
         }

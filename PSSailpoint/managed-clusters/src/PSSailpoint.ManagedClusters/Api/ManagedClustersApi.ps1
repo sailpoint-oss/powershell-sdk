@@ -182,7 +182,7 @@ Get managed cluster log configuration
 
 .DESCRIPTION
 
-Get a managed cluster's log configuration.
+Get a managed cluster's log configuration. The API returns 204 when the cluster has no log configuration. If no managed cluster with the given ID exists, the API returns 400 (not 404).
 
 .PARAMETER Id
 ID of managed cluster to get log configuration for.
@@ -428,7 +428,7 @@ Update managed cluster log configuration
 
 .DESCRIPTION
 
-Update a managed cluster's log configuration. You may only specify one of `durationMinutes` or `expiration`, up to 1440 minutes (24 hours) in the future. If neither is specified, the default value for `durationMinutes` is 240.
+Update a managed cluster's log configuration. You may only specify one of `durationMinutes` or `expiration`, up to 1440 minutes (24 hours) in the future. If neither is specified, the default value for `durationMinutes` is 240. If no managed cluster with the given ID exists, the API returns 400 (not 404).
 
 .PARAMETER Id
 ID of the managed cluster to update the log configuration for.

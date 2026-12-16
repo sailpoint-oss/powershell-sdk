@@ -12,17 +12,17 @@ No summary available.
 
 .DESCRIPTION
 
-Configuration of the CLEAR1 MFA method. At least one of `knownUserKeyFlowConfig` or `establishedIdentityFlowConfig` must be configured.
+Configuration of the CLEAR1 MFA method. At least one of `knownUserKeyFlowConfig` or `establishIdentityFlowConfig` must be configured.
 
 .PARAMETER MfaMethod
-Mfa method name
+Mfa method name. Null when the CLEAR1 method was never configured.
 .PARAMETER Enabled
 If MFA method is enabled.
 .PARAMETER ApiKey
-The API key for authenticating requests to the CLEAR1 provider. This field is always required, regardless of whether the MFA method is enabled. This value is masked in responses.
+**Secret.** The API key for authenticating requests to the CLEAR1 provider. This field is always required in a PUT request, regardless of whether the MFA method is enabled. Responses mask this value. A GET response contains null when the CLEAR1 method was never configured.
 .PARAMETER KnownUserKeyFlowConfig
 No description available.
-.PARAMETER EstablishedIdentityFlowConfig
+.PARAMETER EstablishIdentityFlowConfig
 No description available.
 .OUTPUTS
 
@@ -46,20 +46,12 @@ function Initialize-MfaClear1Config {
         ${KnownUserKeyFlowConfig},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${EstablishedIdentityFlowConfig}
+        ${EstablishIdentityFlowConfig}
     )
 
     Process {
         'Creating PSCustomObject: PSSailpoint.MfaConfiguration => MfaClear1Config' | Write-Debug
         $PSBoundParameters | Out-DebugParameter | Write-Debug
-
-        if (!$MfaMethod) {
-            throw "invalid value for 'MfaMethod', 'MfaMethod' cannot be null."
-        }
-
-        if (!$ApiKey) {
-            throw "invalid value for 'ApiKey', 'ApiKey' cannot be null."
-        }
 
 
         $PSO = [PSCustomObject]@{
@@ -67,7 +59,7 @@ function Initialize-MfaClear1Config {
             "enabled" = ${Enabled}
             "apiKey" = ${ApiKey}
             "knownUserKeyFlowConfig" = ${KnownUserKeyFlowConfig}
-            "establishedIdentityFlowConfig" = ${EstablishedIdentityFlowConfig}
+            "establishIdentityFlowConfig" = ${EstablishIdentityFlowConfig}
         }
 
         return $PSO
@@ -104,7 +96,7 @@ function ConvertFrom-JsonToMfaClear1Config {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in MfaClear1Config
-        $AllProperties = ("mfaMethod", "enabled", "apiKey", "knownUserKeyFlowConfig", "establishedIdentityFlowConfig")
+        $AllProperties = ("mfaMethod", "enabled", "apiKey", "knownUserKeyFlowConfig", "establishIdentityFlowConfig")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -139,10 +131,10 @@ function ConvertFrom-JsonToMfaClear1Config {
             $KnownUserKeyFlowConfig = $JsonParameters.PSobject.Properties["knownUserKeyFlowConfig"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "establishedIdentityFlowConfig"))) { #optional property not found
-            $EstablishedIdentityFlowConfig = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "establishIdentityFlowConfig"))) { #optional property not found
+            $EstablishIdentityFlowConfig = $null
         } else {
-            $EstablishedIdentityFlowConfig = $JsonParameters.PSobject.Properties["establishedIdentityFlowConfig"].value
+            $EstablishIdentityFlowConfig = $JsonParameters.PSobject.Properties["establishIdentityFlowConfig"].value
         }
 
         $PSO = [PSCustomObject]@{
@@ -150,7 +142,7 @@ function ConvertFrom-JsonToMfaClear1Config {
             "enabled" = ${Enabled}
             "apiKey" = ${ApiKey}
             "knownUserKeyFlowConfig" = ${KnownUserKeyFlowConfig}
-            "establishedIdentityFlowConfig" = ${EstablishedIdentityFlowConfig}
+            "establishIdentityFlowConfig" = ${EstablishIdentityFlowConfig}
         }
 
         return $PSO

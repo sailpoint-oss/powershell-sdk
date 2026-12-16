@@ -20,6 +20,8 @@ Comment left for the pre-approval decision
 The reviewer of the pre-approval decision
 .PARAMETER Decision
 The decision of the pre-approval trigger
+.PARAMETER Date
+When the pre-approval decision was made.
 .OUTPUTS
 
 PreApprovalTriggerDetails<PSCustomObject>
@@ -37,7 +39,10 @@ function Initialize-PreApprovalTriggerDetails {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("APPROVED", "REJECTED")]
         [String]
-        ${Decision}
+        ${Decision},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[System.DateTime]]
+        ${Date}
     )
 
     Process {
@@ -49,6 +54,7 @@ function Initialize-PreApprovalTriggerDetails {
             "comment" = ${Comment}
             "reviewer" = ${Reviewer}
             "decision" = ${Decision}
+            "date" = ${Date}
         }
 
         return $PSO
@@ -85,7 +91,7 @@ function ConvertFrom-JsonToPreApprovalTriggerDetails {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in PreApprovalTriggerDetails
-        $AllProperties = ("comment", "reviewer", "decision")
+        $AllProperties = ("comment", "reviewer", "decision", "date")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -110,10 +116,17 @@ function ConvertFrom-JsonToPreApprovalTriggerDetails {
             $Decision = $JsonParameters.PSobject.Properties["decision"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "date"))) { #optional property not found
+            $Date = $null
+        } else {
+            $Date = $JsonParameters.PSobject.Properties["date"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "comment" = ${Comment}
             "reviewer" = ${Reviewer}
             "decision" = ${Decision}
+            "date" = ${Date}
         }
 
         return $PSO

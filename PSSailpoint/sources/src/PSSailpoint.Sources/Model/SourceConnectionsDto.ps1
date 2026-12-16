@@ -27,7 +27,15 @@ A list of custom transforms associated with this source. A transform will be con
 .PARAMETER DependentApps
 No description available.
 .PARAMETER MissingDependents
-No description available.
+Dependencies that could not be checked, with the reason. This is null when every dependency was checked.
+.PARAMETER AccessProfiles
+Access profiles that use entitlements of this source.
+.PARAMETER PendingCisTasks
+Pending tasks in the identity cube store (CIS) that use this source. This is null when the pending tasks were not checked.
+.PARAMETER ProvisioningPolicies
+Provisioning policies of other sources that refer to this source.
+.PARAMETER ActiveCertifications
+IDs of active certifications that contain items of this source. This is null when the active certifications were not checked; missingDependents then tells why.
 .OUTPUTS
 
 SourceConnectionsDto<PSCustomObject>
@@ -56,7 +64,19 @@ function Initialize-SourceConnectionsDto {
         ${DependentApps},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]
-        ${MissingDependents}
+        ${MissingDependents},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${AccessProfiles},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String[]]
+        ${PendingCisTasks},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${ProvisioningPolicies},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String[]]
+        ${ActiveCertifications}
     )
 
     Process {
@@ -72,6 +92,10 @@ function Initialize-SourceConnectionsDto {
             "dependentCustomTransforms" = ${DependentCustomTransforms}
             "dependentApps" = ${DependentApps}
             "missingDependents" = ${MissingDependents}
+            "accessProfiles" = ${AccessProfiles}
+            "pendingCisTasks" = ${PendingCisTasks}
+            "provisioningPolicies" = ${ProvisioningPolicies}
+            "activeCertifications" = ${ActiveCertifications}
         }
 
         return $PSO
@@ -108,7 +132,7 @@ function ConvertFrom-JsonToSourceConnectionsDto {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in SourceConnectionsDto
-        $AllProperties = ("identityProfiles", "credentialProfiles", "sourceAttributes", "mappingProfiles", "dependentCustomTransforms", "dependentApps", "missingDependents")
+        $AllProperties = ("identityProfiles", "credentialProfiles", "sourceAttributes", "mappingProfiles", "dependentCustomTransforms", "dependentApps", "missingDependents", "accessProfiles", "pendingCisTasks", "provisioningPolicies", "activeCertifications")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -157,6 +181,30 @@ function ConvertFrom-JsonToSourceConnectionsDto {
             $MissingDependents = $JsonParameters.PSobject.Properties["missingDependents"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessProfiles"))) { #optional property not found
+            $AccessProfiles = $null
+        } else {
+            $AccessProfiles = $JsonParameters.PSobject.Properties["accessProfiles"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "pendingCisTasks"))) { #optional property not found
+            $PendingCisTasks = $null
+        } else {
+            $PendingCisTasks = $JsonParameters.PSobject.Properties["pendingCisTasks"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "provisioningPolicies"))) { #optional property not found
+            $ProvisioningPolicies = $null
+        } else {
+            $ProvisioningPolicies = $JsonParameters.PSobject.Properties["provisioningPolicies"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "activeCertifications"))) { #optional property not found
+            $ActiveCertifications = $null
+        } else {
+            $ActiveCertifications = $JsonParameters.PSobject.Properties["activeCertifications"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "identityProfiles" = ${IdentityProfiles}
             "credentialProfiles" = ${CredentialProfiles}
@@ -165,6 +213,10 @@ function ConvertFrom-JsonToSourceConnectionsDto {
             "dependentCustomTransforms" = ${DependentCustomTransforms}
             "dependentApps" = ${DependentApps}
             "missingDependents" = ${MissingDependents}
+            "accessProfiles" = ${AccessProfiles}
+            "pendingCisTasks" = ${PendingCisTasks}
+            "provisioningPolicies" = ${ProvisioningPolicies}
+            "activeCertifications" = ${ActiveCertifications}
         }
 
         return $PSO

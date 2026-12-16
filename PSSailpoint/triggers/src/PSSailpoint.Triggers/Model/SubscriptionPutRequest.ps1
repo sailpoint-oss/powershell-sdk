@@ -18,6 +18,8 @@ No description available.
 Subscription name.
 .PARAMETER Description
 Subscription description.
+.PARAMETER TriggerId
+ID of the trigger that the subscription is for. It is required, and it must be the same as the trigger ID of the existing subscription, because the trigger of a subscription cannot be changed.
 .PARAMETER Type
 No description available.
 .PARAMETER ResponseDeadline
@@ -45,6 +47,9 @@ function Initialize-SubscriptionPutRequest {
         [String]
         ${Description},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${TriggerId},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("HTTP", "EVENTBRIDGE", "INLINE", "WORKFLOW")]
         [PSCustomObject]
         ${Type},
@@ -69,10 +74,19 @@ function Initialize-SubscriptionPutRequest {
         'Creating PSCustomObject: PSSailpoint.Triggers => SubscriptionPutRequest' | Write-Debug
         $PSBoundParameters | Out-DebugParameter | Write-Debug
 
+        if (!$TriggerId) {
+            throw "invalid value for 'TriggerId', 'TriggerId' cannot be null."
+        }
+
+        if (!$Type) {
+            throw "invalid value for 'Type', 'Type' cannot be null."
+        }
+
 
         $PSO = [PSCustomObject]@{
             "name" = ${Name}
             "description" = ${Description}
+            "triggerId" = ${TriggerId}
             "type" = ${Type}
             "responseDeadline" = ${ResponseDeadline}
             "httpConfig" = ${HttpConfig}
@@ -115,11 +129,27 @@ function ConvertFrom-JsonToSubscriptionPutRequest {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in SubscriptionPutRequest
-        $AllProperties = ("name", "description", "type", "responseDeadline", "httpConfig", "eventBridgeConfig", "enabled", "filter")
+        $AllProperties = ("name", "description", "triggerId", "type", "responseDeadline", "httpConfig", "eventBridgeConfig", "enabled", "filter")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
             }
+        }
+
+        If ([string]::IsNullOrEmpty($Json) -or $Json -eq "{}") { # empty json
+            throw "Error! Empty JSON cannot be serialized due to the required property 'triggerId' missing."
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "triggerId"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'triggerId' missing."
+        } else {
+            $TriggerId = $JsonParameters.PSobject.Properties["triggerId"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "type"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'type' missing."
+        } else {
+            $Type = $JsonParameters.PSobject.Properties["type"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "name"))) { #optional property not found
@@ -132,12 +162,6 @@ function ConvertFrom-JsonToSubscriptionPutRequest {
             $Description = $null
         } else {
             $Description = $JsonParameters.PSobject.Properties["description"].value
-        }
-
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "type"))) { #optional property not found
-            $Type = $null
-        } else {
-            $Type = $JsonParameters.PSobject.Properties["type"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "responseDeadline"))) { #optional property not found
@@ -173,6 +197,7 @@ function ConvertFrom-JsonToSubscriptionPutRequest {
         $PSO = [PSCustomObject]@{
             "name" = ${Name}
             "description" = ${Description}
+            "triggerId" = ${TriggerId}
             "type" = ${Type}
             "responseDeadline" = ${ResponseDeadline}
             "httpConfig" = ${HttpConfig}

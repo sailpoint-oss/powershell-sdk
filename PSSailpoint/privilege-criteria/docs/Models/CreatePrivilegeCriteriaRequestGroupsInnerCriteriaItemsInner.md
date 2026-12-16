@@ -17,7 +17,8 @@ tags: ['SDK', 'Software Development Kit', 'CreatePrivilegeCriteriaRequestGroupsI
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **TargetType** |  **Enum** [  "group" ] | The target type of the criteria item. | [optional] 
-**Operator** |  **Enum** [  "displayName",    "description",    "value" ] |  | [optional] 
+**Operator** |  **Enum** [  "IN",    "EQUALS",    "NOT_EQUALS",    "CONTAINS",    "DOES_NOT_CONTAIN",    "STARTS_WITH",    "ENDS_WITH" ] | The operator to apply to the property and values. | [optional] 
+**Property** |  **Enum** [  "displayName",    "description",    "value" ] |  | [optional] 
 **Values** | **[]String** | The values to evaluate the property against. | [optional] 
 **IgnoreCase** | **Boolean** | Whether to ignore case when evaluating the property against the values. | [optional] [default to $false]
 
@@ -26,7 +27,8 @@ Name | Type | Description | Notes
 - Prepare the resource
 ```powershell
 $CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner = Initialize-CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner  -TargetType group `
- -Operator null `
+ -Operator EQUALS `
+ -Property null `
  -Values ["admin","superuser"] `
  -IgnoreCase true
 ```

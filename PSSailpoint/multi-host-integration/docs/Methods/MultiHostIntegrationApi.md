@@ -653,7 +653,7 @@ Path   | MultihostId | **String** | True  | ID of the Multi-Host Integration
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-200 | OK. Returned if the request was successfully accepted into the system. | 
+204 | No content - indicates the request was successful but there is no content to be returned in the response. | 
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetMultiHostIntegrationsListV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -747,12 +747,12 @@ Path   | MultihostId | **String** | True  | ID of the Multi-Host Integration to 
  Body  | UpdateMultiHostSourcesV1RequestInner | [**[]UpdateMultiHostSourcesV1RequestInner**](../models/update-multi-host-sources-v1-request-inner) | True  | This endpoint allows you to update a Multi-Host Integration. 
 
 ### Return type
- (empty response body)
+[**MultiHostIntegrations**](../models/multi-host-integrations)
 
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-200 | OK. Returned if the request was successfully accepted into the system. | 
+200 | OK. Returned if the request was successfully accepted into the system. When the Multi-Host Integration has no sources, or when the update of the integration fails, the body is the updated Multi-Host Integration (on failure with status &#x60;OPERATION_FAILED&#x60;). When the integration has sources, the sources are updated asynchronously and the body is empty. | MultiHostIntegrations
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetMultiHostIntegrationsListV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto

@@ -23,13 +23,15 @@ No description available.
 .PARAMETER Schema
 No description available.
 .PARAMETER Description
-A human-readable description of the attribute.
+A human-readable description of the attribute. This is null when the attribute has no description.
 .PARAMETER IsMulti
 Flag indicating whether or not the attribute is multi-valued.
 .PARAMETER IsEntitlement
 Flag indicating whether or not the attribute is an entitlement.
 .PARAMETER IsGroup
 Flag indicating whether or not the attribute represents a group. This can only be `true` if `isEntitlement` is also `true` **and** there is a schema defined for the attribute.. 
+.PARAMETER IsManaged
+Flag indicating whether or not the attribute is a managed attribute (its values are kept as entitlements).
 .OUTPUTS
 
 AttributeDefinition<PSCustomObject>
@@ -62,7 +64,10 @@ function Initialize-AttributeDefinition {
         ${IsEntitlement} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
-        ${IsGroup} = $false
+        ${IsGroup} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${IsManaged} = $false
     )
 
     Process {
@@ -79,6 +84,7 @@ function Initialize-AttributeDefinition {
             "isMulti" = ${IsMulti}
             "isEntitlement" = ${IsEntitlement}
             "isGroup" = ${IsGroup}
+            "isManaged" = ${IsManaged}
         }
 
         return $PSO
@@ -115,7 +121,7 @@ function ConvertFrom-JsonToAttributeDefinition {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in AttributeDefinition
-        $AllProperties = ("name", "nativeName", "type", "schema", "description", "isMulti", "isEntitlement", "isGroup")
+        $AllProperties = ("name", "nativeName", "type", "schema", "description", "isMulti", "isEntitlement", "isGroup", "isManaged")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -170,6 +176,12 @@ function ConvertFrom-JsonToAttributeDefinition {
             $IsGroup = $JsonParameters.PSobject.Properties["isGroup"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "isManaged"))) { #optional property not found
+            $IsManaged = $null
+        } else {
+            $IsManaged = $JsonParameters.PSobject.Properties["isManaged"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "name" = ${Name}
             "nativeName" = ${NativeName}
@@ -179,6 +191,7 @@ function ConvertFrom-JsonToAttributeDefinition {
             "isMulti" = ${IsMulti}
             "isEntitlement" = ${IsEntitlement}
             "isGroup" = ${IsGroup}
+            "isManaged" = ${IsManaged}
         }
 
         return $PSO

@@ -18,6 +18,8 @@ No description available.
 The type of the Schedule.
 .PARAMETER CronExpression
 The cron expression of the schedule.
+.PARAMETER Config
+No description available.
 .OUTPUTS
 
 Schedule3<PSCustomObject>
@@ -27,12 +29,15 @@ function Initialize-Schedule3 {
     [CmdletBinding()]
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("ACCOUNT_AGGREGATION", "GROUP_AGGREGATION")]
+        [ValidateSet("ACCOUNT_AGGREGATION", "GROUP_AGGREGATION", "APP_DISCOVERY", "AI_AGENT_AGGREGATION", "APPLICATION_DISCOVERY", "MACHINE_IDENTITY_AGGREGATION")]
         [String]
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${CronExpression}
+        ${CronExpression},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${Config}
     )
 
     Process {
@@ -51,6 +56,7 @@ function Initialize-Schedule3 {
         $PSO = [PSCustomObject]@{
             "type" = ${Type}
             "cronExpression" = ${CronExpression}
+            "config" = ${Config}
         }
 
         return $PSO
@@ -87,7 +93,7 @@ function ConvertFrom-JsonToSchedule3 {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in Schedule3
-        $AllProperties = ("type", "cronExpression")
+        $AllProperties = ("type", "cronExpression", "config")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -110,9 +116,16 @@ function ConvertFrom-JsonToSchedule3 {
             $CronExpression = $JsonParameters.PSobject.Properties["cronExpression"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "config"))) { #optional property not found
+            $Config = $null
+        } else {
+            $Config = $JsonParameters.PSobject.Properties["config"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "type" = ${Type}
             "cronExpression" = ${CronExpression}
+            "config" = ${Config}
         }
 
         return $PSO

@@ -17,6 +17,8 @@ No description available.
 .PARAMETER TargetType
 The target type of the criteria item.
 .PARAMETER Operator
+The operator to apply to the property and values.
+.PARAMETER Property
 No description available.
 .PARAMETER Values
 The values to evaluate the property against.
@@ -35,9 +37,13 @@ function Initialize-CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner 
         [String]
         ${TargetType},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("displayName", "description", "value")]
+        [ValidateSet("IN", "EQUALS", "NOT_EQUALS", "CONTAINS", "DOES_NOT_CONTAIN", "STARTS_WITH", "ENDS_WITH")]
         [String]
         ${Operator},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("displayName", "description", "value")]
+        [String]
+        ${Property},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String[]]
         ${Values},
@@ -62,6 +68,7 @@ function Initialize-CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner 
         $PSO = [PSCustomObject]@{
             "targetType" = ${TargetType}
             "operator" = ${Operator}
+            "property" = ${Property}
             "values" = ${Values}
             "ignoreCase" = ${IgnoreCase}
         }
@@ -100,7 +107,7 @@ function ConvertFrom-JsonToCreatePrivilegeCriteriaRequestGroupsInnerCriteriaItem
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner
-        $AllProperties = ("targetType", "operator", "values", "ignoreCase")
+        $AllProperties = ("targetType", "operator", "property", "values", "ignoreCase")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -119,6 +126,12 @@ function ConvertFrom-JsonToCreatePrivilegeCriteriaRequestGroupsInnerCriteriaItem
             $Operator = $JsonParameters.PSobject.Properties["operator"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "property"))) { #optional property not found
+            $Property = $null
+        } else {
+            $Property = $JsonParameters.PSobject.Properties["property"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "values"))) { #optional property not found
             $Values = $null
         } else {
@@ -134,6 +147,7 @@ function ConvertFrom-JsonToCreatePrivilegeCriteriaRequestGroupsInnerCriteriaItem
         $PSO = [PSCustomObject]@{
             "targetType" = ${TargetType}
             "operator" = ${Operator}
+            "property" = ${Property}
             "values" = ${Values}
             "ignoreCase" = ${IgnoreCase}
         }

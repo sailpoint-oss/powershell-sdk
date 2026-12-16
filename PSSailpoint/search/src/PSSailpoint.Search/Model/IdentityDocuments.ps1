@@ -78,8 +78,12 @@ Number of entitlements assigned to the identity.
 Number of roles assigned to the identity.
 .PARAMETER AccessProfileCount
 Number of access profiles assigned to the identity.
+.PARAMETER SourceCount
+Number of sources the identity has accounts on.
+.PARAMETER AccessModelMetadata
+Access model metadata values assigned to the object.
 .PARAMETER Owns
-Access items the identity owns.
+Access items the identity owns, grouped by type.
 .PARAMETER OwnsCount
 Number of access items the identity owns.
 .PARAMETER Tags
@@ -205,7 +209,13 @@ function Initialize-IdentityDocuments {
         [System.Nullable[Int32]]
         ${AccessProfileCount},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${SourceCount},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]
+        ${AccessModelMetadata},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
         ${Owns},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Int32]]
@@ -283,6 +293,8 @@ function Initialize-IdentityDocuments {
             "entitlementCount" = ${EntitlementCount}
             "roleCount" = ${RoleCount}
             "accessProfileCount" = ${AccessProfileCount}
+            "sourceCount" = ${SourceCount}
+            "accessModelMetadata" = ${AccessModelMetadata}
             "owns" = ${Owns}
             "ownsCount" = ${OwnsCount}
             "tags" = ${Tags}
@@ -330,7 +342,7 @@ function ConvertFrom-JsonToIdentityDocuments {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in IdentityDocuments
-        $AllProperties = ("id", "name", "displayName", "firstName", "lastName", "email", "created", "modified", "phone", "synced", "inactive", "protected", "status", "employeeNumber", "manager", "isManager", "identityProfile", "source", "attributes", "disabled", "locked", "processingState", "processingDetails", "accounts", "accountCount", "apps", "appCount", "access", "accessCount", "entitlementCount", "roleCount", "accessProfileCount", "owns", "ownsCount", "tags", "tagsCount", "visibleSegments", "visibleSegmentCount", "pod", "org", "_type", "type", "_index")
+        $AllProperties = ("id", "name", "displayName", "firstName", "lastName", "email", "created", "modified", "phone", "synced", "inactive", "protected", "status", "employeeNumber", "manager", "isManager", "identityProfile", "source", "attributes", "disabled", "locked", "processingState", "processingDetails", "accounts", "accountCount", "apps", "appCount", "access", "accessCount", "entitlementCount", "roleCount", "accessProfileCount", "sourceCount", "accessModelMetadata", "owns", "ownsCount", "tags", "tagsCount", "visibleSegments", "visibleSegmentCount", "pod", "org", "_type", "type", "_index")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -533,6 +545,18 @@ function ConvertFrom-JsonToIdentityDocuments {
             $AccessProfileCount = $JsonParameters.PSobject.Properties["accessProfileCount"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "sourceCount"))) { #optional property not found
+            $SourceCount = $null
+        } else {
+            $SourceCount = $JsonParameters.PSobject.Properties["sourceCount"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessModelMetadata"))) { #optional property not found
+            $AccessModelMetadata = $null
+        } else {
+            $AccessModelMetadata = $JsonParameters.PSobject.Properties["accessModelMetadata"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "owns"))) { #optional property not found
             $Owns = $null
         } else {
@@ -632,6 +656,8 @@ function ConvertFrom-JsonToIdentityDocuments {
             "entitlementCount" = ${EntitlementCount}
             "roleCount" = ${RoleCount}
             "accessProfileCount" = ${AccessProfileCount}
+            "sourceCount" = ${SourceCount}
+            "accessModelMetadata" = ${AccessModelMetadata}
             "owns" = ${Owns}
             "ownsCount" = ${OwnsCount}
             "tags" = ${Tags}

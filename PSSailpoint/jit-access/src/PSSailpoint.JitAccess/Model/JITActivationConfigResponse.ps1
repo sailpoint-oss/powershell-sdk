@@ -27,7 +27,7 @@ Default activation duration offered when a user requests JIT access, in minutes;
 .PARAMETER DefaultMaxActivationPeriodExtensionMins
 Default extension duration offered for an active JIT activation, in minutes; null if unset.
 .PARAMETER NotificationRecipients
-Email addresses notified for JIT activation events (for example policy owners or a shared mailbox). 
+Recipients notified for JIT activation events. A value can be a recipient role, such as `ADMIN`, or an email address (for example a shared mailbox). 
 .PARAMETER NotificationTemplate
 Name or key of the email template used for JIT activation notifications; null if unset.
 .PARAMETER ApplyToFutureAssignments

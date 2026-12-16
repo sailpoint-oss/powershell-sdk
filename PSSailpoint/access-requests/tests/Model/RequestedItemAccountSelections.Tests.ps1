@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.AccessRequests' -name 'RequestedItemAccountSelections
     Context 'RequestedItemAccountSelections' {
         It 'Initialize-RequestedItemAccountSelections' {
             # a simple test to create an object
-            #$NewObject = Initialize-RequestedItemAccountSelections -Description "TEST_VALUE" -AccountsSelectionBlocked "TEST_VALUE" -AccountsSelectionBlockedReason "TEST_VALUE" -Type "TEST_VALUE" -Id "TEST_VALUE" -Name "TEST_VALUE" -Sources "TEST_VALUE"
+            #$NewObject = Initialize-RequestedItemAccountSelections -Description "TEST_VALUE" -AccountsSelectionBlockedForItem "TEST_VALUE" -AccountsSelectionBlockedReason "TEST_VALUE" -Type "TEST_VALUE" -Id "TEST_VALUE" -Name "TEST_VALUE" -Sources "TEST_VALUE"
             #$NewObject | Should -BeOfType RequestedItemAccountSelections
             #$NewObject.property | Should -Be 0
         }

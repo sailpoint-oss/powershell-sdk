@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.SimIntegrations' -name 'GetSIMIntegrationV1401Respons
     Context 'GetSIMIntegrationV1401Response' {
         It 'Initialize-GetSIMIntegrationV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetSIMIntegrationV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetSIMIntegrationV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetSIMIntegrationV1401Response
             #$NewObject.property | Should -Be 0
         }

@@ -89,7 +89,7 @@ $Search = @"{
   "query" : {
     "query" : "name:a*",
     "timeZone" : "America/Chicago",
-    "fields" : "[\"firstName,lastName,email\"]",
+    "fields" : [ "firstName", "lastName", "email" ],
     "innerHit" : {
       "query" : "source.name:\\\"Active Directory\\\"",
       "type" : "access"
@@ -254,7 +254,7 @@ $Search = @"{
   "query" : {
     "query" : "name:a*",
     "timeZone" : "America/Chicago",
-    "fields" : "[\"firstName,lastName,email\"]",
+    "fields" : [ "firstName", "lastName", "email" ],
     "innerHit" : {
       "query" : "source.name:\\\"Active Directory\\\"",
       "type" : "access"
@@ -389,12 +389,12 @@ Path   | Index | **String** | True  | The index from which to fetch the specifie
 Path   | Id | **String** | True  | ID of the requested document.
 
 ### Return type
-[**SearchDocument**](../models/search-document)
+[**SearchDocuments**](../models/search-documents)
 
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-200 | The requested document. | SearchDocument
+200 | The requested document. | SearchDocuments
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | SearchPostV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -469,7 +469,7 @@ $Search = @"{
   "query" : {
     "query" : "name:a*",
     "timeZone" : "America/Chicago",
-    "fields" : "[\"firstName,lastName,email\"]",
+    "fields" : [ "firstName", "lastName", "email" ],
     "innerHit" : {
       "query" : "source.name:\\\"Active Directory\\\"",
       "type" : "access"

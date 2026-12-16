@@ -26,8 +26,8 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**New-StreamV1**](#create-stream-v1) | **POST** `/ssf/v1/streams` | Create stream
 [**Remove-StreamV1**](#delete-stream-v1) | **DELETE** `/ssf/v1/streams` | Delete stream
-[**Get-JWKSDataV1**](#get-jwks-data-v1) | **GET** `/ssf/v1/jwks` | Get JWKS
-[**Get-SSFConfigurationV1**](#get-ssf-configuration-v1) | **GET** `/.well-known/v1/ssf-configuration` | Get SSF configuration
+[**Get-JWKSDataV1**](#get-jwks-data-v1) | **GET** `/ssf/jwks` | Get JWKS
+[**Get-SSFConfigurationV1**](#get-ssf-configuration-v1) | **GET** `/.well-known/ssf-configuration` | Get SSF configuration
 [**Get-StreamStatusV1**](#get-stream-status-v1) | **GET** `/ssf/v1/streams/status` | Get stream status
 [**Get-StreamV1**](#get-stream-v1) | **GET** `/ssf/v1/streams` | Get stream(s)
 [**Send-StreamVerificationV1**](#send-stream-verification-v1) | **POST** `/ssf/v1/streams/verify` | Verify stream
@@ -145,7 +145,7 @@ try {
 [[Back to top]](#) 
 
 ## get-jwks-data-v1
-Returns the transmitter's JSON Web Key Set (JWKS) for verifying signed delivery requests.
+Returns the transmitter's JSON Web Key Set (JWKS) for verifying signed delivery requests. This is the `jwks_uri` of the SSF configuration. It needs no authentication.
 
 [API Spec](https://developer.sailpoint.com/docs/api/get-jwks-data-v-1)
 
@@ -188,7 +188,7 @@ try {
 [[Back to top]](#) 
 
 ## get-ssf-configuration-v1
-Returns the SSF transmitter discovery metadata (well-known configuration).
+Returns the SSF transmitter discovery metadata (well-known configuration). It needs no authentication. The path has no version, as the SSF specification defines it.
 
 [API Spec](https://developer.sailpoint.com/docs/api/get-ssf-configuration-v-1)
 
@@ -348,6 +348,7 @@ Code | Description  | Data Type
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetSSFConfigurationV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | GetSSFConfigurationV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 

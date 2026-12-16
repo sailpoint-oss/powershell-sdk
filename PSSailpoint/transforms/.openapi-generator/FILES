@@ -34,6 +34,7 @@ docs/Lower.md
 docs/Methods/Index.md
 docs/NameNormalizer.md
 docs/NamedConstructs.md
+docs/NestedTransform.md
 docs/RandomAlphaNumeric.md
 docs/RandomNumeric.md
 docs/Reference2.md
@@ -85,6 +86,7 @@ src/PSSailpoint.Transforms/Model/Lookup.ps1
 src/PSSailpoint.Transforms/Model/Lower.ps1
 src/PSSailpoint.Transforms/Model/NameNormalizer.ps1
 src/PSSailpoint.Transforms/Model/NamedConstructs.ps1
+src/PSSailpoint.Transforms/Model/NestedTransform.ps1
 src/PSSailpoint.Transforms/Model/RandomAlphaNumeric.ps1
 src/PSSailpoint.Transforms/Model/RandomNumeric.ps1
 src/PSSailpoint.Transforms/Model/Reference2.ps1
@@ -140,6 +142,7 @@ tests/Model/Lookup.Tests.ps1
 tests/Model/Lower.Tests.ps1
 tests/Model/NameNormalizer.Tests.ps1
 tests/Model/NamedConstructs.Tests.ps1
+tests/Model/NestedTransform.Tests.ps1
 tests/Model/RandomAlphaNumeric.Tests.ps1
 tests/Model/RandomNumeric.Tests.ps1
 tests/Model/Reference2.Tests.ps1

@@ -326,6 +326,14 @@
           "type" : "OpenLDAP - Direct",
           "connectorClass" : "sailpoint.connector.LDAPConnector",
           "connectionType" : "file",
+          "accountsFile" : {
+            "bucket" : "bucket",
+            "expired" : false,
+            "name" : "employees.csv",
+            "expiry" : "2026-08-22T00:00Z",
+            "uploadTime" : "2025-12-11T15:54:48.272551Z",
+            "key" : "acme/flatFiles/2c91808475bde8030175e1f6c74d680d-account-feed.csv"
+          },
           "features" : [ "PROVISIONING", "NO_PERMISSIONS_PROVISIONING", "GROUPS_HAVE_MEMBERS" ],
           "passwordPolicies" : [ {
             "type" : "PASSWORD_POLICY",
@@ -354,6 +362,16 @@
             "id" : "2c91808568c529c60168cca6f90c2222",
             "type" : "GOVERNANCE_GROUP"
           },
+          "entitlementFiles" : {
+            "group" : {
+              "name" : "demo_source_entitlements.csv",
+              "key" : "gov-entitlement//aggregations/stg03-useast1/acme/6d65b3050e434e2496d9c01b72c91de1-entitlement-feed.csv",
+              "uploadTime" : "2026-08-14T15:21:23.966313491Z",
+              "expiry" : "2026-08-22T00:00Z",
+              "expired" : true,
+              "bucket" : null
+            }
+          },
           "accountCorrelationRule" : {
             "name" : "Example Rule",
             "id" : "2c918085708c274401708c2a8a760001",
@@ -377,6 +395,21 @@
           },
           "connector" : "active-directory",
           "healthy" : true,
+          "meta" : {
+            "skippedFields" : [ "managementWorkgroup" ],
+            "additionalFields" : [ "schemas", "connectorAttributes" ],
+            "warnings" : [ {
+              "id" : "WORKGROUP_NOT_FOUND",
+              "type" : "GOVERNANCE_GROUP",
+              "message" : "The management workgroup was not found.",
+              "statusCode" : 404
+            }, {
+              "id" : "WORKGROUP_NOT_FOUND",
+              "type" : "GOVERNANCE_GROUP",
+              "message" : "The management workgroup was not found.",
+              "statusCode" : 404
+            } ]
+          },
           "schemas" : [ {
             "type" : "CONNECTOR_SCHEMA",
             "id" : "2c9180835d191a86015d28455b4b232a",
@@ -1412,6 +1445,7 @@
         $CorrelationConfig = @"
         {
           "attributeAssignments" : [ {
+            "sequence" : 1,
             "filterString" : "first_name == \"John\"",
             "ignoreCase" : false,
             "complex" : false,
@@ -1420,6 +1454,7 @@
             "operation" : "EQ",
             "matchMode" : "ANYWHERE"
           }, {
+            "sequence" : 1,
             "filterString" : "first_name == \"John\"",
             "ignoreCase" : false,
             "complex" : false,
@@ -1457,6 +1492,7 @@
           "selectedEntitlements" : [ "memberOf", "memberOfSharedMailbox" ],
           "operations" : [ "ACCOUNT_UPDATED", "ACCOUNT_DELETED" ],
           "selectedNonEntitlementAttributes" : [ "lastName", "phoneNumber", "objectType", "servicePrincipalName" ],
+          "caseSensitive" : true,
           "allNonEntitlementAttributes" : false,
           "allEntitlements" : false,
           "enabled" : true
@@ -1826,6 +1862,14 @@
           "type" : "OpenLDAP - Direct",
           "connectorClass" : "sailpoint.connector.LDAPConnector",
           "connectionType" : "file",
+          "accountsFile" : {
+            "bucket" : "bucket",
+            "expired" : false,
+            "name" : "employees.csv",
+            "expiry" : "2026-08-22T00:00Z",
+            "uploadTime" : "2025-12-11T15:54:48.272551Z",
+            "key" : "acme/flatFiles/2c91808475bde8030175e1f6c74d680d-account-feed.csv"
+          },
           "features" : [ "PROVISIONING", "NO_PERMISSIONS_PROVISIONING", "GROUPS_HAVE_MEMBERS" ],
           "passwordPolicies" : [ {
             "type" : "PASSWORD_POLICY",
@@ -1854,6 +1898,16 @@
             "id" : "2c91808568c529c60168cca6f90c2222",
             "type" : "GOVERNANCE_GROUP"
           },
+          "entitlementFiles" : {
+            "group" : {
+              "name" : "demo_source_entitlements.csv",
+              "key" : "gov-entitlement//aggregations/stg03-useast1/acme/6d65b3050e434e2496d9c01b72c91de1-entitlement-feed.csv",
+              "uploadTime" : "2026-08-14T15:21:23.966313491Z",
+              "expiry" : "2026-08-22T00:00Z",
+              "expired" : true,
+              "bucket" : null
+            }
+          },
           "accountCorrelationRule" : {
             "name" : "Example Rule",
             "id" : "2c918085708c274401708c2a8a760001",
@@ -1877,6 +1931,21 @@
           },
           "connector" : "active-directory",
           "healthy" : true,
+          "meta" : {
+            "skippedFields" : [ "managementWorkgroup" ],
+            "additionalFields" : [ "schemas", "connectorAttributes" ],
+            "warnings" : [ {
+              "id" : "WORKGROUP_NOT_FOUND",
+              "type" : "GOVERNANCE_GROUP",
+              "message" : "The management workgroup was not found.",
+              "statusCode" : 404
+            }, {
+              "id" : "WORKGROUP_NOT_FOUND",
+              "type" : "GOVERNANCE_GROUP",
+              "message" : "The management workgroup was not found.",
+              "statusCode" : 404
+            } ]
+          },
           "schemas" : [ {
             "type" : "CONNECTOR_SCHEMA",
             "id" : "2c9180835d191a86015d28455b4b232a",

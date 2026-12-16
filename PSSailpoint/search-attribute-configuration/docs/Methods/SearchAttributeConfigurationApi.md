@@ -54,12 +54,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | SearchAttributeConfig | [**SearchAttributeConfig**](../models/search-attribute-config) | True  | 
 
 ### Return type
-[**SystemCollectionsHashtable**](https://learn.microsoft.com/en-us/dotnet/api/system.collections.hashtable?view=net-9.0)
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-202 | Accepted - Returned if the request was successfully accepted into the system. | SystemCollectionsHashtable
+202 | Accepted - The request to create the search attribute was accepted. The response has no body. | 
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetSearchAttributeConfigV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -255,10 +255,10 @@ Path   | Name | **String** | True  | Name of the search attribute configuration 
 Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Responds with the search attribute configuration as updated. | SearchAttributeConfig
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+400 | Client Error - The patch request is not valid, for example because it tries to change the &#x60;name&#x60; or &#x60;displayName&#x60; fields. The body is a plain JSON string with the error message, not an error object. | String
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetSearchAttributeConfigV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
+404 | Not Found - No search attribute with the given name exists. The body is a plain JSON string with the error message, not an error object. | String
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | GetSearchAttributeConfigV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 

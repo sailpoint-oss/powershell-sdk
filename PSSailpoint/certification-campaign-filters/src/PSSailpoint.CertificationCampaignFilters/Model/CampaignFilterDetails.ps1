@@ -17,13 +17,13 @@ Campaign Filter Details
 .PARAMETER Id
 The unique ID of the campaign filter
 .PARAMETER Name
-Campaign filter name.
+Campaign filter name. Required when you create or update a filter. Legacy filters that have not been migrated yet (see `migrationStatus`) can be returned without a name.
 .PARAMETER Description
 Campaign filter description.
 .PARAMETER Owner
 Owner of the filter. This field automatically populates at creation time with the current user.
 .PARAMETER Mode
-Mode/type of filter, either the INCLUSION or EXCLUSION type. The INCLUSION type includes the data in generated campaigns  as per specified in the criteria, whereas the EXCLUSION type excludes the data in generated campaigns as per specified in criteria.
+Mode/type of filter, either the INCLUSION or EXCLUSION type. The INCLUSION type includes the data in generated campaigns  as per specified in the criteria, whereas the EXCLUSION type excludes the data in generated campaigns as per specified in criteria. Required when you create or update a filter. Legacy filters that have not been migrated yet (see `migrationStatus`) can be returned without a mode.
 .PARAMETER CriteriaList
 List of criteria.
 .PARAMETER IsSystemFilter
@@ -66,14 +66,6 @@ function Initialize-CampaignFilterDetails {
 
         if (!$Id) {
             throw "invalid value for 'Id', 'Id' cannot be null."
-        }
-
-        if (!$Name) {
-            throw "invalid value for 'Name', 'Name' cannot be null."
-        }
-
-        if (!$Mode) {
-            throw "invalid value for 'Mode', 'Mode' cannot be null."
         }
 
         if (!$IsSystemFilter) {
@@ -125,7 +117,7 @@ function ConvertFrom-JsonToCampaignFilterDetails {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in CampaignFilterDetails
-        $AllProperties = ("id", "name", "description", "owner", "mode", "criteriaList", "isSystemFilter")
+        $AllProperties = ("id", "name", "description", "owner", "mode", "migrationStatus", "criteriaList", "isSystemFilter")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -142,22 +134,10 @@ function ConvertFrom-JsonToCampaignFilterDetails {
             $Id = $JsonParameters.PSobject.Properties["id"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "name"))) {
-            throw "Error! JSON cannot be serialized due to the required property 'name' missing."
-        } else {
-            $Name = $JsonParameters.PSobject.Properties["name"].value
-        }
-
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "owner"))) {
             throw "Error! JSON cannot be serialized due to the required property 'owner' missing."
         } else {
             $Owner = $JsonParameters.PSobject.Properties["owner"].value
-        }
-
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "mode"))) {
-            throw "Error! JSON cannot be serialized due to the required property 'mode' missing."
-        } else {
-            $Mode = $JsonParameters.PSobject.Properties["mode"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "isSystemFilter"))) {
@@ -166,10 +146,28 @@ function ConvertFrom-JsonToCampaignFilterDetails {
             $IsSystemFilter = $JsonParameters.PSobject.Properties["isSystemFilter"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "name"))) { #optional property not found
+            $Name = $null
+        } else {
+            $Name = $JsonParameters.PSobject.Properties["name"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "description"))) { #optional property not found
             $Description = $null
         } else {
             $Description = $JsonParameters.PSobject.Properties["description"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "mode"))) { #optional property not found
+            $Mode = $null
+        } else {
+            $Mode = $JsonParameters.PSobject.Properties["mode"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "migrationStatus"))) { #optional property not found
+            $MigrationStatus = $null
+        } else {
+            $MigrationStatus = $JsonParameters.PSobject.Properties["migrationStatus"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "criteriaList"))) { #optional property not found
@@ -184,6 +182,7 @@ function ConvertFrom-JsonToCampaignFilterDetails {
             "description" = ${Description}
             "owner" = ${Owner}
             "mode" = ${Mode}
+            "migrationStatus" = ${MigrationStatus}
             "criteriaList" = ${CriteriaList}
             "isSystemFilter" = ${IsSystemFilter}
         }

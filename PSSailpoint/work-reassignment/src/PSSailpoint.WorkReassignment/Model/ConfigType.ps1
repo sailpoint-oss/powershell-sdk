@@ -36,7 +36,7 @@ function Initialize-ConfigType {
         [System.Nullable[Int32]]
         ${Priority},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("accessRequests", "certifications", "manualTasks")]
+        [ValidateSet("accessRequests", "certifications", "manualTasks", "genericApprovals")]
         [PSCustomObject]
         ${InternalName},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

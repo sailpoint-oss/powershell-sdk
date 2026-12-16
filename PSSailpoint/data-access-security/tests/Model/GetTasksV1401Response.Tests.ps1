@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.DataAccessSecurity' -name 'GetTasksV1401Response' {
     Context 'GetTasksV1401Response' {
         It 'Initialize-GetTasksV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetTasksV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetTasksV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetTasksV1401Response
             #$NewObject.property | Should -Be 0
         }

@@ -14,18 +14,42 @@ No summary available.
 
 Attributes related to a scheduled trigger
 
+.PARAMETER Id
+The ID of the scheduled trigger. It is always `idn:cron-schedule` in responses.
+.PARAMETER IntegrationId
+Vendor integration ID of the OAuth client of an external trigger. It is null for other triggers and for external triggers that use a personal client. Always returned in responses.
 .PARAMETER Frequency
-Frequency of execution
+Frequency of execution. It is required when you create or update a workflow with a scheduled trigger. For `cronSchedule`, set `cronString`; for the other values, set the matching `dailyTimes`, `weekly*`, `monthly*` or `yearly*` fields, and the API builds the cron expression.
 .PARAMETER TimeZone
 Time zone identifier
 .PARAMETER CronString
 A valid CRON expression
+.PARAMETER DailyTimes
+Scheduled execution times of a daily schedule.
 .PARAMETER WeeklyDays
 Scheduled days of the week for execution
 .PARAMETER WeeklyTimes
-Scheduled execution times
+Scheduled execution times of a weekly schedule
+.PARAMETER MonthlyScheduleType
+Type of a monthly schedule, such as specific dates or relative dates.
+.PARAMETER MonthlyDates
+Days of the month of a monthly schedule.
+.PARAMETER MonthlyTimes
+Scheduled execution times of a monthly schedule.
+.PARAMETER MonthlyRelativeDates
+Relative dates of a monthly schedule, such as the first Monday of the month.
+.PARAMETER YearlyScheduleType
+Type of a yearly schedule, such as specific dates or relative dates.
+.PARAMETER YearlyMonths
+Months of a yearly schedule.
+.PARAMETER YearlyDates
+Days of the month of a yearly schedule.
 .PARAMETER YearlyTimes
 Scheduled execution times
+.PARAMETER YearlyRelativeMonths
+Months of a yearly schedule with relative dates.
+.PARAMETER YearlyRelativeDates
+Relative dates of a yearly schedule, such as the first Monday of the month.
 .OUTPUTS
 
 ScheduledAttributes<PSCustomObject>
@@ -34,6 +58,12 @@ ScheduledAttributes<PSCustomObject>
 function Initialize-ScheduledAttributes {
     [CmdletBinding()]
     Param (
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Id},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${IntegrationId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("daily", "weekly", "monthly", "yearly", "cronSchedule", "")]
         [String]
@@ -46,13 +76,43 @@ function Initialize-ScheduledAttributes {
         ${CronString},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String[]]
+        ${DailyTimes},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String[]]
         ${WeeklyDays},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String[]]
         ${WeeklyTimes},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${MonthlyScheduleType},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String[]]
-        ${YearlyTimes}
+        ${MonthlyDates},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String[]]
+        ${MonthlyTimes},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${MonthlyRelativeDates},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${YearlyScheduleType},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String[]]
+        ${YearlyMonths},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String[]]
+        ${YearlyDates},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String[]]
+        ${YearlyTimes},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String[]]
+        ${YearlyRelativeMonths},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${YearlyRelativeDates}
     )
 
     Process {
@@ -61,12 +121,24 @@ function Initialize-ScheduledAttributes {
 
 
         $PSO = [PSCustomObject]@{
+            "id" = ${Id}
+            "integrationId" = ${IntegrationId}
             "frequency" = ${Frequency}
             "timeZone" = ${TimeZone}
             "cronString" = ${CronString}
+            "dailyTimes" = ${DailyTimes}
             "weeklyDays" = ${WeeklyDays}
             "weeklyTimes" = ${WeeklyTimes}
+            "monthlyScheduleType" = ${MonthlyScheduleType}
+            "monthlyDates" = ${MonthlyDates}
+            "monthlyTimes" = ${MonthlyTimes}
+            "monthlyRelativeDates" = ${MonthlyRelativeDates}
+            "yearlyScheduleType" = ${YearlyScheduleType}
+            "yearlyMonths" = ${YearlyMonths}
+            "yearlyDates" = ${YearlyDates}
             "yearlyTimes" = ${YearlyTimes}
+            "yearlyRelativeMonths" = ${YearlyRelativeMonths}
+            "yearlyRelativeDates" = ${YearlyRelativeDates}
         }
 
         return $PSO
@@ -103,7 +175,7 @@ function ConvertFrom-JsonToScheduledAttributes {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ScheduledAttributes
-        $AllProperties = ("frequency", "timeZone", "cronString", "weeklyDays", "weeklyTimes", "yearlyTimes")
+        $AllProperties = ("id", "integrationId", "frequency", "timeZone", "cronString", "dailyTimes", "weeklyDays", "weeklyTimes", "monthlyScheduleType", "monthlyDates", "monthlyTimes", "monthlyRelativeDates", "yearlyScheduleType", "yearlyMonths", "yearlyDates", "yearlyTimes", "yearlyRelativeMonths", "yearlyRelativeDates")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -120,6 +192,18 @@ function ConvertFrom-JsonToScheduledAttributes {
             $Frequency = $JsonParameters.PSobject.Properties["frequency"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "id"))) { #optional property not found
+            $Id = $null
+        } else {
+            $Id = $JsonParameters.PSobject.Properties["id"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "integrationId"))) { #optional property not found
+            $IntegrationId = $null
+        } else {
+            $IntegrationId = $JsonParameters.PSobject.Properties["integrationId"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "timeZone"))) { #optional property not found
             $TimeZone = $null
         } else {
@@ -130,6 +214,12 @@ function ConvertFrom-JsonToScheduledAttributes {
             $CronString = $null
         } else {
             $CronString = $JsonParameters.PSobject.Properties["cronString"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "dailyTimes"))) { #optional property not found
+            $DailyTimes = $null
+        } else {
+            $DailyTimes = $JsonParameters.PSobject.Properties["dailyTimes"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "weeklyDays"))) { #optional property not found
@@ -144,19 +234,85 @@ function ConvertFrom-JsonToScheduledAttributes {
             $WeeklyTimes = $JsonParameters.PSobject.Properties["weeklyTimes"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "monthlyScheduleType"))) { #optional property not found
+            $MonthlyScheduleType = $null
+        } else {
+            $MonthlyScheduleType = $JsonParameters.PSobject.Properties["monthlyScheduleType"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "monthlyDates"))) { #optional property not found
+            $MonthlyDates = $null
+        } else {
+            $MonthlyDates = $JsonParameters.PSobject.Properties["monthlyDates"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "monthlyTimes"))) { #optional property not found
+            $MonthlyTimes = $null
+        } else {
+            $MonthlyTimes = $JsonParameters.PSobject.Properties["monthlyTimes"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "monthlyRelativeDates"))) { #optional property not found
+            $MonthlyRelativeDates = $null
+        } else {
+            $MonthlyRelativeDates = $JsonParameters.PSobject.Properties["monthlyRelativeDates"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "yearlyScheduleType"))) { #optional property not found
+            $YearlyScheduleType = $null
+        } else {
+            $YearlyScheduleType = $JsonParameters.PSobject.Properties["yearlyScheduleType"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "yearlyMonths"))) { #optional property not found
+            $YearlyMonths = $null
+        } else {
+            $YearlyMonths = $JsonParameters.PSobject.Properties["yearlyMonths"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "yearlyDates"))) { #optional property not found
+            $YearlyDates = $null
+        } else {
+            $YearlyDates = $JsonParameters.PSobject.Properties["yearlyDates"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "yearlyTimes"))) { #optional property not found
             $YearlyTimes = $null
         } else {
             $YearlyTimes = $JsonParameters.PSobject.Properties["yearlyTimes"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "yearlyRelativeMonths"))) { #optional property not found
+            $YearlyRelativeMonths = $null
+        } else {
+            $YearlyRelativeMonths = $JsonParameters.PSobject.Properties["yearlyRelativeMonths"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "yearlyRelativeDates"))) { #optional property not found
+            $YearlyRelativeDates = $null
+        } else {
+            $YearlyRelativeDates = $JsonParameters.PSobject.Properties["yearlyRelativeDates"].value
+        }
+
         $PSO = [PSCustomObject]@{
+            "id" = ${Id}
+            "integrationId" = ${IntegrationId}
             "frequency" = ${Frequency}
             "timeZone" = ${TimeZone}
             "cronString" = ${CronString}
+            "dailyTimes" = ${DailyTimes}
             "weeklyDays" = ${WeeklyDays}
             "weeklyTimes" = ${WeeklyTimes}
+            "monthlyScheduleType" = ${MonthlyScheduleType}
+            "monthlyDates" = ${MonthlyDates}
+            "monthlyTimes" = ${MonthlyTimes}
+            "monthlyRelativeDates" = ${MonthlyRelativeDates}
+            "yearlyScheduleType" = ${YearlyScheduleType}
+            "yearlyMonths" = ${YearlyMonths}
+            "yearlyDates" = ${YearlyDates}
             "yearlyTimes" = ${YearlyTimes}
+            "yearlyRelativeMonths" = ${YearlyRelativeMonths}
+            "yearlyRelativeDates" = ${YearlyRelativeDates}
         }
 
         return $PSO

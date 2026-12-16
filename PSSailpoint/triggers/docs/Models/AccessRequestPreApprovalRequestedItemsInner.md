@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **Type** |  **Enum** [  "ACCESS_PROFILE",    "ROLE",    "ENTITLEMENT" ] | The type of access item. | [required]
 **Operation** |  **Enum** [  "Add",    "Remove" ] | The action to perform on the access item. | [required]
 **Comment** | **String** | A comment from the identity requesting the access. | [optional] 
-**Form** | [**AccessRequestDynamicApproverRequestedItemsInnerForm**](access-request-dynamic-approver-requested-items-inner-form) |  | [optional] 
+**Form** | [**AccessRequestPostApprovalRequestedItemsStatusInnerForm**](access-request-post-approval-requested-items-status-inner-form) |  | [optional] 
 
 ## Examples
 

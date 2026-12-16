@@ -30,6 +30,8 @@ true if the source is a direct connect source
 A map containing metadata pertinent to the connector
 .PARAMETER Status
 The connector status
+.PARAMETER Licenses
+License information for the connector. Each item maps a license key to the product flag name that the source needs (for example `integrations`).
 .OUTPUTS
 
 V3ConnectorDto<PSCustomObject>
@@ -62,7 +64,10 @@ function Initialize-V3ConnectorDto {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("DEPRECATED", "DEVELOPMENT", "DEMO", "RELEASED")]
         [String]
-        ${Status}
+        ${Status},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Collections.Hashtable[]]
+        ${Licenses}
     )
 
     Process {
@@ -79,6 +84,7 @@ function Initialize-V3ConnectorDto {
             "directConnect" = ${DirectConnect}
             "connectorMetadata" = ${ConnectorMetadata}
             "status" = ${Status}
+            "licenses" = ${Licenses}
         }
 
         return $PSO
@@ -115,7 +121,7 @@ function ConvertFrom-JsonToV3ConnectorDto {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in V3ConnectorDto
-        $AllProperties = ("name", "type", "scriptName", "className", "features", "directConnect", "connectorMetadata", "status")
+        $AllProperties = ("name", "type", "scriptName", "className", "features", "directConnect", "connectorMetadata", "status", "licenses")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -170,6 +176,12 @@ function ConvertFrom-JsonToV3ConnectorDto {
             $Status = $JsonParameters.PSobject.Properties["status"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "licenses"))) { #optional property not found
+            $Licenses = $null
+        } else {
+            $Licenses = $JsonParameters.PSobject.Properties["licenses"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "name" = ${Name}
             "type" = ${Type}
@@ -179,6 +191,7 @@ function ConvertFrom-JsonToV3ConnectorDto {
             "directConnect" = ${DirectConnect}
             "connectorMetadata" = ${ConnectorMetadata}
             "status" = ${Status}
+            "licenses" = ${Licenses}
         }
 
         return $PSO

@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.RoleInsights' -name 'RoleInsightsEntitlement' {
     Context 'RoleInsightsEntitlement' {
         It 'Initialize-RoleInsightsEntitlement' {
             # a simple test to create an object
-            #$NewObject = Initialize-RoleInsightsEntitlement -Name "TEST_VALUE" -Id "TEST_VALUE" -Description "TEST_VALUE" -Source "TEST_VALUE" -Attribute "TEST_VALUE" -Value "TEST_VALUE"
+            #$NewObject = Initialize-RoleInsightsEntitlement -Name "TEST_VALUE" -Id "TEST_VALUE" -Description "TEST_VALUE" -PrivilegeLevel "TEST_VALUE" -Source "TEST_VALUE" -Attribute "TEST_VALUE" -Value "TEST_VALUE"
             #$NewObject | Should -BeOfType RoleInsightsEntitlement
             #$NewObject.property | Should -Be 0
         }

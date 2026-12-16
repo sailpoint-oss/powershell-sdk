@@ -43,6 +43,10 @@ docs/Intelmachineuserentitlement.md
 docs/Intelnhicapabilities.md
 docs/Intelnhicapabilitybucket.md
 docs/Intelnhicapabilitywire.md
+docs/Intelnhichangehistory.md
+docs/Intelnhichangehistoryeventwire.md
+docs/IntelnhichangehistoryeventwireActor.md
+docs/IntelnhichangehistoryeventwireAttributes.md
 docs/Intelnhirisk.md
 docs/Intelnhirisksignals.md
 docs/Intelnhirisksignalwire.md
@@ -100,6 +104,10 @@ src/PSSailpoint.Intelligence/Model/Intelmachineuserentitlement.ps1
 src/PSSailpoint.Intelligence/Model/Intelnhicapabilities.ps1
 src/PSSailpoint.Intelligence/Model/Intelnhicapabilitybucket.ps1
 src/PSSailpoint.Intelligence/Model/Intelnhicapabilitywire.ps1
+src/PSSailpoint.Intelligence/Model/Intelnhichangehistory.ps1
+src/PSSailpoint.Intelligence/Model/Intelnhichangehistoryeventwire.ps1
+src/PSSailpoint.Intelligence/Model/IntelnhichangehistoryeventwireActor.ps1
+src/PSSailpoint.Intelligence/Model/IntelnhichangehistoryeventwireAttributes.ps1
 src/PSSailpoint.Intelligence/Model/Intelnhirisk.ps1
 src/PSSailpoint.Intelligence/Model/Intelnhirisksignals.ps1
 src/PSSailpoint.Intelligence/Model/Intelnhirisksignalwire.ps1
@@ -162,6 +170,10 @@ tests/Model/Intelmachineuserentitlement.Tests.ps1
 tests/Model/Intelnhicapabilities.Tests.ps1
 tests/Model/Intelnhicapabilitybucket.Tests.ps1
 tests/Model/Intelnhicapabilitywire.Tests.ps1
+tests/Model/Intelnhichangehistory.Tests.ps1
+tests/Model/Intelnhichangehistoryeventwire.Tests.ps1
+tests/Model/IntelnhichangehistoryeventwireActor.Tests.ps1
+tests/Model/IntelnhichangehistoryeventwireAttributes.Tests.ps1
 tests/Model/Intelnhirisk.Tests.ps1
 tests/Model/Intelnhirisksignals.Tests.ps1
 tests/Model/Intelnhirisksignalwire.Tests.ps1

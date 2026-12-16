@@ -16,6 +16,8 @@ No description available.
 
 .PARAMETER VarError
 A message describing the error
+.PARAMETER ErrorDescription
+A longer description of the error, returned by some services.
 .OUTPUTS
 
 ExportSpConfigV1401Response<PSCustomObject>
@@ -26,7 +28,10 @@ function Initialize-ExportSpConfigV1401Response {
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${VarError}
+        ${VarError},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${ErrorDescription}
     )
 
     Process {
@@ -36,6 +41,7 @@ function Initialize-ExportSpConfigV1401Response {
 
         $PSO = [PSCustomObject]@{
             "error" = ${VarError}
+            "error_description" = ${ErrorDescription}
         }
 
         return $PSO
@@ -72,7 +78,7 @@ function ConvertFrom-JsonToExportSpConfigV1401Response {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ExportSpConfigV1401Response
-        $AllProperties = ("error")
+        $AllProperties = ("error", "error_description")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -85,8 +91,15 @@ function ConvertFrom-JsonToExportSpConfigV1401Response {
             $VarError = $JsonParameters.PSobject.Properties["error"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "error_description"))) { #optional property not found
+            $ErrorDescription = $null
+        } else {
+            $ErrorDescription = $JsonParameters.PSobject.Properties["error_description"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "error" = ${VarError}
+            "error_description" = ${ErrorDescription}
         }
 
         return $PSO

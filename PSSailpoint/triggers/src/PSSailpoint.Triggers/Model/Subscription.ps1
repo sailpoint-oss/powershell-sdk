@@ -32,6 +32,8 @@ Deadline for completing REQUEST_RESPONSE trigger invocation, represented in ISO-
 No description available.
 .PARAMETER EventBridgeConfig
 No description available.
+.PARAMETER WorkflowConfig
+No description available.
 .PARAMETER Enabled
 Whether subscription should receive real-time trigger invocations or not. Test trigger invocations are always enabled regardless of this option.
 .PARAMETER VarFilter
@@ -72,6 +74,9 @@ function Initialize-Subscription {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
         ${EventBridgeConfig},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${WorkflowConfig},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [Boolean]
         ${Enabled} = $true,
@@ -119,6 +124,7 @@ function Initialize-Subscription {
             "responseDeadline" = ${ResponseDeadline}
             "httpConfig" = ${HttpConfig}
             "eventBridgeConfig" = ${EventBridgeConfig}
+            "workflowConfig" = ${WorkflowConfig}
             "enabled" = ${Enabled}
             "filter" = ${VarFilter}
         }
@@ -157,7 +163,7 @@ function ConvertFrom-JsonToSubscription {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in Subscription
-        $AllProperties = ("id", "name", "description", "triggerId", "triggerName", "type", "responseDeadline", "httpConfig", "eventBridgeConfig", "enabled", "filter")
+        $AllProperties = ("id", "name", "description", "triggerId", "triggerName", "type", "responseDeadline", "httpConfig", "eventBridgeConfig", "workflowConfig", "enabled", "filter")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -228,6 +234,12 @@ function ConvertFrom-JsonToSubscription {
             $EventBridgeConfig = $JsonParameters.PSobject.Properties["eventBridgeConfig"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "workflowConfig"))) { #optional property not found
+            $WorkflowConfig = $null
+        } else {
+            $WorkflowConfig = $JsonParameters.PSobject.Properties["workflowConfig"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "filter"))) { #optional property not found
             $VarFilter = $null
         } else {
@@ -244,6 +256,7 @@ function ConvertFrom-JsonToSubscription {
             "responseDeadline" = ${ResponseDeadline}
             "httpConfig" = ${HttpConfig}
             "eventBridgeConfig" = ${EventBridgeConfig}
+            "workflowConfig" = ${WorkflowConfig}
             "enabled" = ${Enabled}
             "filter" = ${VarFilter}
         }

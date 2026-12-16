@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.IdentityHistory' -name 'IdentityCompareResponse' {
     Context 'IdentityCompareResponse' {
         It 'Initialize-IdentityCompareResponse' {
             # a simple test to create an object
-            #$NewObject = Initialize-IdentityCompareResponse -AccessItemDiff "TEST_VALUE"
+            #$NewObject = Initialize-IdentityCompareResponse -AccessItemsDiff "TEST_VALUE"
             #$NewObject | Should -BeOfType IdentityCompareResponse
             #$NewObject.property | Should -Be 0
         }

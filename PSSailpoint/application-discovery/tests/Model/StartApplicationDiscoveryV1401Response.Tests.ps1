@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ApplicationDiscovery' -name 'StartApplicationDiscover
     Context 'StartApplicationDiscoveryV1401Response' {
         It 'Initialize-StartApplicationDiscoveryV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-StartApplicationDiscoveryV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-StartApplicationDiscoveryV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType StartApplicationDiscoveryV1401Response
             #$NewObject.property | Should -Be 0
         }

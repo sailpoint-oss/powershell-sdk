@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.IdentityHistory' -name 'ListHistoricalIdentitiesV1401
     Context 'ListHistoricalIdentitiesV1401Response' {
         It 'Initialize-ListHistoricalIdentitiesV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListHistoricalIdentitiesV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListHistoricalIdentitiesV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListHistoricalIdentitiesV1401Response
             #$NewObject.property | Should -Be 0
         }

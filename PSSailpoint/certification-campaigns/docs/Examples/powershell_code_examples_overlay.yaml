@@ -95,6 +95,7 @@
               "type" : "CAMPAIGN_FILTER"
             },
             "searchCampaignInfo" : {
+              "reviewerId" : "2c91808568c529c60168cca6f90c1313",
               "identityIds" : [ "0fbe863c063c4c88a35fd7f17e8a3df5" ],
               "query" : "Search Campaign query description",
               "description" : "Search Campaign description",
@@ -152,6 +153,7 @@
             "status" : "ACTIVE",
             "correlatedStatus" : "CORRELATED"
           },
+          "migrationStatus" : "TO_BE_MIGRATED",
           "id" : "2c9079b270a266a60170a277bb960008"
         }
         "@

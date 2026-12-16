@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **String** | The id of the Access Profile | [optional] 
 **Name** | **String** | Name of the Access Profile | [optional] 
-**Description** | **String** | Information about the Access Profile | [optional] 
+**Description** | **String** | Information about the Access Profile. It is null when the Access Profile has no description. | [optional] 
 
 ## Examples
 

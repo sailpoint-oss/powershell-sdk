@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.IaiCommonAccess' -name 'CommonAccessResponse' {
     Context 'CommonAccessResponse' {
         It 'Initialize-CommonAccessResponse' {
             # a simple test to create an object
-            #$NewObject = Initialize-CommonAccessResponse -Id "TEST_VALUE" -Access "TEST_VALUE" -Status "TEST_VALUE" -CommonAccessType "TEST_VALUE" -LastUpdated "TEST_VALUE" -ReviewedByUser "TEST_VALUE" -LastReviewed "TEST_VALUE" -CreatedByUser "TEST_VALUE"
+            #$NewObject = Initialize-CommonAccessResponse -Id "TEST_VALUE" -Access "TEST_VALUE" -Status "TEST_VALUE" -LastUpdated "TEST_VALUE" -ReviewedByUser "TEST_VALUE" -LastReviewed "TEST_VALUE" -CreatedByUser "TEST_VALUE"
             #$NewObject | Should -BeOfType CommonAccessResponse
             #$NewObject.property | Should -Be 0
         }

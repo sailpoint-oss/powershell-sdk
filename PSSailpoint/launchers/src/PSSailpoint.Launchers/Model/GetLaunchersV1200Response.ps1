@@ -17,7 +17,7 @@ No description available.
 .PARAMETER Next
 Pagination marker
 .PARAMETER Items
-No description available.
+The launchers. `null` when no launcher matches.
 .OUTPUTS
 
 GetLaunchersV1200Response<PSCustomObject>

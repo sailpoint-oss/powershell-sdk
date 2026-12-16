@@ -17,7 +17,7 @@ No description available.
 .PARAMETER Tenant
 Tenant name.
 .PARAMETER Id
-Identity ID.
+ID of the Authentication Profile.
 .OUTPUTS
 
 AuthProfileSummary<PSCustomObject>

@@ -48,6 +48,7 @@
         $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
         $MachineClassificationConfig = @"
         {
+          "sourceId" : "2c9180835d191a86015d28455b4a2329",
           "criteria" : {
             "children" : [ {
               "children" : [ {

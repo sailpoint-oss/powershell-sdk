@@ -42,8 +42,10 @@ The status of the UserLevel.
 The creation timestamp of the UserLevel.
 .PARAMETER Modified
 The last modification timestamp of the UserLevel.
-.PARAMETER AssociatedIdentitiesCount
-The count of associated identities for the UserLevel.
+.PARAMETER IdentityCount
+The number of identities that have the UserLevel.
+.PARAMETER TranslatedDescription
+The translated description of the UserLevel.
 .OUTPUTS
 
 UserLevelSummaryDTO<PSCustomObject>
@@ -97,7 +99,10 @@ function Initialize-UserLevelSummaryDTO {
         ${Modified},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Int32]]
-        ${AssociatedIdentitiesCount}
+        ${IdentityCount},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${TranslatedDescription}
     )
 
     Process {
@@ -120,7 +125,8 @@ function Initialize-UserLevelSummaryDTO {
             "status" = ${Status}
             "created" = ${Created}
             "modified" = ${Modified}
-            "associatedIdentitiesCount" = ${AssociatedIdentitiesCount}
+            "identityCount" = ${IdentityCount}
+            "translatedDescription" = ${TranslatedDescription}
         }
 
         return $PSO
@@ -157,7 +163,7 @@ function ConvertFrom-JsonToUserLevelSummaryDTO {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in UserLevelSummaryDTO
-        $AllProperties = ("id", "name", "description", "legacyGroup", "rightSets", "custom", "adminAssignable", "translatedName", "translatedGrant", "translatedRemove", "owner", "status", "created", "modified", "associatedIdentitiesCount")
+        $AllProperties = ("id", "name", "description", "legacyGroup", "rightSets", "custom", "adminAssignable", "translatedName", "translatedGrant", "translatedRemove", "owner", "status", "created", "modified", "identityCount", "translatedDescription")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -248,10 +254,16 @@ function ConvertFrom-JsonToUserLevelSummaryDTO {
             $Modified = $JsonParameters.PSobject.Properties["modified"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "associatedIdentitiesCount"))) { #optional property not found
-            $AssociatedIdentitiesCount = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "identityCount"))) { #optional property not found
+            $IdentityCount = $null
         } else {
-            $AssociatedIdentitiesCount = $JsonParameters.PSobject.Properties["associatedIdentitiesCount"].value
+            $IdentityCount = $JsonParameters.PSobject.Properties["identityCount"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "translatedDescription"))) { #optional property not found
+            $TranslatedDescription = $null
+        } else {
+            $TranslatedDescription = $JsonParameters.PSobject.Properties["translatedDescription"].value
         }
 
         $PSO = [PSCustomObject]@{
@@ -269,7 +281,8 @@ function ConvertFrom-JsonToUserLevelSummaryDTO {
             "status" = ${Status}
             "created" = ${Created}
             "modified" = ${Modified}
-            "associatedIdentitiesCount" = ${AssociatedIdentitiesCount}
+            "identityCount" = ${IdentityCount}
+            "translatedDescription" = ${TranslatedDescription}
         }
 
         return $PSO

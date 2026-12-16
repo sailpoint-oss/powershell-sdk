@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.IaiOutliers' -name 'OutlierValueType' {
     Context 'OutlierValueType' {
         It 'Initialize-OutlierValueType' {
             # a simple test to create an object
-            #$NewObject = Initialize-OutlierValueType -Name "TEST_VALUE" -Ordinal "TEST_VALUE"
+            #$NewObject = Initialize-OutlierValueType
             #$NewObject | Should -BeOfType OutlierValueType
             #$NewObject.property | Should -Be 0
         }

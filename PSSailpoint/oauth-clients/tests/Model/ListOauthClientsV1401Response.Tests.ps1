@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.OauthClients' -name 'ListOauthClientsV1401Response' {
     Context 'ListOauthClientsV1401Response' {
         It 'Initialize-ListOauthClientsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListOauthClientsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListOauthClientsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListOauthClientsV1401Response
             #$NewObject.property | Should -Be 0
         }

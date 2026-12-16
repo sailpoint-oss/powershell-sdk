@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Entitlements' -name 'ListEntitlementsV1401Response' {
     Context 'ListEntitlementsV1401Response' {
         It 'Initialize-ListEntitlementsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListEntitlementsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListEntitlementsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListEntitlementsV1401Response
             #$NewObject.property | Should -Be 0
         }

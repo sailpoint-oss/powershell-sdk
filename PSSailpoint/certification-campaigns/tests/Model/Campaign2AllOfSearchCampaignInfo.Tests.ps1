@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.CertificationCampaigns' -name 'Campaign2AllOfSearchCa
     Context 'Campaign2AllOfSearchCampaignInfo' {
         It 'Initialize-Campaign2AllOfSearchCampaignInfo' {
             # a simple test to create an object
-            #$NewObject = Initialize-Campaign2AllOfSearchCampaignInfo -Type "TEST_VALUE" -Description "TEST_VALUE" -Reviewer "TEST_VALUE" -Query "TEST_VALUE" -IdentityIds "TEST_VALUE" -AccessConstraints "TEST_VALUE"
+            #$NewObject = Initialize-Campaign2AllOfSearchCampaignInfo -Type "TEST_VALUE" -Description "TEST_VALUE" -ReviewerId "TEST_VALUE" -Reviewer "TEST_VALUE" -Query "TEST_VALUE" -IdentityIds "TEST_VALUE" -AccessConstraints "TEST_VALUE"
             #$NewObject | Should -BeOfType Campaign2AllOfSearchCampaignInfo
             #$NewObject.property | Should -Be 0
         }

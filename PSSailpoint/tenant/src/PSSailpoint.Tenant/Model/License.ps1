@@ -18,6 +18,8 @@ No description available.
 Name of the license
 .PARAMETER LegacyFeatureName
 Legacy name of the license
+.PARAMETER TierId
+Identifier of the license tier. Present only for licenses that have a tier.
 .OUTPUTS
 
 License<PSCustomObject>
@@ -31,7 +33,10 @@ function Initialize-License {
         ${LicenseId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${LegacyFeatureName}
+        ${LegacyFeatureName},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${TierId}
     )
 
     Process {
@@ -42,6 +47,7 @@ function Initialize-License {
         $PSO = [PSCustomObject]@{
             "licenseId" = ${LicenseId}
             "legacyFeatureName" = ${LegacyFeatureName}
+            "tierId" = ${TierId}
         }
 
         return $PSO
@@ -78,7 +84,7 @@ function ConvertFrom-JsonToLicense {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in License
-        $AllProperties = ("licenseId", "legacyFeatureName")
+        $AllProperties = ("licenseId", "legacyFeatureName", "tierId")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -97,9 +103,16 @@ function ConvertFrom-JsonToLicense {
             $LegacyFeatureName = $JsonParameters.PSobject.Properties["legacyFeatureName"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "tierId"))) { #optional property not found
+            $TierId = $null
+        } else {
+            $TierId = $JsonParameters.PSobject.Properties["tierId"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "licenseId" = ${LicenseId}
             "legacyFeatureName" = ${LegacyFeatureName}
+            "tierId" = ${TierId}
         }
 
         return $PSO

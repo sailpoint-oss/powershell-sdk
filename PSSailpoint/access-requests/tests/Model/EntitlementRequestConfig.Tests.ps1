@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.AccessRequests' -name 'EntitlementRequestConfig' {
     Context 'EntitlementRequestConfig' {
         It 'Initialize-EntitlementRequestConfig' {
             # a simple test to create an object
-            #$NewObject = Initialize-EntitlementRequestConfig -AccessRequestConfig "TEST_VALUE" -RevocationRequestConfig "TEST_VALUE"
+            #$NewObject = Initialize-EntitlementRequestConfig -AllowEntitlementRequest "TEST_VALUE" -RequestCommentsRequired "TEST_VALUE" -DeniedCommentsRequired "TEST_VALUE" -GrantRequestApprovalSchemes "TEST_VALUE" -RevokeRequestApprovalSchemes "TEST_VALUE"
             #$NewObject | Should -BeOfType EntitlementRequestConfig
             #$NewObject.property | Should -Be 0
         }

@@ -22,6 +22,8 @@ Name | Type | Description | Notes
 **RequestOnBehalfOfConfig** | [**RequestOnBehalfOfConfig**](request-on-behalf-of-config) |  | [optional] 
 **ApprovalReminderAndEscalationConfig** | [**ApprovalReminderAndEscalationConfig**](approval-reminder-and-escalation-config) |  | [optional] 
 **EntitlementRequestConfig** | [**EntitlementRequestConfig**](entitlement-request-config) |  | [optional] 
+**GovGroupVisibilityEnabled** | **Boolean** | If this is true, requesters and requested-for users will be able to see the names of governance group members when a request is awaiting the group's approval. Up to the first 10 members of the group will be listed. | [optional] [default to $false]
+**FallbackAccessDurationInDays** | **Int32** | Number of days after which access is removed when a requested item needs a remove date and the request does not give one. Null means that no fallback duration is set. | [optional] 
 
 ## Examples
 
@@ -32,7 +34,9 @@ $AccessRequestConfig = Initialize-AccessRequestConfig  -ApprovalsMustBeExternal 
  -ReauthorizationEnabled true `
  -RequestOnBehalfOfConfig null `
  -ApprovalReminderAndEscalationConfig null `
- -EntitlementRequestConfig null
+ -EntitlementRequestConfig null `
+ -GovGroupVisibilityEnabled true `
+ -FallbackAccessDurationInDays 30
 ```
 
 - Convert the resource to JSON

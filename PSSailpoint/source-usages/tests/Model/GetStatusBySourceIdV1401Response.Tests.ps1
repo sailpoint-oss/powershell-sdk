@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.SourceUsages' -name 'GetStatusBySourceIdV1401Response
     Context 'GetStatusBySourceIdV1401Response' {
         It 'Initialize-GetStatusBySourceIdV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetStatusBySourceIdV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetStatusBySourceIdV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetStatusBySourceIdV1401Response
             #$NewObject.property | Should -Be 0
         }

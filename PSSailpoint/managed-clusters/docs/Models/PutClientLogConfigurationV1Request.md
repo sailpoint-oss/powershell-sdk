@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'PutClientLogConfigurationV1Request', 
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientId** | **String** | Log configuration's client ID | [optional] 
+**ClientId** | **String** | Log configuration's client ID. Null when the log configuration applies to all clients of the cluster. | [optional] 
 **DurationMinutes** | **Int32** | Duration in minutes for log configuration to remain in effect before resetting to defaults. | [optional] [default to 240]
 **RootLevel** | **StandardLevel** |  | [required]
 **LogLevels** | **map[string]StandardLevel** | Mapping of identifiers to Standard Log Level values | [optional] 

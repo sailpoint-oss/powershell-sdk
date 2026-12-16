@@ -23,6 +23,8 @@ Name | Type | Description | Notes
 **Operation** | **String** | The attribute's operation | [optional] 
 **Value** | **String** | The attribute's value | [optional] 
 **State** | [**WorkItemState**](work-item-state) |  | [optional] 
+**ReviewerComment** | **String** | Comment that the reviewer added when deciding this approval item. Null when there is no comment. | [optional] 
+**ReviewerCommentDate** | **System.DateTime** | When the reviewer added the comment. Null when there is no comment. | [optional] 
 
 ## Examples
 
@@ -34,7 +36,9 @@ $ApprovalItemDetails = Initialize-ApprovalItemDetails  -Id 2c9180835d2e5168015d3
  -Name emailAddress `
  -Operation update `
  -Value a@b.com `
- -State null
+ -State null `
+ -ReviewerComment Approved for the Q3 project. `
+ -ReviewerCommentDate 2024-03-07T05:00Z
 ```
 
 - Convert the resource to JSON

@@ -21,11 +21,11 @@ Name | Type | Description | Notes
 **Description** | **String** | Free-text description of the Business Application. | [optional] 
 **Vendor** | **String** | Vendor or publisher of the Business Application. | [optional] 
 **Signatures** | [**[]BusinessApplicationSignature**](business-application-signature) | Signatures used to automatically correlate machine identities to this Business Application. Modifying this field requires the custom Business Application feature to be enabled. | [optional] 
-**Owner** | [**BusinessApplicationOwner**](business-application-owner) |  | [optional] 
+**Owner** | [**BaseReferenceDto**](base-reference-dto) |  | [optional] 
 **AdditionalOwners** | [**[]BusinessApplicationAdditionalOwnersInner**](business-application-additional-owners-inner) | Additional (secondary) owners of the Business Application. | [optional] 
 **SanctionedStatus** | **SanctionedStatus** | Sanctioned status of the Business Application. Defaults to `UNKNOWN`. | [optional] 
 **Origin** | **BusinessApplicationOrigin** |  | [optional] [readonly] 
-**Source** | [**BusinessApplicationSource**](business-application-source) |  | [optional] 
+**Source** | [**BaseReferenceDto**](base-reference-dto) |  | [optional] 
 **Created** | **System.DateTime** | Time the Business Application was created. | [optional] [readonly] 
 **Modified** | **System.DateTime** | Time the Business Application was last modified. | [optional] [readonly] 
 

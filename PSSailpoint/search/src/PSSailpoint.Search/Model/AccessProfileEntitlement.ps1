@@ -58,6 +58,7 @@ function Initialize-AccessProfileEntitlement {
         [PSCustomObject]
         ${Source},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("ENTITLEMENT")]
         [String]
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

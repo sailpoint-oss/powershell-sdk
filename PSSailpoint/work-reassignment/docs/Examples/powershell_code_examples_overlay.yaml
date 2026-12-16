@@ -60,6 +60,8 @@
         $ExclusionFilters = "MyExclusionFilters" # String[] | Exclusion filters that disable parts of the reassignment evaluation. Possible values are listed below: - `SELF_REVIEW_DELEGATION`: This will exclude delegations of self-review reassignments (optional)
         
         $ExclusionFilters = @"SELF_REVIEW_DELEGATION"@
+        $RequestedBy = "2c91808781a71ddb0181b9090b5c504f" # String | ID of the identity that requested the work item (for example, the requester of an access request). Required together with `requestedFor` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400. (optional)
+        $RequestedFor = "2c91808781a71ddb0181b9090b5c5050" # String | ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with `requestedBy` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400. (optional)
         
         # Evaluate reassignment configuration
         
@@ -67,7 +69,7 @@
             Get-EvaluateReassignmentConfigurationV1 -IdentityId $IdentityId -ConfigType $ConfigType -XSailPointExperimental $XSailPointExperimental 
     
             # Below is a request that includes all optional parameters
-            # Get-EvaluateReassignmentConfigurationV1 -IdentityId $IdentityId -ConfigType $ConfigType -XSailPointExperimental $XSailPointExperimental -ExclusionFilters $ExclusionFilters   
+            # Get-EvaluateReassignmentConfigurationV1 -IdentityId $IdentityId -ConfigType $ConfigType -XSailPointExperimental $XSailPointExperimental -ExclusionFilters $ExclusionFilters -RequestedBy $RequestedBy -RequestedFor $RequestedFor   
         } catch {
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-EvaluateReassignmentConfigurationV1"
             Write-Host $_.ErrorDetails

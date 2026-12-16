@@ -6,7 +6,9 @@ appveyor.yml
 docs/AccessCriteria.md
 docs/AccessCriteriaCriteriaListInner.md
 docs/ArrayInner.md
+docs/BaseReferenceDto.md
 docs/ConflictingAccessCriteria.md
+docs/DtoType.md
 docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
 docs/JsonPatchOperation.md
@@ -28,6 +30,7 @@ docs/Selector.md
 docs/SelectorType.md
 docs/SodPolicy.md
 docs/SodPolicyAllowedControlsInner.md
+docs/SodPolicyCreatorRef.md
 docs/SodPolicyOwnerRef.md
 docs/SodPolicySchedule.md
 docs/SodPolicySecondaryOwnerRefsInner.md
@@ -40,7 +43,9 @@ src/PSSailpoint.SodPolicies/Client/Configuration.ps1
 src/PSSailpoint.SodPolicies/Model/AccessCriteria.ps1
 src/PSSailpoint.SodPolicies/Model/AccessCriteriaCriteriaListInner.ps1
 src/PSSailpoint.SodPolicies/Model/ArrayInner.ps1
+src/PSSailpoint.SodPolicies/Model/BaseReferenceDto.ps1
 src/PSSailpoint.SodPolicies/Model/ConflictingAccessCriteria.ps1
+src/PSSailpoint.SodPolicies/Model/DtoType.ps1
 src/PSSailpoint.SodPolicies/Model/ErrorMessageDto.ps1
 src/PSSailpoint.SodPolicies/Model/ErrorResponseDto.ps1
 src/PSSailpoint.SodPolicies/Model/JsonPatchOperation.ps1
@@ -59,6 +64,7 @@ src/PSSailpoint.SodPolicies/Model/Selector.ps1
 src/PSSailpoint.SodPolicies/Model/SelectorType.ps1
 src/PSSailpoint.SodPolicies/Model/SodPolicy.ps1
 src/PSSailpoint.SodPolicies/Model/SodPolicyAllowedControlsInner.ps1
+src/PSSailpoint.SodPolicies/Model/SodPolicyCreatorRef.ps1
 src/PSSailpoint.SodPolicies/Model/SodPolicyOwnerRef.ps1
 src/PSSailpoint.SodPolicies/Model/SodPolicySchedule.ps1
 src/PSSailpoint.SodPolicies/Model/SodPolicySecondaryOwnerRefsInner.ps1
@@ -77,7 +83,9 @@ tests/Api/SODPoliciesApi.Tests.ps1
 tests/Model/AccessCriteria.Tests.ps1
 tests/Model/AccessCriteriaCriteriaListInner.Tests.ps1
 tests/Model/ArrayInner.Tests.ps1
+tests/Model/BaseReferenceDto.Tests.ps1
 tests/Model/ConflictingAccessCriteria.Tests.ps1
+tests/Model/DtoType.Tests.ps1
 tests/Model/ErrorMessageDto.Tests.ps1
 tests/Model/ErrorResponseDto.Tests.ps1
 tests/Model/JsonPatchOperation.Tests.ps1
@@ -96,6 +104,7 @@ tests/Model/Selector.Tests.ps1
 tests/Model/SelectorType.Tests.ps1
 tests/Model/SodPolicy.Tests.ps1
 tests/Model/SodPolicyAllowedControlsInner.Tests.ps1
+tests/Model/SodPolicyCreatorRef.Tests.ps1
 tests/Model/SodPolicyOwnerRef.Tests.ps1
 tests/Model/SodPolicySchedule.Tests.ps1
 tests/Model/SodPolicySecondaryOwnerRefsInner.Tests.ps1

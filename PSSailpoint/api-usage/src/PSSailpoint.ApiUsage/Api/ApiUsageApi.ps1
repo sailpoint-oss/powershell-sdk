@@ -18,7 +18,7 @@ This API gets an aggregated number of all API calls from an org in a specific ti
 Use this header to enable this experimental API.
 
 .PARAMETER Filters
-Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq*
+Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq*  The **endDate** filter can be used only together with a **startDate** filter, for example `startDate gt ""2025-08-01"" and endDate lt ""2025-08-15""`. An **endDate** filter without a **startDate** filter returns 400.
 
 .PARAMETER WithHttpInfo
 
@@ -101,7 +101,7 @@ This API gets a list of APIs called by the org in a specific timespan, sorted by
 Use this header to enable this experimental API.
 
 .PARAMETER Filters
-Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq*
+Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq*  The **endDate** filter can be used only together with a **startDate** filter, for example `startDate gt ""2025-08-01"" and endDate lt ""2025-08-15""`. An **endDate** filter without a **startDate** filter returns 400.
 
 .PARAMETER Limit
 Max number of results to return.

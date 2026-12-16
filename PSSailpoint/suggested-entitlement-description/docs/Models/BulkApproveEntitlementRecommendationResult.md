@@ -17,8 +17,8 @@ tags: ['SDK', 'Software Development Kit', 'BulkApproveEntitlementRecommendationR
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **String** | The unique identifier of the processed recommendation record. | [optional] 
-**Status** |  **Enum** [  "SUCCESS",    "FAILURE" ] | The outcome of the approval for this item. | [optional] 
-**FailedReason** | **String** | The reason for failure if status is FAILURE; null on success. | [optional] 
+**Status** |  **Enum** [  "SUCCESS",    "FAILED" ] | The outcome of the approval for this item. | [optional] 
+**FailedReason** | **String** | The reason for failure if status is FAILED; null on success. | [optional] 
 
 ## Examples
 

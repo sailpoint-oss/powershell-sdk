@@ -19,9 +19,10 @@ Name | Type | Description | Notes
 **MfaMethod** | **String** | Mfa method name | [optional] 
 **Enabled** | **Boolean** | If MFA method is enabled. | [optional] [default to $false]
 **VarHost** | **String** | The server host name or IP address of the MFA provider. | [optional] 
-**AccessKey** | **String** | The secret key for authenticating requests to the MFA provider. | [optional] 
+**AccessKey** | **String** | **Secret.** The secret key for authenticating requests to the MFA provider. Responses always mask this value: they show only its first and last character, for example `q******y`. In a PUT request, a masked value keeps the access key that is stored already. If the value is missing, the service generates one. | [optional] 
 **IdentityAttribute** | **String** | Optional. The name of the attribute for mapping IdentityNow identity to the MFA provider. | [optional] 
-**ConfigProperties** | **map[string]AnyType** | A map with additional config properties for the given MFA method - duo-web. | [optional] 
+**SecretKey** | **String** | **Secret.** The Duo secret key (skey) of the Duo Web SDK application. Required in a PUT request. Responses always mask this value: they show only its first and last character, for example `1******B`. In a PUT request, a masked value keeps the secret key that is stored already. | [optional] 
+**IntegrationKey** | **String** | The Duo integration key (ikey) of the Duo Web SDK application. Required in a PUT request. | [optional] 
 
 ## Examples
 
@@ -30,9 +31,10 @@ Name | Type | Description | Notes
 $MfaDuoConfig = Initialize-MfaDuoConfig  -MfaMethod duo-web `
  -Enabled true `
  -VarHost example.com `
- -AccessKey qw123Y3QlA5UqocYpdU3rEkzrK2D497y `
+ -AccessKey q******y `
  -IdentityAttribute email `
- -ConfigProperties {"skey":"qwERttyZx1CdlQye2Vwtbsjr3HKddy4BAiCXjc5x","ikey":"Q123WE45R6TY7890ZXCV"}
+ -SecretKey 1******B `
+ -IntegrationKey DI1234567890ABCDEFGH
 ```
 
 - Convert the resource to JSON

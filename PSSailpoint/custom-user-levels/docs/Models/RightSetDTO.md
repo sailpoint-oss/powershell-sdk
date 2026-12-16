@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **RightSetIds** | **[]String** | List of unique identifiers for related RightSets, current RightSet contains rights from these RightSets. | [optional] 
 **UiAssignableChildRightSetIds** | **[]String** | List of unique identifiers for UI-assignable child RightSets, used to build UI components. | [optional] 
 **UiAssignable** | **Boolean** | Indicates whether the RightSet is UI-assignable. | [optional] [default to $false]
+**Deprecate** | **Boolean** | Indicates whether the RightSet is deprecated. A deprecated RightSet should not be assigned to new user levels. | [optional] [default to $false]
 **TranslatedName** | **String** | The translated name of the RightSet. | [optional] 
 **TranslatedDescription** | **String** | The translated description of the RightSet. | [optional] 
 **ParentId** | **String** | The unique identifier of the parent RightSet for UI Assignable RightSet. | [optional] 
@@ -40,6 +41,7 @@ $RightSetDTO = Initialize-RightSetDTO  -Id idn:ui-right-set-example `
  -RightSetIds ["idn:ui-right-set-example-update","idn:ui-right-set-example-delete"] `
  -UiAssignableChildRightSetIds ["idn:ui-right-set-example-detail","idn:ui-right-set-example-management"] `
  -UiAssignable true `
+ -Deprecate false `
  -TranslatedName Translated Right Set Name `
  -TranslatedDescription This is a translated description of the RightSet. `
  -ParentId idn:ui-parent-example

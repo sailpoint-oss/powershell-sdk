@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **MaxActivationPeriodExtensionMins** | **Int32** | Maximum allowed extension of an active JIT activation, in minutes; null if unset. | [optional] 
 **DefaultMaxActivationPeriodMins** | **Int32** | Default activation duration offered when a user requests JIT access, in minutes; null if unset. | [optional] 
 **DefaultMaxActivationPeriodExtensionMins** | **Int32** | Default extension duration offered for an active JIT activation, in minutes; null if unset. | [optional] 
-**NotificationRecipients** | **[]String** | Email addresses notified for JIT activation events (for example policy owners or a shared mailbox).  | [optional] 
+**NotificationRecipients** | **[]String** | Recipients notified for JIT activation events. A value can be a recipient role, such as `ADMIN`, or an email address (for example a shared mailbox).  | [optional] 
 **NotificationTemplate** | **String** | Name or key of the email template used for JIT activation notifications; null if unset. | [optional] 
 **ApplyToFutureAssignments** | **Boolean** | Whether the policy applies to future entitlement assignments. | [required]
 
@@ -36,7 +36,7 @@ $JITActivationConfigResponse = Initialize-JITActivationConfigResponse  -Id 6d38a
  -MaxActivationPeriodExtensionMins 30 `
  -DefaultMaxActivationPeriodMins 60 `
  -DefaultMaxActivationPeriodExtensionMins 15 `
- -NotificationRecipients ["owner@example.com"] `
+ -NotificationRecipients ["ADMIN"] `
  -NotificationTemplate jit-activation-default `
  -ApplyToFutureAssignments true
 ```

@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.SodViolations' -name 'ViolationPrediction' {
     Context 'ViolationPrediction' {
         It 'Initialize-ViolationPrediction' {
             # a simple test to create an object
-            #$NewObject = Initialize-ViolationPrediction -ViolationContexts "TEST_VALUE"
+            #$NewObject = Initialize-ViolationPrediction -ViolationContexts "TEST_VALUE" -PreventSetting "TEST_VALUE"
             #$NewObject | Should -BeOfType ViolationPrediction
             #$NewObject.property | Should -Be 0
         }

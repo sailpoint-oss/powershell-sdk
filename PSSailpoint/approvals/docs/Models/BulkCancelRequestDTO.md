@@ -16,8 +16,8 @@ tags: ['SDK', 'Software Development Kit', 'BulkCancelRequestDTO', 'BulkCancelReq
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApprovalIds** | **[]String** | Array of Approval IDs to be bulk cancelled | [optional] 
-**Comment** | **String** | Optional comment to include with the bulk cancellation request | [optional] 
+**ApprovalIds** | **[]String** | Array of Approval IDs (UUIDs) to be bulk cancelled. At least one ID is required (400 otherwise). | [required]
+**Comment** | **String** | Comment to include with the bulk cancellation request. Required; an empty or blank comment is rejected with 400. | [required]
 
 ## Examples
 

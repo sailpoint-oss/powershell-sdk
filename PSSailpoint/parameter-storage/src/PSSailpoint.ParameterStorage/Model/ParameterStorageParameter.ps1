@@ -36,6 +36,12 @@ The ID of the user who last modified the parameter. Empty when identity is not k
 ISO8606 format datetime of the time the secret fields were changed on the parameter.
 .PARAMETER PrivateFieldsLastModifiedBy
 The ID of the user who last modified the private fields. Empty when identity is not known.
+.PARAMETER Enabled
+Whether the parameter is enabled and can be used by consumers.
+.PARAMETER HasReferences
+Whether one or more consumers (for example, sources) reference the parameter.
+.PARAMETER Owner
+No description available.
 .OUTPUTS
 
 ParameterStorageParameter<PSCustomObject>
@@ -66,17 +72,26 @@ function Initialize-ParameterStorageParameter {
         [String]
         ${Description},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [String]
+        [System.Nullable[System.DateTime]]
         ${LastModifiedAt},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${LastModifiedBy},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [String]
+        [System.Nullable[System.DateTime]]
         ${PrivateFieldsLastModifiedAt},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${PrivateFieldsLastModifiedBy}
+        ${PrivateFieldsLastModifiedBy},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${Enabled} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${HasReferences} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${Owner}
     )
 
     Process {
@@ -112,6 +127,9 @@ function Initialize-ParameterStorageParameter {
             "lastModifiedBy" = ${LastModifiedBy}
             "privateFieldsLastModifiedAt" = ${PrivateFieldsLastModifiedAt}
             "privateFieldsLastModifiedBy" = ${PrivateFieldsLastModifiedBy}
+            "enabled" = ${Enabled}
+            "hasReferences" = ${HasReferences}
+            "owner" = ${Owner}
         }
 
         return $PSO
@@ -148,7 +166,7 @@ function ConvertFrom-JsonToParameterStorageParameter {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ParameterStorageParameter
-        $AllProperties = ("id", "ownerId", "type", "name", "primaryField", "publicFields", "description", "lastModifiedAt", "lastModifiedBy", "privateFieldsLastModifiedAt", "privateFieldsLastModifiedBy")
+        $AllProperties = ("id", "ownerId", "type", "name", "primaryField", "publicFields", "description", "lastModifiedAt", "lastModifiedBy", "privateFieldsLastModifiedAt", "privateFieldsLastModifiedBy", "enabled", "hasReferences", "owner")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -225,6 +243,24 @@ function ConvertFrom-JsonToParameterStorageParameter {
             $PrivateFieldsLastModifiedBy = $JsonParameters.PSobject.Properties["privateFieldsLastModifiedBy"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "enabled"))) { #optional property not found
+            $Enabled = $null
+        } else {
+            $Enabled = $JsonParameters.PSobject.Properties["enabled"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "hasReferences"))) { #optional property not found
+            $HasReferences = $null
+        } else {
+            $HasReferences = $JsonParameters.PSobject.Properties["hasReferences"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "owner"))) { #optional property not found
+            $Owner = $null
+        } else {
+            $Owner = $JsonParameters.PSobject.Properties["owner"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "ownerId" = ${OwnerId}
@@ -237,6 +273,9 @@ function ConvertFrom-JsonToParameterStorageParameter {
             "lastModifiedBy" = ${LastModifiedBy}
             "privateFieldsLastModifiedAt" = ${PrivateFieldsLastModifiedAt}
             "privateFieldsLastModifiedBy" = ${PrivateFieldsLastModifiedBy}
+            "enabled" = ${Enabled}
+            "hasReferences" = ${HasReferences}
+            "owner" = ${Owner}
         }
 
         return $PSO

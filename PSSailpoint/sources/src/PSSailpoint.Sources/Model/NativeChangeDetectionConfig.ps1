@@ -18,6 +18,8 @@ Source configuration information for Native Change Detection that is read and us
 A flag indicating if Native Change Detection is enabled for a source.
 .PARAMETER Operations
 Operation types for which Native Change Detection is enabled for a source.
+.PARAMETER CaseSensitive
+A flag indicating that attribute values are compared case-sensitively when Native Change Detection looks for changes.
 .PARAMETER AllEntitlements
 A flag indicating that all entitlements participate in Native Change Detection.
 .PARAMETER AllNonEntitlementAttributes
@@ -43,6 +45,9 @@ function Initialize-NativeChangeDetectionConfig {
         ${Operations},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
+        ${CaseSensitive} = $true,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
         ${AllEntitlements} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
@@ -63,6 +68,7 @@ function Initialize-NativeChangeDetectionConfig {
         $PSO = [PSCustomObject]@{
             "enabled" = ${Enabled}
             "operations" = ${Operations}
+            "caseSensitive" = ${CaseSensitive}
             "allEntitlements" = ${AllEntitlements}
             "allNonEntitlementAttributes" = ${AllNonEntitlementAttributes}
             "selectedEntitlements" = ${SelectedEntitlements}
@@ -103,7 +109,7 @@ function ConvertFrom-JsonToNativeChangeDetectionConfig {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in NativeChangeDetectionConfig
-        $AllProperties = ("enabled", "operations", "allEntitlements", "allNonEntitlementAttributes", "selectedEntitlements", "selectedNonEntitlementAttributes")
+        $AllProperties = ("enabled", "operations", "caseSensitive", "allEntitlements", "allNonEntitlementAttributes", "selectedEntitlements", "selectedNonEntitlementAttributes")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -120,6 +126,12 @@ function ConvertFrom-JsonToNativeChangeDetectionConfig {
             $Operations = $null
         } else {
             $Operations = $JsonParameters.PSobject.Properties["operations"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "caseSensitive"))) { #optional property not found
+            $CaseSensitive = $null
+        } else {
+            $CaseSensitive = $JsonParameters.PSobject.Properties["caseSensitive"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "allEntitlements"))) { #optional property not found
@@ -149,6 +161,7 @@ function ConvertFrom-JsonToNativeChangeDetectionConfig {
         $PSO = [PSCustomObject]@{
             "enabled" = ${Enabled}
             "operations" = ${Operations}
+            "caseSensitive" = ${CaseSensitive}
             "allEntitlements" = ${AllEntitlements}
             "allNonEntitlementAttributes" = ${AllNonEntitlementAttributes}
             "selectedEntitlements" = ${SelectedEntitlements}

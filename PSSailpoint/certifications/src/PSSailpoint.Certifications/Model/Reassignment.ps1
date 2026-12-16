@@ -18,6 +18,8 @@ No description available.
 No description available.
 .PARAMETER Comment
 The comment entered when the Certification was reassigned
+.PARAMETER ReassignmentTrailDTOs
+Reassignment trails that lead to self certification identity
 .OUTPUTS
 
 Reassignment<PSCustomObject>
@@ -31,7 +33,10 @@ function Initialize-Reassignment {
         ${VarFrom},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${Comment}
+        ${Comment},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${ReassignmentTrailDTOs}
     )
 
     Process {
@@ -42,6 +47,7 @@ function Initialize-Reassignment {
         $PSO = [PSCustomObject]@{
             "from" = ${VarFrom}
             "comment" = ${Comment}
+            "reassignmentTrailDTOs" = ${ReassignmentTrailDTOs}
         }
 
         return $PSO
@@ -78,7 +84,7 @@ function ConvertFrom-JsonToReassignment {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in Reassignment
-        $AllProperties = ("from", "comment")
+        $AllProperties = ("from", "comment", "reassignmentTrailDTOs")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -97,9 +103,16 @@ function ConvertFrom-JsonToReassignment {
             $Comment = $JsonParameters.PSobject.Properties["comment"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "reassignmentTrailDTOs"))) { #optional property not found
+            $ReassignmentTrailDTOs = $null
+        } else {
+            $ReassignmentTrailDTOs = $JsonParameters.PSobject.Properties["reassignmentTrailDTOs"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "from" = ${VarFrom}
             "comment" = ${Comment}
+            "reassignmentTrailDTOs" = ${ReassignmentTrailDTOs}
         }
 
         return $PSO

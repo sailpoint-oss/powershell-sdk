@@ -29,7 +29,7 @@ Name | Type | Description | Notes
 **Owner** | [**OwnerDto**](owner-dto) |  | [optional] 
 **RequestedObject** | [**RequestableObjectReference**](requestable-object-reference) |  | [optional] 
 **RequesterComment** | [**CompletedApprovalRequesterComment**](completed-approval-requester-comment) |  | [optional] 
-**ReviewerComment** | [**CompletedApprovalReviewerComment**](completed-approval-reviewer-comment) |  | [optional] 
+**ReviewerComment** | [**CommentDto**](comment-dto) |  | [optional] 
 **PreviousReviewersComments** | [**[]CommentDto**](comment-dto) | The history of the previous reviewers comments. | [optional] 
 **ForwardHistory** | [**[]ApprovalForwardHistory**](approval-forward-history) | The history of approval forward action. | [optional] 
 **CommentRequiredWhenRejected** | **Boolean** | When true the rejector has to provide comments when rejecting | [optional] [default to $false]
@@ -38,7 +38,7 @@ Name | Type | Description | Notes
 **RemoveDateUpdateRequested** | **Boolean** | If true, then the request was to change the remove date or sunset date. | [optional] [default to $false]
 **CurrentRemoveDate** | **System.DateTime** | The remove date or sunset date that was assigned at the time of the request. | [optional] 
 **StartDate** | **System.DateTime** | The date the role or access profile or entitlement is/will assigned to the specified identity. | [optional] 
-**StartUpdateRequested** | **Boolean** | If true, then the request is to change the start date or sunrise date. | [optional] [default to $false]
+**StartDateUpdateRequested** | **Boolean** | If true, then the request is to change the start date or sunrise date. | [optional] [default to $false]
 **CurrentStartDate** | **System.DateTime** | The start date or sunrise date that was assigned at the time of the request. | [optional] 
 **SodViolationContext** | [**SodViolationContextCheckCompleted**](sod-violation-context-check-completed) |  | [optional] 
 **PreApprovalTriggerResult** | [**CompletedApprovalPreApprovalTriggerResult**](completed-approval-pre-approval-trigger-result) |  | [optional] 
@@ -48,6 +48,8 @@ Name | Type | Description | Notes
 **MaxPermittedAccessDuration** | [**PendingApprovalMaxPermittedAccessDuration**](pending-approval-max-permitted-access-duration) |  | [optional] 
 **JitDetails** | **[]EntitlementStateSnapshotJitDetail** | JIT (Just-In-Time) details for the requested access item, if applicable. | [optional] 
 **Form** | [**PendingApprovalForm**](pending-approval-form) |  | [optional] 
+**Privileged** | **String** | Indicates whether the requested access item is privileged, if known. | [optional] 
+**AssignmentContext** | [**PendingApprovalAssignmentContext**](pending-approval-assignment-context) |  | [optional] 
 
 ## Examples
 
@@ -75,7 +77,7 @@ $CompletedApproval = Initialize-CompletedApproval  -Id id12345 `
  -RemoveDateUpdateRequested true `
  -CurrentRemoveDate 2020-07-11T00:00Z `
  -StartDate 2020-07-11T00:00Z `
- -StartUpdateRequested true `
+ -StartDateUpdateRequested true `
  -CurrentStartDate 2020-07-11T00:00Z `
  -SodViolationContext null `
  -PreApprovalTriggerResult null `
@@ -84,7 +86,9 @@ $CompletedApproval = Initialize-CompletedApproval  -Id id12345 `
  -PrivilegeLevel High `
  -MaxPermittedAccessDuration null `
  -JitDetails null `
- -Form null
+ -Form null `
+ -Privileged true `
+ -AssignmentContext null
 ```
 
 - Convert the resource to JSON

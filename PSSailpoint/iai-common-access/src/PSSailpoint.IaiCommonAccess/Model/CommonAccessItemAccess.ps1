@@ -18,6 +18,8 @@ No description available.
 Common access ID
 .PARAMETER Type
 No description available.
+.PARAMETER CommonAccessType
+How this access item was identified as common access.
 .PARAMETER Name
 Common access name
 .PARAMETER Description
@@ -42,6 +44,10 @@ function Initialize-CommonAccessItemAccess {
         [PSCustomObject]
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("USER_LABELED", "ROLE_DISCOVERY", "EXISTING_NON_OUTLIER", "EXISTING_OUTLIER", "FUNCTIONAL_OUTLIER", "UNSET")]
+        [String]
+        ${CommonAccessType},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${Name},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
@@ -63,6 +69,7 @@ function Initialize-CommonAccessItemAccess {
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "type" = ${Type}
+            "commonAccessType" = ${CommonAccessType}
             "name" = ${Name}
             "description" = ${Description}
             "ownerName" = ${OwnerName}
@@ -103,7 +110,7 @@ function ConvertFrom-JsonToCommonAccessItemAccess {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in CommonAccessItemAccess
-        $AllProperties = ("id", "type", "name", "description", "ownerName", "ownerId")
+        $AllProperties = ("id", "type", "commonAccessType", "name", "description", "ownerName", "ownerId")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -120,6 +127,12 @@ function ConvertFrom-JsonToCommonAccessItemAccess {
             $Type = $null
         } else {
             $Type = $JsonParameters.PSobject.Properties["type"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "commonAccessType"))) { #optional property not found
+            $CommonAccessType = $null
+        } else {
+            $CommonAccessType = $JsonParameters.PSobject.Properties["commonAccessType"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "name"))) { #optional property not found
@@ -149,6 +162,7 @@ function ConvertFrom-JsonToCommonAccessItemAccess {
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "type" = ${Type}
+            "commonAccessType" = ${CommonAccessType}
             "name" = ${Name}
             "description" = ${Description}
             "ownerName" = ${OwnerName}

@@ -100,7 +100,7 @@ Delete identity profile
 
 .DESCRIPTION
 
-Delete an identity profile by ID. On success, this endpoint will return a reference to the bulk delete task result.
+Delete an identity profile by ID. On success, this endpoint will return a reference to the bulk delete task result.  The request does not check that the identity profile exists. An unknown ID also returns 202 with a task reference, and the task deletes nothing. While an identity task is in progress, the request returns 400.
 
 .PARAMETER IdentityProfileId
 Identity profile ID.
@@ -111,7 +111,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 .OUTPUTS
 
-TaskResultSimplified
+TaskResultReference
 #>
 function Remove-IdentityProfileV1 {
     [CmdletBinding()]
@@ -154,7 +154,7 @@ function Remove-IdentityProfileV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "TaskResultSimplified" `
+                                -ReturnType "TaskResultReference" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {
@@ -183,7 +183,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 .OUTPUTS
 
-TaskResultSimplified
+TaskResultReference
 #>
 function Remove-IdentityProfilesV1 {
     [CmdletBinding()]
@@ -242,7 +242,7 @@ function Remove-IdentityProfilesV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "TaskResultSimplified" `
+                                -ReturnType "TaskResultReference" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {
@@ -815,7 +815,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 .OUTPUTS
 
-SystemCollectionsHashtable
+None
 #>
 function Sync-IdentityProfileV1 {
     [CmdletBinding()]
@@ -858,7 +858,7 @@ function Sync-IdentityProfileV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "SystemCollectionsHashtable" `
+                                -ReturnType "" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {

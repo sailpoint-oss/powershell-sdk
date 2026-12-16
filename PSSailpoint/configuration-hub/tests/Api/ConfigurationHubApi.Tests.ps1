@@ -160,7 +160,7 @@ Describe -tag 'PSSailpoint.ConfigurationHub' -name 'ConfigurationHubApi' {
 
     Context 'Update-ScheduledActionV1' {
         It 'Test Update-ScheduledActionV1' {
-            #$TestResult = Update-ScheduledActionV1 -Id "TEST_VALUE" -JsonPatch "TEST_VALUE"
+            #$TestResult = Update-ScheduledActionV1 -Id "TEST_VALUE" -JsonPatchOperation "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }

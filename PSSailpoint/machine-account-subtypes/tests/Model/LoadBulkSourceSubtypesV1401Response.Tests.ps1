@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MachineAccountSubtypes' -name 'LoadBulkSourceSubtypes
     Context 'LoadBulkSourceSubtypesV1401Response' {
         It 'Initialize-LoadBulkSourceSubtypesV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-LoadBulkSourceSubtypesV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-LoadBulkSourceSubtypesV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType LoadBulkSourceSubtypesV1401Response
             #$NewObject.property | Should -Be 0
         }

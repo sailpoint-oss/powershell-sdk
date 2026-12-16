@@ -17,7 +17,7 @@ No description available.
 .PARAMETER Name
 The name of the attribute.
 .PARAMETER Transform
-The transform to apply to the field.
+The transform to apply to the field. Null when the field has no transform.
 .PARAMETER Attributes
 Attributes required for the transform.
 .PARAMETER IsRequired

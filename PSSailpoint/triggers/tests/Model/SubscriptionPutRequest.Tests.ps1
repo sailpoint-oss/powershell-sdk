@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Triggers' -name 'SubscriptionPutRequest' {
     Context 'SubscriptionPutRequest' {
         It 'Initialize-SubscriptionPutRequest' {
             # a simple test to create an object
-            #$NewObject = Initialize-SubscriptionPutRequest -Name "TEST_VALUE" -Description "TEST_VALUE" -Type "TEST_VALUE" -ResponseDeadline "TEST_VALUE" -HttpConfig "TEST_VALUE" -EventBridgeConfig "TEST_VALUE" -Enabled "TEST_VALUE" -VarFilter "TEST_VALUE"
+            #$NewObject = Initialize-SubscriptionPutRequest -Name "TEST_VALUE" -Description "TEST_VALUE" -TriggerId "TEST_VALUE" -Type "TEST_VALUE" -ResponseDeadline "TEST_VALUE" -HttpConfig "TEST_VALUE" -EventBridgeConfig "TEST_VALUE" -Enabled "TEST_VALUE" -VarFilter "TEST_VALUE"
             #$NewObject | Should -BeOfType SubscriptionPutRequest
             #$NewObject.property | Should -Be 0
         }

@@ -24,6 +24,26 @@ ISO-8601 date-time referring to the time when the object was last modified.
 ISO-8601 date-time referring to the date-time when object was queued to be synced into search database for use in the search API.   This date-time changes anytime there is an update to the object, which triggers a synchronization event being sent to the search database.  There may be some delay between the `synced` time and the time when the updated data is actually available in the search API. 
 .PARAMETER DisplayName
 Entitlement's display name.
+.PARAMETER Description
+Entitlement's description.
+.PARAMETER Owner
+No description available.
+.PARAMETER Owners
+Owners of the object.
+.PARAMETER AccessModelMetadata
+Access model metadata values assigned to the object.
+.PARAMETER GlobalSegment
+Indicates whether the object is visible to all identities, regardless of segments.
+.PARAMETER AccessRequestConfig
+No description available.
+.PARAMETER PrivilegeLevel
+No description available.
+.PARAMETER Inheritance
+No description available.
+.PARAMETER Jit
+Indicates whether the entitlement is granted just in time (JIT).
+.PARAMETER PermissionsTruncated
+Indicates whether the `permissions` list was truncated because it is too large.
 .PARAMETER Source
 No description available.
 .PARAMETER Segments
@@ -93,6 +113,36 @@ function Initialize-EntitlementDocuments {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${DisplayName},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${Description},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${Owner},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${Owners},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${AccessModelMetadata},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${GlobalSegment} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${AccessRequestConfig},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${PrivilegeLevel},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${Inheritance},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${Jit} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${PermissionsTruncated} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
         ${Source},
@@ -181,6 +231,16 @@ function Initialize-EntitlementDocuments {
             "modified" = ${Modified}
             "synced" = ${Synced}
             "displayName" = ${DisplayName}
+            "description" = ${Description}
+            "owner" = ${Owner}
+            "owners" = ${Owners}
+            "accessModelMetadata" = ${AccessModelMetadata}
+            "globalSegment" = ${GlobalSegment}
+            "accessRequestConfig" = ${AccessRequestConfig}
+            "privilegeLevel" = ${PrivilegeLevel}
+            "inheritance" = ${Inheritance}
+            "jit" = ${Jit}
+            "permissionsTruncated" = ${PermissionsTruncated}
             "source" = ${Source}
             "segments" = ${Segments}
             "segmentCount" = ${SegmentCount}
@@ -240,7 +300,7 @@ function ConvertFrom-JsonToEntitlementDocuments {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in EntitlementDocuments
-        $AllProperties = ("id", "name", "modified", "synced", "displayName", "source", "segments", "segmentCount", "requestable", "cloudGoverned", "created", "privileged", "tags", "attribute", "value", "sourceSchemaObjectType", "schema", "hash", "attributes", "truncatedAttributes", "containsDataAccess", "manuallyUpdatedFields", "permissions", "pod", "org", "_type", "type", "_index")
+        $AllProperties = ("id", "name", "modified", "synced", "displayName", "description", "owner", "owners", "accessModelMetadata", "globalSegment", "accessRequestConfig", "privilegeLevel", "inheritance", "jit", "permissionsTruncated", "source", "segments", "segmentCount", "requestable", "cloudGoverned", "created", "privileged", "tags", "attribute", "value", "sourceSchemaObjectType", "schema", "hash", "attributes", "truncatedAttributes", "containsDataAccess", "manuallyUpdatedFields", "permissions", "pod", "org", "_type", "type", "_index")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -279,6 +339,66 @@ function ConvertFrom-JsonToEntitlementDocuments {
             $DisplayName = $null
         } else {
             $DisplayName = $JsonParameters.PSobject.Properties["displayName"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "description"))) { #optional property not found
+            $Description = $null
+        } else {
+            $Description = $JsonParameters.PSobject.Properties["description"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "owner"))) { #optional property not found
+            $Owner = $null
+        } else {
+            $Owner = $JsonParameters.PSobject.Properties["owner"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "owners"))) { #optional property not found
+            $Owners = $null
+        } else {
+            $Owners = $JsonParameters.PSobject.Properties["owners"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessModelMetadata"))) { #optional property not found
+            $AccessModelMetadata = $null
+        } else {
+            $AccessModelMetadata = $JsonParameters.PSobject.Properties["accessModelMetadata"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "globalSegment"))) { #optional property not found
+            $GlobalSegment = $null
+        } else {
+            $GlobalSegment = $JsonParameters.PSobject.Properties["globalSegment"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessRequestConfig"))) { #optional property not found
+            $AccessRequestConfig = $null
+        } else {
+            $AccessRequestConfig = $JsonParameters.PSobject.Properties["accessRequestConfig"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "privilegeLevel"))) { #optional property not found
+            $PrivilegeLevel = $null
+        } else {
+            $PrivilegeLevel = $JsonParameters.PSobject.Properties["privilegeLevel"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "inheritance"))) { #optional property not found
+            $Inheritance = $null
+        } else {
+            $Inheritance = $JsonParameters.PSobject.Properties["inheritance"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "jit"))) { #optional property not found
+            $Jit = $null
+        } else {
+            $Jit = $JsonParameters.PSobject.Properties["jit"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "permissionsTruncated"))) { #optional property not found
+            $PermissionsTruncated = $null
+        } else {
+            $PermissionsTruncated = $JsonParameters.PSobject.Properties["permissionsTruncated"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "source"))) { #optional property not found
@@ -425,6 +545,16 @@ function ConvertFrom-JsonToEntitlementDocuments {
             "modified" = ${Modified}
             "synced" = ${Synced}
             "displayName" = ${DisplayName}
+            "description" = ${Description}
+            "owner" = ${Owner}
+            "owners" = ${Owners}
+            "accessModelMetadata" = ${AccessModelMetadata}
+            "globalSegment" = ${GlobalSegment}
+            "accessRequestConfig" = ${AccessRequestConfig}
+            "privilegeLevel" = ${PrivilegeLevel}
+            "inheritance" = ${Inheritance}
+            "jit" = ${Jit}
+            "permissionsTruncated" = ${PermissionsTruncated}
             "source" = ${Source}
             "segments" = ${Segments}
             "segmentCount" = ${SegmentCount}

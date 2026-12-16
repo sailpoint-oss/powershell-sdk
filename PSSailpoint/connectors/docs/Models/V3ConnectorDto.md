@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **DirectConnect** | **Boolean** | true if the source is a direct connect source | [optional] [default to $false]
 **ConnectorMetadata** | **map[string]AnyType** | A map containing metadata pertinent to the connector | [optional] 
 **Status** |  **Enum** [  "DEPRECATED",    "DEVELOPMENT",    "DEMO",    "RELEASED" ] | The connector status | [optional] 
+**Licenses** | **[]System.Collections.Hashtable** | License information for the connector. Each item maps a license key to the product flag name that the source needs (for example `integrations`). | [optional] 
 
 ## Examples
 
@@ -36,7 +37,8 @@ $V3ConnectorDto = Initialize-V3ConnectorDto  -Name name `
  -Features ["PROVISIONING","SYNC_PROVISIONING","SEARCH","UNSTRUCTURED_TARGETS"] `
  -DirectConnect true `
  -ConnectorMetadata {"supportedUI":"ANGULAR","platform":"ccg","shortDesc":"connector description"} `
- -Status RELEASED
+ -Status RELEASED `
+ -Licenses [{"integrations":"SAAM_QC"}]
 ```
 
 - Convert the resource to JSON

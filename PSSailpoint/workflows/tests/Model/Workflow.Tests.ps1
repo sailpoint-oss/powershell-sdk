@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Workflows' -name 'Workflow' {
     Context 'Workflow' {
         It 'Initialize-Workflow' {
             # a simple test to create an object
-            #$NewObject = Initialize-Workflow -Name "TEST_VALUE" -Owner "TEST_VALUE" -Description "TEST_VALUE" -Definition "TEST_VALUE" -Enabled "TEST_VALUE" -Trigger "TEST_VALUE" -Id "TEST_VALUE" -ExecutionCount "TEST_VALUE" -FailureCount "TEST_VALUE" -Created "TEST_VALUE" -Modified "TEST_VALUE" -ModifiedBy "TEST_VALUE" -Creator "TEST_VALUE"
+            #$NewObject = Initialize-Workflow -Name "TEST_VALUE" -Owner "TEST_VALUE" -Description "TEST_VALUE" -Definition "TEST_VALUE" -Enabled "TEST_VALUE" -Trigger "TEST_VALUE" -Id "TEST_VALUE" -ExecutionCount "TEST_VALUE" -FailureCount "TEST_VALUE" -Created "TEST_VALUE" -Modified "TEST_VALUE" -ModifiedBy "TEST_VALUE" -DailyExecutionCount "TEST_VALUE" -DailyExecutionCountWarningThreshold "TEST_VALUE" -DailyExecutionCountLimitThreshold "TEST_VALUE" -Creator "TEST_VALUE"
             #$NewObject | Should -BeOfType Workflow
             #$NewObject.property | Should -Be 0
         }

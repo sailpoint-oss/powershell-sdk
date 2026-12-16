@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ConnectorCustomizers' -name 'ConnectorCustomizerCreat
     Context 'ConnectorCustomizerCreateResponse' {
         It 'Initialize-ConnectorCustomizerCreateResponse' {
             # a simple test to create an object
-            #$NewObject = Initialize-ConnectorCustomizerCreateResponse -Id "TEST_VALUE" -Name "TEST_VALUE" -TenantID "TEST_VALUE" -Created "TEST_VALUE"
+            #$NewObject = Initialize-ConnectorCustomizerCreateResponse -Id "TEST_VALUE" -Name "TEST_VALUE" -TenantId "TEST_VALUE" -Created "TEST_VALUE"
             #$NewObject | Should -BeOfType ConnectorCustomizerCreateResponse
             #$NewObject.property | Should -Be 0
         }

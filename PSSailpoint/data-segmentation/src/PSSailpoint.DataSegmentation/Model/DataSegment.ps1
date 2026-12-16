@@ -36,6 +36,8 @@ No description available.
 This boolean indicates whether the segment is currently active. Inactive segments have no effect.
 .PARAMETER Published
 This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified to until published
+.PARAMETER HasCounterpart
+Indicates whether the segment also exists in the other state: for a published segment, whether an unpublished draft exists, and for an unpublished segment, whether a published copy exists. Can be `null`, for example in the response of a create request.
 .OUTPUTS
 
 DataSegment<PSCustomObject>
@@ -77,7 +79,10 @@ function Initialize-DataSegment {
         ${Enabled} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
-        ${Published} = $false
+        ${Published} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${HasCounterpart} = $false
     )
 
     Process {
@@ -97,6 +102,7 @@ function Initialize-DataSegment {
             "membership" = ${Membership}
             "enabled" = ${Enabled}
             "published" = ${Published}
+            "hasCounterpart" = ${HasCounterpart}
         }
 
         return $PSO
@@ -133,7 +139,7 @@ function ConvertFrom-JsonToDataSegment {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in DataSegment
-        $AllProperties = ("id", "name", "created", "modified", "description", "scopes", "memberSelection", "memberFilter", "membership", "enabled", "published")
+        $AllProperties = ("id", "name", "created", "modified", "description", "scopes", "memberSelection", "memberFilter", "membership", "enabled", "published", "hasCounterpart")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -206,6 +212,12 @@ function ConvertFrom-JsonToDataSegment {
             $Published = $JsonParameters.PSobject.Properties["published"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "hasCounterpart"))) { #optional property not found
+            $HasCounterpart = $null
+        } else {
+            $HasCounterpart = $JsonParameters.PSobject.Properties["hasCounterpart"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
@@ -218,6 +230,7 @@ function ConvertFrom-JsonToDataSegment {
             "membership" = ${Membership}
             "enabled" = ${Enabled}
             "published" = ${Published}
+            "hasCounterpart" = ${HasCounterpart}
         }
 
         return $PSO

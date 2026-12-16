@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.SodViolations' -name 'StartPredictSodViolationsV1401R
     Context 'StartPredictSodViolationsV1401Response' {
         It 'Initialize-StartPredictSodViolationsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-StartPredictSodViolationsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-StartPredictSodViolationsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType StartPredictSodViolationsV1401Response
             #$NewObject.property | Should -Be 0
         }

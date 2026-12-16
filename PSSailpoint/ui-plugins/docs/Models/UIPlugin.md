@@ -40,9 +40,9 @@ $UIPlugin = Initialize-UIPlugin  -PluginInstanceId 2c918086-7b5f-4b3e-8a1c-2d3e4
  -Name {"en":"Example text","fr":"Texte d'exemple"} `
  -Description {"en":"Example text","fr":"Texte d'exemple"} `
  -ApiScopes ["idn:account:read"] `
- -ContentSecurityPolicies {"default-src":["'self'"]} `
- -PermissionPolicy {"default-src":["'self'"]} `
- -IframeAllow {"default-src":["'self'"]} `
+ -ContentSecurityPolicies {"style-src":["'unsafe-inline'"]} `
+ -PermissionPolicy {"style-src":["'unsafe-inline'"]} `
+ -IframeAllow {"style-src":["'unsafe-inline'"]} `
  -IframeSandbox ["allow-modals","allow-popups"] `
  -ActiveAssetBundleId null `
  -Slots null `

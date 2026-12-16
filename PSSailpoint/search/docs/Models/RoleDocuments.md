@@ -26,6 +26,12 @@ Name | Type | Description | Notes
 **Owner** | [**BaseAccessOwner**](base-access-owner) |  | [optional] 
 **Id** | **String** | ID of the role. | [required]
 **Name** | **String** | Name of the role. | [required]
+**AccessModelMetadata** | [**[]Accessmodelmetadataitem**](accessmodelmetadataitem) | Access model metadata values assigned to the object. | [optional] 
+**GlobalSegment** | **Boolean** | Indicates whether the object is visible to all identities, regardless of segments. | [optional] [default to $false]
+**Owners** | [**[]OwnerReference**](owner-reference) | Owners of the object. | [optional] 
+**DimensionCount** | **Int32** | Number of dimensions in the role. | [optional] 
+**PrivilegeLevel** | [**Privilegelevel**](privilegelevel) |  | [optional] 
+**RequireEndDate** | **Boolean** | Indicates whether a request for the role must have an end date. | [optional] [default to $false]
 **AccessProfiles** | [**[]BaseAccessProfile**](base-access-profile) | Access profiles included with the role. | [optional] 
 **AccessProfileCount** | **Int32** | Number of access profiles included with the role. | [optional] 
 **Tags** | **[]String** | Tags that have been applied to the object. | [optional] 
@@ -57,6 +63,12 @@ $RoleDocuments = Initialize-RoleDocuments  -Description Admin access `
  -Owner null `
  -Id 2c91808375d8e80a0175e1f88a575222 `
  -Name Branch Manager Access `
+ -AccessModelMetadata [{"key":"iscFederalClassifications","name":"Federal Classifications","type":"governance","multiselect":false,"objectTypes":["general"],"description":"Classification used by government organizations to specify the level of confidentiality for an access item.","value":"topSecret","valueName":"Top Secret"}] `
+ -GlobalSegment true `
+ -Owners [{"id":"2c9180a46faadee4016fb4e018c20639","type":"IDENTITY","name":"Support"}] `
+ -DimensionCount 0 `
+ -PrivilegeLevel null `
+ -RequireEndDate false `
  -AccessProfiles null `
  -AccessProfileCount 1 `
  -Tags ["TAG_1","TAG_2"] `

@@ -26,7 +26,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 .OUTPUTS
 
-BulkApproveEntitlementRecommendationResult[]
+BulkApproveEntitlementRecommendationResponse
 #>
 function Approve-BulkEntitlementRecommendationsV1 {
     [CmdletBinding()]
@@ -93,7 +93,7 @@ function Approve-BulkEntitlementRecommendationsV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "BulkApproveEntitlementRecommendationResult[]" `
+                                -ReturnType "BulkApproveEntitlementRecommendationResponse" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {
@@ -930,7 +930,7 @@ function Update-SedV1 {
         # HTTP header 'Content-Type'
         $LocalVarContentTypes = @('application/json-patch+json')
 
-        $LocalVarUri = '/suggested-entitlement-descriptions/v1'
+        $LocalVarUri = '/suggested-entitlement-descriptions/v1/{id}'
         if (!$Id) {
             throw "Error! The required parameter `Id` missing when calling patchSedV1."
         }
@@ -1096,7 +1096,7 @@ function Submit-SedApprovalV1 {
     [CmdletBinding()]
     Param (
         [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
-        [PSCustomObject[]]
+        [PSCustomObject]
         ${SedApproval},
         [Switch]
         $WithHttpInfo
@@ -1119,7 +1119,7 @@ function Submit-SedApprovalV1 {
         $LocalVarAccepts = @('application/json')
 
         # HTTP header 'Content-Type'
-        $LocalVarContentTypes = @('application/json-patch+json')
+        $LocalVarContentTypes = @('application/json')
 
         $LocalVarUri = '/suggested-entitlement-description-approvals/v1'
 

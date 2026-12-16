@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Sources' -name 'CorrelationConfigAttributeAssignments
     Context 'CorrelationConfigAttributeAssignmentsInner' {
         It 'Initialize-CorrelationConfigAttributeAssignmentsInner' {
             # a simple test to create an object
-            #$NewObject = Initialize-CorrelationConfigAttributeAssignmentsInner -Property "TEST_VALUE" -Value "TEST_VALUE" -Operation "TEST_VALUE" -Complex "TEST_VALUE" -IgnoreCase "TEST_VALUE" -MatchMode "TEST_VALUE" -FilterString "TEST_VALUE"
+            #$NewObject = Initialize-CorrelationConfigAttributeAssignmentsInner -Property "TEST_VALUE" -Value "TEST_VALUE" -Operation "TEST_VALUE" -Complex "TEST_VALUE" -IgnoreCase "TEST_VALUE" -MatchMode "TEST_VALUE" -FilterString "TEST_VALUE" -Sequence "TEST_VALUE"
             #$NewObject | Should -BeOfType CorrelationConfigAttributeAssignmentsInner
             #$NewObject.property | Should -Be 0
         }

@@ -34,6 +34,16 @@ No description available.
 Access profile's ID.
 .PARAMETER Name
 Access profile's name.
+.PARAMETER AccessModelMetadata
+Access model metadata values assigned to the object.
+.PARAMETER GlobalSegment
+Indicates whether the object is visible to all identities, regardless of segments.
+.PARAMETER Owners
+Owners of the object.
+.PARAMETER AdditionalOwners
+Additional owners of the access profile.
+.PARAMETER AccessRequestConfig
+No description available.
 .PARAMETER Source
 No description available.
 .PARAMETER Entitlements
@@ -97,6 +107,21 @@ function Initialize-AccessProfileDocuments {
         [String]
         ${Name},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${AccessModelMetadata},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${GlobalSegment} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${Owners},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${AdditionalOwners},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${AccessRequestConfig},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
         ${Source},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
@@ -156,6 +181,11 @@ function Initialize-AccessProfileDocuments {
             "owner" = ${Owner}
             "id" = ${Id}
             "name" = ${Name}
+            "accessModelMetadata" = ${AccessModelMetadata}
+            "globalSegment" = ${GlobalSegment}
+            "owners" = ${Owners}
+            "additionalOwners" = ${AdditionalOwners}
+            "accessRequestConfig" = ${AccessRequestConfig}
             "source" = ${Source}
             "entitlements" = ${Entitlements}
             "entitlementCount" = ${EntitlementCount}
@@ -204,7 +234,7 @@ function ConvertFrom-JsonToAccessProfileDocuments {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in AccessProfileDocuments
-        $AllProperties = ("description", "created", "modified", "synced", "enabled", "requestable", "requestCommentsRequired", "owner", "id", "name", "source", "entitlements", "entitlementCount", "segments", "segmentCount", "tags", "apps", "pod", "org", "_type", "type", "_index")
+        $AllProperties = ("description", "created", "modified", "synced", "enabled", "requestable", "requestCommentsRequired", "owner", "id", "name", "accessModelMetadata", "globalSegment", "owners", "additionalOwners", "accessRequestConfig", "source", "entitlements", "entitlementCount", "segments", "segmentCount", "tags", "apps", "pod", "org", "_type", "type", "_index")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -273,6 +303,36 @@ function ConvertFrom-JsonToAccessProfileDocuments {
             $Owner = $null
         } else {
             $Owner = $JsonParameters.PSobject.Properties["owner"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessModelMetadata"))) { #optional property not found
+            $AccessModelMetadata = $null
+        } else {
+            $AccessModelMetadata = $JsonParameters.PSobject.Properties["accessModelMetadata"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "globalSegment"))) { #optional property not found
+            $GlobalSegment = $null
+        } else {
+            $GlobalSegment = $JsonParameters.PSobject.Properties["globalSegment"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "owners"))) { #optional property not found
+            $Owners = $null
+        } else {
+            $Owners = $JsonParameters.PSobject.Properties["owners"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "additionalOwners"))) { #optional property not found
+            $AdditionalOwners = $null
+        } else {
+            $AdditionalOwners = $JsonParameters.PSobject.Properties["additionalOwners"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessRequestConfig"))) { #optional property not found
+            $AccessRequestConfig = $null
+        } else {
+            $AccessRequestConfig = $JsonParameters.PSobject.Properties["accessRequestConfig"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "source"))) { #optional property not found
@@ -358,6 +418,11 @@ function ConvertFrom-JsonToAccessProfileDocuments {
             "owner" = ${Owner}
             "id" = ${Id}
             "name" = ${Name}
+            "accessModelMetadata" = ${AccessModelMetadata}
+            "globalSegment" = ${GlobalSegment}
+            "owners" = ${Owners}
+            "additionalOwners" = ${AdditionalOwners}
+            "accessRequestConfig" = ${AccessRequestConfig}
             "source" = ${Source}
             "entitlements" = ${Entitlements}
             "entitlementCount" = ${EntitlementCount}

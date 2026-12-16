@@ -16,13 +16,13 @@ tags: ['SDK', 'Software Development Kit', 'IdentityCompareResponse', 'IdentityCo
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AccessItemDiff** | **map[string]SystemCollectionsHashtable** | Arbitrary key-value pairs. They will never be processed by the IdentityNow system but will be returned on completion of the violation check. | [optional] 
+**AccessItemsDiff** | [**map[string]IdentityCompareResponseAccessItemsDiffValue**](identity-compare-response-access-items-diff-value) | A map with the number of added and removed access items between the two snapshots, for each access item type (for example app, role, accessProfile, entitlement, account). | [optional] 
 
 ## Examples
 
 - Prepare the resource
 ```powershell
-$IdentityCompareResponse = Initialize-IdentityCompareResponse  -AccessItemDiff null
+$IdentityCompareResponse = Initialize-IdentityCompareResponse  -AccessItemsDiff {"role":{"accessAdded":2,"accessRemoved":3},"entitlement":{"accessAdded":4,"accessRemoved":0},"accessProfile":{"accessAdded":0,"accessRemoved":1}}
 ```
 
 - Convert the resource to JSON

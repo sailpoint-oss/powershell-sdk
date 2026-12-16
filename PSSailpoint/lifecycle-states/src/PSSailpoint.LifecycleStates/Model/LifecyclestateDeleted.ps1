@@ -19,7 +19,7 @@ Deleted lifecycle state's DTO type.
 .PARAMETER Id
 Deleted lifecycle state ID.
 .PARAMETER Name
-Deleted lifecycle state's display name.
+Deleted lifecycle state's display name. Can be null, for example for a task result reference.
 .OUTPUTS
 
 LifecyclestateDeleted<PSCustomObject>

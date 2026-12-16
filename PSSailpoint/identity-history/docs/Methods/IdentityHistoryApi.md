@@ -115,12 +115,12 @@ Path   | Id | **String** | True  | The identity id
   Query | Count | **Boolean** |   (optional) (default to $false) | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
 
 ### Return type
-[**IdentityCompareResponse[]**](../models/identity-compare-response)
+[**IdentityCompareResponse**](../models/identity-compare-response)
 
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-200 | A IdentityCompare object with difference details for each access item type | IdentityCompareResponse[]
+200 | A IdentityCompare object with difference details for each access item type | IdentityCompareResponse
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListHistoricalIdentitiesV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -172,7 +172,7 @@ Param Type | Name | Data Type | Required  | Description
 Path   | Id | **String** | True  | The identity id
    | XSailPointExperimental | **String** | True  (default to "true") | Use this header to enable this experimental API.
   Query | From | **String** |   (optional) | The optional instant until which access events are returned
-  Query | EventTypes | **[]String** |   (optional) | An optional list of event types to return.  If null or empty, all events are returned
+  Query | EventTypes | **[]String** |   (optional) | An optional list of event types to return. If null or empty, all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged, AccountStatusChanged, IdentityStatusChanged.
   Query | AccessItemTypes | **[]String** |   (optional) | An optional list of access item types (app, account, entitlement, etc...) to return.   If null or empty, all access items types are returned
   Query | Limit | **Int32** |   (optional) (default to 250) | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
   Query | Offset | **Int32** |   (optional) (default to 0) | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
@@ -201,9 +201,9 @@ Code | Description  | Data Type
 $Id = "8c190e6787aa4ed9a90bd9d5344523fb" # String | The identity id
 $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
 $From = "2024-03-01T13:00:00Z" # String | The optional instant until which access events are returned (optional)
-$EventTypes = "MyEventTypes" # String[] | An optional list of event types to return.  If null or empty, all events are returned (optional)
+$EventTypes = "MyEventTypes" # String[] | An optional list of event types to return. If null or empty, all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged, AccountStatusChanged, IdentityStatusChanged. (optional)
 
-$EventTypes = @"["AccessAddedEvent","AccessRemovedEvent"]"@ # String[] | An optional list of event types to return.  If null or empty, all events are returned (optional) 
+$EventTypes = @"["AccessItemAssociated","AccessItemRemoved"]"@ # String[] | An optional list of event types to return. If null or empty, all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged, AccountStatusChanged, IdentityStatusChanged. (optional) 
 $AccessItemTypes = "MyAccessItemTypes" # String[] | An optional list of access item types (app, account, entitlement, etc...) to return.   If null or empty, all access items types are returned (optional)
 
 $AccessItemTypes = @"["entitlement","account"]"@ # String[] | An optional list of access item types (app, account, entitlement, etc...) to return.   If null or empty, all access items types are returned (optional) 
@@ -249,6 +249,7 @@ Code | Description  | Data Type
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListHistoricalIdentitiesV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListHistoricalIdentitiesV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 

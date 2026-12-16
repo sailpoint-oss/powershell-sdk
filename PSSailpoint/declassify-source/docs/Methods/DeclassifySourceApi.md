@@ -25,6 +25,7 @@ Method | HTTP request | Description
 This API is currently in an experimental state. The API is subject to change based on feedback and further testing. You must include the X-SailPoint-Experimental header and set it to `true` to use this endpoint.
 :::
 Use this API to declassify all the accounts from a source.
+The API returns 404 when the source has no machine account classification configuration.
 A token with API, ORG_ADMIN, ROLE_ADMIN, ROLE_SUBADMIN, SOURCE_ADMIN, or SOURCE_SUBADMIN authority is required to call this API.
 
 [API Spec](https://developer.sailpoint.com/docs/api/send-declassify-machine-account-from-source-v-1)
@@ -45,6 +46,7 @@ Code | Description  | Data Type
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | SendDeclassifyMachineAccountFromSourceV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | SendDeclassifyMachineAccountFromSourceV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 

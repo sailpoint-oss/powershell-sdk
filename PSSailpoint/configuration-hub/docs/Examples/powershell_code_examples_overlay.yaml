@@ -441,28 +441,21 @@
       label: SDK_tools/sdk/powershell/configurationhub/methods/configuration-hub#update-scheduled-action-v1
       source: |
         $Id = "0f11f2a4-7c94-4bf3-a2bd-742580fe3bde" # String | The ID of the scheduled action.
-        $JsonPatch = @"
-        {
-          "operations" : [ {
-            "op" : "replace",
-            "path" : "/description",
-            "value" : "New description"
-          }, {
-            "op" : "replace",
-            "path" : "/description",
-            "value" : "New description"
-          } ]
-        }
-        "@
+        $JsonPatchOperation = @"{
+          "op" : "replace",
+          "path" : "/description",
+          "value" : "New description"
+        }"@ 
+        
         
         # Update scheduled action
         
         try {
-            $Result = ConvertFrom-JsonToJsonPatch -Json $JsonPatch
-            Update-ScheduledActionV1 -Id $Id -JsonPatch $Result 
+            $Result = ConvertFrom-JsonToJsonPatchOperation -Json $JsonPatchOperation
+            Update-ScheduledActionV1 -Id $Id -JsonPatchOperation $Result 
     
             # Below is a request that includes all optional parameters
-            # Update-ScheduledActionV1 -Id $Id -JsonPatch $Result   
+            # Update-ScheduledActionV1 -Id $Id -JsonPatchOperation $Result   
         } catch {
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Update-ScheduledActionV1"
             Write-Host $_.ErrorDetails

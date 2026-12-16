@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **Id** | **String** | Owner's identity ID. | [optional] 
 **Name** | **String** | Owner's name. | [optional] 
 **DisplayName** | **String** | The display name of the identity | [optional] [readonly] 
-**EmailAddress** | **String** | The primary email address of the identity | [optional] [readonly] 
+**EmailAddress** | **String** | The primary email address of the identity. `null` when the identity has no email address. | [optional] [readonly] 
 
 ## Examples
 

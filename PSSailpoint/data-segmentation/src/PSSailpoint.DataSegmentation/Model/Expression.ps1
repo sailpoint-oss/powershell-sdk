@@ -20,6 +20,8 @@ Operator for the expression
 Name for the attribute
 .PARAMETER Value
 No description available.
+.PARAMETER Metadata
+No description available.
 .PARAMETER Children
 List of expressions
 .OUTPUTS
@@ -41,6 +43,9 @@ function Initialize-Expression {
         [PSCustomObject]
         ${Value},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${Metadata},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]
         ${Children}
     )
@@ -54,6 +59,7 @@ function Initialize-Expression {
             "operator" = ${Operator}
             "attribute" = ${Attribute}
             "value" = ${Value}
+            "metadata" = ${Metadata}
             "children" = ${Children}
         }
 
@@ -91,7 +97,7 @@ function ConvertFrom-JsonToExpression {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in Expression
-        $AllProperties = ("operator", "attribute", "value", "children")
+        $AllProperties = ("operator", "attribute", "value", "metadata", "children")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -116,6 +122,12 @@ function ConvertFrom-JsonToExpression {
             $Value = $JsonParameters.PSobject.Properties["value"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "metadata"))) { #optional property not found
+            $Metadata = $null
+        } else {
+            $Metadata = $JsonParameters.PSobject.Properties["metadata"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "children"))) { #optional property not found
             $Children = $null
         } else {
@@ -126,6 +138,7 @@ function ConvertFrom-JsonToExpression {
             "operator" = ${Operator}
             "attribute" = ${Attribute}
             "value" = ${Value}
+            "metadata" = ${Metadata}
             "children" = ${Children}
         }
 

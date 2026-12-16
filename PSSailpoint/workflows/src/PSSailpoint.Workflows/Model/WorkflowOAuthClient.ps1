@@ -18,6 +18,8 @@ No description available.
 OAuth client ID for the trigger. This is a UUID generated upon creation.
 .PARAMETER Secret
 OAuthClient secret.
+.PARAMETER IntegrationId
+Vendor integration ID of the OAuth client, or null for a personal client.
 .PARAMETER Url
 URL for the external trigger to invoke
 .OUTPUTS
@@ -36,6 +38,9 @@ function Initialize-WorkflowOAuthClient {
         ${Secret},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
+        ${IntegrationId},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
         ${Url}
     )
 
@@ -47,6 +52,7 @@ function Initialize-WorkflowOAuthClient {
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "secret" = ${Secret}
+            "integrationId" = ${IntegrationId}
             "url" = ${Url}
         }
 
@@ -84,7 +90,7 @@ function ConvertFrom-JsonToWorkflowOAuthClient {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in WorkflowOAuthClient
-        $AllProperties = ("id", "secret", "url")
+        $AllProperties = ("id", "secret", "integrationId", "url")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -103,6 +109,12 @@ function ConvertFrom-JsonToWorkflowOAuthClient {
             $Secret = $JsonParameters.PSobject.Properties["secret"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "integrationId"))) { #optional property not found
+            $IntegrationId = $null
+        } else {
+            $IntegrationId = $JsonParameters.PSobject.Properties["integrationId"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "url"))) { #optional property not found
             $Url = $null
         } else {
@@ -112,6 +124,7 @@ function ConvertFrom-JsonToWorkflowOAuthClient {
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "secret" = ${Secret}
+            "integrationId" = ${IntegrationId}
             "url" = ${Url}
         }
 

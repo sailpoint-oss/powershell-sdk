@@ -26,6 +26,12 @@ Time at which item was modified.
 No description available.
 .PARAMETER ForwardHistory
 The history of approval forward action.
+.PARAMETER CurrentOwners
+Current owners of the work item, when it is assigned to several owners or owner groups.
+.PARAMETER ReviewedBy
+No description available.
+.PARAMETER ReviewedByIdentities
+Identities or groups that reviewed the item, with their decisions.
 .OUTPUTS
 
 ManualWorkItemDetails<PSCustomObject>
@@ -52,7 +58,16 @@ function Initialize-ManualWorkItemDetails {
         ${Status},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]
-        ${ForwardHistory}
+        ${ForwardHistory},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${CurrentOwners},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${ReviewedBy},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${ReviewedByIdentities}
     )
 
     Process {
@@ -67,6 +82,9 @@ function Initialize-ManualWorkItemDetails {
             "modified" = ${Modified}
             "status" = ${Status}
             "forwardHistory" = ${ForwardHistory}
+            "currentOwners" = ${CurrentOwners}
+            "reviewedBy" = ${ReviewedBy}
+            "reviewedByIdentities" = ${ReviewedByIdentities}
         }
 
         return $PSO
@@ -103,7 +121,7 @@ function ConvertFrom-JsonToManualWorkItemDetails {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ManualWorkItemDetails
-        $AllProperties = ("forwarded", "originalOwner", "currentOwner", "modified", "status", "forwardHistory")
+        $AllProperties = ("forwarded", "originalOwner", "currentOwner", "modified", "status", "forwardHistory", "currentOwners", "reviewedBy", "reviewedByIdentities")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -146,6 +164,24 @@ function ConvertFrom-JsonToManualWorkItemDetails {
             $ForwardHistory = $JsonParameters.PSobject.Properties["forwardHistory"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "currentOwners"))) { #optional property not found
+            $CurrentOwners = $null
+        } else {
+            $CurrentOwners = $JsonParameters.PSobject.Properties["currentOwners"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "reviewedBy"))) { #optional property not found
+            $ReviewedBy = $null
+        } else {
+            $ReviewedBy = $JsonParameters.PSobject.Properties["reviewedBy"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "reviewedByIdentities"))) { #optional property not found
+            $ReviewedByIdentities = $null
+        } else {
+            $ReviewedByIdentities = $JsonParameters.PSobject.Properties["reviewedByIdentities"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "forwarded" = ${Forwarded}
             "originalOwner" = ${OriginalOwner}
@@ -153,6 +189,9 @@ function ConvertFrom-JsonToManualWorkItemDetails {
             "modified" = ${Modified}
             "status" = ${Status}
             "forwardHistory" = ${ForwardHistory}
+            "currentOwners" = ${CurrentOwners}
+            "reviewedBy" = ${ReviewedBy}
+            "reviewedByIdentities" = ${ReviewedByIdentities}
         }
 
         return $PSO

@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.AccountActivities' -name 'ListAccountActivitiesV1401R
     Context 'ListAccountActivitiesV1401Response' {
         It 'Initialize-ListAccountActivitiesV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListAccountActivitiesV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListAccountActivitiesV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListAccountActivitiesV1401Response
             #$NewObject.property | Should -Be 0
         }

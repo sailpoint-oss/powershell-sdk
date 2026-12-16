@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.HumanAccountRequests' -name 'CreateHumanAccountReques
     Context 'CreateHumanAccountRequestV1401Response' {
         It 'Initialize-CreateHumanAccountRequestV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-CreateHumanAccountRequestV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-CreateHumanAccountRequestV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType CreateHumanAccountRequestV1401Response
             #$NewObject.property | Should -Be 0
         }

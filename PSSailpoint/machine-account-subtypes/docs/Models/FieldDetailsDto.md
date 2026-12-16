@@ -17,7 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'FieldDetailsDto', 'FieldDetailsDto']
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **String** | The name of the attribute. | [optional] [default to ""]
-**Transform** | **SystemCollectionsHashtable** | The transform to apply to the field. | [optional] 
+**Transform** | **SystemCollectionsHashtable** | The transform to apply to the field. Null when the field has no transform. | [optional] 
 **Attributes** | **SystemCollectionsHashtable** | Attributes required for the transform. | [optional] 
 **IsRequired** | **Boolean** | Flag indicating whether or not the attribute is required. | [optional] [default to $false]
 **Type** | **String** | The type of the attribute. | [optional] [default to "string"]

@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Sources' -name 'LoadEntitlementTask' {
     Context 'LoadEntitlementTask' {
         It 'Initialize-LoadEntitlementTask' {
             # a simple test to create an object
-            #$NewObject = Initialize-LoadEntitlementTask -Id "TEST_VALUE" -Type "TEST_VALUE" -UniqueName "TEST_VALUE" -Description "TEST_VALUE" -Launcher "TEST_VALUE" -Created "TEST_VALUE" -Returns "TEST_VALUE"
+            #$NewObject = Initialize-LoadEntitlementTask -Id "TEST_VALUE" -Type "TEST_VALUE" -Name "TEST_VALUE" -Description "TEST_VALUE" -Launcher "TEST_VALUE" -Created "TEST_VALUE" -Launched "TEST_VALUE" -Completed "TEST_VALUE" -ParentName "TEST_VALUE" -Progress "TEST_VALUE" -CompletionStatus "TEST_VALUE" -Messages "TEST_VALUE" -Attributes "TEST_VALUE" -Returns "TEST_VALUE"
             #$NewObject | Should -BeOfType LoadEntitlementTask
             #$NewObject.property | Should -Be 0
         }

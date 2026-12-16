@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.GlobalTenantSecuritySettings' -name 'GetAuthOrgNetwor
     Context 'GetAuthOrgNetworkConfigV1401Response' {
         It 'Initialize-GetAuthOrgNetworkConfigV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetAuthOrgNetworkConfigV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetAuthOrgNetworkConfigV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetAuthOrgNetworkConfigV1401Response
             #$NewObject.property | Should -Be 0
         }

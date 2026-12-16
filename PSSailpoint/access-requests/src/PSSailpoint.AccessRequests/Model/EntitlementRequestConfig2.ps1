@@ -12,12 +12,18 @@ No summary available.
 
 .DESCRIPTION
 
-No description available.
+Tenant-wide defaults for entitlement access requests and revocation requests.
 
-.PARAMETER AccessRequestConfig
-No description available.
-.PARAMETER RevocationRequestConfig
-No description available.
+.PARAMETER AllowEntitlementRequest
+If this is true, users can request entitlements.
+.PARAMETER RequestCommentsRequired
+If this is true, the requester must add a comment when requesting an entitlement.
+.PARAMETER DeniedCommentsRequired
+If this is true, the reviewer must add a comment when denying an entitlement request.
+.PARAMETER GrantRequestApprovalSchemes
+Comma-separated list of approval steps for entitlement grant requests, in order. Valid values are `sourceOwner`, `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required.
+.PARAMETER RevokeRequestApprovalSchemes
+Comma-separated list of approval steps for entitlement revocation requests, in order. Valid values are `sourceOwner`, `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required.
 .OUTPUTS
 
 EntitlementRequestConfig2<PSCustomObject>
@@ -27,11 +33,20 @@ function Initialize-EntitlementRequestConfig2 {
     [CmdletBinding()]
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [PSCustomObject]
-        ${AccessRequestConfig},
+        [System.Nullable[Boolean]]
+        ${AllowEntitlementRequest} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [PSCustomObject]
-        ${RevocationRequestConfig}
+        [System.Nullable[Boolean]]
+        ${RequestCommentsRequired} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${DeniedCommentsRequired} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${GrantRequestApprovalSchemes},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${RevokeRequestApprovalSchemes}
     )
 
     Process {
@@ -40,8 +55,11 @@ function Initialize-EntitlementRequestConfig2 {
 
 
         $PSO = [PSCustomObject]@{
-            "accessRequestConfig" = ${AccessRequestConfig}
-            "revocationRequestConfig" = ${RevocationRequestConfig}
+            "allowEntitlementRequest" = ${AllowEntitlementRequest}
+            "requestCommentsRequired" = ${RequestCommentsRequired}
+            "deniedCommentsRequired" = ${DeniedCommentsRequired}
+            "grantRequestApprovalSchemes" = ${GrantRequestApprovalSchemes}
+            "revokeRequestApprovalSchemes" = ${RevokeRequestApprovalSchemes}
         }
 
         return $PSO
@@ -78,28 +96,49 @@ function ConvertFrom-JsonToEntitlementRequestConfig2 {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in EntitlementRequestConfig2
-        $AllProperties = ("accessRequestConfig", "revocationRequestConfig")
+        $AllProperties = ("allowEntitlementRequest", "requestCommentsRequired", "deniedCommentsRequired", "grantRequestApprovalSchemes", "revokeRequestApprovalSchemes")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
             }
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessRequestConfig"))) { #optional property not found
-            $AccessRequestConfig = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "allowEntitlementRequest"))) { #optional property not found
+            $AllowEntitlementRequest = $null
         } else {
-            $AccessRequestConfig = $JsonParameters.PSobject.Properties["accessRequestConfig"].value
+            $AllowEntitlementRequest = $JsonParameters.PSobject.Properties["allowEntitlementRequest"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "revocationRequestConfig"))) { #optional property not found
-            $RevocationRequestConfig = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "requestCommentsRequired"))) { #optional property not found
+            $RequestCommentsRequired = $null
         } else {
-            $RevocationRequestConfig = $JsonParameters.PSobject.Properties["revocationRequestConfig"].value
+            $RequestCommentsRequired = $JsonParameters.PSobject.Properties["requestCommentsRequired"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "deniedCommentsRequired"))) { #optional property not found
+            $DeniedCommentsRequired = $null
+        } else {
+            $DeniedCommentsRequired = $JsonParameters.PSobject.Properties["deniedCommentsRequired"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "grantRequestApprovalSchemes"))) { #optional property not found
+            $GrantRequestApprovalSchemes = $null
+        } else {
+            $GrantRequestApprovalSchemes = $JsonParameters.PSobject.Properties["grantRequestApprovalSchemes"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "revokeRequestApprovalSchemes"))) { #optional property not found
+            $RevokeRequestApprovalSchemes = $null
+        } else {
+            $RevokeRequestApprovalSchemes = $JsonParameters.PSobject.Properties["revokeRequestApprovalSchemes"].value
         }
 
         $PSO = [PSCustomObject]@{
-            "accessRequestConfig" = ${AccessRequestConfig}
-            "revocationRequestConfig" = ${RevocationRequestConfig}
+            "allowEntitlementRequest" = ${AllowEntitlementRequest}
+            "requestCommentsRequired" = ${RequestCommentsRequired}
+            "deniedCommentsRequired" = ${DeniedCommentsRequired}
+            "grantRequestApprovalSchemes" = ${GrantRequestApprovalSchemes}
+            "revokeRequestApprovalSchemes" = ${RevokeRequestApprovalSchemes}
         }
 
         return $PSO

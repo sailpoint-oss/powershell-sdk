@@ -12,7 +12,7 @@ Declassify source's all accounts
 
 .DESCRIPTION
 
-Use this API to declassify all the accounts from a source. A token with API, ORG_ADMIN, ROLE_ADMIN, ROLE_SUBADMIN, SOURCE_ADMIN, or SOURCE_SUBADMIN authority is required to call this API.
+Use this API to declassify all the accounts from a source. The API returns 404 when the source has no machine account classification configuration. A token with API, ORG_ADMIN, ROLE_ADMIN, ROLE_SUBADMIN, SOURCE_ADMIN, or SOURCE_SUBADMIN authority is required to call this API.
 
 .PARAMETER SourceId
 Source ID.

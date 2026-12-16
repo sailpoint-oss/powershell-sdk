@@ -32,6 +32,7 @@ Name | Type | Description | Notes
 **AccessModelMetadata** | [**AttributeDTOList**](attribute-dto-list) |  | [optional] 
 **ProvisioningCriteria** | [**ProvisioningCriteriaLevel1**](provisioning-criteria-level1) |  | [optional] 
 **AdditionalOwners** | [**[]AdditionalOwnerRef**](additional-owner-ref) | List of additional owner references beyond the primary owner. Each entry may be an identity (IDENTITY) or a governance group (GOVERNANCE_GROUP). | [optional] 
+**PrivilegeLevel** | [**AccessProfilePrivilegeLevel**](access-profile-privilege-level) | Effective privilege level of the access profile, calculated from the entitlements it contains. Read-only. It is null when the privilege level has not been calculated. | [optional] [readonly] 
 
 ## Examples
 
@@ -52,7 +53,8 @@ $AccessProfile = Initialize-AccessProfile  -Id 2c91808a7190d06e01719938fcd20792 
  -Segments ["f7b1b8a3-5fed-4fd4-ad29-82014e137e19","29cb6c06-1da8-43ea-8be4-b3125f248f2a"] `
  -AccessModelMetadata null `
  -ProvisioningCriteria null `
- -AdditionalOwners null
+ -AdditionalOwners null `
+ -PrivilegeLevel null
 ```
 
 - Convert the resource to JSON

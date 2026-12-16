@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.DataSegmentation' -name 'DataSegment' {
     Context 'DataSegment' {
         It 'Initialize-DataSegment' {
             # a simple test to create an object
-            #$NewObject = Initialize-DataSegment -Id "TEST_VALUE" -Name "TEST_VALUE" -Created "TEST_VALUE" -Modified "TEST_VALUE" -Description "TEST_VALUE" -Scopes "TEST_VALUE" -MemberSelection "TEST_VALUE" -MemberFilter "TEST_VALUE" -Membership "TEST_VALUE" -Enabled "TEST_VALUE" -Published "TEST_VALUE"
+            #$NewObject = Initialize-DataSegment -Id "TEST_VALUE" -Name "TEST_VALUE" -Created "TEST_VALUE" -Modified "TEST_VALUE" -Description "TEST_VALUE" -Scopes "TEST_VALUE" -MemberSelection "TEST_VALUE" -MemberFilter "TEST_VALUE" -Membership "TEST_VALUE" -Enabled "TEST_VALUE" -Published "TEST_VALUE" -HasCounterpart "TEST_VALUE"
             #$NewObject | Should -BeOfType DataSegment
             #$NewObject.property | Should -Be 0
         }

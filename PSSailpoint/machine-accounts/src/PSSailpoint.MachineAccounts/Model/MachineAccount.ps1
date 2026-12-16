@@ -29,9 +29,11 @@ The machine identity this account is associated with
 .PARAMETER OwnerIdentity
 The identity who owns this account.
 .PARAMETER AccessType
-The connection type of the source this account is from
+The connection type of the source this account is from.
+.PARAMETER Owners
+No description available.
 .PARAMETER Subtype
-The sub-type
+No description available.
 .PARAMETER Environment
 Environment
 .PARAMETER Attributes
@@ -52,6 +54,14 @@ Indicates if the account has entitlements
 The source this machine account belongs to.
 .PARAMETER Risk
 No description available.
+.PARAMETER Resource
+No description available.
+.PARAMETER DatasetId
+ID of the dataset the machine account was aggregated from. Null for accounts that were not aggregated from a dataset.
+.PARAMETER Type
+The classification of the machine account.
+.PARAMETER AccountType
+Deprecated. Use `type`, which always has the same value.
 .OUTPUTS
 
 MachineAccount<PSCustomObject>
@@ -86,7 +96,10 @@ function Initialize-MachineAccount {
         [String]
         ${AccessType},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [String]
+        [PSCustomObject]
+        ${Owners},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
         ${Subtype},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
@@ -117,7 +130,21 @@ function Initialize-MachineAccount {
         ${Source},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${Risk}
+        ${Risk},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${Resource},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${DatasetId},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("MACHINE", "MACHINE_DATASET", "CANDIDATE", "CANDIDATE_BY_SOURCE", "DISCOVERED", "AGENT")]
+        [String]
+        ${Type},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("MACHINE", "MACHINE_DATASET", "CANDIDATE", "CANDIDATE_BY_SOURCE", "DISCOVERED", "AGENT")]
+        [String]
+        ${AccountType}
     )
 
     Process {
@@ -158,6 +185,7 @@ function Initialize-MachineAccount {
             "machineIdentity" = ${MachineIdentity}
             "ownerIdentity" = ${OwnerIdentity}
             "accessType" = ${AccessType}
+            "owners" = ${Owners}
             "subtype" = ${Subtype}
             "environment" = ${Environment}
             "attributes" = ${Attributes}
@@ -169,6 +197,10 @@ function Initialize-MachineAccount {
             "hasEntitlements" = ${HasEntitlements}
             "source" = ${Source}
             "risk" = ${Risk}
+            "resource" = ${Resource}
+            "datasetId" = ${DatasetId}
+            "type" = ${Type}
+            "accountType" = ${AccountType}
         }
 
         return $PSO
@@ -205,7 +237,7 @@ function ConvertFrom-JsonToMachineAccount {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in MachineAccount
-        $AllProperties = ("id", "name", "created", "modified", "description", "nativeIdentity", "uuid", "classificationMethod", "machineIdentity", "ownerIdentity", "accessType", "subtype", "environment", "attributes", "connectorAttributes", "manuallyCorrelated", "manuallyEdited", "locked", "enabled", "hasEntitlements", "source", "risk", "permissionLevel", "compliance", "lastUsedAt")
+        $AllProperties = ("id", "name", "created", "modified", "description", "nativeIdentity", "uuid", "classificationMethod", "machineIdentity", "ownerIdentity", "accessType", "owners", "subtype", "environment", "attributes", "connectorAttributes", "manuallyCorrelated", "manuallyEdited", "locked", "enabled", "hasEntitlements", "source", "risk", "permissionLevel", "compliance", "lastUsedAt", "resource", "datasetId", "type", "accountType")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -318,6 +350,12 @@ function ConvertFrom-JsonToMachineAccount {
             $AccessType = $JsonParameters.PSobject.Properties["accessType"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "owners"))) { #optional property not found
+            $Owners = $null
+        } else {
+            $Owners = $JsonParameters.PSobject.Properties["owners"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "subtype"))) { #optional property not found
             $Subtype = $null
         } else {
@@ -366,6 +404,30 @@ function ConvertFrom-JsonToMachineAccount {
             $LastUsedAt = $JsonParameters.PSobject.Properties["lastUsedAt"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "resource"))) { #optional property not found
+            $Resource = $null
+        } else {
+            $Resource = $JsonParameters.PSobject.Properties["resource"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "datasetId"))) { #optional property not found
+            $DatasetId = $null
+        } else {
+            $DatasetId = $JsonParameters.PSobject.Properties["datasetId"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "type"))) { #optional property not found
+            $Type = $null
+        } else {
+            $Type = $JsonParameters.PSobject.Properties["type"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accountType"))) { #optional property not found
+            $AccountType = $null
+        } else {
+            $AccountType = $JsonParameters.PSobject.Properties["accountType"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
@@ -378,6 +440,7 @@ function ConvertFrom-JsonToMachineAccount {
             "machineIdentity" = ${MachineIdentity}
             "ownerIdentity" = ${OwnerIdentity}
             "accessType" = ${AccessType}
+            "owners" = ${Owners}
             "subtype" = ${Subtype}
             "environment" = ${Environment}
             "attributes" = ${Attributes}
@@ -392,6 +455,10 @@ function ConvertFrom-JsonToMachineAccount {
             "permissionLevel" = ${PermissionLevel}
             "compliance" = ${Compliance}
             "lastUsedAt" = ${LastUsedAt}
+            "resource" = ${Resource}
+            "datasetId" = ${DatasetId}
+            "type" = ${Type}
+            "accountType" = ${AccountType}
         }
 
         return $PSO

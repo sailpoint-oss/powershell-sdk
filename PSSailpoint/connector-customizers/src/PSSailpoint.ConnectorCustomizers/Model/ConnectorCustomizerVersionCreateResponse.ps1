@@ -14,10 +14,10 @@ No summary available.
 
 ConnectorCustomizerVersionCreateResponse
 
-.PARAMETER CustomizerID
+.PARAMETER ConnectorCustomizerId
 ID of connector customizer.
-.PARAMETER ImageID
-ImageID of the connector customizer.
+.PARAMETER ImageId
+Image ID of the connector customizer version.
 .PARAMETER Version
 Image version of the connector customizer.
 .PARAMETER Created
@@ -32,10 +32,10 @@ function Initialize-ConnectorCustomizerVersionCreateResponse {
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${CustomizerID},
+        ${ConnectorCustomizerId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${ImageID},
+        ${ImageId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Int64]]
         ${Version},
@@ -50,8 +50,8 @@ function Initialize-ConnectorCustomizerVersionCreateResponse {
 
 
         $PSO = [PSCustomObject]@{
-            "customizerID" = ${CustomizerID}
-            "imageID" = ${ImageID}
+            "connectorCustomizerId" = ${ConnectorCustomizerId}
+            "imageId" = ${ImageId}
             "version" = ${Version}
             "created" = ${Created}
         }
@@ -90,23 +90,23 @@ function ConvertFrom-JsonToConnectorCustomizerVersionCreateResponse {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ConnectorCustomizerVersionCreateResponse
-        $AllProperties = ("customizerID", "imageID", "version", "created")
+        $AllProperties = ("connectorCustomizerId", "imageId", "version", "created")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
             }
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "customizerID"))) { #optional property not found
-            $CustomizerID = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "connectorCustomizerId"))) { #optional property not found
+            $ConnectorCustomizerId = $null
         } else {
-            $CustomizerID = $JsonParameters.PSobject.Properties["customizerID"].value
+            $ConnectorCustomizerId = $JsonParameters.PSobject.Properties["connectorCustomizerId"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "imageID"))) { #optional property not found
-            $ImageID = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "imageId"))) { #optional property not found
+            $ImageId = $null
         } else {
-            $ImageID = $JsonParameters.PSobject.Properties["imageID"].value
+            $ImageId = $JsonParameters.PSobject.Properties["imageId"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "version"))) { #optional property not found
@@ -122,8 +122,8 @@ function ConvertFrom-JsonToConnectorCustomizerVersionCreateResponse {
         }
 
         $PSO = [PSCustomObject]@{
-            "customizerID" = ${CustomizerID}
-            "imageID" = ${ImageID}
+            "connectorCustomizerId" = ${ConnectorCustomizerId}
+            "imageId" = ${ImageId}
             "version" = ${Version}
             "created" = ${Created}
         }

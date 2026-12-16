@@ -9,6 +9,7 @@ docs/GetLaunchersV1200Response.md
 docs/GetLaunchersV1401Response.md
 docs/GetLaunchersV1429Response.md
 docs/Launcher.md
+docs/LauncherError.md
 docs/LauncherOwner.md
 docs/LauncherReference.md
 docs/LauncherRequest.md
@@ -18,6 +19,7 @@ docs/LaunchersApideveloperSite_code_examples.yaml
 docs/LocaleOrigin.md
 docs/Methods/Index.md
 docs/StartLauncherV1200Response.md
+docs/StartLauncherV1401Response.md
 src/PSSailpoint.Launchers/Api/LaunchersApi.ps1
 src/PSSailpoint.Launchers/Client/Configuration.ps1
 src/PSSailpoint.Launchers/Model/ErrorMessageDto.ps1
@@ -26,12 +28,14 @@ src/PSSailpoint.Launchers/Model/GetLaunchersV1200Response.ps1
 src/PSSailpoint.Launchers/Model/GetLaunchersV1401Response.ps1
 src/PSSailpoint.Launchers/Model/GetLaunchersV1429Response.ps1
 src/PSSailpoint.Launchers/Model/Launcher.ps1
+src/PSSailpoint.Launchers/Model/LauncherError.ps1
 src/PSSailpoint.Launchers/Model/LauncherOwner.ps1
 src/PSSailpoint.Launchers/Model/LauncherReference.ps1
 src/PSSailpoint.Launchers/Model/LauncherRequest.ps1
 src/PSSailpoint.Launchers/Model/LauncherRequestReference.ps1
 src/PSSailpoint.Launchers/Model/LocaleOrigin.ps1
 src/PSSailpoint.Launchers/Model/StartLauncherV1200Response.ps1
+src/PSSailpoint.Launchers/Model/StartLauncherV1401Response.ps1
 src/PSSailpoint.Launchers/PSSailpoint.Launchers.psm1
 src/PSSailpoint.Launchers/Private/ApiClient.ps1
 src/PSSailpoint.Launchers/Private/Get-CommonParameters.ps1
@@ -46,9 +50,11 @@ tests/Model/GetLaunchersV1200Response.Tests.ps1
 tests/Model/GetLaunchersV1401Response.Tests.ps1
 tests/Model/GetLaunchersV1429Response.Tests.ps1
 tests/Model/Launcher.Tests.ps1
+tests/Model/LauncherError.Tests.ps1
 tests/Model/LauncherOwner.Tests.ps1
 tests/Model/LauncherReference.Tests.ps1
 tests/Model/LauncherRequest.Tests.ps1
 tests/Model/LauncherRequestReference.Tests.ps1
 tests/Model/LocaleOrigin.Tests.ps1
 tests/Model/StartLauncherV1200Response.Tests.ps1
+tests/Model/StartLauncherV1401Response.Tests.ps1

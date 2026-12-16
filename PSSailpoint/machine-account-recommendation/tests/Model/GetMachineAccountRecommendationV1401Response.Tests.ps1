@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MachineAccountRecommendation' -name 'GetMachineAccoun
     Context 'GetMachineAccountRecommendationV1401Response' {
         It 'Initialize-GetMachineAccountRecommendationV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetMachineAccountRecommendationV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetMachineAccountRecommendationV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetMachineAccountRecommendationV1401Response
             #$NewObject.property | Should -Be 0
         }

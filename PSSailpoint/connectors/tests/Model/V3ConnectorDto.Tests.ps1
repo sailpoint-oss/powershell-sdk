@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Connectors' -name 'V3ConnectorDto' {
     Context 'V3ConnectorDto' {
         It 'Initialize-V3ConnectorDto' {
             # a simple test to create an object
-            #$NewObject = Initialize-V3ConnectorDto -Name "TEST_VALUE" -Type "TEST_VALUE" -ScriptName "TEST_VALUE" -ClassName "TEST_VALUE" -Features "TEST_VALUE" -DirectConnect "TEST_VALUE" -ConnectorMetadata "TEST_VALUE" -Status "TEST_VALUE"
+            #$NewObject = Initialize-V3ConnectorDto -Name "TEST_VALUE" -Type "TEST_VALUE" -ScriptName "TEST_VALUE" -ClassName "TEST_VALUE" -Features "TEST_VALUE" -DirectConnect "TEST_VALUE" -ConnectorMetadata "TEST_VALUE" -Status "TEST_VALUE" -Licenses "TEST_VALUE"
             #$NewObject | Should -BeOfType V3ConnectorDto
             #$NewObject.property | Should -Be 0
         }

@@ -5,7 +5,6 @@ README.md
 appveyor.yml
 docs/BulkAddTaggedObject.md
 docs/BulkRemoveTaggedObject.md
-docs/BulkTaggedObjectResponse.md
 docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
 docs/ListTaggedObjectsV1401Response.md
@@ -20,7 +19,6 @@ src/PSSailpoint.TaggedObjects/Api/TaggedObjectsApi.ps1
 src/PSSailpoint.TaggedObjects/Client/Configuration.ps1
 src/PSSailpoint.TaggedObjects/Model/BulkAddTaggedObject.ps1
 src/PSSailpoint.TaggedObjects/Model/BulkRemoveTaggedObject.ps1
-src/PSSailpoint.TaggedObjects/Model/BulkTaggedObjectResponse.ps1
 src/PSSailpoint.TaggedObjects/Model/ErrorMessageDto.ps1
 src/PSSailpoint.TaggedObjects/Model/ErrorResponseDto.ps1
 src/PSSailpoint.TaggedObjects/Model/ListTaggedObjectsV1401Response.ps1
@@ -38,7 +36,6 @@ src/PSSailpoint.TaggedObjects/en-US/about_PSSailpoint.TaggedObjects.help.txt
 tests/Api/TaggedObjectsApi.Tests.ps1
 tests/Model/BulkAddTaggedObject.Tests.ps1
 tests/Model/BulkRemoveTaggedObject.Tests.ps1
-tests/Model/BulkTaggedObjectResponse.Tests.ps1
 tests/Model/ErrorMessageDto.Tests.ps1
 tests/Model/ErrorResponseDto.Tests.ps1
 tests/Model/ListTaggedObjectsV1401Response.Tests.ps1

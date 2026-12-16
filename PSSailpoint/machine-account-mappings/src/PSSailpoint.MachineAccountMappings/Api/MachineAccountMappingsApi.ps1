@@ -21,7 +21,7 @@ Source ID.
 Use this header to enable this experimental API.
 
 .PARAMETER AttributeMappings
-No description available.
+The list of machine account attribute mappings for the source.
 
 .PARAMETER WithHttpInfo
 
@@ -41,7 +41,7 @@ function New-MachineAccountMappingsV1 {
         [String]
         $XSailPointExperimental = "true",
         [Parameter(Position = 2, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
-        [PSCustomObject]
+        [PSCustomObject[]]
         ${AttributeMappings},
         [Switch]
         $WithHttpInfo
@@ -316,7 +316,7 @@ Source ID.
 Use this header to enable this experimental API.
 
 .PARAMETER AttributeMappings
-No description available.
+The list of machine account attribute mappings for the source.
 
 .PARAMETER WithHttpInfo
 
@@ -336,7 +336,7 @@ function Set-MachineAccountMappingsV1 {
         [String]
         $XSailPointExperimental = "true",
         [Parameter(Position = 2, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
-        [PSCustomObject]
+        [PSCustomObject[]]
         ${AttributeMappings},
         [Switch]
         $WithHttpInfo

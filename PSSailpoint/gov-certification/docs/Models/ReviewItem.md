@@ -26,9 +26,10 @@ Name | Type | Description | Notes
 **ReviewData** | [**ReviewData**](review-data) |  | [optional] 
 **CertificationSubjectSummary** | [**CertificationSubjectSummary**](certification-subject-summary) |  | [optional] 
 **Actor** | [**IdentityReference**](identity-reference) |  | [optional] 
-**AccountName** | **String** | The name of the account to which this access profile belongs | [optional] 
-**SourceName** | **String** | The name of the source for which this access profile belongs | [optional] 
+**AccountName** | **String** | The name of the account to which this access profile belongs. It can be null. | [optional] 
+**SourceName** | **String** | The name of the source for which this access profile belongs. It can be null. | [optional] 
 **ReauthRequired** | **Boolean** | Indicates whether the review item requires a reauthentication for the approver | [optional] [default to $false]
+**EffectivePrivilege** | **String** | The effective privilege level of the access being reviewed. Possible values are HIGH, MEDIUM, LOW and NONE. Replaces the deprecated `privileged` flag of the reviewed access. Null when the privilege level is not known. | [optional] 
 
 ## Examples
 
@@ -46,7 +47,8 @@ $ReviewItem = Initialize-ReviewItem  -Id ef38f943-47e9-4562-b5bb-8424a56397d8 `
  -Actor null `
  -AccountName Alison Ferguson `
  -SourceName ODS-AD-Source `
- -ReauthRequired false
+ -ReauthRequired false `
+ -EffectivePrivilege HIGH
 ```
 
 - Convert the resource to JSON

@@ -5,6 +5,7 @@ README.md
 appveyor.yml
 docs/ArrayInner.md
 docs/AuthUser.md
+docs/AuthUserCapabilityDetailsInner.md
 docs/AuthUsersApi.md
 docs/AuthUsersApideveloperSite_code_examples.yaml
 docs/ErrorMessageDto.md
@@ -19,6 +20,7 @@ src/PSSailpoint.AuthUsers/Api/AuthUsersApi.ps1
 src/PSSailpoint.AuthUsers/Client/Configuration.ps1
 src/PSSailpoint.AuthUsers/Model/ArrayInner.ps1
 src/PSSailpoint.AuthUsers/Model/AuthUser.ps1
+src/PSSailpoint.AuthUsers/Model/AuthUserCapabilityDetailsInner.ps1
 src/PSSailpoint.AuthUsers/Model/ErrorMessageDto.ps1
 src/PSSailpoint.AuthUsers/Model/ErrorResponseDto.ps1
 src/PSSailpoint.AuthUsers/Model/GetAuthUserV1401Response.ps1
@@ -36,6 +38,7 @@ src/PSSailpoint.AuthUsers/en-US/about_PSSailpoint.AuthUsers.help.txt
 tests/Api/AuthUsersApi.Tests.ps1
 tests/Model/ArrayInner.Tests.ps1
 tests/Model/AuthUser.Tests.ps1
+tests/Model/AuthUserCapabilityDetailsInner.Tests.ps1
 tests/Model/ErrorMessageDto.Tests.ps1
 tests/Model/ErrorResponseDto.Tests.ps1
 tests/Model/GetAuthUserV1401Response.Tests.ps1

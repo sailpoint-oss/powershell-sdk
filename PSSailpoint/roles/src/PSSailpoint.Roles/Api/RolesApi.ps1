@@ -355,7 +355,7 @@ Get bulk-update status by id
  This API initial a request for one bulk update's status by bulk update Id returns the status of the bulk update process. A token with ORG_ADMIN, ROLE_ADMIN ROLE_SUBADMIN authority is required to call this API. 
 
 .PARAMETER Id
-The Id of the bulk update task.
+The Id of the bulk update task. It must be a UUID, otherwise the API returns 400.
 
 .PARAMETER WithHttpInfo
 
@@ -391,7 +391,7 @@ function Get-BulkUpdateStatusByIdV1 {
         # HTTP header 'Accept' (if needed)
         $LocalVarAccepts = @('application/json')
 
-        $LocalVarUri = '/roles/v1/access-model-metadata/bulk-update/id'
+        $LocalVarUri = '/roles/v1/access-model-metadata/bulk-update/{id}'
         if (!$Id) {
             throw "Error! The required parameter `Id` missing when calling getBulkUpdateStatusByIdV1."
         }

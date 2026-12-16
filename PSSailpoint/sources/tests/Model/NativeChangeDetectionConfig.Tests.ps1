@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Sources' -name 'NativeChangeDetectionConfig' {
     Context 'NativeChangeDetectionConfig' {
         It 'Initialize-NativeChangeDetectionConfig' {
             # a simple test to create an object
-            #$NewObject = Initialize-NativeChangeDetectionConfig -Enabled "TEST_VALUE" -Operations "TEST_VALUE" -AllEntitlements "TEST_VALUE" -AllNonEntitlementAttributes "TEST_VALUE" -SelectedEntitlements "TEST_VALUE" -SelectedNonEntitlementAttributes "TEST_VALUE"
+            #$NewObject = Initialize-NativeChangeDetectionConfig -Enabled "TEST_VALUE" -Operations "TEST_VALUE" -CaseSensitive "TEST_VALUE" -AllEntitlements "TEST_VALUE" -AllNonEntitlementAttributes "TEST_VALUE" -SelectedEntitlements "TEST_VALUE" -SelectedNonEntitlementAttributes "TEST_VALUE"
             #$NewObject | Should -BeOfType NativeChangeDetectionConfig
             #$NewObject.property | Should -Be 0
         }

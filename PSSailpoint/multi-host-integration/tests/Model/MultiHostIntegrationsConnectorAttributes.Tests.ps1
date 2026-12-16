@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MultiHostIntegration' -name 'MultiHostIntegrationsCon
     Context 'MultiHostIntegrationsConnectorAttributes' {
         It 'Initialize-MultiHostIntegrationsConnectorAttributes' {
             # a simple test to create an object
-            #$NewObject = Initialize-MultiHostIntegrationsConnectorAttributes -MaxAllowedSources "TEST_VALUE" -LastSourceUploadCount "TEST_VALUE" -ConnectorFileUploadHistory "TEST_VALUE" -MultihostStatus "TEST_VALUE" -ShowAccountSchema "TEST_VALUE" -ShowEntitlementSchema "TEST_VALUE" -MultiHostAttributes "TEST_VALUE"
+            #$NewObject = Initialize-MultiHostIntegrationsConnectorAttributes -MaxAllowedSources "TEST_VALUE" -LastSourceUploadCount "TEST_VALUE" -ConnectorFileUploadHistory "TEST_VALUE" -MultihostStatus "TEST_VALUE" -ShowAccountSchema "TEST_VALUE" -ShowEntitlementSchema "TEST_VALUE" -MultiHostAttributes "TEST_VALUE" -MultiValuedAttributes "TEST_VALUE" -SourceListAttributes "TEST_VALUE" -DeleteThresholdPercentage "TEST_VALUE" -BeforeProvisioningRule "TEST_VALUE"
             #$NewObject | Should -BeOfType MultiHostIntegrationsConnectorAttributes
             #$NewObject.property | Should -Be 0
         }

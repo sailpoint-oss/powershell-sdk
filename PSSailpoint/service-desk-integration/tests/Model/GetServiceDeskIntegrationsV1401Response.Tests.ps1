@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ServiceDeskIntegration' -name 'GetServiceDeskIntegrat
     Context 'GetServiceDeskIntegrationsV1401Response' {
         It 'Initialize-GetServiceDeskIntegrationsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetServiceDeskIntegrationsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetServiceDeskIntegrationsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetServiceDeskIntegrationsV1401Response
             #$NewObject.property | Should -Be 0
         }

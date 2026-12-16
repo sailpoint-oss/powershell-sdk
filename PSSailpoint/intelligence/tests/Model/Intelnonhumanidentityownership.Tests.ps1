@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Intelligence' -name 'Intelnonhumanidentityownership' 
     Context 'Intelnonhumanidentityownership' {
         It 'Initialize-Intelnonhumanidentityownership' {
             # a simple test to create an object
-            #$NewObject = Initialize-Intelnonhumanidentityownership -Agents "TEST_VALUE" -Applications "TEST_VALUE"
+            #$NewObject = Initialize-Intelnonhumanidentityownership -Agents "TEST_VALUE" -Applications "TEST_VALUE" -McpServers "TEST_VALUE" -Credentials "TEST_VALUE" -MachineAccounts "TEST_VALUE" -Endpoints "TEST_VALUE"
             #$NewObject | Should -BeOfType Intelnonhumanidentityownership
             #$NewObject.property | Should -Be 0
         }

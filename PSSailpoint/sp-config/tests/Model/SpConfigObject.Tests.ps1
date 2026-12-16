@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.SpConfig' -name 'SpConfigObject' {
     Context 'SpConfigObject' {
         It 'Initialize-SpConfigObject' {
             # a simple test to create an object
-            #$NewObject = Initialize-SpConfigObject -ObjectType "TEST_VALUE" -ReferenceExtractors "TEST_VALUE" -SignatureRequired "TEST_VALUE" -AlwaysResolveById "TEST_VALUE" -LegacyObject "TEST_VALUE" -OnePerTenant "TEST_VALUE" -Exportable "TEST_VALUE" -Rules "TEST_VALUE"
+            #$NewObject = Initialize-SpConfigObject -ObjectType "TEST_VALUE" -ReferenceExtractors "TEST_VALUE" -SignatureRequired "TEST_VALUE" -InternalImportAllowed "TEST_VALUE" -AlwaysResolveById "TEST_VALUE" -LegacyObject "TEST_VALUE" -OnePerTenant "TEST_VALUE" -Exportable "TEST_VALUE" -Rules "TEST_VALUE"
             #$NewObject | Should -BeOfType SpConfigObject
             #$NewObject.property | Should -Be 0
         }

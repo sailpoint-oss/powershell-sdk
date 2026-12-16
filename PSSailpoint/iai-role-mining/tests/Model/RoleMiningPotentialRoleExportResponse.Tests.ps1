@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.IaiRoleMining' -name 'RoleMiningPotentialRoleExportRe
     Context 'RoleMiningPotentialRoleExportResponse' {
         It 'Initialize-RoleMiningPotentialRoleExportResponse' {
             # a simple test to create an object
-            #$NewObject = Initialize-RoleMiningPotentialRoleExportResponse -MinEntitlementPopularity "TEST_VALUE" -IncludeCommonAccess "TEST_VALUE" -ExportId "TEST_VALUE" -Status "TEST_VALUE"
+            #$NewObject = Initialize-RoleMiningPotentialRoleExportResponse -MinEntitlementPopularity "TEST_VALUE" -IncludeCommonAccess "TEST_VALUE" -ExportId "TEST_VALUE" -Progress "TEST_VALUE" -Status "TEST_VALUE"
             #$NewObject | Should -BeOfType RoleMiningPotentialRoleExportResponse
             #$NewObject.property | Should -Be 0
         }

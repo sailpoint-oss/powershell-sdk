@@ -20,6 +20,7 @@
             "id" : "2c91809773dee32014e13e122092014e",
             "type" : "ENTITLEMENT"
           } ],
+          "privilegeLevel" : "",
           "created" : "2021-03-01T22:32:58.104Z",
           "description" : "Collection of entitlements to read/write the employee database",
           "source" : {
@@ -159,9 +160,7 @@
             "id" : "2c91809773dee32014e13e122092014e",
             "type" : "ENTITLEMENT"
           } ],
-          "privilegeLevel" : {
-            "effective" : "MEDIUM"
-          },
+          "privilegeLevel" : "",
           "created" : "2021-03-01T22:32:58.104Z",
           "description" : "Collection of entitlements to read/write the employee database",
           "source" : {
@@ -342,7 +341,7 @@
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Remove-AccessProfilesInBulkV1"
             Write-Host $_.ErrorDetails
         }
-- path: /access-profiles/v2/bulk-delete
+- path: /access-profiles/v2/access-profile-bulk-delete
   method: POST
   xCodeSample:
     - lang: PowerShell

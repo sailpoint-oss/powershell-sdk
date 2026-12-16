@@ -19,7 +19,7 @@ FormOwnerType value. IDENTITY FormOwnerTypeIdentity
 .PARAMETER Id
 Unique identifier of the form's owner.
 .PARAMETER Name
-Name of the form's owner.
+Name of the form's owner. Only used by the export and import endpoints, where the owner is a reference with type, id and name.
 .OUTPUTS
 
 FormOwner<PSCustomObject>
@@ -85,7 +85,7 @@ function ConvertFrom-JsonToFormOwner {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in FormOwner
-        $AllProperties = ("type", "id", "name")
+        $AllProperties = ("type", "id", "name", "fullName")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -110,10 +110,17 @@ function ConvertFrom-JsonToFormOwner {
             $Name = $JsonParameters.PSobject.Properties["name"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "fullName"))) { #optional property not found
+            $FullName = $null
+        } else {
+            $FullName = $JsonParameters.PSobject.Properties["fullName"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "type" = ${Type}
             "id" = ${Id}
             "name" = ${Name}
+            "fullName" = ${FullName}
         }
 
         return $PSO

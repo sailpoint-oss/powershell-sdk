@@ -59,11 +59,11 @@ Operating system type
 .PARAMETER Hypervisor
 Virtualization platform used
 .PARAMETER ConsolidatedHealthIndicatorsStatus
-Consolidated health indicator status
+Consolidated health indicator status. Null when the client has reported no health indicators.
 .PARAMETER LastNotifiedCcgVersion
 The last CCG version for which notification was sent
 .PARAMETER DeployedProcesses
-Information about deployed processes
+Information about deployed processes. Null when the client has reported none.
 .PARAMETER HealthIndicators
 No description available.
 .OUTPUTS
@@ -117,7 +117,7 @@ function Initialize-ManagedClientHealthIndicatorsBody {
         [String]
         ${State},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("NORMAL", "UNDEFINED", "WARNING", "ERROR", "FAILED")]
+        [ValidateSet("NORMAL", "UNDEFINED", "NOT_CONFIGURED", "NO_CLIENTS", "CONFIGURING", "WARNING", "ERROR", "FAILED", "BUSY")]
         [String]
         ${Status},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
@@ -142,14 +142,14 @@ function Initialize-ManagedClientHealthIndicatorsBody {
         [String]
         ${Hypervisor},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("NORMAL", "WARNING", "ERROR")]
+        [ValidateSet("NORMAL", "UNDEFINED", "NOT_CONFIGURED", "NO_CLIENTS", "CONFIGURING", "WARNING", "ERROR", "FAILED", "BUSY", "")]
         [String]
         ${ConsolidatedHealthIndicatorsStatus},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${LastNotifiedCcgVersion},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [String]
+        [PSCustomObject[]]
         ${DeployedProcesses},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
@@ -160,52 +160,8 @@ function Initialize-ManagedClientHealthIndicatorsBody {
         'Creating PSCustomObject: PSSailpoint.ManagedClients => ManagedClientHealthIndicatorsBody' | Write-Debug
         $PSBoundParameters | Out-DebugParameter | Write-Debug
 
-        if (!$Id) {
-            throw "invalid value for 'Id', 'Id' cannot be null."
-        }
-
-        if (!$ClusterId) {
-            throw "invalid value for 'ClusterId', 'ClusterId' cannot be null."
-        }
-
-        if (!$ApiUser) {
-            throw "invalid value for 'ApiUser', 'ApiUser' cannot be null."
-        }
-
-        if (!$Hostname) {
-            throw "invalid value for 'Hostname', 'Hostname' cannot be null."
-        }
-
         if (!$Status) {
             throw "invalid value for 'Status', 'Status' cannot be null."
-        }
-
-        if (!$Product) {
-            throw "invalid value for 'Product', 'Product' cannot be null."
-        }
-
-        if (!$PlatformVersion) {
-            throw "invalid value for 'PlatformVersion', 'PlatformVersion' cannot be null."
-        }
-
-        if (!$OsVersion) {
-            throw "invalid value for 'OsVersion', 'OsVersion' cannot be null."
-        }
-
-        if (!$OsType) {
-            throw "invalid value for 'OsType', 'OsType' cannot be null."
-        }
-
-        if (!$Hypervisor) {
-            throw "invalid value for 'Hypervisor', 'Hypervisor' cannot be null."
-        }
-
-        if (!$ConsolidatedHealthIndicatorsStatus) {
-            throw "invalid value for 'ConsolidatedHealthIndicatorsStatus', 'ConsolidatedHealthIndicatorsStatus' cannot be null."
-        }
-
-        if (!$HealthIndicators) {
-            throw "invalid value for 'HealthIndicators', 'HealthIndicators' cannot be null."
         }
 
 
@@ -234,7 +190,7 @@ function Initialize-ManagedClientHealthIndicatorsBody {
             "hypervisor" = ${Hypervisor}
             "consolidatedHealthIndicatorsStatus" = ${ConsolidatedHealthIndicatorsStatus}
             "lastNotifiedCcgVersion" = ${LastNotifiedCcgVersion}
-            "deployed_processes" = ${DeployedProcesses}
+            "deployedProcesses" = ${DeployedProcesses}
             "health_indicators" = ${HealthIndicators}
         }
 
@@ -272,7 +228,7 @@ function ConvertFrom-JsonToManagedClientHealthIndicatorsBody {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ManagedClientHealthIndicatorsBody
-        $AllProperties = ("alertKey", "id", "clusterId", "apiUser", "ccg_etag", "ccg_pin", "cookbook_etag", "hostname", "internal_ip", "lastSeen", "sinceSeen", "sinceSeenMillis", "localDev", "stacktrace", "state", "status", "uuid", "product", "va_version", "platform_version", "os_version", "os_type", "hypervisor", "consolidatedHealthIndicatorsStatus", "lastNotifiedCcgVersion", "deployed_processes", "health_indicators")
+        $AllProperties = ("alertKey", "id", "clusterId", "apiUser", "ccg_etag", "ccg_pin", "cookbook_etag", "hostname", "internal_ip", "lastSeen", "sinceSeen", "sinceSeenMillis", "localDev", "stacktrace", "state", "status", "uuid", "product", "va_version", "platform_version", "os_version", "os_type", "hypervisor", "consolidatedHealthIndicatorsStatus", "lastNotifiedCcgVersion", "deployedProcesses", "health_indicators")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -439,10 +395,10 @@ function ConvertFrom-JsonToManagedClientHealthIndicatorsBody {
             $LastNotifiedCcgVersion = $JsonParameters.PSobject.Properties["lastNotifiedCcgVersion"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "deployed_processes"))) { #optional property not found
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "deployedProcesses"))) { #optional property not found
             $DeployedProcesses = $null
         } else {
-            $DeployedProcesses = $JsonParameters.PSobject.Properties["deployed_processes"].value
+            $DeployedProcesses = $JsonParameters.PSobject.Properties["deployedProcesses"].value
         }
 
         $PSO = [PSCustomObject]@{
@@ -471,7 +427,7 @@ function ConvertFrom-JsonToManagedClientHealthIndicatorsBody {
             "hypervisor" = ${Hypervisor}
             "consolidatedHealthIndicatorsStatus" = ${ConsolidatedHealthIndicatorsStatus}
             "lastNotifiedCcgVersion" = ${LastNotifiedCcgVersion}
-            "deployed_processes" = ${DeployedProcesses}
+            "deployedProcesses" = ${DeployedProcesses}
             "health_indicators" = ${HealthIndicators}
         }
 

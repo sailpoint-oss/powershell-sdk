@@ -24,7 +24,7 @@ Method | HTTP request | Description
 [**New-AccessRequestV1**](#create-access-request-v1) | **POST** `/access-requests/v1` | Submit access request
 [**Get-AccessRequestConfigV1**](#get-access-request-config-v1) | **GET** `/access-request-config/v1` | Get access request configuration
 [**Get-AccessRequestConfigV2**](#get-access-request-config-v2) | **GET** `/access-request-config/v2` | Get access request configuration
-[**Get-EntitlementDetailsForIdentityV1**](#get-entitlement-details-for-identity-v1) | **GET** `/revocable-objects/v1` | Identity entitlement details
+[**Get-EntitlementDetailsForIdentityV1**](#get-entitlement-details-for-identity-v1) | **GET** `/revocable-objects/v1/identityId/{identityId}/entitlementId/{entitlementId}` | Identity entitlement details
 [**Get-AccessRequestStatusV1**](#list-access-request-status-v1) | **GET** `/access-request-status/v1` | Access request status
 [**Get-AdministratorsAccessRequestStatusV1**](#list-administrators-access-request-status-v1) | **GET** `/access-request-administration/v1` | Access request status for administrators
 [**Invoke-LoadAccountSelectionsV1**](#load-account-selections-v1) | **POST** `/access-requests/v1/accounts-selection` | Get accounts selections for identity
@@ -43,12 +43,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | BulkApproveAccessRequest | [**BulkApproveAccessRequest**](../models/bulk-approve-access-request) | True  | 
 
 ### Return type
-[**SystemCollectionsHashtable**](https://learn.microsoft.com/en-us/dotnet/api/system.collections.hashtable?view=net-9.0)
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-202 | Accepted - Returned if the request was successfully accepted into the system. | SystemCollectionsHashtable
+202 | Accepted. The request is processed asynchronously. The response has no body. | 
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetAccessRequestConfigV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -94,12 +94,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | BulkCancelAccessRequest | [**BulkCancelAccessRequest**](../models/bulk-cancel-access-request) | True  | 
 
 ### Return type
-[**SystemCollectionsHashtable**](https://learn.microsoft.com/en-us/dotnet/api/system.collections.hashtable?view=net-9.0)
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-202 | Accepted - Returned if the request was successfully accepted into the system. | SystemCollectionsHashtable
+202 | Accepted. The request is processed asynchronously. The response has no body. | 
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetAccessRequestConfigV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -145,12 +145,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | CancelAccessRequest | [**CancelAccessRequest**](../models/cancel-access-request) | True  | 
 
 ### Return type
-[**SystemCollectionsHashtable**](https://learn.microsoft.com/en-us/dotnet/api/system.collections.hashtable?view=net-9.0)
+ (empty response body)
 
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-202 | Accepted - Returned if the request was successfully accepted into the system. | SystemCollectionsHashtable
+202 | Accepted. The cancellation is processed asynchronously. The response has no body. | 
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetAccessRequestConfigV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -833,7 +833,7 @@ __Machine identities__
 values when submitting the access request; invalid or mismatched account details are rejected on create.
 
 * If the machine has no account on a requested source, the item may be returned with
-`accountsSelectionBlocked: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the
+`accountsSelectionBlockedForItem: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the
 response in that blocked case is expected).
 
 * Same licensing, `machineIdentityAccessRequestEnabled`, and request-on-behalf-of rules as create access request
@@ -1131,6 +1131,8 @@ Code | Description  | Data Type
 ### Example
 ```powershell
 $AccessRequestConfig = @"{
+  "govGroupVisibilityEnabled" : true,
+  "fallbackAccessDurationInDays" : 30,
   "requestOnBehalfOfConfig" : {
     "allowRequestOnBehalfOfEmployeeByManager" : true,
     "allowRequestOnBehalfOfForMachineIdentity" : true,
@@ -1150,33 +1152,11 @@ $AccessRequestConfig = @"{
   },
   "autoApprovalEnabled" : true,
   "entitlementRequestConfig" : {
-    "accessRequestConfig" : {
-      "denialCommentRequired" : false,
-      "approvalSchemes" : [ {
-        "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-        "approverType" : "GOVERNANCE_GROUP"
-      }, {
-        "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-        "approverType" : "GOVERNANCE_GROUP"
-      } ],
-      "reauthorizationRequired" : false,
-      "formDefinitionId" : "78258e80-e9e2-4e1a-a11f-ce0b7c62f25d",
-      "requestCommentRequired" : true,
-      "requireEndDate" : true,
-      "maxPermittedAccessDuration" : {
-        "value" : 5,
-        "timeUnit" : "DAYS"
-      }
-    },
-    "revocationRequestConfig" : {
-      "approvalSchemes" : [ {
-        "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-        "approverType" : "GOVERNANCE_GROUP"
-      }, {
-        "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-        "approverType" : "GOVERNANCE_GROUP"
-      } ]
-    }
+    "requestCommentsRequired" : false,
+    "deniedCommentsRequired" : false,
+    "revokeRequestApprovalSchemes" : "sourceOwner",
+    "allowEntitlementRequest" : true,
+    "grantRequestApprovalSchemes" : "sourceOwner"
   },
   "reauthorizationEnabled" : true,
   "approvalsMustBeExternal" : true

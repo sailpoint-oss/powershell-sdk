@@ -29,7 +29,7 @@ Method | HTTP request | Description
 [**Get-PrivilegedEntitlementRecommendationsV1**](#list-privileged-entitlement-recommendations-v1) | **GET** `/privileged-recommendations/v1` | List privileged entitlement recommendations
 [**Get-SedsV1**](#list-seds-v1) | **GET** `/suggested-entitlement-descriptions/v1` | List suggested entitlement descriptions
 [**Update-EntitlementRecommendationV1**](#patch-entitlement-recommendation-v1) | **PATCH** `/entitlement-recommendations/v1/{id}` | Update an entitlement recommendation
-[**Update-SedV1**](#patch-sed-v1) | **PATCH** `/suggested-entitlement-descriptions/v1` | Patch suggested entitlement description
+[**Update-SedV1**](#patch-sed-v1) | **PATCH** `/suggested-entitlement-descriptions/v1/{id}` | Patch suggested entitlement description
 [**Submit-EntitlementRecommendationsAssignmentV1**](#submit-entitlement-recommendations-assignment-v1) | **POST** `/entitlement-recommendations/v1/assign` | Assign entitlement recommendations for review
 [**Submit-SedApprovalV1**](#submit-sed-approval-v1) | **POST** `/suggested-entitlement-description-approvals/v1` | Submit bulk approval request
 [**Submit-SedAssignmentV1**](#submit-sed-assignment-v1) | **POST** `/suggested-entitlement-description-assignments/v1` | Submit sed assignment request
@@ -52,12 +52,12 @@ Param Type | Name | Data Type | Required  | Description
  Body  | BulkApproveEntitlementRecommendationRequest | [**BulkApproveEntitlementRecommendationRequest**](../models/bulk-approve-entitlement-recommendation-request) | True  | The list of recommendation items to approve.
 
 ### Return type
-[**BulkApproveEntitlementRecommendationResult[]**](../models/bulk-approve-entitlement-recommendation-result)
+[**BulkApproveEntitlementRecommendationResponse**](../models/bulk-approve-entitlement-recommendation-response)
 
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-200 | Per-item approval results. | BulkApproveEntitlementRecommendationResult[]
+200 | Per-item approval results. | BulkApproveEntitlementRecommendationResponse
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetAutoWriteSettingsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -501,7 +501,7 @@ Code | Description  | Data Type
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetAutoWriteSettingsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
+404 | Not Found - Returned when no object has the given ID. | PatchEntitlementRecommendationV1404Response
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | GetAutoWriteSettingsV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
@@ -556,7 +556,7 @@ Code | Description  | Data Type
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetAutoWriteSettingsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
+404 | Not Found - Returned when no object has the given ID. | PatchEntitlementRecommendationV1404Response
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | GetAutoWriteSettingsV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
@@ -655,7 +655,7 @@ Request body takes list of SED Ids. API responses with list of SED Approval Stat
 ### Parameters 
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
- Body  | SedApproval | [**[]SedApproval**](../models/sed-approval) | True  | Sed Approval
+ Body  | SedApproval | [**SedApproval**](../models/sed-approval) | True  | Sed Approval
 
 ### Return type
 [**SedApprovalStatus[]**](../models/sed-approval-status)
@@ -670,17 +670,17 @@ Code | Description  | Data Type
 404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | GetAutoWriteSettingsV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
+501 | Returned when SED admin approval validation is on and one or more SEDs are no longer in a state that can be approved. The caller should refresh the SED records and try again. | SubmitSedApprovalV1501Response
 
 ### HTTP request headers
-- **Content-Type**: application/json-patch+json
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 ### Example
 ```powershell
- $SedApproval = @"{
-  "items" : "016629d1-1d25-463f-97f3-c6686846650"
-}"@ # SedApproval[] | Sed Approval
- 
+$SedApproval = @"{
+  "items" : [ "016629d1-1d25-463f-97f3-c66868466502" ]
+}"@
 
 # Submit bulk approval request
 

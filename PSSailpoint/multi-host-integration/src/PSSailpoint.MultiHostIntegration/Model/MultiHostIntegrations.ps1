@@ -27,7 +27,7 @@ No description available.
 .PARAMETER AccountCorrelationRule
 No description available.
 .PARAMETER ManagerCorrelationMapping
-No description available.
+Filter object used during manager correlation to match incoming manager values to an existing manager's account/identity. Null when no manager correlation is configured.
 .PARAMETER ManagerCorrelationRule
 No description available.
 .PARAMETER BeforeProvisioningRule
@@ -55,7 +55,7 @@ No description available.
 .PARAMETER Healthy
 When this is true, it indicates that the source is healthy.
 .PARAMETER Status
-Status identifier that gives specific information about why a source is or isn't healthy.
+Status of the Multi-Host Integration. The service sets the Multi-Host status (for example `READY`, `PROCESSING` or `DELETE_IN_PROGRESS`); the `SOURCE_STATE_*` values are source health status identifiers.
 .PARAMETER Since
 Timestamp that shows when a source health check was last performed.
 .PARAMETER ConnectorId
@@ -75,6 +75,8 @@ If this is true, it enables a credential provider for the source. If credentialP
 .PARAMETER Category
 Source category (e.g. null, CredentialProvider).
 .PARAMETER AccountsFile
+No description available.
+.PARAMETER Meta
 No description available.
 .OUTPUTS
 
@@ -146,7 +148,7 @@ function Initialize-MultiHostIntegrations {
         [System.Nullable[Boolean]]
         ${Healthy} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT", "SOURCE_STATE_ERROR_CLUSTER", "SOURCE_STATE_ERROR_SOURCE", "SOURCE_STATE_ERROR_VA", "SOURCE_STATE_FAILURE_CLUSTER", "SOURCE_STATE_FAILURE_SOURCE", "SOURCE_STATE_HEALTHY", "SOURCE_STATE_UNCHECKED_CLUSTER", "SOURCE_STATE_UNCHECKED_CLUSTER_NO_SOURCES", "SOURCE_STATE_UNCHECKED_SOURCE", "SOURCE_STATE_UNCHECKED_SOURCE_NO_ACCOUNTS")]
+        [ValidateSet("READY", "PROCESSING", "FILE_UPLOAD_IN_PROCESS", "SOURCE_CREATION_IN_PROCESS", "AGGREGATION_GROUPING_IN_PROCESS", "AGGREGATION_SCHEDULE_IN_PROCESS", "DELETE_IN_PROGRESS", "DELETE_FAILED", "ACCOUNT_CORRELATION_UPDATE_IN_PROCESS", "ACCOUNT_PROVISIONING_POLICY_UPDATE_IN_PROCESS", "ACCOUNT_SCHEMA_UPDATE_IN_PROCESS", "OPERATION_FAILED", "DELETE_SOURCES_IN_PROGRESS", "CLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS", "DECLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS", "SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT", "SOURCE_STATE_ERROR_CLUSTER", "SOURCE_STATE_ERROR_SOURCE", "SOURCE_STATE_ERROR_VA", "SOURCE_STATE_FAILURE_CLUSTER", "SOURCE_STATE_FAILURE_SOURCE", "SOURCE_STATE_HEALTHY", "SOURCE_STATE_UNCHECKED_CLUSTER", "SOURCE_STATE_UNCHECKED_CLUSTER_NO_SOURCES", "SOURCE_STATE_UNCHECKED_SOURCE", "SOURCE_STATE_UNCHECKED_SOURCE_NO_ACCOUNTS")]
         [String]
         ${Status},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
@@ -179,7 +181,10 @@ function Initialize-MultiHostIntegrations {
         ${Category},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${AccountsFile}
+        ${AccountsFile},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${Meta}
     )
 
     Process {
@@ -243,6 +248,7 @@ function Initialize-MultiHostIntegrations {
             "credentialProviderEnabled" = ${CredentialProviderEnabled}
             "category" = ${Category}
             "accountsFile" = ${AccountsFile}
+            "meta" = ${Meta}
         }
 
         return $PSO
@@ -279,7 +285,7 @@ function ConvertFrom-JsonToMultiHostIntegrations {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in MultiHostIntegrations
-        $AllProperties = ("id", "name", "description", "owner", "cluster", "accountCorrelationConfig", "accountCorrelationRule", "managerCorrelationMapping", "managerCorrelationRule", "beforeProvisioningRule", "schemas", "passwordPolicies", "features", "type", "connector", "connectorClass", "connectorAttributes", "deleteThreshold", "authoritative", "managementWorkgroup", "healthy", "status", "since", "connectorId", "connectorName", "connectionType", "connectorImplementationId", "created", "modified", "credentialProviderEnabled", "category", "accountsFile")
+        $AllProperties = ("id", "name", "description", "owner", "cluster", "accountCorrelationConfig", "accountCorrelationRule", "managerCorrelationMapping", "managerCorrelationRule", "beforeProvisioningRule", "schemas", "passwordPolicies", "features", "type", "connector", "connectorClass", "connectorAttributes", "deleteThreshold", "authoritative", "managementWorkgroup", "healthy", "status", "since", "connectorId", "connectorName", "connectionType", "connectorImplementationId", "created", "modified", "credentialProviderEnabled", "category", "accountsFile", "entitlementFiles", "meta")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -482,6 +488,18 @@ function ConvertFrom-JsonToMultiHostIntegrations {
             $AccountsFile = $JsonParameters.PSobject.Properties["accountsFile"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "entitlementFiles"))) { #optional property not found
+            $EntitlementFiles = $null
+        } else {
+            $EntitlementFiles = $JsonParameters.PSobject.Properties["entitlementFiles"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "meta"))) { #optional property not found
+            $Meta = $null
+        } else {
+            $Meta = $JsonParameters.PSobject.Properties["meta"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
@@ -515,6 +533,8 @@ function ConvertFrom-JsonToMultiHostIntegrations {
             "credentialProviderEnabled" = ${CredentialProviderEnabled}
             "category" = ${Category}
             "accountsFile" = ${AccountsFile}
+            "entitlementFiles" = ${EntitlementFiles}
+            "meta" = ${Meta}
         }
 
         return $PSO

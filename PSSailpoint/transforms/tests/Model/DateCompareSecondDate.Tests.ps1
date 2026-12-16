@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Transforms' -name 'DateCompareSecondDate' {
     Context 'DateCompareSecondDate' {
         It 'Initialize-DateCompareSecondDate' {
             # a simple test to create an object
-            #$NewObject = Initialize-DateCompareSecondDate -SourceName "TEST_VALUE" -AttributeName "TEST_VALUE" -AccountSortAttribute "TEST_VALUE" -AccountSortDescending "TEST_VALUE" -AccountReturnFirstLink "TEST_VALUE" -AccountFilter "TEST_VALUE" -AccountPropertyFilter "TEST_VALUE" -RequiresPeriodicRefresh "TEST_VALUE" -VarInput "TEST_VALUE" -InputFormat "TEST_VALUE" -OutputFormat "TEST_VALUE"
+            #$NewObject = Initialize-DateCompareSecondDate -Name "TEST_VALUE" -Type "TEST_VALUE" -Attributes "TEST_VALUE"
             #$NewObject | Should -BeOfType DateCompareSecondDate
             #$NewObject.property | Should -Be 0
         }

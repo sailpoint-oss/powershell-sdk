@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.PasswordSyncGroups' -name 'GetPasswordSyncGroupsV1401
     Context 'GetPasswordSyncGroupsV1401Response' {
         It 'Initialize-GetPasswordSyncGroupsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetPasswordSyncGroupsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetPasswordSyncGroupsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetPasswordSyncGroupsV1401Response
             #$NewObject.property | Should -Be 0
         }

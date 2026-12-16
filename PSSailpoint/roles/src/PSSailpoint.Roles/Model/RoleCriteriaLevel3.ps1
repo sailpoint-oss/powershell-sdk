@@ -20,6 +20,10 @@ No description available.
 No description available.
 .PARAMETER StringValue
 String value to test the Identity attribute, Account attribute, or Entitlement specified in the key w/r/t the specified operation. If this criteria is a leaf node, that is, if the operation is one of EQUALS, NOT_EQUALS, CONTAINS, DOES_NOT_CONTAIN, STARTS_WITH, or ENDS_WITH, this field is required. Otherwise, specifying it is an error.
+.PARAMETER Values
+List of values to test the Identity attribute, Account attribute, or Entitlement specified in the key w/r/t the specified operation. Use either this field or stringValue for a leaf node, not both. More than one value is allowed only with the EQUALS operation, and the criteria then matches any of the values. It is null when stringValue is used and for AND and OR nodes.
+.PARAMETER Children
+Always null. Criteria at the third level must be leaf nodes, because a maximum of three levels of criteria is supported.
 .OUTPUTS
 
 RoleCriteriaLevel3<PSCustomObject>
@@ -37,7 +41,13 @@ function Initialize-RoleCriteriaLevel3 {
         ${Key},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${StringValue}
+        ${StringValue},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String[]]
+        ${Values},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${Children}
     )
 
     Process {
@@ -49,6 +59,8 @@ function Initialize-RoleCriteriaLevel3 {
             "operation" = ${Operation}
             "key" = ${Key}
             "stringValue" = ${StringValue}
+            "values" = ${Values}
+            "children" = ${Children}
         }
 
         return $PSO
@@ -85,7 +97,7 @@ function ConvertFrom-JsonToRoleCriteriaLevel3 {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in RoleCriteriaLevel3
-        $AllProperties = ("operation", "key", "stringValue")
+        $AllProperties = ("operation", "key", "stringValue", "values", "children")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -110,10 +122,24 @@ function ConvertFrom-JsonToRoleCriteriaLevel3 {
             $StringValue = $JsonParameters.PSobject.Properties["stringValue"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "values"))) { #optional property not found
+            $Values = $null
+        } else {
+            $Values = $JsonParameters.PSobject.Properties["values"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "children"))) { #optional property not found
+            $Children = $null
+        } else {
+            $Children = $JsonParameters.PSobject.Properties["children"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "operation" = ${Operation}
             "key" = ${Key}
             "stringValue" = ${StringValue}
+            "values" = ${Values}
+            "children" = ${Children}
         }
 
         return $PSO

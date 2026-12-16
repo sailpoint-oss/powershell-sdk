@@ -22,9 +22,9 @@ Name | Type | Description | Notes
 **Modified** | **System.DateTime** | The time when the requestable object was last modified | [optional] 
 **Description** | **String** | Description of the requestable object. | [optional] 
 **Type** | **RequestableObjectType** |  | [optional] 
-**RequestStatus** | [**RequestableObjectRequestStatus**](requestable-object-request-status) |  | [optional] 
+**RequestStatus** | **RequestableObjectRequestStatus** |  | [optional] 
 **IdentityRequestId** | **String** | If *requestStatus* is *PENDING*, indicates the id of the associated account activity. | [optional] 
-**OwnerRef** | [**IdentityReferenceWithNameAndEmail**](identity-reference-with-name-and-email) |  | [optional] 
+**OwnerRef** | [**RequestableObjectOwner**](requestable-object-owner) |  | [optional] 
 **RequestCommentsRequired** | **Boolean** | Whether the requester must provide comments when requesting the object. | [optional] 
 
 ## Examples

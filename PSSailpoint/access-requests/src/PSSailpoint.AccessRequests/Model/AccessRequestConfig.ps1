@@ -26,6 +26,10 @@ No description available.
 No description available.
 .PARAMETER EntitlementRequestConfig
 No description available.
+.PARAMETER GovGroupVisibilityEnabled
+If this is true, requesters and requested-for users will be able to see the names of governance group members when a request is awaiting the group's approval. Up to the first 10 members of the group will be listed.
+.PARAMETER FallbackAccessDurationInDays
+Number of days after which access is removed when a requested item needs a remove date and the request does not give one. Null means that no fallback duration is set.
 .OUTPUTS
 
 AccessRequestConfig<PSCustomObject>
@@ -51,7 +55,13 @@ function Initialize-AccessRequestConfig {
         ${ApprovalReminderAndEscalationConfig},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${EntitlementRequestConfig}
+        ${EntitlementRequestConfig},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${GovGroupVisibilityEnabled} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${FallbackAccessDurationInDays}
     )
 
     Process {
@@ -66,6 +76,8 @@ function Initialize-AccessRequestConfig {
             "requestOnBehalfOfConfig" = ${RequestOnBehalfOfConfig}
             "approvalReminderAndEscalationConfig" = ${ApprovalReminderAndEscalationConfig}
             "entitlementRequestConfig" = ${EntitlementRequestConfig}
+            "govGroupVisibilityEnabled" = ${GovGroupVisibilityEnabled}
+            "fallbackAccessDurationInDays" = ${FallbackAccessDurationInDays}
         }
 
         return $PSO
@@ -102,7 +114,7 @@ function ConvertFrom-JsonToAccessRequestConfig {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in AccessRequestConfig
-        $AllProperties = ("approvalsMustBeExternal", "autoApprovalEnabled", "reauthorizationEnabled", "requestOnBehalfOfConfig", "approvalReminderAndEscalationConfig", "entitlementRequestConfig")
+        $AllProperties = ("approvalsMustBeExternal", "autoApprovalEnabled", "reauthorizationEnabled", "requestOnBehalfOfConfig", "approvalReminderAndEscalationConfig", "entitlementRequestConfig", "govGroupVisibilityEnabled", "fallbackAccessDurationInDays")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -145,6 +157,18 @@ function ConvertFrom-JsonToAccessRequestConfig {
             $EntitlementRequestConfig = $JsonParameters.PSobject.Properties["entitlementRequestConfig"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "govGroupVisibilityEnabled"))) { #optional property not found
+            $GovGroupVisibilityEnabled = $null
+        } else {
+            $GovGroupVisibilityEnabled = $JsonParameters.PSobject.Properties["govGroupVisibilityEnabled"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "fallbackAccessDurationInDays"))) { #optional property not found
+            $FallbackAccessDurationInDays = $null
+        } else {
+            $FallbackAccessDurationInDays = $JsonParameters.PSobject.Properties["fallbackAccessDurationInDays"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "approvalsMustBeExternal" = ${ApprovalsMustBeExternal}
             "autoApprovalEnabled" = ${AutoApprovalEnabled}
@@ -152,6 +176,8 @@ function ConvertFrom-JsonToAccessRequestConfig {
             "requestOnBehalfOfConfig" = ${RequestOnBehalfOfConfig}
             "approvalReminderAndEscalationConfig" = ${ApprovalReminderAndEscalationConfig}
             "entitlementRequestConfig" = ${EntitlementRequestConfig}
+            "govGroupVisibilityEnabled" = ${GovGroupVisibilityEnabled}
+            "fallbackAccessDurationInDays" = ${FallbackAccessDurationInDays}
         }
 
         return $PSO

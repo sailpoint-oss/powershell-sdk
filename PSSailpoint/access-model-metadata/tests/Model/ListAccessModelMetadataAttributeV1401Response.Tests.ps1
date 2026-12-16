@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.AccessModelMetadata' -name 'ListAccessModelMetadataAt
     Context 'ListAccessModelMetadataAttributeV1401Response' {
         It 'Initialize-ListAccessModelMetadataAttributeV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListAccessModelMetadataAttributeV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListAccessModelMetadataAttributeV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListAccessModelMetadataAttributeV1401Response
             #$NewObject.property | Should -Be 0
         }

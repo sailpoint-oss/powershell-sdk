@@ -55,6 +55,7 @@ Method | HTTP request | Description
 [**Get-IntelIdentityAccountsV1**](#get-intel-identity-accounts-v1) | **GET** `/intelligence/v1/identities/{id}/accounts` | List identity accounts
 [**Get-IntelIdentityCapabilitiesV1**](#get-intel-identity-capabilities-v1) | **GET** `/intelligence/v1/identities/{id}/capabilities` | List NHI capabilities
 [**Get-IntelIdentityCertificationHistoryV1**](#get-intel-identity-certification-history-v1) | **GET** `/intelligence/v1/identities/{id}/access-history/certifications` | List identity certification history
+[**Get-IntelIdentityChangeHistoryV1**](#get-intel-identity-change-history-v1) | **GET** `/intelligence/v1/identities/{id}/change-history` | List non-human identity audit events
 [**Get-IntelIdentityNonHumanIdentityOwnershipV1**](#get-intel-identity-non-human-identity-ownership-v1) | **GET** `/intelligence/v1/identities/{id}/non-human-identity-ownership/{category}` | List owned NHI identities
 [**Get-IntelIdentityRareAccessV1**](#get-intel-identity-rare-access-v1) | **GET** `/intelligence/v1/identities/{id}/outliers/rare-access` | List identity rare access
 [**Get-IntelIdentityRiskSignalsV1**](#get-intel-identity-risk-signals-v1) | **GET** `/intelligence/v1/identities/{id}/risk-signals` | List non-human identity risk factors
@@ -267,7 +268,7 @@ Path   | Id | **String** | True  | Non-empty identity id path segment for Intell
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-200 | Human path returns an accounts slice object. NHI path (&#x60;isNHI&#x3D;true&#x60;) returns a bare array. | GetIntelIdentityAccountsV1200Response
+200 | Returns a bare array of accounts. The human path returns List Accounts wire objects. The NHI path (&#x60;isNHI&#x3D;true&#x60;) returns machine account wire objects. | GetIntelIdentityAccountsV1200Response
 400 | Invalid path or query parameters. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetIdentityIntelligenceV1401Response
 403 | Unauthorized access | ErrorResponseDto
@@ -418,6 +419,72 @@ try {
     # Get-IntelIdentityCertificationHistoryV1 -Id $Id -Limit $Limit -Offset $Offset -Count $Count  
 } catch {
     Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-IntelIdentityCertificationHistoryV1"
+    Write-Host $_.ErrorDetails
+}
+```
+[[Back to top]](#) 
+
+## get-intel-identity-change-history-v1
+Requires tenant license idn:response-and-remediation.
+
+Applies to non-human identities (NHI) only. Human identities are not supported.
+
+Lists audit events for one non-human identity, such as its creation, updates, owner changes,
+deletion, and requested response actions. Do not send `isNHI`.
+
+Returns one page of events as a JSON array, newest first. Each element has the same shape as
+`changeHistory.items` on the identity lookup. Values an event does not carry are `null`. An empty
+array is a valid page.
+
+Send `count=true` to receive the `x-total-count` response header (including `0` on empty pages).
+
+Returns **404** when the identity is unknown or is a human identity.
+
+
+[API Spec](https://developer.sailpoint.com/docs/api/get-intel-identity-change-history-v-1)
+
+### Parameters 
+Param Type | Name | Data Type | Required  | Description
+------------- | ------------- | ------------- | ------------- | ------------- 
+Path   | Id | **String** | True  | Non-empty identity id path segment for Intelligence sub-resources.
+  Query | Limit | **Int32** |   (optional) (default to 250) | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+  Query | Offset | **Int32** |   (optional) (default to 0) | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+  Query | Count | **Boolean** |   (optional) (default to $false) | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+
+### Return type
+[**Intelnhichangehistoryeventwire[]**](../models/intelnhichangehistoryeventwire)
+
+### Responses
+Code | Description  | Data Type
+------------- | ------------- | -------------
+200 | One page of audit events. | Intelnhichangehistoryeventwire[]
+400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetIdentityIntelligenceV1401Response
+403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
+429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | GetIdentityIntelligenceV1429Response
+500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
+
+### HTTP request headers
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### Example
+```powershell
+$Id = "ef38f94347e94562b5bb8424a56397d8" # String | Non-empty identity id path segment for Intelligence sub-resources.
+$Limit = 250 # Int32 | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 250)
+$Offset = 0 # Int32 | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 0)
+$Count = $true # Boolean | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to $false)
+
+# List non-human identity audit events
+
+try {
+    Get-IntelIdentityChangeHistoryV1 -Id $Id 
+    
+    # Below is a request that includes all optional parameters
+    # Get-IntelIdentityChangeHistoryV1 -Id $Id -Limit $Limit -Offset $Offset -Count $Count  
+} catch {
+    Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-IntelIdentityChangeHistoryV1"
     Write-Host $_.ErrorDetails
 }
 ```

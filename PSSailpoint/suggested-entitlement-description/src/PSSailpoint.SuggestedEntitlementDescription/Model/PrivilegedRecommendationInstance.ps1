@@ -16,6 +16,10 @@ An individual entitlement instance within a privileged recommendation group.
 
 .PARAMETER Id
 The unique identifier for this entitlement instance.
+.PARAMETER EntitlementId
+The ID of the entitlement.
+.PARAMETER EntitlementName
+The name of the entitlement.
 .PARAMETER Attribute
 The entitlement attribute name.
 .PARAMETER SourceId
@@ -34,6 +38,10 @@ The currently assigned privilege level, if any.
 The current description of the entitlement, if one exists.
 .PARAMETER RecommendedAt
 The timestamp when this instance was recommended.
+.PARAMETER SourceOwnerId
+The ID of the identity that owns the source of the entitlement.
+.PARAMETER EntitlementOwnerName
+The name of the owner of the entitlement. It is null when the entitlement has no owner.
 .OUTPUTS
 
 PrivilegedRecommendationInstance<PSCustomObject>
@@ -45,6 +53,12 @@ function Initialize-PrivilegedRecommendationInstance {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${Id},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${EntitlementId},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${EntitlementName},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${Attribute},
@@ -71,7 +85,13 @@ function Initialize-PrivilegedRecommendationInstance {
         ${Description},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[System.DateTime]]
-        ${RecommendedAt}
+        ${RecommendedAt},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${SourceOwnerId},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${EntitlementOwnerName}
     )
 
     Process {
@@ -81,6 +101,8 @@ function Initialize-PrivilegedRecommendationInstance {
 
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
+            "entitlementId" = ${EntitlementId}
+            "entitlementName" = ${EntitlementName}
             "attribute" = ${Attribute}
             "sourceId" = ${SourceId}
             "sourceName" = ${SourceName}
@@ -90,6 +112,8 @@ function Initialize-PrivilegedRecommendationInstance {
             "privilegeLevel" = ${PrivilegeLevel}
             "description" = ${Description}
             "recommendedAt" = ${RecommendedAt}
+            "sourceOwnerId" = ${SourceOwnerId}
+            "entitlementOwnerName" = ${EntitlementOwnerName}
         }
 
         return $PSO
@@ -126,7 +150,7 @@ function ConvertFrom-JsonToPrivilegedRecommendationInstance {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in PrivilegedRecommendationInstance
-        $AllProperties = ("id", "attribute", "sourceId", "sourceName", "type", "value", "status", "privilegeLevel", "description", "recommendedAt")
+        $AllProperties = ("id", "entitlementId", "entitlementName", "attribute", "sourceId", "sourceName", "type", "value", "status", "privilegeLevel", "description", "recommendedAt", "sourceOwnerId", "entitlementOwnerName")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -137,6 +161,18 @@ function ConvertFrom-JsonToPrivilegedRecommendationInstance {
             $Id = $null
         } else {
             $Id = $JsonParameters.PSobject.Properties["id"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "entitlementId"))) { #optional property not found
+            $EntitlementId = $null
+        } else {
+            $EntitlementId = $JsonParameters.PSobject.Properties["entitlementId"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "entitlementName"))) { #optional property not found
+            $EntitlementName = $null
+        } else {
+            $EntitlementName = $JsonParameters.PSobject.Properties["entitlementName"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "attribute"))) { #optional property not found
@@ -193,8 +229,22 @@ function ConvertFrom-JsonToPrivilegedRecommendationInstance {
             $RecommendedAt = $JsonParameters.PSobject.Properties["recommendedAt"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "sourceOwnerId"))) { #optional property not found
+            $SourceOwnerId = $null
+        } else {
+            $SourceOwnerId = $JsonParameters.PSobject.Properties["sourceOwnerId"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "entitlementOwnerName"))) { #optional property not found
+            $EntitlementOwnerName = $null
+        } else {
+            $EntitlementOwnerName = $JsonParameters.PSobject.Properties["entitlementOwnerName"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
+            "entitlementId" = ${EntitlementId}
+            "entitlementName" = ${EntitlementName}
             "attribute" = ${Attribute}
             "sourceId" = ${SourceId}
             "sourceName" = ${SourceName}
@@ -204,6 +254,8 @@ function ConvertFrom-JsonToPrivilegedRecommendationInstance {
             "privilegeLevel" = ${PrivilegeLevel}
             "description" = ${Description}
             "recommendedAt" = ${RecommendedAt}
+            "sourceOwnerId" = ${SourceOwnerId}
+            "entitlementOwnerName" = ${EntitlementOwnerName}
         }
 
         return $PSO

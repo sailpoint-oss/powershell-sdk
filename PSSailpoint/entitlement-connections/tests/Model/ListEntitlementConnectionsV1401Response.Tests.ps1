@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.EntitlementConnections' -name 'ListEntitlementConnect
     Context 'ListEntitlementConnectionsV1401Response' {
         It 'Initialize-ListEntitlementConnectionsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListEntitlementConnectionsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListEntitlementConnectionsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListEntitlementConnectionsV1401Response
             #$NewObject.property | Should -Be 0
         }

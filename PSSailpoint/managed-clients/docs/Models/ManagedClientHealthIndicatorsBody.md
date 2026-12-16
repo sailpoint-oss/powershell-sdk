@@ -31,7 +31,7 @@ Name | Type | Description | Notes
 **LocalDev** | **Boolean** | Indicates if this is a local development instance | [optional] [default to $false]
 **VarStacktrace** | **String** | Stacktrace associated with any error, if available | [optional] 
 **State** | **String** | Optional state value from the client | [optional] 
-**Status** |  **Enum** [  "NORMAL",    "UNDEFINED",    "WARNING",    "ERROR",    "FAILED" ] | Status of the client at the time of report | [required]
+**Status** |  **Enum** [  "NORMAL",    "UNDEFINED",    "NOT_CONFIGURED",    "NO_CLIENTS",    "CONFIGURING",    "WARNING",    "ERROR",    "FAILED",    "BUSY" ] | Status of the client at the time of report | [required]
 **Uuid** | **String** | Optional UUID from the client | [optional] 
 **Product** | **String** | Product type (e.g., idn) | [required]
 **VaVersion** | **String** | VA version installed on the client | [optional] 
@@ -39,10 +39,10 @@ Name | Type | Description | Notes
 **OsVersion** | **String** | Operating system version | [required]
 **OsType** | **String** | Operating system type | [required]
 **Hypervisor** | **String** | Virtualization platform used | [required]
-**ConsolidatedHealthIndicatorsStatus** |  **Enum** [  "NORMAL",    "WARNING",    "ERROR" ] | Consolidated health indicator status | [required]
+**ConsolidatedHealthIndicatorsStatus** |  **Enum** [  "NORMAL",    "UNDEFINED",    "NOT_CONFIGURED",    "NO_CLIENTS",    "CONFIGURING",    "WARNING",    "ERROR",    "FAILED",    "BUSY" ] | Consolidated health indicator status. Null when the client has reported no health indicators. | [required]
 **LastNotifiedCcgVersion** | **String** | The last CCG version for which notification was sent | [optional] 
-**DeployedProcesses** | **String** | Information about deployed processes | [optional] 
-**HealthIndicators** | [**ManagedClientHealthIndicatorsBodyHealthIndicators**](managed-client-health-indicators-body-health-indicators) |  | [required]
+**DeployedProcesses** | **[]DeployedProcess** | Information about deployed processes. Null when the client has reported none. | [optional] 
+**HealthIndicators** | **ManagedClientHealthIndicatorsBodyHealthIndicators** |  | [required]
 
 ## Examples
 

@@ -18,7 +18,7 @@ CodeErrorDetail
 The line number where the issue occurred
 .PARAMETER Column
 the column number where the issue occurred
-.PARAMETER Messsage
+.PARAMETER Message
 a description of the issue in the code
 .OUTPUTS
 
@@ -36,7 +36,7 @@ function Initialize-ConnectorRuleValidationResponseDetailsInner {
         ${Column},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${Messsage}
+        ${Message}
     )
 
     Process {
@@ -51,11 +51,15 @@ function Initialize-ConnectorRuleValidationResponseDetailsInner {
             throw "invalid value for 'Column', 'Column' cannot be null."
         }
 
+        if (!$Message) {
+            throw "invalid value for 'Message', 'Message' cannot be null."
+        }
+
 
         $PSO = [PSCustomObject]@{
             "line" = ${Line}
             "column" = ${Column}
-            "messsage" = ${Messsage}
+            "message" = ${Message}
         }
 
         return $PSO
@@ -92,7 +96,7 @@ function ConvertFrom-JsonToConnectorRuleValidationResponseDetailsInner {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ConnectorRuleValidationResponseDetailsInner
-        $AllProperties = ("line", "column", "messsage")
+        $AllProperties = ("line", "column", "message")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -115,16 +119,16 @@ function ConvertFrom-JsonToConnectorRuleValidationResponseDetailsInner {
             $Column = $JsonParameters.PSobject.Properties["column"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "messsage"))) { #optional property not found
-            $Messsage = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "message"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'message' missing."
         } else {
-            $Messsage = $JsonParameters.PSobject.Properties["messsage"].value
+            $Message = $JsonParameters.PSobject.Properties["message"].value
         }
 
         $PSO = [PSCustomObject]@{
             "line" = ${Line}
             "column" = ${Column}
-            "messsage" = ${Messsage}
+            "message" = ${Message}
         }
 
         return $PSO

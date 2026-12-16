@@ -16,8 +16,8 @@ tags: ['SDK', 'Software Development Kit', 'MachineIdentityV2Risk', 'MachineIdent
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Score** | **Double** | Normalised risk score 0.0-100.0. | [optional] 
-**Severity** |  **Enum** [  "CRITICAL",    "HIGH",    "MEDIUM",    "LOW" ] | Risk severity bucket. | [optional] 
+**Score** | **Double** | Normalised risk score 0.0-100.0. Null when the machine identity is not classified yet. | [optional] 
+**Severity** |  **Enum** [  "CRITICAL",    "HIGH",    "MEDIUM",    "LOW",    "UNKNOWN" ] | Risk severity bucket. `UNKNOWN` when the machine identity is not classified yet. | [optional] 
 
 ## Examples
 

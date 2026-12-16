@@ -28,7 +28,9 @@ Name | Type | Description | Notes
 **IsManager** | **Boolean** | Whether this identity is a manager of another identity | [optional] [default to $false]
 **LastRefresh** | **System.DateTime** | The last time the identity was refreshed by the system | [optional] 
 **Attributes** | **SystemCollectionsHashtable** | A map with the identity attributes for the identity | [optional] 
-**LifecycleState** | [**IdentityLifecycleState**](identity-lifecycle-state) |  | [optional] 
+**LifecycleState** | [**LifecycleStateDto**](lifecycle-state-dto) | Lifecycle state details that include lifecycle state name and whether this lifecycle state has been set manually. Null when the identity has no lifecycle state. | [optional] 
+**IsProtected** | **Boolean** | Whether the identity is protected from accidental deletion or modification. | [optional] [default to $false]
+**ProcessingDetails** | [**ProcessingDetails**](processing-details) | Details of the last processing failure of the identity: when it failed, in which stage, how many retries were made and the error message. Null when the identity has no processing error. | [optional] 
 
 ## Examples
 
@@ -46,7 +48,9 @@ $Identity = Initialize-Identity  -Id 01f04e428c484542a241dc89c303b178 `
  -IsManager true `
  -LastRefresh 2020-11-22T15:42:31.123Z `
  -Attributes {"uid":"86754","firstname":"Walter","cloudStatus":"UNREGISTERED","displayName":"Walter White","identificationNumber":"86754","lastSyncDate":1470348809380,"email":"walter.white@example.com","lastname":"White"} `
- -LifecycleState null
+ -LifecycleState null `
+ -IsProtected false `
+ -ProcessingDetails null
 ```
 
 - Convert the resource to JSON

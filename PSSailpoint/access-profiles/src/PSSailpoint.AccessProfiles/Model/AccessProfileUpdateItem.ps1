@@ -37,7 +37,7 @@ function Initialize-AccessProfileUpdateItem {
         [Boolean]
         ${Requestable},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [String]
+        [Int32]
         ${Status},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]

@@ -25,7 +25,7 @@ Indicates whether the requester of the containing object must provide access end
 .PARAMETER MaxPermittedAccessDuration
 No description available.
 .PARAMETER ApprovalSchemes
-List describing the steps in approving the request
+List describing the steps in approving the request. It can be null in responses from the v2 (Search Lite) APIs when there are no approval schemes.
 .PARAMETER DimensionSchema
 No description available.
 .PARAMETER FormDefinitionId

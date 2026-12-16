@@ -25,6 +25,18 @@ Name | Type | Description | Notes
 **ArmDb** | **String** | ARM database name | [optional] 
 **ArmSsoUrl** | **String** | ARM SSO URL | [optional] 
 **IaiEnableCertificationRecommendations** | **Boolean** | Flag to determine whether IAI Certification Recommendations are enabled for the current org | [optional] [default to $true]
+**IaiEnableAccessRequestRecommendations** | **Boolean** | Flag to determine whether IAI Access Request Recommendations are enabled for the current org. | [optional] [default to $false]
+**SegmentationEnabled** | **Boolean** | Flag to determine whether segmentation is enabled for the current org. | [optional] [default to $false]
+**SegmentationScopes** | [**[]OrgConfigSegmentationScopesInner**](org-config-segmentation-scopes-inner) | The object types that segmentation can apply to, and whether segmentation is enabled for each type. | [optional] 
+**HarborPilotEnabled** | **Boolean** | Flag to determine whether Harbor Pilot is enabled for the current org. | [optional] [default to $false]
+**NaturalLanguageSearchEnabled** | **Boolean** | Flag to determine whether natural language search is enabled for the current org. | [optional] [default to $false]
+**EntitlementStickinessDisabled** | **Boolean** | Flag to determine whether entitlement stickiness is disabled for the current org. | [optional] [default to $false]
+**NonOrgAdminsCanManageIscEntitlements** | **Boolean** | Flag to determine whether users who are not org admins can manage Identity Security Cloud entitlements. | [optional] [default to $false]
+**MachineAccountDiscoveryEnabled** | **Boolean** | Flag to determine whether machine account discovery is enabled for the current org. | [optional] [default to $false]
+**SafActivated** | **Boolean** | Flag to determine whether SAF is activated for the current org. | [optional] [default to $false]
+**RequestableAccessDefaultFilterConfig** | [**OrgConfigRequestableAccessDefaultFilterConfig**](org-config-requestable-access-default-filter-config) |  | [optional] 
+**RevokeRequestRemovesDirectEntitlementAssignments** | **Boolean** | Flag to determine whether a revoke access request also removes direct entitlement assignments. | [optional] [default to $false]
+**CertificationRevokeRemovesDirectEntitlementAssignments** | **Boolean** | Flag to determine whether a certification revocation also removes direct entitlement assignments. | [optional] [default to $false]
 **AiAgentDeleteRequestEnabled** | **Boolean** | Org opt-in flag that enables AI Agent delete-at-source lifecycle requests for the current org. | [optional] [default to $false]
 **ProvisioningMaxRetries** | **Int32** | The number of times a provisioning request is retried. | [optional] 
 **ProvisioningRetryThreshold** | **Int32** | The number of minutes between provisioning retries. | [optional] 
@@ -45,6 +57,18 @@ $OrgConfig = Initialize-OrgConfig  -OrgName acme-solar `
  -ArmDb EU `
  -ArmSsoUrl https://your-arm-sso-url `
  -IaiEnableCertificationRecommendations true `
+ -IaiEnableAccessRequestRecommendations true `
+ -SegmentationEnabled false `
+ -SegmentationScopes [{"scopeType":"ROLE","enabled":false},{"scopeType":"ACCESS_PROFILE","enabled":false},{"scopeType":"IDENTITY","enabled":false},{"scopeType":"ENTITLEMENT","enabled":false}] `
+ -HarborPilotEnabled false `
+ -NaturalLanguageSearchEnabled false `
+ -EntitlementStickinessDisabled false `
+ -NonOrgAdminsCanManageIscEntitlements false `
+ -MachineAccountDiscoveryEnabled true `
+ -SafActivated true `
+ -RequestableAccessDefaultFilterConfig null `
+ -RevokeRequestRemovesDirectEntitlementAssignments false `
+ -CertificationRevokeRemovesDirectEntitlementAssignments true `
  -AiAgentDeleteRequestEnabled false `
  -ProvisioningMaxRetries 3 `
  -ProvisioningRetryThreshold 60 `

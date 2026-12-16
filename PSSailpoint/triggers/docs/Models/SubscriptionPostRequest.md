@@ -32,7 +32,7 @@ Name | Type | Description | Notes
 ```powershell
 $SubscriptionPostRequest = Initialize-SubscriptionPostRequest  -Name Access request subscription `
  -Description Access requested to site xyz `
- -TriggerId idn:access-requested `
+ -TriggerId idn:access-request-post-approval `
  -Type null `
  -ResponseDeadline PT1H `
  -HttpConfig null `

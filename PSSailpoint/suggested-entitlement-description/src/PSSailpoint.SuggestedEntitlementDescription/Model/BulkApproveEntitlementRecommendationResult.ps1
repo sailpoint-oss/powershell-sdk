@@ -19,7 +19,7 @@ The unique identifier of the processed recommendation record.
 .PARAMETER Status
 The outcome of the approval for this item.
 .PARAMETER FailedReason
-The reason for failure if status is FAILURE; null on success.
+The reason for failure if status is FAILED; null on success.
 .OUTPUTS
 
 BulkApproveEntitlementRecommendationResult<PSCustomObject>
@@ -32,7 +32,7 @@ function Initialize-BulkApproveEntitlementRecommendationResult {
         [String]
         ${Id},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("SUCCESS", "FAILURE")]
+        [ValidateSet("SUCCESS", "FAILED")]
         [String]
         ${Status},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

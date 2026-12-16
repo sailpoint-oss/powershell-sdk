@@ -34,6 +34,9 @@ Name | Type | Description | Notes
 **ApprovedType** | **String** | How the recommendation was approved (e.g. ""direct""). | [optional] 
 **ApprovedWhen** | **System.DateTime** | The timestamp when the recommendation was approved. | [optional] 
 **LlmBatchCreatedAt** | **System.DateTime** | The timestamp when the LLM batch that generated this recommendation was created. | [optional] 
+**OrgCount** | **Int32** | The number of organizations in which this entitlement was found to be privileged (privilege records only). It is null for SED records. | [optional] 
+**RecommendationScore** | **Double** | The confidence score of the privilege recommendation, from 0 to 1 (privilege records only). It is null for SED records. | [optional] 
+**IsPrivilegeLevelEdited** | **Boolean** | Indicates whether the privilege level was changed from the suggested value when the recommendation was approved. It is null when the recommendation has not been approved or for SED records. | [optional] [default to $false]
 
 ## Examples
 
@@ -56,7 +59,10 @@ $EntitlementRecommendationRecord = Initialize-EntitlementRecommendationRecord  -
  -ApprovedBy 2c91808a7f3b2e8a017f3c3e5f6d0099 `
  -ApprovedType direct `
  -ApprovedWhen 2026-03-15T14:22Z `
- -LlmBatchCreatedAt 2026-03-01T00:00Z
+ -LlmBatchCreatedAt 2026-03-01T00:00Z `
+ -OrgCount 17 `
+ -RecommendationScore 0.9875 `
+ -IsPrivilegeLevelEdited false
 ```
 
 - Convert the resource to JSON

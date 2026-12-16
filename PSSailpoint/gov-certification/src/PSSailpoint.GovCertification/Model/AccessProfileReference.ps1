@@ -19,7 +19,7 @@ The id of the Access Profile
 .PARAMETER Name
 Name of the Access Profile
 .PARAMETER Description
-Information about the Access Profile
+Information about the Access Profile. It is null when the Access Profile has no description.
 .OUTPUTS
 
 AccessProfileReference<PSCustomObject>

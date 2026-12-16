@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.PasswordDictionary' -name 'GetPasswordDictionaryV1401
     Context 'GetPasswordDictionaryV1401Response' {
         It 'Initialize-GetPasswordDictionaryV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetPasswordDictionaryV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetPasswordDictionaryV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetPasswordDictionaryV1401Response
             #$NewObject.property | Should -Be 0
         }

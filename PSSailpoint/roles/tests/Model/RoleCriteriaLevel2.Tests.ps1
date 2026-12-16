@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Roles' -name 'RoleCriteriaLevel2' {
     Context 'RoleCriteriaLevel2' {
         It 'Initialize-RoleCriteriaLevel2' {
             # a simple test to create an object
-            #$NewObject = Initialize-RoleCriteriaLevel2 -Operation "TEST_VALUE" -Key "TEST_VALUE" -StringValue "TEST_VALUE" -Children "TEST_VALUE"
+            #$NewObject = Initialize-RoleCriteriaLevel2 -Operation "TEST_VALUE" -Key "TEST_VALUE" -StringValue "TEST_VALUE" -Values "TEST_VALUE" -Children "TEST_VALUE"
             #$NewObject | Should -BeOfType RoleCriteriaLevel2
             #$NewObject.property | Should -Be 0
         }

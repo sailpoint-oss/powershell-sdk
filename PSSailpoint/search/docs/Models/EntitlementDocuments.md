@@ -21,6 +21,16 @@ Name | Type | Description | Notes
 **Modified** | **System.DateTime** | ISO-8601 date-time referring to the time when the object was last modified. | [optional] 
 **Synced** | **String** | ISO-8601 date-time referring to the date-time when object was queued to be synced into search database for use in the search API.   This date-time changes anytime there is an update to the object, which triggers a synchronization event being sent to the search database.  There may be some delay between the `synced` time and the time when the updated data is actually available in the search API.  | [optional] 
 **DisplayName** | **String** | Entitlement's display name. | [optional] 
+**Description** | **String** | Entitlement's description. | [optional] 
+**Owner** | [**EntitlementDocumentAllOfOwner**](entitlement-document-all-of-owner) |  | [optional] 
+**Owners** | [**[]OwnerReference**](owner-reference) | Owners of the object. | [optional] 
+**AccessModelMetadata** | [**[]Accessmodelmetadataitem**](accessmodelmetadataitem) | Access model metadata values assigned to the object. | [optional] 
+**GlobalSegment** | **Boolean** | Indicates whether the object is visible to all identities, regardless of segments. | [optional] [default to $false]
+**AccessRequestConfig** | [**AccessRequestConfig**](access-request-config) |  | [optional] 
+**PrivilegeLevel** | [**Privilegelevel**](privilegelevel) |  | [optional] 
+**Inheritance** | [**EntitlementDocumentAllOfInheritance**](entitlement-document-all-of-inheritance) |  | [optional] 
+**Jit** | **Boolean** | Indicates whether the entitlement is granted just in time (JIT). | [optional] [default to $false]
+**PermissionsTruncated** | **Boolean** | Indicates whether the `permissions` list was truncated because it is too large. | [optional] [default to $false]
 **Source** | [**EntitlementDocumentAllOfSource**](entitlement-document-all-of-source) |  | [optional] 
 **Segments** | [**[]BaseSegment**](base-segment) | Segments with the entitlement. | [optional] 
 **SegmentCount** | **Int32** | Number of segments with the role. | [optional] 
@@ -54,6 +64,16 @@ $EntitlementDocuments = Initialize-EntitlementDocuments  -Id 2c91808375d8e80a017
  -Modified 2018-06-25T20:22:28.104Z `
  -Synced null `
  -DisplayName Admin `
+ -Description Provides full access to all APIs in Amazon Mechanical Turk. `
+ -Owner null `
+ -Owners [{"id":"2c9180a46faadee4016fb4e018c20639","type":"IDENTITY","name":"Support"}] `
+ -AccessModelMetadata [{"key":"iscFederalClassifications","name":"Federal Classifications","type":"governance","multiselect":false,"objectTypes":["general"],"description":"Classification used by government organizations to specify the level of confidentiality for an access item.","value":"topSecret","valueName":"Top Secret"}] `
+ -GlobalSegment true `
+ -AccessRequestConfig null `
+ -PrivilegeLevel null `
+ -Inheritance null `
+ -Jit false `
+ -PermissionsTruncated false `
  -Source null `
  -Segments null `
  -SegmentCount 1 `

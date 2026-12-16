@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Workflows' -name 'WorkflowOAuthClient' {
     Context 'WorkflowOAuthClient' {
         It 'Initialize-WorkflowOAuthClient' {
             # a simple test to create an object
-            #$NewObject = Initialize-WorkflowOAuthClient -Id "TEST_VALUE" -Secret "TEST_VALUE" -Url "TEST_VALUE"
+            #$NewObject = Initialize-WorkflowOAuthClient -Id "TEST_VALUE" -Secret "TEST_VALUE" -IntegrationId "TEST_VALUE" -Url "TEST_VALUE"
             #$NewObject | Should -BeOfType WorkflowOAuthClient
             #$NewObject.property | Should -Be 0
         }

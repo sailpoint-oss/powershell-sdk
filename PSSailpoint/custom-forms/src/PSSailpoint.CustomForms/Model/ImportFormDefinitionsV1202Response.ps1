@@ -17,7 +17,7 @@ No description available.
 .PARAMETER Errors
 No description available.
 .PARAMETER ImportedObjects
-No description available.
+References to the form definitions that were imported.
 .PARAMETER Infos
 No description available.
 .PARAMETER Warnings

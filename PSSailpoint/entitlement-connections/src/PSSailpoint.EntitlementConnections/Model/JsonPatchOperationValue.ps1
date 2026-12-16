@@ -34,6 +34,15 @@ function ConvertFrom-JsonToJsonPatchOperationValue {
         $matchType = $null
         $matchInstance = $null
 
+        # nullable check
+        if ([string]::IsNullOrEmpty($Json) -or $Json -eq "{}") {
+            return [PSCustomObject]@{
+                "ActualType" = $null
+                "ActualInstance" = $null
+                "OneOfSchemas" = @("ArrayInner[]", "Boolean", "Int32", "String", "SystemCollectionsHashtable")
+            }
+        }
+
         # try to match ArrayInner[] defined in the oneOf schemas
         try {
             $matchInstance = ConvertFrom-JsonToArrayInner[] $Json

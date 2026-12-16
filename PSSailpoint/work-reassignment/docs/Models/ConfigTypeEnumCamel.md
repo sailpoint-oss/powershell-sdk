@@ -21,6 +21,8 @@ tags: ['SDK', 'Software Development Kit', 'ConfigTypeEnumCamel', 'ConfigTypeEnum
 
 * `manualTasks` (value: `"manualTasks"`)
 
+* `genericApprovals` (value: `"genericApprovals"`)
+
 
 [[Back to top]](#) 
 

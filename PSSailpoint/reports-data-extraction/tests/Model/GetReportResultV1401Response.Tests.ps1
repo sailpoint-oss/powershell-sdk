@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ReportsDataExtraction' -name 'GetReportResultV1401Res
     Context 'GetReportResultV1401Response' {
         It 'Initialize-GetReportResultV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetReportResultV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetReportResultV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetReportResultV1401Response
             #$NewObject.property | Should -Be 0
         }

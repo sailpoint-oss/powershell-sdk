@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.WorkReassignment' -name 'GetReassignmentConfigTypesV1
     Context 'GetReassignmentConfigTypesV1401Response' {
         It 'Initialize-GetReassignmentConfigTypesV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetReassignmentConfigTypesV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetReassignmentConfigTypesV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetReassignmentConfigTypesV1401Response
             #$NewObject.property | Should -Be 0
         }

@@ -152,7 +152,7 @@ function ConvertFrom-JsonToAccessProfile {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in AccessProfile
-        $AllProperties = ("id", "name", "description", "created", "modified", "enabled", "owner", "source", "entitlements", "requestable", "accessRequestConfig", "revocationRequestConfig", "segments", "accessModelMetadata", "provisioningCriteria", "additionalOwners")
+        $AllProperties = ("id", "name", "description", "created", "modified", "enabled", "owner", "source", "entitlements", "requestable", "accessRequestConfig", "revocationRequestConfig", "segments", "accessModelMetadata", "provisioningCriteria", "additionalOwners", "privilegeLevel")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -259,6 +259,12 @@ function ConvertFrom-JsonToAccessProfile {
             $AdditionalOwners = $JsonParameters.PSobject.Properties["additionalOwners"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "privilegeLevel"))) { #optional property not found
+            $PrivilegeLevel = $null
+        } else {
+            $PrivilegeLevel = $JsonParameters.PSobject.Properties["privilegeLevel"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
@@ -276,6 +282,7 @@ function ConvertFrom-JsonToAccessProfile {
             "accessModelMetadata" = ${AccessModelMetadata}
             "provisioningCriteria" = ${ProvisioningCriteria}
             "additionalOwners" = ${AdditionalOwners}
+            "privilegeLevel" = ${PrivilegeLevel}
         }
 
         return $PSO

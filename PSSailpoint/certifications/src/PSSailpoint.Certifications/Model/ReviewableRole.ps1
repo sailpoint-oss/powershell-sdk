@@ -26,6 +26,8 @@ Indicates if the entitlement is a privileged entitlement
 No description available.
 .PARAMETER Revocable
 Indicates whether the Role can be revoked or requested
+.PARAMETER Requestable
+Indicates whether the Role is requestable. Only returned when the role has attributes.
 .PARAMETER EndDate
 The date when a user's access expires.
 .PARAMETER AccessProfiles
@@ -59,6 +61,9 @@ function Initialize-ReviewableRole {
         [System.Nullable[Boolean]]
         ${Revocable},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${Requestable} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[System.DateTime]]
         ${EndDate},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
@@ -81,6 +86,7 @@ function Initialize-ReviewableRole {
             "privileged" = ${Privileged}
             "owner" = ${Owner}
             "revocable" = ${Revocable}
+            "requestable" = ${Requestable}
             "endDate" = ${EndDate}
             "accessProfiles" = ${AccessProfiles}
             "entitlements" = ${Entitlements}
@@ -120,7 +126,7 @@ function ConvertFrom-JsonToReviewableRole {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ReviewableRole
-        $AllProperties = ("id", "name", "description", "privileged", "owner", "revocable", "endDate", "accessProfiles", "entitlements")
+        $AllProperties = ("id", "name", "description", "privileged", "owner", "revocable", "requestable", "endDate", "accessProfiles", "entitlements")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -163,6 +169,12 @@ function ConvertFrom-JsonToReviewableRole {
             $Revocable = $JsonParameters.PSobject.Properties["revocable"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "requestable"))) { #optional property not found
+            $Requestable = $null
+        } else {
+            $Requestable = $JsonParameters.PSobject.Properties["requestable"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "endDate"))) { #optional property not found
             $EndDate = $null
         } else {
@@ -188,6 +200,7 @@ function ConvertFrom-JsonToReviewableRole {
             "privileged" = ${Privileged}
             "owner" = ${Owner}
             "revocable" = ${Revocable}
+            "requestable" = ${Requestable}
             "endDate" = ${EndDate}
             "accessProfiles" = ${AccessProfiles}
             "entitlements" = ${Entitlements}

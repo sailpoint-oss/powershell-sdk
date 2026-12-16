@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DisplayName** | **String** | display name | [optional] 
 **Value** | **String** | value | [optional] 
-**ValueType** | [**OutlierValueType**](outlier-value-type) |  | [optional] 
+**ValueType** | **OutlierValueType** |  | [optional] 
 
 ## Examples
 

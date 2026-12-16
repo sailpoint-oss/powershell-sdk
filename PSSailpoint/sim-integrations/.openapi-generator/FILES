@@ -11,7 +11,6 @@ docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
 docs/GetSIMIntegrationV1401Response.md
 docs/GetSIMIntegrationV1429Response.md
-docs/JsonPatch.md
 docs/JsonPatchOperation.md
 docs/JsonPatchOperationValue.md
 docs/LocaleOrigin.md
@@ -36,7 +35,6 @@ src/PSSailpoint.SimIntegrations/Model/ErrorMessageDto.ps1
 src/PSSailpoint.SimIntegrations/Model/ErrorResponseDto.ps1
 src/PSSailpoint.SimIntegrations/Model/GetSIMIntegrationV1401Response.ps1
 src/PSSailpoint.SimIntegrations/Model/GetSIMIntegrationV1429Response.ps1
-src/PSSailpoint.SimIntegrations/Model/JsonPatch.ps1
 src/PSSailpoint.SimIntegrations/Model/JsonPatchOperation.ps1
 src/PSSailpoint.SimIntegrations/Model/JsonPatchOperationValue.ps1
 src/PSSailpoint.SimIntegrations/Model/LocaleOrigin.ps1
@@ -64,7 +62,6 @@ tests/Model/ErrorMessageDto.Tests.ps1
 tests/Model/ErrorResponseDto.Tests.ps1
 tests/Model/GetSIMIntegrationV1401Response.Tests.ps1
 tests/Model/GetSIMIntegrationV1429Response.Tests.ps1
-tests/Model/JsonPatch.Tests.ps1
 tests/Model/JsonPatchOperation.Tests.ps1
 tests/Model/JsonPatchOperationValue.Tests.ps1
 tests/Model/LocaleOrigin.Tests.ps1

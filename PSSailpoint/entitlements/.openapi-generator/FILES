@@ -20,7 +20,6 @@ docs/EntitlementSourceResetBaseReferenceDto.md
 docs/EntitlementV2.md
 docs/EntitlementV2AccessModelMetadata.md
 docs/EntitlementV2Owner.md
-docs/EntitlementV2PrivilegeLevel.md
 docs/EntitlementV2Source.md
 docs/Entitlementmetadatabulkupdatebyfilterrequest.md
 docs/Entitlementmetadatabulkupdatebyidrequest.md
@@ -60,7 +59,6 @@ src/PSSailpoint.Entitlements/Model/EntitlementSourceResetBaseReferenceDto.ps1
 src/PSSailpoint.Entitlements/Model/EntitlementV2.ps1
 src/PSSailpoint.Entitlements/Model/EntitlementV2AccessModelMetadata.ps1
 src/PSSailpoint.Entitlements/Model/EntitlementV2Owner.ps1
-src/PSSailpoint.Entitlements/Model/EntitlementV2PrivilegeLevel.ps1
 src/PSSailpoint.Entitlements/Model/EntitlementV2Source.ps1
 src/PSSailpoint.Entitlements/Model/Entitlementmetadatabulkupdatebyfilterrequest.ps1
 src/PSSailpoint.Entitlements/Model/Entitlementmetadatabulkupdatebyidrequest.ps1
@@ -103,7 +101,6 @@ tests/Model/EntitlementSourceResetBaseReferenceDto.Tests.ps1
 tests/Model/EntitlementV2.Tests.ps1
 tests/Model/EntitlementV2AccessModelMetadata.Tests.ps1
 tests/Model/EntitlementV2Owner.Tests.ps1
-tests/Model/EntitlementV2PrivilegeLevel.Tests.ps1
 tests/Model/EntitlementV2Source.Tests.ps1
 tests/Model/Entitlementmetadatabulkupdatebyfilterrequest.Tests.ps1
 tests/Model/Entitlementmetadatabulkupdatebyidrequest.Tests.ps1

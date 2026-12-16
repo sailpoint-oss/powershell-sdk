@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **Id** | **String** | ID of the access request. This is a new property as of 2025. Older access requests may not have an ID. | [optional] 
 **Name** | **String** | Human-readable display name of the item being requested. | [optional] 
 **Type** |  **Enum** [  "ACCESS_PROFILE",    "ROLE",    "ENTITLEMENT" ] | Type of requested object. | [optional] 
-**CancelledRequestDetails** | [**RequestedItemStatusCancelledRequestDetails**](requested-item-status-cancelled-request-details) |  | [optional] 
+**CancelledRequestDetails** | [**CancelledRequestDetails**](cancelled-request-details) |  | [optional] 
 **ErrorMessages** | **[]ErrorMessageDto[]** | List of localized error messages, if any, encountered during the approval/provisioning process. | [optional] 
 **State** | **RequestedItemStatusRequestState** |  | [optional] 
 **ApprovalDetails** | [**[]ApprovalStatusDto**](approval-status-dto) | Approval details for each item. | [optional] 
@@ -32,10 +32,10 @@ Name | Type | Description | Notes
 **Requester** | [**AccessItemRequester**](access-item-requester) |  | [optional] 
 **RequestedFor** | [**RequestedItemStatusRequestedFor**](requested-item-status-requested-for) |  | [optional] 
 **IdentityType** |  **Enum** [  "HUMAN",    "MACHINE" ] | Type of identity the access was requested for. Requests without a stored identity type are returned as `HUMAN`.  | [optional] 
-**RequesterComment** | [**RequestedItemStatusRequesterComment**](requested-item-status-requester-comment) |  | [optional] 
-**SodViolationContext** | [**RequestedItemStatusSodViolationContext**](requested-item-status-sod-violation-context) |  | [optional] 
-**ProvisioningDetails** | [**RequestedItemStatusProvisioningDetails**](requested-item-status-provisioning-details) |  | [optional] 
-**PreApprovalTriggerDetails** | [**RequestedItemStatusPreApprovalTriggerDetails**](requested-item-status-pre-approval-trigger-details) |  | [optional] 
+**RequesterComment** | [**CommentDto**](comment-dto) |  | [optional] 
+**SodViolationContext** | [**SodViolationContextCheckCompleted**](sod-violation-context-check-completed) |  | [optional] 
+**ProvisioningDetails** | [**ProvisioningDetails**](provisioning-details) |  | [optional] 
+**PreApprovalTriggerDetails** | [**PreApprovalTriggerDetails**](pre-approval-trigger-details) |  | [optional] 
 **AccessRequestPhases** | [**[]AccessRequestPhases**](access-request-phases) | A list of Phases that the Access Request has gone through in order, to help determine the status of the request. | [optional] 
 **Description** | **String** | Description associated to the requested object. | [optional] 
 **StartDate** | **System.DateTime** | When the role access is scheduled for provisioning. | [optional] 
@@ -45,6 +45,14 @@ Name | Type | Description | Notes
 **AccessRequestId** | **String** | This is the account activity id. | [optional] 
 **ClientMetadata** | **map[string]String** | Arbitrary key-value pairs, if any were included in the corresponding access request | [optional] 
 **Form** | [**RequestedItemStatusForm**](requested-item-status-form) |  | [optional] 
+**SodViolationId** | **String** | ID of the separation of duties (SoD) violation record of this request item, if any. | [optional] 
+**SodPoliciesViolated** | **[]System.Collections.Hashtable** | Separation of duties (SoD) policies that this request item violates, if any. | [optional] 
+**AccessRequestPolicyCheckDetails** | [**RequestedItemStatusAccessRequestPolicyCheckDetails**](requested-item-status-access-request-policy-check-details) |  | [optional] 
+**AccessRequestContext** | [**AccessRequestContext**](access-request-context) |  | [optional] 
+**Privileged** | **String** | Indicates whether the requested access item is privileged, if known. | [optional] 
+**RequestedAccounts** | [**[]RequestedAccountRef**](requested-account-ref) | The accounts selected for the access to be provisioned on, in case the requested-for identity has multiple accounts on one or more sources. | [optional] 
+**PrivilegeLevel** | **String** | The privilege level of the requested access item, if applicable. | [optional] 
+**JitDetails** | **[]EntitlementStateSnapshotJitDetail** | JIT (Just-In-Time) details for the requested access item, if applicable. | [optional] 
 
 ## Examples
 
@@ -78,7 +86,15 @@ $AccessRequestAdminItemStatus = Initialize-AccessRequestAdminItemStatus  -Id 2c9
  -ReauthorizationRequired true `
  -AccessRequestId 2b838de9-db9b-abcf-e646-d4f274ad4238 `
  -ClientMetadata {"key1":"value1","key2":"value2"} `
- -Form null
+ -Form null `
+ -SodViolationId 2c9180835d2e5168015d32f890ca1581 `
+ -SodPoliciesViolated null `
+ -AccessRequestPolicyCheckDetails null `
+ -AccessRequestContext null `
+ -Privileged true `
+ -RequestedAccounts null `
+ -PrivilegeLevel High `
+ -JitDetails null
 ```
 
 - Convert the resource to JSON

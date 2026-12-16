@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.JitAccess' -name 'GetJitActivationConfigsV1401Respons
     Context 'GetJitActivationConfigsV1401Response' {
         It 'Initialize-GetJitActivationConfigsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetJitActivationConfigsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetJitActivationConfigsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetJitActivationConfigsV1401Response
             #$NewObject.property | Should -Be 0
         }

@@ -21,7 +21,9 @@ the display name of the identity
 .PARAMETER Snapshot
 the date when the identity record was created
 .PARAMETER DeletedDate
-the date when the identity was deleted
+the date when the identity was deleted. Null when the identity is not deleted.
+.PARAMETER LatestEventSnapshotDate
+The date of the latest event of the identity. Null when the identity has no events, or when this date is not enabled for the tenant.
 .PARAMETER AccessItemCount
 A map containing the count of each access item
 .PARAMETER Attributes
@@ -47,6 +49,9 @@ function Initialize-IdentityHistoryResponse {
         [String]
         ${DeletedDate},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${LatestEventSnapshotDate},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Collections.Hashtable]
         ${AccessItemCount},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
@@ -64,6 +69,7 @@ function Initialize-IdentityHistoryResponse {
             "displayName" = ${DisplayName}
             "snapshot" = ${Snapshot}
             "deletedDate" = ${DeletedDate}
+            "latestEventSnapshotDate" = ${LatestEventSnapshotDate}
             "accessItemCount" = ${AccessItemCount}
             "attributes" = ${Attributes}
         }
@@ -102,7 +108,7 @@ function ConvertFrom-JsonToIdentityHistoryResponse {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in IdentityHistoryResponse
-        $AllProperties = ("id", "displayName", "snapshot", "deletedDate", "accessItemCount", "attributes")
+        $AllProperties = ("id", "displayName", "snapshot", "deletedDate", "latestEventSnapshotDate", "accessItemCount", "attributes")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -133,6 +139,12 @@ function ConvertFrom-JsonToIdentityHistoryResponse {
             $DeletedDate = $JsonParameters.PSobject.Properties["deletedDate"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "latestEventSnapshotDate"))) { #optional property not found
+            $LatestEventSnapshotDate = $null
+        } else {
+            $LatestEventSnapshotDate = $JsonParameters.PSobject.Properties["latestEventSnapshotDate"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessItemCount"))) { #optional property not found
             $AccessItemCount = $null
         } else {
@@ -150,6 +162,7 @@ function ConvertFrom-JsonToIdentityHistoryResponse {
             "displayName" = ${DisplayName}
             "snapshot" = ${Snapshot}
             "deletedDate" = ${DeletedDate}
+            "latestEventSnapshotDate" = ${LatestEventSnapshotDate}
             "accessItemCount" = ${AccessItemCount}
             "attributes" = ${Attributes}
         }

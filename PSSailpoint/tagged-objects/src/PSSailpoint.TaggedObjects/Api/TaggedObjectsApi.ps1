@@ -601,7 +601,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 .OUTPUTS
 
-None
+TaggedObject
 #>
 function Set-TagToObjectV1 {
     [CmdletBinding()]
@@ -660,7 +660,7 @@ function Set-TagToObjectV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "" `
+                                -ReturnType "TaggedObject" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {
@@ -689,7 +689,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 .OUTPUTS
 
-BulkTaggedObjectResponse[]
+TaggedObject[]
 #>
 function Set-TagsToManyObjectsV1 {
     [CmdletBinding()]
@@ -748,7 +748,7 @@ function Set-TagsToManyObjectsV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "BulkTaggedObjectResponse[]" `
+                                -ReturnType "TaggedObject[]" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {

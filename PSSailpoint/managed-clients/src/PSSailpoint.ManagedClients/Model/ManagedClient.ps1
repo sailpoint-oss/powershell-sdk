@@ -29,7 +29,7 @@ ManagedClient description
 .PARAMETER Name
 ManagedClient name
 .PARAMETER Type
-Type of the ManagedClient (VA, CCG)
+Type of the ManagedClient (VA, CCG). Null when the client was created without a type.
 .PARAMETER Secret
 Client's apiKey
 .PARAMETER CreatedAt
@@ -95,10 +95,6 @@ function Initialize-ManagedClient {
             throw "invalid value for 'Description', 'Description' cannot be null."
         }
 
-        if (!$Type) {
-            throw "invalid value for 'Type', 'Type' cannot be null."
-        }
-
 
         $PSO = [PSCustomObject]@{
             "apiGatewayBaseUrl" = ${ApiGatewayBaseUrl}
@@ -148,7 +144,7 @@ function ConvertFrom-JsonToManagedClient {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ManagedClient
-        $AllProperties = ("id", "alertKey", "apiGatewayBaseUrl", "cookbook", "ccId", "clientId", "clusterId", "description", "ipAddress", "lastSeen", "name", "sinceLastSeen", "status", "type", "clusterType", "vaDownloadUrl", "vaVersion", "secret", "createdAt", "updatedAt", "provisionStatus")
+        $AllProperties = ("id", "alertKey", "apiGatewayBaseUrl", "cookbook", "ccId", "clientId", "clusterId", "description", "ipAddress", "lastSeen", "name", "sinceLastSeen", "status", "type", "clusterType", "vaDownloadUrl", "vaVersion", "secret", "createdAt", "updatedAt", "provisionStatus", "healthIndicators", "consolidatedHealthIndicatorsStatus", "cpos", "deployedProcesses")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -285,6 +281,30 @@ function ConvertFrom-JsonToManagedClient {
             $ProvisionStatus = $JsonParameters.PSobject.Properties["provisionStatus"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "healthIndicators"))) { #optional property not found
+            $HealthIndicators = $null
+        } else {
+            $HealthIndicators = $JsonParameters.PSobject.Properties["healthIndicators"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "consolidatedHealthIndicatorsStatus"))) { #optional property not found
+            $ConsolidatedHealthIndicatorsStatus = $null
+        } else {
+            $ConsolidatedHealthIndicatorsStatus = $JsonParameters.PSobject.Properties["consolidatedHealthIndicatorsStatus"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "cpos"))) { #optional property not found
+            $Cpos = $null
+        } else {
+            $Cpos = $JsonParameters.PSobject.Properties["cpos"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "deployedProcesses"))) { #optional property not found
+            $DeployedProcesses = $null
+        } else {
+            $DeployedProcesses = $JsonParameters.PSobject.Properties["deployedProcesses"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "alertKey" = ${AlertKey}
@@ -307,6 +327,10 @@ function ConvertFrom-JsonToManagedClient {
             "createdAt" = ${CreatedAt}
             "updatedAt" = ${UpdatedAt}
             "provisionStatus" = ${ProvisionStatus}
+            "healthIndicators" = ${HealthIndicators}
+            "consolidatedHealthIndicatorsStatus" = ${ConsolidatedHealthIndicatorsStatus}
+            "cpos" = ${Cpos}
+            "deployedProcesses" = ${DeployedProcesses}
         }
 
         return $PSO

@@ -18,6 +18,8 @@ No description available.
 List of identity attributes to use for calculating certification recommendations
 .PARAMETER PeerGroupPercentageThreshold
 The percent value that the recommendation calculation must surpass to produce a YES recommendation
+.PARAMETER RevokeOverDaysNotUsed
+The number of days that an entitlement can stay unused before the recommendation calculation recommends that it is revoked.
 .PARAMETER RunAutoSelectOnce
 If true, rulesRecommenderConfig will be refreshed with new programatically selected attribute and threshold values on the next pipeline run
 .PARAMETER OnlyTuneThreshold
@@ -36,6 +38,9 @@ function Initialize-RecommendationConfigDto {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Double]]
         ${PeerGroupPercentageThreshold},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${RevokeOverDaysNotUsed},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
         ${RunAutoSelectOnce} = $false,
@@ -60,6 +65,7 @@ function Initialize-RecommendationConfigDto {
         $PSO = [PSCustomObject]@{
             "recommenderFeatures" = ${RecommenderFeatures}
             "peerGroupPercentageThreshold" = ${PeerGroupPercentageThreshold}
+            "revokeOverDaysNotUsed" = ${RevokeOverDaysNotUsed}
             "runAutoSelectOnce" = ${RunAutoSelectOnce}
             "onlyTuneThreshold" = ${OnlyTuneThreshold}
         }
@@ -98,7 +104,7 @@ function ConvertFrom-JsonToRecommendationConfigDto {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in RecommendationConfigDto
-        $AllProperties = ("recommenderFeatures", "peerGroupPercentageThreshold", "runAutoSelectOnce", "onlyTuneThreshold")
+        $AllProperties = ("recommenderFeatures", "peerGroupPercentageThreshold", "revokeOverDaysNotUsed", "runAutoSelectOnce", "onlyTuneThreshold")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -117,6 +123,12 @@ function ConvertFrom-JsonToRecommendationConfigDto {
             $PeerGroupPercentageThreshold = $JsonParameters.PSobject.Properties["peerGroupPercentageThreshold"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "revokeOverDaysNotUsed"))) { #optional property not found
+            $RevokeOverDaysNotUsed = $null
+        } else {
+            $RevokeOverDaysNotUsed = $JsonParameters.PSobject.Properties["revokeOverDaysNotUsed"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "runAutoSelectOnce"))) { #optional property not found
             $RunAutoSelectOnce = $null
         } else {
@@ -132,6 +144,7 @@ function ConvertFrom-JsonToRecommendationConfigDto {
         $PSO = [PSCustomObject]@{
             "recommenderFeatures" = ${RecommenderFeatures}
             "peerGroupPercentageThreshold" = ${PeerGroupPercentageThreshold}
+            "revokeOverDaysNotUsed" = ${RevokeOverDaysNotUsed}
             "runAutoSelectOnce" = ${RunAutoSelectOnce}
             "onlyTuneThreshold" = ${OnlyTuneThreshold}
         }

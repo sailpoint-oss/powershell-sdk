@@ -20,6 +20,8 @@ Object type the configuration is for.
 List of JSON paths within an exported object of this type, representing references that must be resolved.
 .PARAMETER SignatureRequired
 Indicates whether this type of object will be JWS signed and cannot be modified before import.
+.PARAMETER InternalImportAllowed
+Indicates whether internal import is allowed for this object type.
 .PARAMETER AlwaysResolveById
 Indicates whether this object type must be always be resolved by ID.
 .PARAMETER LegacyObject
@@ -49,6 +51,9 @@ function Initialize-SpConfigObject {
         ${SignatureRequired} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
+        ${InternalImportAllowed} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
         ${AlwaysResolveById} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
@@ -73,6 +78,7 @@ function Initialize-SpConfigObject {
             "objectType" = ${ObjectType}
             "referenceExtractors" = ${ReferenceExtractors}
             "signatureRequired" = ${SignatureRequired}
+            "internalImportAllowed" = ${InternalImportAllowed}
             "alwaysResolveById" = ${AlwaysResolveById}
             "legacyObject" = ${LegacyObject}
             "onePerTenant" = ${OnePerTenant}
@@ -114,7 +120,7 @@ function ConvertFrom-JsonToSpConfigObject {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in SpConfigObject
-        $AllProperties = ("objectType", "referenceExtractors", "signatureRequired", "alwaysResolveById", "legacyObject", "onePerTenant", "exportable", "rules")
+        $AllProperties = ("objectType", "referenceExtractors", "signatureRequired", "internalImportAllowed", "alwaysResolveById", "legacyObject", "onePerTenant", "exportable", "rules")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -137,6 +143,12 @@ function ConvertFrom-JsonToSpConfigObject {
             $SignatureRequired = $null
         } else {
             $SignatureRequired = $JsonParameters.PSobject.Properties["signatureRequired"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "internalImportAllowed"))) { #optional property not found
+            $InternalImportAllowed = $null
+        } else {
+            $InternalImportAllowed = $JsonParameters.PSobject.Properties["internalImportAllowed"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "alwaysResolveById"))) { #optional property not found
@@ -173,6 +185,7 @@ function ConvertFrom-JsonToSpConfigObject {
             "objectType" = ${ObjectType}
             "referenceExtractors" = ${ReferenceExtractors}
             "signatureRequired" = ${SignatureRequired}
+            "internalImportAllowed" = ${InternalImportAllowed}
             "alwaysResolveById" = ${AlwaysResolveById}
             "legacyObject" = ${LegacyObject}
             "onePerTenant" = ${OnePerTenant}

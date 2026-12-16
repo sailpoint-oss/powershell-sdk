@@ -184,7 +184,7 @@ Describe -tag 'PSSailpoint.IaiRoleMining' -name 'IAIRoleMiningApi' {
 
     Context 'Update-PotentialRoleV1' {
         It 'Test Update-PotentialRoleV1' {
-            #$TestResult = Update-PotentialRoleV1 -SessionId "TEST_VALUE" -PotentialRoleId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -JsonPatchOperationRoleMining "TEST_VALUE"
+            #$TestResult = Update-PotentialRoleV1 -PotentialRoleId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -JsonPatchOperationRoleMining "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }

@@ -16,8 +16,8 @@ tags: ['SDK', 'Software Development Kit', 'BulkReassignRequestDTO', 'BulkReassig
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApprovalIds** | **[]String** | Array of Approval IDs to be bulk reassigned | [optional] 
-**Comment** | **String** | Optional comment to include with the bulk reassignment request | [optional] 
+**ApprovalIds** | **[]String** | Array of Approval IDs (UUIDs) to be bulk reassigned. At least one ID is required (400 otherwise). | [required]
+**Comment** | **String** | Comment to include with the bulk reassignment request. Required; an empty or blank comment is rejected with 400. | [required]
 **ReassignFrom** | **String** | Identity ID from which the approval requests are being reassigned | [optional] 
 **ReassignTo** | **String** | ReassignTo signifies the Identity ID that the approval request is being reassigned to | [optional] 
 

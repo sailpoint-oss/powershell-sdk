@@ -12,7 +12,7 @@ No summary available.
 
 .DESCRIPTION
 
-The map of steps that the workflow will execute.
+The map of steps that the workflow will execute. It can be null in responses for a workflow that has no definition yet.
 
 .PARAMETER Start
 The name of the starting step.

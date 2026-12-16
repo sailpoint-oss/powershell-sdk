@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MachineIdentityMetadata' -name 'ListMachineIdentitySu
     Context 'ListMachineIdentitySubtypesV1401Response' {
         It 'Initialize-ListMachineIdentitySubtypesV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListMachineIdentitySubtypesV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListMachineIdentitySubtypesV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListMachineIdentitySubtypesV1401Response
             #$NewObject.property | Should -Be 0
         }

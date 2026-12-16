@@ -105,7 +105,7 @@ Param Type | Name | Data Type | Required  | Description
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-200 | A template object for your site | TemplateDto
+201 | The custom template that was created | TemplateDto
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetNotificationTemplateVariablesV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -119,6 +119,9 @@ Code | Description  | Data Type
 ### Example
 ```powershell
 $TemplateDto = @"{
+  "inboxTemplate" : {
+    "key" : ""
+  },
   "slackTemplate" : {
     "isSubscription" : false,
     "attachments" : "[]",
@@ -166,7 +169,7 @@ $TemplateDto = @"{
     "notificationType" : "notificationType",
     "title" : "title",
     "key" : "key",
-    "messageJSON" : "messageJSON"
+    "messageJson" : "{\"type\": \"AdaptiveCard\", \"body\": [{\"type\": \"TextBlock\", \"text\": \"**Request submitted**\"}]}"
   },
   "subject" : "You have $numberOfPendingTasks $taskTasks to complete in ${__global.productName}.",
   "created" : "2020-01-01T00:00:00Z",
@@ -507,6 +510,7 @@ Code | Description  | Data Type
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetNotificationTemplateVariablesV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not found - no template exists with this ID. The response has no body. | 
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | GetNotificationTemplateVariablesV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
@@ -557,7 +561,7 @@ Code | Description  | Data Type
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetNotificationTemplateVariablesV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
-404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
+404 | Not found - no template exists for the key and medium. The response has no body. | 
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | GetNotificationTemplateVariablesV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
@@ -989,6 +993,7 @@ $PreferencesDto = @"{
     "type" : "ORG_ADMINS"
   } ],
   "mediums" : [ "EMAIL" ],
+  "value" : "value",
   "key" : "cloud_manual_work_item_summary"
 }"@
 

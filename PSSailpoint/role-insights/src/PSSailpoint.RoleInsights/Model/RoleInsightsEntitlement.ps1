@@ -20,6 +20,8 @@ Name of the entitlement
 Id of the entitlement
 .PARAMETER Description
 Description for the entitlement
+.PARAMETER PrivilegeLevel
+The privilege level of the entitlement.
 .PARAMETER Source
 Source or the application for the entitlement
 .PARAMETER Attribute
@@ -45,6 +47,9 @@ function Initialize-RoleInsightsEntitlement {
         ${Description},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
+        ${PrivilegeLevel},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
         ${Source},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
@@ -63,6 +68,7 @@ function Initialize-RoleInsightsEntitlement {
             "name" = ${Name}
             "id" = ${Id}
             "description" = ${Description}
+            "privilegeLevel" = ${PrivilegeLevel}
             "source" = ${Source}
             "attribute" = ${Attribute}
             "value" = ${Value}
@@ -102,7 +108,7 @@ function ConvertFrom-JsonToRoleInsightsEntitlement {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in RoleInsightsEntitlement
-        $AllProperties = ("name", "id", "description", "source", "attribute", "value")
+        $AllProperties = ("name", "id", "description", "privilegeLevel", "source", "attribute", "value")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -127,6 +133,12 @@ function ConvertFrom-JsonToRoleInsightsEntitlement {
             $Description = $JsonParameters.PSobject.Properties["description"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "privilegeLevel"))) { #optional property not found
+            $PrivilegeLevel = $null
+        } else {
+            $PrivilegeLevel = $JsonParameters.PSobject.Properties["privilegeLevel"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "source"))) { #optional property not found
             $Source = $null
         } else {
@@ -149,6 +161,7 @@ function ConvertFrom-JsonToRoleInsightsEntitlement {
             "name" = ${Name}
             "id" = ${Id}
             "description" = ${Description}
+            "privilegeLevel" = ${PrivilegeLevel}
             "source" = ${Source}
             "attribute" = ${Attribute}
             "value" = ${Value}

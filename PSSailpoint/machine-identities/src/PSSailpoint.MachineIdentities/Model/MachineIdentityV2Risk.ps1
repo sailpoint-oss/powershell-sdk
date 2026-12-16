@@ -12,12 +12,12 @@ No summary available.
 
 .DESCRIPTION
 
-Risk data for the machine identity; null when no risk data has landed yet.
+Risk data for the machine identity; null when no risk data has landed yet. A machine identity that is not classified yet returns `severity` `UNKNOWN` with a null `score`.
 
 .PARAMETER Score
-Normalised risk score 0.0-100.0.
+Normalised risk score 0.0-100.0. Null when the machine identity is not classified yet.
 .PARAMETER Severity
-Risk severity bucket.
+Risk severity bucket. `UNKNOWN` when the machine identity is not classified yet.
 .OUTPUTS
 
 MachineIdentityV2Risk<PSCustomObject>
@@ -30,7 +30,7 @@ function Initialize-MachineIdentityV2Risk {
         [System.Nullable[Double]]
         ${Score},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("CRITICAL", "HIGH", "MEDIUM", "LOW")]
+        [ValidateSet("CRITICAL", "HIGH", "MEDIUM", "LOW", "UNKNOWN", "")]
         [String]
         ${Severity}
     )

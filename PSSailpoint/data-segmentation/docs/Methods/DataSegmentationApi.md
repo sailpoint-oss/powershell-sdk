@@ -26,7 +26,7 @@ Method | HTTP request | Description
 [**Get-DataSegmentationEnabledForUserV1**](#get-data-segmentation-enabled-for-user-v1) | **GET** `/data-segments/v1/user-enabled/{identityId}` | Is segmentation enabled by identity
 [**Get-DataSegmentsV1**](#list-data-segments-v1) | **GET** `/data-segments/v1` | Get segments
 [**Update-DataSegmentV1**](#patch-data-segment-v1) | **PATCH** `/data-segments/v1/{segmentId}` | Update segment
-[**Publish-DataSegmentV1**](#publish-data-segment-v1) | **POST** `/data-segments/v1/{segmentId}` | Publish segment by id
+[**Publish-DataSegmentV1**](#publish-data-segment-v1) | **POST** `/data-segments/v1/publish` | Publish segments
 
 
 ## create-data-segment-v1
@@ -67,6 +67,13 @@ $XSailPointExperimental = "true" # String | Use this header to enable this exper
 $DataSegment = @"{
   "memberFilter" : {
     "expression" : {
+      "metadata" : {
+        "sourceId" : "2c9180835d2e5168015d32f890ca1581",
+        "schemaId" : "2c9180835d2e5168015d32f890ca1582",
+        "isAMM" : false,
+        "schemaName" : "account",
+        "extraExpression" : ""
+      },
       "children" : [ ],
       "attribute" : "location",
       "value" : {
@@ -99,6 +106,7 @@ $DataSegment = @"{
   } ],
   "membership" : "ALL",
   "published" : true,
+  "hasCounterpart" : false,
   "enabled" : true
 }"@
 
@@ -138,7 +146,7 @@ Path   | SegmentId | **String** | True  | The segment ID to delete.
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-204 | No content. | 
+202 | Accepted. The segment is deleted. The response has no body. | 
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetDataSegmentIdentityMembershipV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -234,6 +242,7 @@ Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | SegmentId | **String** | True  | The segment ID to retrieve.
    | XSailPointExperimental | **String** | True  (default to "true") | Use this header to enable this experimental API.
+  Query | Published | **Boolean** |   (optional) (default to $true) | This determines which version of the segment to return: the published version (`true`) or the unpublished draft (`false`). A segment that was never published has only a draft, so it returns 404 unless this is `false`.
 
 ### Return type
 [**DataSegment**](../models/data-segment)
@@ -257,6 +266,7 @@ Code | Description  | Data Type
 ```powershell
 $SegmentId = "ef38f943-47e9-4562-b5bb-8424a56397d8" # String | The segment ID to retrieve.
 $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
+$Published = $true # Boolean | This determines which version of the segment to return: the published version (`true`) or the unpublished draft (`false`). A segment that was never published has only a draft, so it returns 404 unless this is `false`. (optional) (default to $true)
 
 # Get segment by id
 
@@ -264,7 +274,7 @@ try {
     Get-DataSegmentV1 -SegmentId $SegmentId -XSailPointExperimental $XSailPointExperimental 
     
     # Below is a request that includes all optional parameters
-    # Get-DataSegmentV1 -SegmentId $SegmentId -XSailPointExperimental $XSailPointExperimental  
+    # Get-DataSegmentV1 -SegmentId $SegmentId -XSailPointExperimental $XSailPointExperimental -Published $Published  
 } catch {
     Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-DataSegmentV1"
     Write-Host $_.ErrorDetails
@@ -338,10 +348,10 @@ Param Type | Name | Data Type | Required  | Description
   Query | Enabled | **Boolean** |   (optional) (default to $true) | This boolean indicates whether the segment is currently active. Inactive segments have no effect.
   Query | Unique | **Boolean** |   (optional) (default to $false) | This returns only one record if set to true and that would be the published record if exists.
   Query | Published | **Boolean** |   (optional) (default to $true) | This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified until published
-  Query | Limit | **Int32** |   (optional) (default to 250) | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+  Query | Limit | **Int32** |   (optional) (default to 50) | Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
   Query | Offset | **Int32** |   (optional) (default to 0) | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
   Query | Count | **Boolean** |   (optional) (default to $false) | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
-  Query | Filters | **String** |   (optional) | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw*
+  Query | Filters | **String** |   (optional) | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le*
 
 ### Return type
 [**DataSegment[]**](../models/data-segment)
@@ -367,10 +377,10 @@ $XSailPointExperimental = "true" # String | Use this header to enable this exper
 $Enabled = $true # Boolean | This boolean indicates whether the segment is currently active. Inactive segments have no effect. (optional) (default to $true)
 $Unique = $false # Boolean | This returns only one record if set to true and that would be the published record if exists. (optional) (default to $false)
 $Published = $true # Boolean | This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified until published (optional) (default to $true)
-$Limit = 250 # Int32 | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 250)
+$Limit = 50 # Int32 | Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 50)
 $Offset = 0 # Int32 | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 0)
 $Count = $true # Boolean | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to $false)
-$Filters = 'name eq ""' # String | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw* (optional)
+$Filters = 'name eq ""' # String | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le* (optional)
 
 # Get segments
 
@@ -454,9 +464,8 @@ This will publish the segment so that it starts applying the segmentation to the
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
    | XSailPointExperimental | **String** | True  (default to "true") | Use this header to enable this experimental API.
-Path   | SegmentId | **String** | True  | The segmentId.
- Body  | RequestBody | **[]String** | True  | A list of segment ids that you wish to publish
-  Query | PublishAll | **Boolean** |   (optional) (default to $true) | This flag decides whether you want to publish all unpublished or a list of specific segment ids
+ Body  | RequestBody | **[]String** | True  | A list of segment ids that you wish to publish. Send an empty list when `PublishAll` is `true`.
+  Query | PublishAll | **Boolean** |   (optional) (default to $false) | This flag decides whether you want to publish all unpublished segments (`true`) or only the segment IDs in the request body (`false`). When it is `true`, the request body must be an empty list. When it is `false`, the request body must hold at least one segment ID.
 
 ### Return type
  (empty response body)
@@ -464,7 +473,7 @@ Path   | SegmentId | **String** | True  | The segmentId.
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-200 | Segments published | 
+200 | Segments published. The response has no body. | 
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | GetDataSegmentIdentityMembershipV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -479,20 +488,19 @@ Code | Description  | Data Type
 ### Example
 ```powershell
 $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
-$SegmentId = "MySegmentId" # String | The segmentId.
-$RequestBody = "MyRequestBody" # String[] | A list of segment ids that you wish to publish
- $RequestBody = @""@ # String[] | A list of segment ids that you wish to publish
+$RequestBody = "MyRequestBody" # String[] | A list of segment ids that you wish to publish. Send an empty list when `PublishAll` is `true`.
+ $RequestBody = @"["ef38f943-47e9-4562-b5bb-8424a56397d8"]"@ # String[] | A list of segment ids that you wish to publish. Send an empty list when `PublishAll` is `true`.
  
-$PublishAll = $true # Boolean | This flag decides whether you want to publish all unpublished or a list of specific segment ids (optional) (default to $true)
+$PublishAll = $false # Boolean | This flag decides whether you want to publish all unpublished segments (`true`) or only the segment IDs in the request body (`false`). When it is `true`, the request body must be an empty list. When it is `false`, the request body must hold at least one segment ID. (optional) (default to $false)
 
-# Publish segment by id
+# Publish segments
 
 try {
     $Result = ConvertFrom-JsonToRequestBody -Json $RequestBody
-    Publish-DataSegmentV1 -XSailPointExperimental $XSailPointExperimental -SegmentId $SegmentId -RequestBody $Result 
+    Publish-DataSegmentV1 -XSailPointExperimental $XSailPointExperimental -RequestBody $Result 
     
     # Below is a request that includes all optional parameters
-    # Publish-DataSegmentV1 -XSailPointExperimental $XSailPointExperimental -SegmentId $SegmentId -RequestBody $Result -PublishAll $PublishAll  
+    # Publish-DataSegmentV1 -XSailPointExperimental $XSailPointExperimental -RequestBody $Result -PublishAll $PublishAll  
 } catch {
     Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Publish-DataSegmentV1"
     Write-Host $_.ErrorDetails

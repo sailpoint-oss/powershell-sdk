@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MachineAccountMappings' -name 'ListMachineAccountMapp
     Context 'ListMachineAccountMappingsV1401Response' {
         It 'Initialize-ListMachineAccountMappingsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListMachineAccountMappingsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListMachineAccountMappingsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListMachineAccountMappingsV1401Response
             #$NewObject.property | Should -Be 0
         }

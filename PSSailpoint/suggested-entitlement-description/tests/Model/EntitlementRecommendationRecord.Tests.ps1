@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.SuggestedEntitlementDescription' -name 'EntitlementRe
     Context 'EntitlementRecommendationRecord' {
         It 'Initialize-EntitlementRecommendationRecord' {
             # a simple test to create an object
-            #$NewObject = Initialize-EntitlementRecommendationRecord -RecordType "TEST_VALUE" -Id "TEST_VALUE" -Attribute "TEST_VALUE" -DisplayName "TEST_VALUE" -Name "TEST_VALUE" -SourceId "TEST_VALUE" -SourceName "TEST_VALUE" -Status "TEST_VALUE" -Type "TEST_VALUE" -Value "TEST_VALUE" -Description "TEST_VALUE" -SuggestedDescription "TEST_VALUE" -Privilege "TEST_VALUE" -SuggestedPrivilege "TEST_VALUE" -ApprovedBy "TEST_VALUE" -ApprovedType "TEST_VALUE" -ApprovedWhen "TEST_VALUE" -LlmBatchCreatedAt "TEST_VALUE"
+            #$NewObject = Initialize-EntitlementRecommendationRecord -RecordType "TEST_VALUE" -Id "TEST_VALUE" -Attribute "TEST_VALUE" -DisplayName "TEST_VALUE" -Name "TEST_VALUE" -SourceId "TEST_VALUE" -SourceName "TEST_VALUE" -Status "TEST_VALUE" -Type "TEST_VALUE" -Value "TEST_VALUE" -Description "TEST_VALUE" -SuggestedDescription "TEST_VALUE" -Privilege "TEST_VALUE" -SuggestedPrivilege "TEST_VALUE" -ApprovedBy "TEST_VALUE" -ApprovedType "TEST_VALUE" -ApprovedWhen "TEST_VALUE" -LlmBatchCreatedAt "TEST_VALUE" -OrgCount "TEST_VALUE" -RecommendationScore "TEST_VALUE" -IsPrivilegeLevelEdited "TEST_VALUE"
             #$NewObject | Should -BeOfType EntitlementRecommendationRecord
             #$NewObject.property | Should -Be 0
         }

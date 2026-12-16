@@ -51,7 +51,7 @@ Param Type | Name | Data Type | Required  | Description
 Code | Description  | Data Type
 ------------- | ------------- | -------------
 201 | Submitted a role insights generation request | RoleInsightsResponse
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+400 | Client Error - Returned if the request body is invalid. | IAIErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | CreateRoleInsightRequestsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | CreateRoleInsightRequestsV1429Response
@@ -102,7 +102,7 @@ Path   | InsightId | **String** | True  | The role insight id
 Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Succeeded. Returns a csv file containing a list of entitlements to be added for a role. | String
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+400 | Client Error - Returned if the request body is invalid. | IAIErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | CreateRoleInsightRequestsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
@@ -160,7 +160,7 @@ Path   | EntitlementId | **String** | True  | The entitlement id
 Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Succeeded. Returns a list of identities with or without the entitlement. | RoleInsightsIdentities[]
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+400 | Client Error - Returned if the request body is invalid. | IAIErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | CreateRoleInsightRequestsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
@@ -216,9 +216,10 @@ Path   | InsightId | **String** | True  | The role insight id
 Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Succeeded. Returns information about insights for a single role. | RoleInsight
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+400 | Client Error - Returned if the request body is invalid. | IAIErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | CreateRoleInsightRequestsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - Returned if the role insight does not exist. The response has no body. | 
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
 ### HTTP request headers
@@ -266,7 +267,7 @@ Path   | InsightId | **String** | True  | The role insight id
 Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Succeeded. Returns a list of current or pre-existing entitlements for a role. | RoleInsightsEntitlement[]
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+400 | Client Error - Returned if the request body is invalid. | IAIErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | CreateRoleInsightRequestsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
@@ -318,7 +319,7 @@ Path   | InsightId | **String** | True  | The role insight id
 Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Succeeded. Returns a list of entitlements to be added for a role. | RoleInsightsEntitlementChanges[]
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+400 | Client Error - Returned if the request body is invalid. | IAIErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | CreateRoleInsightRequestsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
@@ -372,7 +373,7 @@ Path   | Id | **String** | True  | The role insights request id
 Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Succeeded. Returns details of an earlier role insights request. | RoleInsightsResponse
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+400 | Client Error - Returned if the request body is invalid. | IAIErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | CreateRoleInsightRequestsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | CreateRoleInsightRequestsV1429Response
@@ -421,7 +422,7 @@ Param Type | Name | Data Type | Required  | Description
 Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Succeeded. Returns high level counts. | RoleInsightsSummary
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+400 | Client Error - Returned if the request body is invalid. | IAIErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | CreateRoleInsightRequestsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
@@ -473,7 +474,7 @@ Param Type | Name | Data Type | Required  | Description
 Code | Description  | Data Type
 ------------- | ------------- | -------------
 200 | Succeeded. Returns a list of roles with information about insights for each role. | RoleInsight[]
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+400 | Client Error - Returned if the request body is invalid. | IAIErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | CreateRoleInsightRequestsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto

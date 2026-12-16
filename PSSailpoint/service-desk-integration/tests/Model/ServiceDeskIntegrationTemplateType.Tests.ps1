@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ServiceDeskIntegration' -name 'ServiceDeskIntegration
     Context 'ServiceDeskIntegrationTemplateType' {
         It 'Initialize-ServiceDeskIntegrationTemplateType' {
             # a simple test to create an object
-            #$NewObject = Initialize-ServiceDeskIntegrationTemplateType -Name "TEST_VALUE" -Type "TEST_VALUE" -ScriptName "TEST_VALUE"
+            #$NewObject = Initialize-ServiceDeskIntegrationTemplateType -Name "TEST_VALUE" -Type "TEST_VALUE" -ScriptName "TEST_VALUE" -Licenses "TEST_VALUE" -ConnectorMetadata "TEST_VALUE"
             #$NewObject | Should -BeOfType ServiceDeskIntegrationTemplateType
             #$NewObject.property | Should -Be 0
         }

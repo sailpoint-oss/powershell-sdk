@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MachineClassificationConfig' -name 'MachineClassifica
     Context 'MachineClassificationConfig' {
         It 'Initialize-MachineClassificationConfig' {
             # a simple test to create an object
-            #$NewObject = Initialize-MachineClassificationConfig -Enabled "TEST_VALUE" -ClassificationMethod "TEST_VALUE" -Criteria "TEST_VALUE" -Created "TEST_VALUE" -Modified "TEST_VALUE"
+            #$NewObject = Initialize-MachineClassificationConfig -SourceId "TEST_VALUE" -Enabled "TEST_VALUE" -ClassificationMethod "TEST_VALUE" -Criteria "TEST_VALUE" -Created "TEST_VALUE" -Modified "TEST_VALUE"
             #$NewObject | Should -BeOfType MachineClassificationConfig
             #$NewObject.property | Should -Be 0
         }

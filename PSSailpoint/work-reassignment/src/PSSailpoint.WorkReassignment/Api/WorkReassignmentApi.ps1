@@ -218,13 +218,19 @@ Use this header to enable this experimental API.
 .PARAMETER ExclusionFilters
 Exclusion filters that disable parts of the reassignment evaluation. Possible values are listed below: - `SELF_REVIEW_DELEGATION`: This will exclude delegations of self-review reassignments
 
+.PARAMETER RequestedBy
+ID of the identity that requested the work item (for example, the requester of an access request). Required together with `requestedFor` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.
+
+.PARAMETER RequestedFor
+ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with `requestedBy` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400.
+
 .PARAMETER WithHttpInfo
 
 A switch when turned on will return a hash table of Response, StatusCode and Headers instead of just the Response
 
 .OUTPUTS
 
-EvaluateResponse[]
+EvaluateResponse
 #>
 function Get-EvaluateReassignmentConfigurationV1 {
     [CmdletBinding()]
@@ -241,6 +247,12 @@ function Get-EvaluateReassignmentConfigurationV1 {
         [Parameter(Position = 3, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [String[]]
         ${ExclusionFilters},
+        [Parameter(Position = 4, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        ${RequestedBy},
+        [Parameter(Position = 5, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        ${RequestedFor},
         [Switch]
         $WithHttpInfo
     )
@@ -280,6 +292,14 @@ function Get-EvaluateReassignmentConfigurationV1 {
             $LocalVarQueryParameters['exclusionFilters'] = $ExclusionFilters
         }
 
+        if ($RequestedBy) {
+            $LocalVarQueryParameters['requestedBy'] = $RequestedBy
+        }
+
+        if ($RequestedFor) {
+            $LocalVarQueryParameters['requestedFor'] = $RequestedFor
+        }
+
         $LocalVarResult = Invoke-ApiClient -Method 'GET' `
                                 -Uri $LocalVarUri `
                                 -Accepts $LocalVarAccepts `
@@ -289,7 +309,7 @@ function Get-EvaluateReassignmentConfigurationV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "EvaluateResponse[]" `
+                                -ReturnType "EvaluateResponse" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {

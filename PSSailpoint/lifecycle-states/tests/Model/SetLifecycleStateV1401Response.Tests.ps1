@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.LifecycleStates' -name 'SetLifecycleStateV1401Respons
     Context 'SetLifecycleStateV1401Response' {
         It 'Initialize-SetLifecycleStateV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-SetLifecycleStateV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-SetLifecycleStateV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType SetLifecycleStateV1401Response
             #$NewObject.property | Should -Be 0
         }

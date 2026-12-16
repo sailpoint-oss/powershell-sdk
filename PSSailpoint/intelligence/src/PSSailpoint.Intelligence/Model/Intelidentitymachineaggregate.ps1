@@ -40,6 +40,8 @@ No description available.
 No description available.
 .PARAMETER RiskSignals
 No description available.
+.PARAMETER ChangeHistory
+No description available.
 .PARAMETER NativeIdentity
 Native identifier on the source system.
 .PARAMETER DatasetId
@@ -110,6 +112,9 @@ function Initialize-Intelidentitymachineaggregate {
         [PSCustomObject]
         ${RiskSignals},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${ChangeHistory},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${NativeIdentity},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
@@ -165,6 +170,10 @@ function Initialize-Intelidentitymachineaggregate {
             throw "invalid value for 'RiskSignals', 'RiskSignals' cannot be null."
         }
 
+        if (!$ChangeHistory) {
+            throw "invalid value for 'ChangeHistory', 'ChangeHistory' cannot be null."
+        }
+
         if (!$NativeIdentity) {
             throw "invalid value for 'NativeIdentity', 'NativeIdentity' cannot be null."
         }
@@ -196,6 +205,7 @@ function Initialize-Intelidentitymachineaggregate {
             "capabilities" = ${Capabilities}
             "risk" = ${Risk}
             "riskSignals" = ${RiskSignals}
+            "changeHistory" = ${ChangeHistory}
             "nativeIdentity" = ${NativeIdentity}
             "datasetId" = ${DatasetId}
             "source" = ${Source}
@@ -242,7 +252,7 @@ function ConvertFrom-JsonToIntelidentitymachineaggregate {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in Intelidentitymachineaggregate
-        $AllProperties = ("id", "type", "displayName", "description", "subtype", "created", "modified", "matchConfidence", "identityGraph", "accounts", "capabilities", "risk", "riskSignals", "nativeIdentity", "datasetId", "source", "existsOnSource", "manuallyEdited", "manuallyCreated", "owners", "userEntitlements", "attributes", "derived")
+        $AllProperties = ("id", "type", "displayName", "description", "subtype", "created", "modified", "matchConfidence", "identityGraph", "accounts", "capabilities", "risk", "riskSignals", "changeHistory", "nativeIdentity", "datasetId", "source", "existsOnSource", "manuallyEdited", "manuallyCreated", "owners", "userEntitlements", "attributes", "derived")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -281,6 +291,12 @@ function ConvertFrom-JsonToIntelidentitymachineaggregate {
             throw "Error! JSON cannot be serialized due to the required property 'riskSignals' missing."
         } else {
             $RiskSignals = $JsonParameters.PSobject.Properties["riskSignals"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "changeHistory"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'changeHistory' missing."
+        } else {
+            $ChangeHistory = $JsonParameters.PSobject.Properties["changeHistory"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "nativeIdentity"))) {
@@ -405,6 +421,7 @@ function ConvertFrom-JsonToIntelidentitymachineaggregate {
             "capabilities" = ${Capabilities}
             "risk" = ${Risk}
             "riskSignals" = ${RiskSignals}
+            "changeHistory" = ${ChangeHistory}
             "nativeIdentity" = ${NativeIdentity}
             "datasetId" = ${DatasetId}
             "source" = ${Source}

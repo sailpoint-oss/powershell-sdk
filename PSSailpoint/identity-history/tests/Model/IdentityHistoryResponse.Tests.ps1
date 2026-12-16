@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.IdentityHistory' -name 'IdentityHistoryResponse' {
     Context 'IdentityHistoryResponse' {
         It 'Initialize-IdentityHistoryResponse' {
             # a simple test to create an object
-            #$NewObject = Initialize-IdentityHistoryResponse -Id "TEST_VALUE" -DisplayName "TEST_VALUE" -Snapshot "TEST_VALUE" -DeletedDate "TEST_VALUE" -AccessItemCount "TEST_VALUE" -Attributes "TEST_VALUE"
+            #$NewObject = Initialize-IdentityHistoryResponse -Id "TEST_VALUE" -DisplayName "TEST_VALUE" -Snapshot "TEST_VALUE" -DeletedDate "TEST_VALUE" -LatestEventSnapshotDate "TEST_VALUE" -AccessItemCount "TEST_VALUE" -Attributes "TEST_VALUE"
             #$NewObject | Should -BeOfType IdentityHistoryResponse
             #$NewObject.property | Should -Be 0
         }

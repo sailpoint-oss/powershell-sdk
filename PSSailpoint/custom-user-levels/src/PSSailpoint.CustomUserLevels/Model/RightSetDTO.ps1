@@ -30,6 +30,8 @@ List of unique identifiers for related RightSets, current RightSet contains righ
 List of unique identifiers for UI-assignable child RightSets, used to build UI components.
 .PARAMETER UiAssignable
 Indicates whether the RightSet is UI-assignable.
+.PARAMETER Deprecate
+Indicates whether the RightSet is deprecated. A deprecated RightSet should not be assigned to new user levels.
 .PARAMETER TranslatedName
 The translated name of the RightSet.
 .PARAMETER TranslatedDescription
@@ -69,6 +71,9 @@ function Initialize-RightSetDTO {
         [System.Nullable[Boolean]]
         ${UiAssignable} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${Deprecate} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${TranslatedName},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
@@ -93,6 +98,7 @@ function Initialize-RightSetDTO {
             "rightSetIds" = ${RightSetIds}
             "uiAssignableChildRightSetIds" = ${UiAssignableChildRightSetIds}
             "uiAssignable" = ${UiAssignable}
+            "deprecate" = ${Deprecate}
             "translatedName" = ${TranslatedName}
             "translatedDescription" = ${TranslatedDescription}
             "parentId" = ${ParentId}
@@ -132,7 +138,7 @@ function ConvertFrom-JsonToRightSetDTO {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in RightSetDTO
-        $AllProperties = ("id", "name", "description", "category", "rights", "rightSetIds", "uiAssignableChildRightSetIds", "uiAssignable", "translatedName", "translatedDescription", "parentId")
+        $AllProperties = ("id", "name", "description", "category", "rights", "rightSetIds", "uiAssignableChildRightSetIds", "uiAssignable", "deprecate", "translatedName", "translatedDescription", "parentId")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -187,6 +193,12 @@ function ConvertFrom-JsonToRightSetDTO {
             $UiAssignable = $JsonParameters.PSobject.Properties["uiAssignable"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "deprecate"))) { #optional property not found
+            $Deprecate = $null
+        } else {
+            $Deprecate = $JsonParameters.PSobject.Properties["deprecate"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "translatedName"))) { #optional property not found
             $TranslatedName = $null
         } else {
@@ -214,6 +226,7 @@ function ConvertFrom-JsonToRightSetDTO {
             "rightSetIds" = ${RightSetIds}
             "uiAssignableChildRightSetIds" = ${UiAssignableChildRightSetIds}
             "uiAssignable" = ${UiAssignable}
+            "deprecate" = ${Deprecate}
             "translatedName" = ${TranslatedName}
             "translatedDescription" = ${TranslatedDescription}
             "parentId" = ${ParentId}

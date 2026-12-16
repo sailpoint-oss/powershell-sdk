@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.IaiCommonAccess' -name 'GetCommonAccessV1401Response'
     Context 'GetCommonAccessV1401Response' {
         It 'Initialize-GetCommonAccessV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetCommonAccessV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetCommonAccessV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetCommonAccessV1401Response
             #$NewObject.property | Should -Be 0
         }

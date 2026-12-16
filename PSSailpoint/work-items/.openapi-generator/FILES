@@ -4,6 +4,7 @@ Index.md
 README.md
 appveyor.yml
 docs/ApprovalItemDetails.md
+docs/ApprovalItemsPayload.md
 docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
 docs/FormDetails.md
@@ -22,11 +23,11 @@ docs/WorkItems.md
 docs/WorkItemsApi.md
 docs/WorkItemsApideveloperSite_code_examples.yaml
 docs/WorkItemsCount.md
-docs/WorkItemsForm.md
 docs/WorkItemsSummary.md
 src/PSSailpoint.WorkItems/Api/WorkItemsApi.ps1
 src/PSSailpoint.WorkItems/Client/Configuration.ps1
 src/PSSailpoint.WorkItems/Model/ApprovalItemDetails.ps1
+src/PSSailpoint.WorkItems/Model/ApprovalItemsPayload.ps1
 src/PSSailpoint.WorkItems/Model/ErrorMessageDto.ps1
 src/PSSailpoint.WorkItems/Model/ErrorResponseDto.ps1
 src/PSSailpoint.WorkItems/Model/FormDetails.ps1
@@ -42,7 +43,6 @@ src/PSSailpoint.WorkItems/Model/WorkItemStateManualWorkItems.ps1
 src/PSSailpoint.WorkItems/Model/WorkItemTypeManualWorkItems.ps1
 src/PSSailpoint.WorkItems/Model/WorkItems.ps1
 src/PSSailpoint.WorkItems/Model/WorkItemsCount.ps1
-src/PSSailpoint.WorkItems/Model/WorkItemsForm.ps1
 src/PSSailpoint.WorkItems/Model/WorkItemsSummary.ps1
 src/PSSailpoint.WorkItems/PSSailpoint.WorkItems.psm1
 src/PSSailpoint.WorkItems/Private/ApiClient.ps1
@@ -53,6 +53,7 @@ src/PSSailpoint.WorkItems/Private/RSAEncryptionProvider.cs
 src/PSSailpoint.WorkItems/en-US/about_PSSailpoint.WorkItems.help.txt
 tests/Api/WorkItemsApi.Tests.ps1
 tests/Model/ApprovalItemDetails.Tests.ps1
+tests/Model/ApprovalItemsPayload.Tests.ps1
 tests/Model/ErrorMessageDto.Tests.ps1
 tests/Model/ErrorResponseDto.Tests.ps1
 tests/Model/FormDetails.Tests.ps1
@@ -68,5 +69,4 @@ tests/Model/WorkItemStateManualWorkItems.Tests.ps1
 tests/Model/WorkItemTypeManualWorkItems.Tests.ps1
 tests/Model/WorkItems.Tests.ps1
 tests/Model/WorkItemsCount.Tests.ps1
-tests/Model/WorkItemsForm.Tests.ps1
 tests/Model/WorkItemsSummary.Tests.ps1

@@ -18,7 +18,7 @@ ConnectorCustomizerResponse
 the ID of connector customizer.
 .PARAMETER Name
 name of the connector customizer.
-.PARAMETER TenantID
+.PARAMETER TenantId
 Connector customizer tenant id.
 .PARAMETER Created
 Date-time when the connector customizer was created.
@@ -38,7 +38,7 @@ function Initialize-ConnectorCustomizerCreateResponse {
         ${Name},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${TenantID},
+        ${TenantId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[System.DateTime]]
         ${Created}
@@ -52,7 +52,7 @@ function Initialize-ConnectorCustomizerCreateResponse {
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
-            "tenantID" = ${TenantID}
+            "tenantId" = ${TenantId}
             "created" = ${Created}
         }
 
@@ -90,7 +90,7 @@ function ConvertFrom-JsonToConnectorCustomizerCreateResponse {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ConnectorCustomizerCreateResponse
-        $AllProperties = ("id", "name", "tenantID", "created")
+        $AllProperties = ("id", "name", "tenantId", "created")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -109,10 +109,10 @@ function ConvertFrom-JsonToConnectorCustomizerCreateResponse {
             $Name = $JsonParameters.PSobject.Properties["name"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "tenantID"))) { #optional property not found
-            $TenantID = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "tenantId"))) { #optional property not found
+            $TenantId = $null
         } else {
-            $TenantID = $JsonParameters.PSobject.Properties["tenantID"].value
+            $TenantId = $JsonParameters.PSobject.Properties["tenantId"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "created"))) { #optional property not found
@@ -124,7 +124,7 @@ function ConvertFrom-JsonToConnectorCustomizerCreateResponse {
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
-            "tenantID" = ${TenantID}
+            "tenantId" = ${TenantId}
             "created" = ${Created}
         }
 

@@ -20,6 +20,8 @@ This is the name of the type.
 This is the type value for the type.
 .PARAMETER ScriptName
 This is the scriptName attribute value for the type.
+.PARAMETER Generic
+True if the type is a generic connector (for example JDBC or AIX) that can be used as a Multi-Host Integration, false if it is a dedicated Multi-Host connector.
 .OUTPUTS
 
 MultiHostIntegrationTemplateType<PSCustomObject>
@@ -36,7 +38,10 @@ function Initialize-MultiHostIntegrationTemplateType {
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${ScriptName}
+        ${ScriptName},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${Generic} = $false
     )
 
     Process {
@@ -56,6 +61,7 @@ function Initialize-MultiHostIntegrationTemplateType {
             "name" = ${Name}
             "type" = ${Type}
             "scriptName" = ${ScriptName}
+            "generic" = ${Generic}
         }
 
         return $PSO
@@ -92,7 +98,7 @@ function ConvertFrom-JsonToMultiHostIntegrationTemplateType {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in MultiHostIntegrationTemplateType
-        $AllProperties = ("name", "type", "scriptName")
+        $AllProperties = ("name", "type", "scriptName", "generic")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -121,10 +127,17 @@ function ConvertFrom-JsonToMultiHostIntegrationTemplateType {
             $Name = $JsonParameters.PSobject.Properties["name"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "generic"))) { #optional property not found
+            $Generic = $null
+        } else {
+            $Generic = $JsonParameters.PSobject.Properties["generic"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "name" = ${Name}
             "type" = ${Type}
             "scriptName" = ${ScriptName}
+            "generic" = ${Generic}
         }
 
         return $PSO

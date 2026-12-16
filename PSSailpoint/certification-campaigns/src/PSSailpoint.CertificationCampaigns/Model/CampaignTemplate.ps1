@@ -114,7 +114,7 @@ function ConvertFrom-JsonToCampaignTemplate {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in CampaignTemplate
-        $AllProperties = ("id", "name", "description", "created", "modified", "scheduled", "ownerRef", "deadlineDuration", "campaign")
+        $AllProperties = ("id", "name", "description", "created", "modified", "scheduled", "ownerRef", "deadlineDuration", "campaign", "migrationStatus")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -179,6 +179,12 @@ function ConvertFrom-JsonToCampaignTemplate {
             $DeadlineDuration = $JsonParameters.PSobject.Properties["deadlineDuration"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "migrationStatus"))) { #optional property not found
+            $MigrationStatus = $null
+        } else {
+            $MigrationStatus = $JsonParameters.PSobject.Properties["migrationStatus"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
@@ -189,6 +195,7 @@ function ConvertFrom-JsonToCampaignTemplate {
             "ownerRef" = ${OwnerRef}
             "deadlineDuration" = ${DeadlineDuration}
             "campaign" = ${Campaign}
+            "migrationStatus" = ${MigrationStatus}
         }
 
         return $PSO

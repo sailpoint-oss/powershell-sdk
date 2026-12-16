@@ -18,12 +18,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **String** | The id for the Role | [optional] 
 **Name** | **String** | The name of the Role | [optional] 
-**Description** | **String** | Information about the Role | [optional] 
+**Description** | **String** | Information about the Role. It is null when the Role has no description. | [optional] 
 **Privileged** | **Boolean** | Deprecated. Replaced by effectivePrivilege (HIGH, MEDIUM, LOW, NONE). Indicates if the role contains any access profiles that are privileged. Retained for backward compatibility. | [optional] [default to $false]
 **Owner** | [**IdentityReference**](identity-reference) |  | [optional] 
 **Revocable** | **Boolean** | Indicates whether the Role can be revoked or requested | [optional] [default to $false]
 **AssignmentId** | **String** | the ID of the role assignment | [optional] 
-**EndDate** | **System.DateTime** | The date when a user's access expires. | [optional] 
+**EndDate** | **System.DateTime** | The date when a user's access expires. It is null when the access has no end date. | [optional] 
 **Entitlements** | [**[]EntitlementReference**](entitlement-reference) | A list of entitlement references associated to this Role. | [optional] 
 **AccessProfiles** | [**[]AccessProfileReference**](access-profile-reference) | A list of access profile references associated to this Role. | [optional] 
 

@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ScheduledSearch' -name 'ListScheduledSearchV1401Respo
     Context 'ListScheduledSearchV1401Response' {
         It 'Initialize-ListScheduledSearchV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListScheduledSearchV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListScheduledSearchV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListScheduledSearchV1401Response
             #$NewObject.property | Should -Be 0
         }

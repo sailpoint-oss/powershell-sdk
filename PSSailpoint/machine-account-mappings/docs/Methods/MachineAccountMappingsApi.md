@@ -37,7 +37,7 @@ Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | SourceId | **String** | True  | Source ID.
    | XSailPointExperimental | **String** | True  (default to "true") | Use this header to enable this experimental API.
- Body  | AttributeMappings | [**AttributeMappings**](../models/attribute-mappings) | True  | 
+ Body  | AttributeMappings | [**[]AttributeMappings**](../models/attribute-mappings) | True  | The list of machine account attribute mappings for the source.
 
 ### Return type
 [**AttributeMappings[]**](../models/attribute-mappings)
@@ -60,7 +60,11 @@ Code | Description  | Data Type
 ```powershell
 $SourceId = "ef38f94347e94562b5bb8424a56397d8" # String | Source ID.
 $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
-$AttributeMappings = @"{
+
+
+
+
+ $AttributeMappings = @"{
   "transformDefinition" : {
     "attributes" : {
       "input" : {
@@ -80,7 +84,8 @@ $AttributeMappings = @"{
     "attributeName" : "businessApplication",
     "type" : "IDENTITY"
   }
-}"@
+}"@ # AttributeMappings[] | The list of machine account attribute mappings for the source.
+ 
 
 # Create machine account mappings
 
@@ -118,7 +123,7 @@ Path   | SourceId | **String** | True  | source ID.
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-200 | No content - indicates the request was successful but there is no content to be returned in the response. | 
+204 | No content - indicates the request was successful but there is no content to be returned in the response. | 
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListMachineAccountMappingsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -217,7 +222,7 @@ Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | SourceId | **String** | True  | Source ID.
    | XSailPointExperimental | **String** | True  (default to "true") | Use this header to enable this experimental API.
- Body  | AttributeMappings | [**AttributeMappings**](../models/attribute-mappings) | True  | 
+ Body  | AttributeMappings | [**[]AttributeMappings**](../models/attribute-mappings) | True  | The list of machine account attribute mappings for the source.
 
 ### Return type
 [**AttributeMappings[]**](../models/attribute-mappings)
@@ -241,7 +246,11 @@ Code | Description  | Data Type
 ```powershell
 $SourceId = "ef38f94347e94562b5bb8424a56397d8" # String | Source ID.
 $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
-$AttributeMappings = @"{
+
+
+
+
+ $AttributeMappings = @"{
   "transformDefinition" : {
     "attributes" : {
       "input" : {
@@ -261,7 +270,8 @@ $AttributeMappings = @"{
     "attributeName" : "businessApplication",
     "type" : "IDENTITY"
   }
-}"@
+}"@ # AttributeMappings[] | The list of machine account attribute mappings for the source.
+ 
 
 # Update source's machine account mappings
 

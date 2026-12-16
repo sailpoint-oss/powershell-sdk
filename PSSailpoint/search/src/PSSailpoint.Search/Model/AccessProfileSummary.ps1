@@ -51,6 +51,7 @@ function Initialize-AccessProfileSummary {
         [String]
         ${Description},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [ValidateSet("ACCESS_PROFILE")]
         [String]
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

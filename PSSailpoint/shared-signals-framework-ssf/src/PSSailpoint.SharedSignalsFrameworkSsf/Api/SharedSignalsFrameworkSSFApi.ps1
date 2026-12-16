@@ -173,7 +173,7 @@ Get JWKS
 
 .DESCRIPTION
 
-Returns the transmitter's JSON Web Key Set (JWKS) for verifying signed delivery requests.
+Returns the transmitter's JSON Web Key Set (JWKS) for verifying signed delivery requests. This is the `jwks_uri` of the SSF configuration. It needs no authentication.
 
 .PARAMETER WithHttpInfo
 
@@ -206,7 +206,7 @@ function Get-JWKSDataV1 {
         # HTTP header 'Accept' (if needed)
         $LocalVarAccepts = @('application/json')
 
-        $LocalVarUri = '/ssf/v1/jwks'
+        $LocalVarUri = '/ssf/jwks'
 
         $LocalVarResult = Invoke-ApiClient -Method 'GET' `
                                 -Uri $LocalVarUri `
@@ -235,7 +235,7 @@ Get SSF configuration
 
 .DESCRIPTION
 
-Returns the SSF transmitter discovery metadata (well-known configuration).
+Returns the SSF transmitter discovery metadata (well-known configuration). It needs no authentication. The path has no version, as the SSF specification defines it.
 
 .PARAMETER WithHttpInfo
 
@@ -268,7 +268,7 @@ function Get-SSFConfigurationV1 {
         # HTTP header 'Accept' (if needed)
         $LocalVarAccepts = @('application/json')
 
-        $LocalVarUri = '/.well-known/v1/ssf-configuration'
+        $LocalVarUri = '/.well-known/ssf-configuration'
 
         $LocalVarResult = Invoke-ApiClient -Method 'GET' `
                                 -Uri $LocalVarUri `

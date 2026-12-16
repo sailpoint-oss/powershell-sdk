@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.UiMetadata' -name 'GetTenantUiMetadataV1401Response' 
     Context 'GetTenantUiMetadataV1401Response' {
         It 'Initialize-GetTenantUiMetadataV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetTenantUiMetadataV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetTenantUiMetadataV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetTenantUiMetadataV1401Response
             #$NewObject.property | Should -Be 0
         }

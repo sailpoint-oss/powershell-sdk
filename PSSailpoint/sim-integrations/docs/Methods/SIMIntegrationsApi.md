@@ -266,7 +266,7 @@ Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | Id | **String** | True  | SIM integration id
    | XSailPointExperimental | **String** | True  (default to "true") | Use this header to enable this experimental API.
- Body  | JsonPatch | [**JsonPatch**](../models/json-patch) | True  | The JsonPatch object that describes the changes of SIM beforeProvisioningRule.
+ Body  | JsonPatchOperation | [**[]JsonPatchOperation**](../models/json-patch-operation) | True  | The JsonPatch object that describes the changes of SIM beforeProvisioningRule.
 
 ### Return type
 [**ServiceDeskIntegrationDto**](../models/service-desk-integration-dto)
@@ -290,26 +290,21 @@ Code | Description  | Data Type
 ```powershell
 $Id = "12345" # String | SIM integration id
 $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
-$JsonPatch = @"{
-  "operations" : [ {
-    "op" : "replace",
-    "path" : "/description",
-    "value" : "New description"
-  }, {
-    "op" : "replace",
-    "path" : "/description",
-    "value" : "New description"
-  } ]
-}"@
+ $JsonPatchOperation = @"{
+  "op" : "replace",
+  "path" : "/description",
+  "value" : "New description"
+}"@ # JsonPatchOperation[] | The JsonPatch object that describes the changes of SIM beforeProvisioningRule.
+ 
 
 # Patch a sim beforeprovisioningrule attribute.
 
 try {
-    $Result = ConvertFrom-JsonToJsonPatch -Json $JsonPatch
-    Update-BeforeProvisioningRuleV1 -Id $Id -XSailPointExperimental $XSailPointExperimental -JsonPatch $Result 
+    $Result = ConvertFrom-JsonToJsonPatchOperation -Json $JsonPatchOperation
+    Update-BeforeProvisioningRuleV1 -Id $Id -XSailPointExperimental $XSailPointExperimental -JsonPatchOperation $Result 
     
     # Below is a request that includes all optional parameters
-    # Update-BeforeProvisioningRuleV1 -Id $Id -XSailPointExperimental $XSailPointExperimental -JsonPatch $Result  
+    # Update-BeforeProvisioningRuleV1 -Id $Id -XSailPointExperimental $XSailPointExperimental -JsonPatchOperation $Result  
 } catch {
     Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Update-BeforeProvisioningRuleV1"
     Write-Host $_.ErrorDetails
@@ -330,7 +325,7 @@ Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | Id | **String** | True  | SIM integration id
    | XSailPointExperimental | **String** | True  (default to "true") | Use this header to enable this experimental API.
- Body  | JsonPatch | [**JsonPatch**](../models/json-patch) | True  | The JsonPatch object that describes the changes of SIM
+ Body  | JsonPatchOperation | [**[]JsonPatchOperation**](../models/json-patch-operation) | True  | The JsonPatch object that describes the changes of SIM
 
 ### Return type
 [**ServiceDeskIntegrationDto**](../models/service-desk-integration-dto)
@@ -354,26 +349,21 @@ Code | Description  | Data Type
 ```powershell
 $Id = "12345" # String | SIM integration id
 $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
-$JsonPatch = @"{
-  "operations" : [ {
-    "op" : "replace",
-    "path" : "/description",
-    "value" : "New description"
-  }, {
-    "op" : "replace",
-    "path" : "/description",
-    "value" : "New description"
-  } ]
-}"@
+ $JsonPatchOperation = @"{
+  "op" : "replace",
+  "path" : "/description",
+  "value" : "New description"
+}"@ # JsonPatchOperation[] | The JsonPatch object that describes the changes of SIM
+ 
 
 # Patch a sim attribute.
 
 try {
-    $Result = ConvertFrom-JsonToJsonPatch -Json $JsonPatch
-    Update-SIMAttributesV1 -Id $Id -XSailPointExperimental $XSailPointExperimental -JsonPatch $Result 
+    $Result = ConvertFrom-JsonToJsonPatchOperation -Json $JsonPatchOperation
+    Update-SIMAttributesV1 -Id $Id -XSailPointExperimental $XSailPointExperimental -JsonPatchOperation $Result 
     
     # Below is a request that includes all optional parameters
-    # Update-SIMAttributesV1 -Id $Id -XSailPointExperimental $XSailPointExperimental -JsonPatch $Result  
+    # Update-SIMAttributesV1 -Id $Id -XSailPointExperimental $XSailPointExperimental -JsonPatchOperation $Result  
 } catch {
     Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Update-SIMAttributesV1"
     Write-Host $_.ErrorDetails

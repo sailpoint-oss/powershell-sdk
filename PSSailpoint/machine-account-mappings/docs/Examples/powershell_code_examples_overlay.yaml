@@ -6,8 +6,11 @@
       source: |
         $SourceId = "ef38f94347e94562b5bb8424a56397d8" # String | Source ID.
         $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
-        $AttributeMappings = @"
-        {
+
+
+
+
+        $AttributeMappings = @"{
           "transformDefinition" : {
             "attributes" : {
               "input" : {
@@ -27,8 +30,8 @@
             "attributeName" : "businessApplication",
             "type" : "IDENTITY"
           }
-        }
-        "@
+        }"@ 
+        
         
         # Create machine account mappings
         
@@ -92,8 +95,11 @@
       source: |
         $SourceId = "ef38f94347e94562b5bb8424a56397d8" # String | Source ID.
         $XSailPointExperimental = "true" # String | Use this header to enable this experimental API. (default to "true")
-        $AttributeMappings = @"
-        {
+
+
+
+
+        $AttributeMappings = @"{
           "transformDefinition" : {
             "attributes" : {
               "input" : {
@@ -113,8 +119,8 @@
             "attributeName" : "businessApplication",
             "type" : "IDENTITY"
           }
-        }
-        "@
+        }"@ 
+        
         
         # Update source's machine account mappings
         

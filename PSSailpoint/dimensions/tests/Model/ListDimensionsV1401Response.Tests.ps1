@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Dimensions' -name 'ListDimensionsV1401Response' {
     Context 'ListDimensionsV1401Response' {
         It 'Initialize-ListDimensionsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListDimensionsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListDimensionsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListDimensionsV1401Response
             #$NewObject.property | Should -Be 0
         }

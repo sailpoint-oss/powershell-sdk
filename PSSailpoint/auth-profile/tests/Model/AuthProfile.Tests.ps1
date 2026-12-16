@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.AuthProfile' -name 'AuthProfile' {
     Context 'AuthProfile' {
         It 'Initialize-AuthProfile' {
             # a simple test to create an object
-            #$NewObject = Initialize-AuthProfile -Name "TEST_VALUE" -OffNetwork "TEST_VALUE" -UntrustedGeography "TEST_VALUE" -ApplicationId "TEST_VALUE" -ApplicationName "TEST_VALUE" -Type "TEST_VALUE" -StrongAuthLogin "TEST_VALUE"
+            #$NewObject = Initialize-AuthProfile -Tenant "TEST_VALUE" -Id "TEST_VALUE" -Name "TEST_VALUE" -OffNetwork "TEST_VALUE" -UntrustedGeography "TEST_VALUE" -ApplicationId "TEST_VALUE" -ApplicationName "TEST_VALUE" -Type "TEST_VALUE" -StrongAuthLogin "TEST_VALUE" -AuthConfigs "TEST_VALUE"
             #$NewObject | Should -BeOfType AuthProfile
             #$NewObject.property | Should -Be 0
         }

@@ -18,11 +18,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **String** | The entitlement id | [optional] 
 **Name** | **String** | The entitlement name | [optional] 
-**Attribute** | **String** | The entitlement attribute name | [optional] 
+**Attribute** | **String** | The entitlement attribute name. It can be null for entitlements that have no attribute name. | [optional] 
 **Value** | **String** | The value of the entitlement | [optional] 
 **SourceSchemaObjectType** | **String** | The object type of the entitlement from the source schema | [optional] 
 **Description** | **String** | The description of the entitlement | [optional] 
-**PrivilegeLevel** | [**EntitlementV2PrivilegeLevel**](entitlement-v2-privilege-level) |  | [optional] 
+**PrivilegeLevel** | [**EntitlementPrivilegeLevel**](entitlement-privilege-level) | Privilege level of the entitlement. It is null when no privilege level is set. | [optional] 
 **Tags** | **[]String** | List of tags assigned to the entitlement | [optional] 
 **CloudGoverned** | **Boolean** | True if the entitlement is cloud governed | [optional] [default to $false]
 **Requestable** | **Boolean** | True if the entitlement is able to be directly requested | [optional] [default to $false]

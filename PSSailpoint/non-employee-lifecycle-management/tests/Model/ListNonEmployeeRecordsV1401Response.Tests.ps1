@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.NonEmployeeLifecycleManagement' -name 'ListNonEmploye
     Context 'ListNonEmployeeRecordsV1401Response' {
         It 'Initialize-ListNonEmployeeRecordsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListNonEmployeeRecordsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListNonEmployeeRecordsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListNonEmployeeRecordsV1401Response
             #$NewObject.property | Should -Be 0
         }

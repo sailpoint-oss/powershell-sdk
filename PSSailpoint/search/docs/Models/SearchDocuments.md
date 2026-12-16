@@ -26,6 +26,11 @@ Name | Type | Description | Notes
 **Owner** | [**WorkflowSummaryDocumentOwner**](workflow-summary-document-owner) |  | [optional] 
 **Id** | **String** | ID of the workflow summary. The ID is the workflow execution ID, followed by a hyphen and the event ID. | [required]
 **Name** | **String** | Name of the role. | [required]
+**AccessModelMetadata** | [**[]Accessmodelmetadataitem**](accessmodelmetadataitem) | Access model metadata values assigned to the object. | [optional] 
+**GlobalSegment** | **Boolean** | Indicates whether the object is visible to all identities, regardless of segments. | [optional] [default to $false]
+**Owners** | [**[]OwnerReference**](owner-reference) | Owners of the object. | [optional] 
+**AdditionalOwners** | [**[]OwnerReference**](owner-reference) | Additional owners of the access profile. | [optional] 
+**AccessRequestConfig** | [**AccessRequestConfig**](access-request-config) |  | [optional] 
 **Source** | [**IdentityDocumentAllOfSource**](identity-document-all-of-source) |  | [optional] 
 **Entitlements** | [**[]RoleDocumentAllOfEntitlements**](role-document-all-of-entitlements) | Entitlements included with the role. | [optional] 
 **EntitlementCount** | **Int32** | Number of entitlements included with the role. | [optional] 
@@ -50,8 +55,14 @@ Name | Type | Description | Notes
 **OriginalRequests** | [**[]OriginalRequest**](original-request) | Original actions that triggered all individual source actions related to the account action. | [optional] 
 **ExpansionItems** | [**[]ExpansionItem**](expansion-item) | Controls that translated the attribute requests into actual provisioning actions on the source. | [optional] 
 **AccountRequests** | [**[]AccountRequest**](account-request) | Account data for each individual source action triggered by the original requests. | [optional] 
+**RequestType** | **String** | Type of the request that started the account activity. | [optional] 
+**External** | **Int64** | Internal metadata field. This field is for SailPoint internal use only and is subject to change without notice. Do not rely on it in your integrations. | [optional] 
 **Sources** | **String** | Sources involved in the account activity. | [optional] 
 **DisplayName** | **String** | Identity's display name. | [optional] 
+**PrivilegeLevel** | [**Privilegelevel**](privilegelevel) |  | [optional] 
+**Inheritance** | [**EntitlementDocumentAllOfInheritance**](entitlement-document-all-of-inheritance) |  | [optional] 
+**Jit** | **Boolean** | Indicates whether the entitlement is granted just in time (JIT). | [optional] [default to $false]
+**PermissionsTruncated** | **Boolean** | Indicates whether the `permissions` list was truncated because it is too large. | [optional] [default to $false]
 **CloudGoverned** | **Boolean** | Indicates whether the entitlement is cloud governed. | [optional] [default to $false]
 **Privileged** | **Boolean** | Indicates whether the entitlement is privileged. | [optional] [default to $false]
 **Attribute** | **String** | Attribute information for the entitlement. | [optional] 
@@ -93,11 +104,14 @@ Name | Type | Description | Notes
 **AccessCount** | **Int32** | Number of access items assigned to the identity. | [optional] 
 **RoleCount** | **Int32** | Number of roles assigned to the identity. | [optional] 
 **AccessProfileCount** | **Int32** | Number of access profiles included with the role. | [optional] 
-**Owns** | [**[]Owns**](owns) | Access items the identity owns. | [optional] 
+**SourceCount** | **Int32** | Number of sources the identity has accounts on. | [optional] 
+**Owns** | [**Owns**](owns) | Access items the identity owns, grouped by type. | [optional] 
 **OwnsCount** | **Int32** | Number of access items the identity owns. | [optional] 
 **TagsCount** | **Int32** | Number of tags on the identity. | [optional] 
 **VisibleSegments** | **[]String** | List of segments that the identity is in. | [optional] 
 **VisibleSegmentCount** | **Int32** | Number of segments the identity is in. | [optional] 
+**DimensionCount** | **Int32** | Number of dimensions in the role. | [optional] 
+**RequireEndDate** | **Boolean** | Indicates whether a request for the role must have an end date. | [optional] [default to $false]
 **AccessProfiles** | [**[]BaseAccessProfile**](base-access-profile) | Access profiles included with the role. | [optional] 
 **Dimensional** | **Boolean** |  | [optional] [default to $false]
 **DimensionSchemaAttributeCount** | **Int32** | Number of dimension attributes included with the role. | [optional] 
@@ -124,6 +138,11 @@ $SearchDocuments = Initialize-SearchDocuments  -Description Admin access `
  -Owner null `
  -Id b393f4e2-4785-4d7f-ab27-3a6b8ded4c81-3 `
  -Name Branch Manager Access `
+ -AccessModelMetadata [{"key":"iscFederalClassifications","name":"Federal Classifications","type":"governance","multiselect":false,"objectTypes":["general"],"description":"Classification used by government organizations to specify the level of confidentiality for an access item.","value":"topSecret","valueName":"Top Secret"}] `
+ -GlobalSegment true `
+ -Owners [{"id":"2c9180a46faadee4016fb4e018c20639","type":"IDENTITY","name":"Support"}] `
+ -AdditionalOwners null `
+ -AccessRequestConfig null `
  -Source null `
  -Entitlements null `
  -EntitlementCount 3 `
@@ -148,8 +167,14 @@ $SearchDocuments = Initialize-SearchDocuments  -Description Admin access `
  -OriginalRequests null `
  -ExpansionItems null `
  -AccountRequests null `
+ -RequestType REVOKE_ACCESS `
+ -External 1788372067877283800 `
  -Sources smartsheet-test, airtable-v4, IdentityNow `
  -DisplayName Carol.Adams `
+ -PrivilegeLevel null `
+ -Inheritance null `
+ -Jit false `
+ -PermissionsTruncated false `
  -CloudGoverned false `
  -Privileged false `
  -Attribute groups `
@@ -191,11 +216,14 @@ $SearchDocuments = Initialize-SearchDocuments  -Description Admin access `
  -AccessCount 5 `
  -RoleCount 1 `
  -AccessProfileCount 1 `
+ -SourceCount 3 `
  -Owns null `
  -OwnsCount 5 `
  -TagsCount null `
  -VisibleSegments [All Employees] `
  -VisibleSegmentCount 1 `
+ -DimensionCount 0 `
+ -RequireEndDate false `
  -AccessProfiles null `
  -Dimensional false `
  -DimensionSchemaAttributeCount 3 `

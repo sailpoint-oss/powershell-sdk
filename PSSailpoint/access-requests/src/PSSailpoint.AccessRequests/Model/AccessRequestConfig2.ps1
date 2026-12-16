@@ -26,6 +26,10 @@ No description available.
 If this is true, requesters and requested-for users will be able to see the names of governance group members when a request is awaiting the group's approval. Up to the first 10 members of the group will be listed.
 .PARAMETER MachineIdentityAccessRequestEnabled
 If this is false, machine identity access requests and machine accounts-selection are rejected with 403 (for example, ""Machine identity access request is disabled in access request configuration.""). Defaults to true. Exposed on access-request-config v2 only. 
+.PARAMETER FallbackAccessDurationInDays
+Number of days after which access is removed when a requested item needs a remove date and the request does not give one. Null means that no fallback duration is set.
+.PARAMETER SodConfig
+No description available.
 .OUTPUTS
 
 AccessRequestConfig2<PSCustomObject>
@@ -51,7 +55,13 @@ function Initialize-AccessRequestConfig2 {
         ${GovGroupVisibilityEnabled} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
-        ${MachineIdentityAccessRequestEnabled} = $true
+        ${MachineIdentityAccessRequestEnabled} = $true,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${FallbackAccessDurationInDays},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${SodConfig}
     )
 
     Process {
@@ -66,6 +76,8 @@ function Initialize-AccessRequestConfig2 {
             "entitlementRequestConfig" = ${EntitlementRequestConfig}
             "govGroupVisibilityEnabled" = ${GovGroupVisibilityEnabled}
             "machineIdentityAccessRequestEnabled" = ${MachineIdentityAccessRequestEnabled}
+            "fallbackAccessDurationInDays" = ${FallbackAccessDurationInDays}
+            "sodConfig" = ${SodConfig}
         }
 
         return $PSO
@@ -102,7 +114,7 @@ function ConvertFrom-JsonToAccessRequestConfig2 {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in AccessRequestConfig2
-        $AllProperties = ("approvalsMustBeExternal", "reauthorizationEnabled", "requestOnBehalfOfConfig", "entitlementRequestConfig", "govGroupVisibilityEnabled", "machineIdentityAccessRequestEnabled")
+        $AllProperties = ("approvalsMustBeExternal", "reauthorizationEnabled", "requestOnBehalfOfConfig", "entitlementRequestConfig", "govGroupVisibilityEnabled", "machineIdentityAccessRequestEnabled", "fallbackAccessDurationInDays", "sodConfig")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -145,6 +157,18 @@ function ConvertFrom-JsonToAccessRequestConfig2 {
             $MachineIdentityAccessRequestEnabled = $JsonParameters.PSobject.Properties["machineIdentityAccessRequestEnabled"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "fallbackAccessDurationInDays"))) { #optional property not found
+            $FallbackAccessDurationInDays = $null
+        } else {
+            $FallbackAccessDurationInDays = $JsonParameters.PSobject.Properties["fallbackAccessDurationInDays"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "sodConfig"))) { #optional property not found
+            $SodConfig = $null
+        } else {
+            $SodConfig = $JsonParameters.PSobject.Properties["sodConfig"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "approvalsMustBeExternal" = ${ApprovalsMustBeExternal}
             "reauthorizationEnabled" = ${ReauthorizationEnabled}
@@ -152,6 +176,8 @@ function ConvertFrom-JsonToAccessRequestConfig2 {
             "entitlementRequestConfig" = ${EntitlementRequestConfig}
             "govGroupVisibilityEnabled" = ${GovGroupVisibilityEnabled}
             "machineIdentityAccessRequestEnabled" = ${MachineIdentityAccessRequestEnabled}
+            "fallbackAccessDurationInDays" = ${FallbackAccessDurationInDays}
+            "sodConfig" = ${SodConfig}
         }
 
         return $PSO

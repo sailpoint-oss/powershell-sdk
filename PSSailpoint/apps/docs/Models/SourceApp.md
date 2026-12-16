@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 **MatchAllAccounts** | **Boolean** | True if the source app match all accounts | [optional] [default to $false]
 **AppCenterEnabled** | **Boolean** | True if the app is visible in the request center | [optional] [default to $true]
 **AccountSource** | [**SourceAppAccountSource**](source-app-account-source) |  | [optional] 
-**Owner** | [**BaseReferenceDto**](base-reference-dto) | The owner of source app | [optional] 
+**Owner** | [**BaseReferenceDto**](base-reference-dto) |  | [optional] 
 
 ## Examples
 

@@ -16,6 +16,7 @@ docs/ErrorResponseDto.md
 docs/GetCommonAccessV1401Response.md
 docs/IAICommonAccessApi.md
 docs/IAICommonAccessApideveloperSite_code_examples.yaml
+docs/IAIErrorResponseDto.md
 docs/LocaleOrigin.md
 docs/Methods/Index.md
 src/PSSailpoint.IaiCommonAccess/Api/IAICommonAccessApi.ps1
@@ -31,6 +32,7 @@ src/PSSailpoint.IaiCommonAccess/Model/CreateCommonAccessV1429Response.ps1
 src/PSSailpoint.IaiCommonAccess/Model/ErrorMessageDto.ps1
 src/PSSailpoint.IaiCommonAccess/Model/ErrorResponseDto.ps1
 src/PSSailpoint.IaiCommonAccess/Model/GetCommonAccessV1401Response.ps1
+src/PSSailpoint.IaiCommonAccess/Model/IAIErrorResponseDto.ps1
 src/PSSailpoint.IaiCommonAccess/Model/LocaleOrigin.ps1
 src/PSSailpoint.IaiCommonAccess/PSSailpoint.IaiCommonAccess.psm1
 src/PSSailpoint.IaiCommonAccess/Private/ApiClient.ps1
@@ -51,4 +53,5 @@ tests/Model/CreateCommonAccessV1429Response.Tests.ps1
 tests/Model/ErrorMessageDto.Tests.ps1
 tests/Model/ErrorResponseDto.Tests.ps1
 tests/Model/GetCommonAccessV1401Response.Tests.ps1
+tests/Model/IAIErrorResponseDto.Tests.ps1
 tests/Model/LocaleOrigin.Tests.ps1

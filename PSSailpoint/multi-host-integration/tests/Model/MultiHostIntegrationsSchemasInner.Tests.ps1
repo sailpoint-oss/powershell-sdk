@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MultiHostIntegration' -name 'MultiHostIntegrationsSch
     Context 'MultiHostIntegrationsSchemasInner' {
         It 'Initialize-MultiHostIntegrationsSchemasInner' {
             # a simple test to create an object
-            #$NewObject = Initialize-MultiHostIntegrationsSchemasInner -Type "TEST_VALUE" -Id "TEST_VALUE" -Name "TEST_VALUE"
+            #$NewObject = Initialize-MultiHostIntegrationsSchemasInner -Type "TEST_VALUE" -Id "TEST_VALUE" -Name "TEST_VALUE" -Configuration "TEST_VALUE"
             #$NewObject | Should -BeOfType MultiHostIntegrationsSchemasInner
             #$NewObject.property | Should -Be 0
         }

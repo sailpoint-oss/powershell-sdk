@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.DataSegmentation' -name 'Expression' {
     Context 'Expression' {
         It 'Initialize-Expression' {
             # a simple test to create an object
-            #$NewObject = Initialize-Expression -Operator "TEST_VALUE" -Attribute "TEST_VALUE" -Value "TEST_VALUE" -Children "TEST_VALUE"
+            #$NewObject = Initialize-Expression -Operator "TEST_VALUE" -Attribute "TEST_VALUE" -Value "TEST_VALUE" -Metadata "TEST_VALUE" -Children "TEST_VALUE"
             #$NewObject | Should -BeOfType Expression
             #$NewObject.property | Should -Be 0
         }

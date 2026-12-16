@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ReminderEscalations' -name 'CreateReminderEscalationT
     Context 'CreateReminderEscalationTenantConfigV1401Response' {
         It 'Initialize-CreateReminderEscalationTenantConfigV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-CreateReminderEscalationTenantConfigV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-CreateReminderEscalationTenantConfigV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType CreateReminderEscalationTenantConfigV1401Response
             #$NewObject.property | Should -Be 0
         }

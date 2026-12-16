@@ -29,6 +29,7 @@ docs/ErrorResponseDto.md
 docs/GetHistoricalIdentityEventsV1200ResponseInner.md
 docs/IdentityCertified.md
 docs/IdentityCompareResponse.md
+docs/IdentityCompareResponseAccessItemsDiffValue.md
 docs/IdentityHistoryApi.md
 docs/IdentityHistoryApideveloperSite_code_examples.yaml
 docs/IdentityHistoryResponse.md
@@ -69,6 +70,7 @@ src/PSSailpoint.IdentityHistory/Model/ErrorResponseDto.ps1
 src/PSSailpoint.IdentityHistory/Model/GetHistoricalIdentityEventsV1200ResponseInner.ps1
 src/PSSailpoint.IdentityHistory/Model/IdentityCertified.ps1
 src/PSSailpoint.IdentityHistory/Model/IdentityCompareResponse.ps1
+src/PSSailpoint.IdentityHistory/Model/IdentityCompareResponseAccessItemsDiffValue.ps1
 src/PSSailpoint.IdentityHistory/Model/IdentityHistoryResponse.ps1
 src/PSSailpoint.IdentityHistory/Model/IdentityListItem.ps1
 src/PSSailpoint.IdentityHistory/Model/IdentitySnapshotSummaryResponse.ps1
@@ -112,6 +114,7 @@ tests/Model/ErrorResponseDto.Tests.ps1
 tests/Model/GetHistoricalIdentityEventsV1200ResponseInner.Tests.ps1
 tests/Model/IdentityCertified.Tests.ps1
 tests/Model/IdentityCompareResponse.Tests.ps1
+tests/Model/IdentityCompareResponseAccessItemsDiffValue.Tests.ps1
 tests/Model/IdentityHistoryResponse.Tests.ps1
 tests/Model/IdentityListItem.Tests.ps1
 tests/Model/IdentitySnapshotSummaryResponse.Tests.ps1

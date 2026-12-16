@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Launchers' -name 'GetLaunchersV1401Response' {
     Context 'GetLaunchersV1401Response' {
         It 'Initialize-GetLaunchersV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetLaunchersV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetLaunchersV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetLaunchersV1401Response
             #$NewObject.property | Should -Be 0
         }

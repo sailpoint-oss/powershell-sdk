@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ConnectorCustomizers' -name 'ListConnectorCustomizers
     Context 'ListConnectorCustomizersV1401Response' {
         It 'Initialize-ListConnectorCustomizersV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListConnectorCustomizersV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListConnectorCustomizersV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListConnectorCustomizersV1401Response
             #$NewObject.property | Should -Be 0
         }

@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.CustomUserLevels' -name 'HierarchicalRightSet' {
     Context 'HierarchicalRightSet' {
         It 'Initialize-HierarchicalRightSet' {
             # a simple test to create an object
-            #$NewObject = Initialize-HierarchicalRightSet -Id "TEST_VALUE" -Name "TEST_VALUE" -Description "TEST_VALUE" -Category "TEST_VALUE" -NestedConfig "TEST_VALUE" -Children "TEST_VALUE"
+            #$NewObject = Initialize-HierarchicalRightSet -Id "TEST_VALUE" -Name "TEST_VALUE" -Description "TEST_VALUE" -Category "TEST_VALUE" -NestedConfig "TEST_VALUE" -TotalChildrenCount "TEST_VALUE" -Children "TEST_VALUE"
             #$NewObject | Should -BeOfType HierarchicalRightSet
             #$NewObject.property | Should -Be 0
         }

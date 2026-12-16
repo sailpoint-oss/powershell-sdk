@@ -48,7 +48,9 @@ Name | Type | Description | Notes
 **EntitlementCount** | **Int32** | Number of entitlements assigned to the identity. | [optional] 
 **RoleCount** | **Int32** | Number of roles assigned to the identity. | [optional] 
 **AccessProfileCount** | **Int32** | Number of access profiles assigned to the identity. | [optional] 
-**Owns** | [**[]Owns**](owns) | Access items the identity owns. | [optional] 
+**SourceCount** | **Int32** | Number of sources the identity has accounts on. | [optional] 
+**AccessModelMetadata** | [**[]Accessmodelmetadataitem**](accessmodelmetadataitem) | Access model metadata values assigned to the object. | [optional] 
+**Owns** | [**Owns**](owns) | Access items the identity owns, grouped by type. | [optional] 
 **OwnsCount** | **Int32** | Number of access items the identity owns. | [optional] 
 **Tags** | **[]String** | Tags that have been applied to the object. | [optional] 
 **TagsCount** | **Int32** | Number of tags on the identity. | [optional] 
@@ -91,6 +93,8 @@ $IdentityDocument = Initialize-IdentityDocument  -Id 2c91808568c529c60168cca6f90
  -EntitlementCount 10 `
  -RoleCount 1 `
  -AccessProfileCount 1 `
+ -SourceCount 3 `
+ -AccessModelMetadata [{"key":"iscFederalClassifications","name":"Federal Classifications","type":"governance","multiselect":false,"objectTypes":["general"],"description":"Classification used by government organizations to specify the level of confidentiality for an access item.","value":"topSecret","valueName":"Top Secret"}] `
  -Owns null `
  -OwnsCount 5 `
  -Tags ["TAG_1","TAG_2"] `

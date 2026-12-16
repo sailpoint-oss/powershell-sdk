@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.SpConfig' -name 'ExportSpConfigV1401Response' {
     Context 'ExportSpConfigV1401Response' {
         It 'Initialize-ExportSpConfigV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ExportSpConfigV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ExportSpConfigV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ExportSpConfigV1401Response
             #$NewObject.property | Should -Be 0
         }

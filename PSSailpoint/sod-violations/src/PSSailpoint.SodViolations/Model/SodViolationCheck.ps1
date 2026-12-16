@@ -76,7 +76,7 @@ function ConvertFrom-JsonToSodViolationCheck {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in SodViolationCheck
-        $AllProperties = ("requestId", "created")
+        $AllProperties = ("requestId", "timestamp")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -93,15 +93,15 @@ function ConvertFrom-JsonToSodViolationCheck {
             $RequestId = $JsonParameters.PSobject.Properties["requestId"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "created"))) { #optional property not found
-            $Created = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "timestamp"))) { #optional property not found
+            $Timestamp = $null
         } else {
-            $Created = $JsonParameters.PSobject.Properties["created"].value
+            $Timestamp = $JsonParameters.PSobject.Properties["timestamp"].value
         }
 
         $PSO = [PSCustomObject]@{
             "requestId" = ${RequestId}
-            "created" = ${Created}
+            "timestamp" = ${Timestamp}
         }
 
         return $PSO

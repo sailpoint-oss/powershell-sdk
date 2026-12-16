@@ -490,7 +490,7 @@ function Remove-AccessProfilesInBulkV2 {
         # HTTP header 'Content-Type'
         $LocalVarContentTypes = @('application/json')
 
-        $LocalVarUri = '/access-profiles/v2/bulk-delete'
+        $LocalVarUri = '/access-profiles/v2/access-profile-bulk-delete'
 
         if (!$XSailPointExperimental) {
             throw "Error! The required parameter `XSailPointExperimental` missing when calling deleteAccessProfilesInBulkV2."

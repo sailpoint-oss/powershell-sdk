@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** |  **Enum** [  "TASK_RESULT" ] | Type of object being referenced. | [optional] 
 **Id** | **String** | Task result ID. | [optional] 
-**Name** | **String** | Task result's human-readable display name (this should be null/empty). | [optional] 
+**Name** | **String** | Task result's human-readable display name. This is null for a source delete task. | [optional] 
 
 ## Examples
 

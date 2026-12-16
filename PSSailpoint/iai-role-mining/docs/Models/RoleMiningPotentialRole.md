@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **Density** | **Int32** | The density of a potential role. | [optional] 
 **Description** | **String** | The description of a potential role. | [optional] 
 **EntitlementCount** | **Int32** | The number of entitlements in a potential role. | [optional] 
+**ExcludePopularity** | **Int32** | The minimum entitlement popularity (in percent) used for this potential role. Entitlements below this popularity are excluded. | [optional] 
 **ExcludedEntitlements** | **[]String** | The list of entitlement ids to be excluded. | [optional] 
 **Freshness** | **Int32** | The freshness of a potential role. | [optional] 
 **IdentityCount** | **Int32** | The number of identities in a potential role. | [optional] 
@@ -27,6 +28,7 @@ Name | Type | Description | Notes
 **IdentityIds** | **[]String** | The list of ids in a potential role. | [optional] 
 **IdentityGroupStatus** | **String** | The status for this identity group which can be OBTAINED or COMPRESSED | [optional] 
 **Name** | **String** | Name of the potential role. | [optional] 
+**NestedLouvainLayer** | **Int32** | The layer of the nested Louvain community detection that produced this potential role. | [optional] 
 **PotentialRoleRef** | [**RoleMiningPotentialRolePotentialRoleRef**](role-mining-potential-role-potential-role-ref) |  | [optional] 
 **ProvisionState** | [**RoleMiningPotentialRoleProvisionState**](role-mining-potential-role-provision-state) |  | [optional] 
 **Quality** | **Int32** | The quality of a potential role. | [optional] 
@@ -46,6 +48,7 @@ $RoleMiningPotentialRole = Initialize-RoleMiningPotentialRole  -CreatedBy null `
  -Density 75 `
  -Description Potential Role for Accounting dept `
  -EntitlementCount 25 `
+ -ExcludePopularity 0 `
  -ExcludedEntitlements ["07a0b4e2","13b4e2a0"] `
  -Freshness 75 `
  -IdentityCount 25 `
@@ -53,6 +56,7 @@ $RoleMiningPotentialRole = Initialize-RoleMiningPotentialRole  -CreatedBy null `
  -IdentityIds ["07a0b4e2","13b4e2a0"] `
  -IdentityGroupStatus OBTAINED `
  -Name Saved Potential Role - 07/10 `
+ -NestedLouvainLayer 1 `
  -PotentialRoleRef null `
  -ProvisionState null `
  -Quality 100 `

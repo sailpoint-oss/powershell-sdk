@@ -16,11 +16,11 @@ tags: ['SDK', 'Software Development Kit', 'MfaClear1Config', 'MfaClear1Config']
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MfaMethod** | **String** | Mfa method name | [required]
+**MfaMethod** | **String** | Mfa method name. Null when the CLEAR1 method was never configured. | [required]
 **Enabled** | **Boolean** | If MFA method is enabled. | [optional] [default to $false]
-**ApiKey** | **String** | The API key for authenticating requests to the CLEAR1 provider. This field is always required, regardless of whether the MFA method is enabled. This value is masked in responses. | [required]
+**ApiKey** | **String** | **Secret.** The API key for authenticating requests to the CLEAR1 provider. This field is always required in a PUT request, regardless of whether the MFA method is enabled. Responses mask this value. A GET response contains null when the CLEAR1 method was never configured. | [required]
 **KnownUserKeyFlowConfig** | [**Mfaclear1knownuserkeyflowconfig**](mfaclear1knownuserkeyflowconfig) |  | [optional] 
-**EstablishedIdentityFlowConfig** | [**Mfaclear1establishedidentityflowconfig**](mfaclear1establishedidentityflowconfig) |  | [optional] 
+**EstablishIdentityFlowConfig** | [**Mfaclear1establishedidentityflowconfig**](mfaclear1establishedidentityflowconfig) |  | [optional] 
 
 ## Examples
 
@@ -28,9 +28,9 @@ Name | Type | Description | Notes
 ```powershell
 $MfaClear1Config = Initialize-MfaClear1Config  -MfaMethod clear1 `
  -Enabled true `
- -ApiKey sk123Y3QlA5UqocYpdU3rEkzrK2D497O `
+ -ApiKey s******O `
  -KnownUserKeyFlowConfig null `
- -EstablishedIdentityFlowConfig null
+ -EstablishIdentityFlowConfig null
 ```
 
 - Convert the resource to JSON

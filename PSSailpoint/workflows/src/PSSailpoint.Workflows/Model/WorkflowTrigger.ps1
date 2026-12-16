@@ -12,10 +12,10 @@ No summary available.
 
 .DESCRIPTION
 
-The trigger that starts the workflow
+The trigger that starts the workflow. It is null in list responses for a workflow that has no trigger.
 
 .PARAMETER Type
-The trigger type
+The trigger type. `AccessRequestTrigger` is used by workflows that are attached to access requests.
 .PARAMETER DisplayName
 The trigger display name
 .PARAMETER Mode
@@ -31,7 +31,7 @@ function Initialize-WorkflowTrigger {
     [CmdletBinding()]
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("EVENT", "EXTERNAL", "SCHEDULED", "")]
+        [ValidateSet("EVENT", "EXTERNAL", "SCHEDULED", "AccessRequestTrigger", "")]
         [String]
         ${Type},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

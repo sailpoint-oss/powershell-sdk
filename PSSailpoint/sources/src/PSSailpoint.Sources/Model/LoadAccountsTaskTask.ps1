@@ -25,11 +25,11 @@ The description of the task
 .PARAMETER Launcher
 The user who initiated the task
 .PARAMETER Created
-The Task creation date
+The task creation date, in milliseconds since the Unix epoch.
 .PARAMETER Launched
-The task start date
+The task start date, in milliseconds since the Unix epoch. This is null when the task has not started.
 .PARAMETER Completed
-The task completion date
+The task completion date, in milliseconds since the Unix epoch. This is null when the task has not completed.
 .PARAMETER CompletionStatus
 Task completion status.
 .PARAMETER ParentName
@@ -66,13 +66,13 @@ function Initialize-LoadAccountsTaskTask {
         [String]
         ${Launcher},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [System.Nullable[System.DateTime]]
+        [System.Nullable[Int64]]
         ${Created},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [System.Nullable[System.DateTime]]
+        [System.Nullable[Int64]]
         ${Launched},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [System.Nullable[System.DateTime]]
+        [System.Nullable[Int64]]
         ${Completed},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("SUCCESS", "WARNING", "ERROR", "TERMINATED", "TEMP_ERROR")]

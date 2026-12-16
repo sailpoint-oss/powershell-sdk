@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Line** | **Int32** | The line number where the issue occurred | [required]
 **Column** | **Int32** | the column number where the issue occurred | [required]
-**Messsage** | **String** | a description of the issue in the code | [optional] 
+**Message** | **String** | a description of the issue in the code | [required]
 
 ## Examples
 
@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 ```powershell
 $ConnectorRuleValidationResponseDetailsInner = Initialize-ConnectorRuleValidationResponseDetailsInner  -Line 2 `
  -Column 5 `
- -Messsage Remove reference to .decrypt(
+ -Message Remove reference to .decrypt(
 ```
 
 - Convert the resource to JSON

@@ -100,10 +100,13 @@ Creates a connector customizer version
 
 .DESCRIPTION
 
-Creates a new version for the customizer.  **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
+Creates a new version for the customizer.
 
 .PARAMETER Id
 The id of the connector customizer.
+
+.PARAMETER Body
+A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime.
 
 .PARAMETER WithHttpInfo
 
@@ -119,6 +122,9 @@ function New-ConnectorCustomizerVersionV1 {
         [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
         [String]
         ${Id},
+        [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [System.IO.FileInfo]
+        ${Body},
         [Switch]
         $WithHttpInfo
     )
@@ -139,11 +145,31 @@ function New-ConnectorCustomizerVersionV1 {
         # HTTP header 'Accept' (if needed)
         $LocalVarAccepts = @('application/json')
 
+        # HTTP header 'Content-Type'
+        $LocalVarContentTypes = @('application/zip')
+
         $LocalVarUri = '/connector-customizers/v1/{id}/versions'
         if (!$Id) {
             throw "Error! The required parameter `Id` missing when calling createConnectorCustomizerVersionV1."
         }
         $LocalVarUri = $LocalVarUri.replace('{id}', [System.Web.HTTPUtility]::UrlEncode($Id))
+
+        if (!$Body) {
+            throw "Error! The required parameter `Body` missing when calling createConnectorCustomizerVersionV1."
+        }
+
+        if ($LocalVarContentTypes.Contains('application/json-patch+json') -or ($Body -is [array])) {
+            $LocalVarBodyParameter = $Body | ConvertTo-Json -AsArray -Depth 100
+        } else {
+            $LocalVarBodyParameter = $Body | ForEach-Object {
+            # Get array of names of object properties that can be cast to boolean TRUE
+            # PSObject.Properties - https://msdn.microsoft.com/en-us/library/system.management.automation.psobject.properties.aspx
+            $NonEmptyProperties = $_.psobject.Properties | Where-Object {$null -ne $_.Value} | Select-Object -ExpandProperty Name
+        
+            # Convert object to JSON with only non-empty properties
+            $_ | Select-Object -Property $NonEmptyProperties | ConvertTo-Json -Depth 100
+            }
+        }
 
         $LocalVarResult = Invoke-ApiClient -Method 'POST' `
                                 -Uri $LocalVarUri `

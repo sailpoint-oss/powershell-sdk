@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ParameterStorage' -name 'ParameterStorageParameter' {
     Context 'ParameterStorageParameter' {
         It 'Initialize-ParameterStorageParameter' {
             # a simple test to create an object
-            #$NewObject = Initialize-ParameterStorageParameter -Id "TEST_VALUE" -OwnerId "TEST_VALUE" -Type "TEST_VALUE" -Name "TEST_VALUE" -PrimaryField "TEST_VALUE" -PublicFields "TEST_VALUE" -Description "TEST_VALUE" -LastModifiedAt "TEST_VALUE" -LastModifiedBy "TEST_VALUE" -PrivateFieldsLastModifiedAt "TEST_VALUE" -PrivateFieldsLastModifiedBy "TEST_VALUE"
+            #$NewObject = Initialize-ParameterStorageParameter -Id "TEST_VALUE" -OwnerId "TEST_VALUE" -Type "TEST_VALUE" -Name "TEST_VALUE" -PrimaryField "TEST_VALUE" -PublicFields "TEST_VALUE" -Description "TEST_VALUE" -LastModifiedAt "TEST_VALUE" -LastModifiedBy "TEST_VALUE" -PrivateFieldsLastModifiedAt "TEST_VALUE" -PrivateFieldsLastModifiedBy "TEST_VALUE" -Enabled "TEST_VALUE" -HasReferences "TEST_VALUE" -Owner "TEST_VALUE"
             #$NewObject | Should -BeOfType ParameterStorageParameter
             #$NewObject.property | Should -Be 0
         }

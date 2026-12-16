@@ -21,9 +21,11 @@ The human-readable name of the RightSet.
 .PARAMETER Description
 A human-readable description of the RightSet.
 .PARAMETER Category
-The category of the RightSet.
+The category of the RightSet. Null when the RightSet has no category.
 .PARAMETER NestedConfig
 No description available.
+.PARAMETER TotalChildrenCount
+The total number of descendant RightSets of this RightSet.
 .PARAMETER Children
 List of child HierarchicalRightSets.
 .OUTPUTS
@@ -50,6 +52,9 @@ function Initialize-HierarchicalRightSet {
         [PSCustomObject]
         ${NestedConfig},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${TotalChildrenCount},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]
         ${Children}
     )
@@ -65,6 +70,7 @@ function Initialize-HierarchicalRightSet {
             "description" = ${Description}
             "category" = ${Category}
             "nestedConfig" = ${NestedConfig}
+            "totalChildrenCount" = ${TotalChildrenCount}
             "children" = ${Children}
         }
 
@@ -102,7 +108,7 @@ function ConvertFrom-JsonToHierarchicalRightSet {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in HierarchicalRightSet
-        $AllProperties = ("id", "name", "description", "category", "nestedConfig", "children")
+        $AllProperties = ("id", "name", "description", "category", "nestedConfig", "totalChildrenCount", "children")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -139,6 +145,12 @@ function ConvertFrom-JsonToHierarchicalRightSet {
             $NestedConfig = $JsonParameters.PSobject.Properties["nestedConfig"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "totalChildrenCount"))) { #optional property not found
+            $TotalChildrenCount = $null
+        } else {
+            $TotalChildrenCount = $JsonParameters.PSobject.Properties["totalChildrenCount"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "children"))) { #optional property not found
             $Children = $null
         } else {
@@ -151,6 +163,7 @@ function ConvertFrom-JsonToHierarchicalRightSet {
             "description" = ${Description}
             "category" = ${Category}
             "nestedConfig" = ${NestedConfig}
+            "totalChildrenCount" = ${TotalChildrenCount}
             "children" = ${Children}
         }
 

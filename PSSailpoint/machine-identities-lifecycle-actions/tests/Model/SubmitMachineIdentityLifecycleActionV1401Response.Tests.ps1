@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MachineIdentitiesLifecycleActions' -name 'SubmitMachi
     Context 'SubmitMachineIdentityLifecycleActionV1401Response' {
         It 'Initialize-SubmitMachineIdentityLifecycleActionV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-SubmitMachineIdentityLifecycleActionV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-SubmitMachineIdentityLifecycleActionV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType SubmitMachineIdentityLifecycleActionV1401Response
             #$NewObject.property | Should -Be 0
         }

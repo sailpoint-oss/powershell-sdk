@@ -19,7 +19,7 @@ The entitlement id
 .PARAMETER Name
 The entitlement name
 .PARAMETER Attribute
-The entitlement attribute name
+The entitlement attribute name. It can be null for entitlements that have no attribute name.
 .PARAMETER Value
 The value of the entitlement
 .PARAMETER SourceSchemaObjectType
@@ -27,7 +27,7 @@ The object type of the entitlement from the source schema
 .PARAMETER Description
 The description of the entitlement
 .PARAMETER PrivilegeLevel
-No description available.
+Privilege level of the entitlement. It is null when no privilege level is set.
 .PARAMETER Tags
 List of tags assigned to the entitlement
 .PARAMETER CloudGoverned

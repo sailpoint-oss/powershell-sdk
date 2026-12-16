@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Apps' -name 'GetSourceAppV1401Response' {
     Context 'GetSourceAppV1401Response' {
         It 'Initialize-GetSourceAppV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetSourceAppV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetSourceAppV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetSourceAppV1401Response
             #$NewObject.property | Should -Be 0
         }

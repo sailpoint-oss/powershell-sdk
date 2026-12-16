@@ -17,11 +17,11 @@ No description available.
 .PARAMETER Name
 Name of the attribute that is being previewed.
 .PARAMETER Value
-Value that was derived during the preview.
+No description available.
 .PARAMETER PreviousValue
-The value of the attribute before the preview.
+No description available.
 .PARAMETER ErrorMessages
-List of error messages
+A list of errors that may have been encountered. Null when there were no errors.
 .OUTPUTS
 
 IdentityAttributePreview<PSCustomObject>
@@ -34,10 +34,10 @@ function Initialize-IdentityAttributePreview {
         [String]
         ${Name},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [String]
+        [PSCustomObject]
         ${Value},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [String]
+        [PSCustomObject]
         ${PreviousValue},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]

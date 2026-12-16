@@ -108,7 +108,7 @@ function Compare-IdentitySnapshotsAccessTypeV1 {
         if (!$AccessType) {
             throw "Error! The required parameter `AccessType` missing when calling compareIdentitySnapshotsAccessTypeV1."
         }
-        $LocalVarUri = $LocalVarUri.replace('{accessType}', [System.Web.HTTPUtility]::UrlEncode($AccessType))
+        $LocalVarUri = $LocalVarUri.replace('{access-type}', [System.Web.HTTPUtility]::UrlEncode($AccessType))
 
         if (!$XSailPointExperimental) {
             throw "Error! The required parameter `XSailPointExperimental` missing when calling compareIdentitySnapshotsAccessTypeV1."
@@ -198,7 +198,7 @@ A switch when turned on will return a hash table of Response, StatusCode and Hea
 
 .OUTPUTS
 
-IdentityCompareResponse[]
+IdentityCompareResponse
 #>
 function Compare-IdentitySnapshotsV1 {
     [CmdletBinding()]
@@ -291,7 +291,7 @@ function Compare-IdentitySnapshotsV1 {
                                 -QueryParameters $LocalVarQueryParameters `
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
-                                -ReturnType "IdentityCompareResponse[]" `
+                                -ReturnType "IdentityCompareResponse" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {
@@ -321,7 +321,7 @@ Use this header to enable this experimental API.
 The optional instant until which access events are returned
 
 .PARAMETER EventTypes
-An optional list of event types to return.  If null or empty, all events are returned
+An optional list of event types to return. If null or empty, all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged, AccountStatusChanged, IdentityStatusChanged.
 
 .PARAMETER AccessItemTypes
 An optional list of access item types (app, account, entitlement, etc...) to return.   If null or empty, all access items types are returned

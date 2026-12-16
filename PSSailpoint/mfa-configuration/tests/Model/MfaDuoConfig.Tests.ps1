@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MfaConfiguration' -name 'MfaDuoConfig' {
     Context 'MfaDuoConfig' {
         It 'Initialize-MfaDuoConfig' {
             # a simple test to create an object
-            #$NewObject = Initialize-MfaDuoConfig -MfaMethod "TEST_VALUE" -Enabled "TEST_VALUE" -VarHost "TEST_VALUE" -AccessKey "TEST_VALUE" -IdentityAttribute "TEST_VALUE" -ConfigProperties "TEST_VALUE"
+            #$NewObject = Initialize-MfaDuoConfig -MfaMethod "TEST_VALUE" -Enabled "TEST_VALUE" -VarHost "TEST_VALUE" -AccessKey "TEST_VALUE" -IdentityAttribute "TEST_VALUE" -SecretKey "TEST_VALUE" -IntegrationKey "TEST_VALUE"
             #$NewObject | Should -BeOfType MfaDuoConfig
             #$NewObject.property | Should -Be 0
         }

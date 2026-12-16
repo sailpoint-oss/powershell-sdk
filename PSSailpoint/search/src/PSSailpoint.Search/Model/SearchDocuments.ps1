@@ -34,128 +34,140 @@ function ConvertFrom-JsonToSearchDocuments {
         $matchType = $null
         $matchInstance = $null
 
-        # try to match AccessProfileDocuments defined in the oneOf schemas
-        try {
-            $matchInstance = ConvertFrom-JsonToAccessProfileDocuments $Json
+        if ($match -ne 0) { # no match yet
+            # try to match AccessProfileDocuments defined in the anyOf schemas
+            try {
+                $matchInstance = ConvertFrom-JsonToAccessProfileDocuments $Json
 
-            foreach($property in $matchInstance.PsObject.Properties) {
-                if ($null -ne $property.Value) {
-                    $matchType = "AccessProfileDocuments"
-                    $match++
-                    break
+                foreach($property in $matchInstance.PsObject.Properties) {
+                    if ($null -ne $property.Value) {
+                        $matchType = "AccessProfileDocuments"
+                        $match++
+                        break
+                    }
                 }
+            } catch {
+                # fail to match the schema defined in anyOf, proceed to the next one
+                Write-Debug "Failed to match 'AccessProfileDocuments' defined in anyOf (SearchDocuments). Proceeding to the next one if any."
             }
-        } catch {
-            # fail to match the schema defined in oneOf, proceed to the next one
-            Write-Debug "Failed to match 'AccessProfileDocuments' defined in oneOf (SearchDocuments). Proceeding to the next one if any."
         }
 
-        # try to match AccountActivityDocuments defined in the oneOf schemas
-        try {
-            $matchInstance = ConvertFrom-JsonToAccountActivityDocuments $Json
+        if ($match -ne 0) { # no match yet
+            # try to match AccountActivityDocuments defined in the anyOf schemas
+            try {
+                $matchInstance = ConvertFrom-JsonToAccountActivityDocuments $Json
 
-            foreach($property in $matchInstance.PsObject.Properties) {
-                if ($null -ne $property.Value) {
-                    $matchType = "AccountActivityDocuments"
-                    $match++
-                    break
+                foreach($property in $matchInstance.PsObject.Properties) {
+                    if ($null -ne $property.Value) {
+                        $matchType = "AccountActivityDocuments"
+                        $match++
+                        break
+                    }
                 }
+            } catch {
+                # fail to match the schema defined in anyOf, proceed to the next one
+                Write-Debug "Failed to match 'AccountActivityDocuments' defined in anyOf (SearchDocuments). Proceeding to the next one if any."
             }
-        } catch {
-            # fail to match the schema defined in oneOf, proceed to the next one
-            Write-Debug "Failed to match 'AccountActivityDocuments' defined in oneOf (SearchDocuments). Proceeding to the next one if any."
         }
 
-        # try to match EntitlementDocuments defined in the oneOf schemas
-        try {
-            $matchInstance = ConvertFrom-JsonToEntitlementDocuments $Json
+        if ($match -ne 0) { # no match yet
+            # try to match EntitlementDocuments defined in the anyOf schemas
+            try {
+                $matchInstance = ConvertFrom-JsonToEntitlementDocuments $Json
 
-            foreach($property in $matchInstance.PsObject.Properties) {
-                if ($null -ne $property.Value) {
-                    $matchType = "EntitlementDocuments"
-                    $match++
-                    break
+                foreach($property in $matchInstance.PsObject.Properties) {
+                    if ($null -ne $property.Value) {
+                        $matchType = "EntitlementDocuments"
+                        $match++
+                        break
+                    }
                 }
+            } catch {
+                # fail to match the schema defined in anyOf, proceed to the next one
+                Write-Debug "Failed to match 'EntitlementDocuments' defined in anyOf (SearchDocuments). Proceeding to the next one if any."
             }
-        } catch {
-            # fail to match the schema defined in oneOf, proceed to the next one
-            Write-Debug "Failed to match 'EntitlementDocuments' defined in oneOf (SearchDocuments). Proceeding to the next one if any."
         }
 
-        # try to match EventDocuments defined in the oneOf schemas
-        try {
-            $matchInstance = ConvertFrom-JsonToEventDocuments $Json
+        if ($match -ne 0) { # no match yet
+            # try to match EventDocuments defined in the anyOf schemas
+            try {
+                $matchInstance = ConvertFrom-JsonToEventDocuments $Json
 
-            foreach($property in $matchInstance.PsObject.Properties) {
-                if ($null -ne $property.Value) {
-                    $matchType = "EventDocuments"
-                    $match++
-                    break
+                foreach($property in $matchInstance.PsObject.Properties) {
+                    if ($null -ne $property.Value) {
+                        $matchType = "EventDocuments"
+                        $match++
+                        break
+                    }
                 }
+            } catch {
+                # fail to match the schema defined in anyOf, proceed to the next one
+                Write-Debug "Failed to match 'EventDocuments' defined in anyOf (SearchDocuments). Proceeding to the next one if any."
             }
-        } catch {
-            # fail to match the schema defined in oneOf, proceed to the next one
-            Write-Debug "Failed to match 'EventDocuments' defined in oneOf (SearchDocuments). Proceeding to the next one if any."
         }
 
-        # try to match IdentityDocuments defined in the oneOf schemas
-        try {
-            $matchInstance = ConvertFrom-JsonToIdentityDocuments $Json
+        if ($match -ne 0) { # no match yet
+            # try to match IdentityDocuments defined in the anyOf schemas
+            try {
+                $matchInstance = ConvertFrom-JsonToIdentityDocuments $Json
 
-            foreach($property in $matchInstance.PsObject.Properties) {
-                if ($null -ne $property.Value) {
-                    $matchType = "IdentityDocuments"
-                    $match++
-                    break
+                foreach($property in $matchInstance.PsObject.Properties) {
+                    if ($null -ne $property.Value) {
+                        $matchType = "IdentityDocuments"
+                        $match++
+                        break
+                    }
                 }
+            } catch {
+                # fail to match the schema defined in anyOf, proceed to the next one
+                Write-Debug "Failed to match 'IdentityDocuments' defined in anyOf (SearchDocuments). Proceeding to the next one if any."
             }
-        } catch {
-            # fail to match the schema defined in oneOf, proceed to the next one
-            Write-Debug "Failed to match 'IdentityDocuments' defined in oneOf (SearchDocuments). Proceeding to the next one if any."
         }
 
-        # try to match RoleDocuments defined in the oneOf schemas
-        try {
-            $matchInstance = ConvertFrom-JsonToRoleDocuments $Json
+        if ($match -ne 0) { # no match yet
+            # try to match RoleDocuments defined in the anyOf schemas
+            try {
+                $matchInstance = ConvertFrom-JsonToRoleDocuments $Json
 
-            foreach($property in $matchInstance.PsObject.Properties) {
-                if ($null -ne $property.Value) {
-                    $matchType = "RoleDocuments"
-                    $match++
-                    break
+                foreach($property in $matchInstance.PsObject.Properties) {
+                    if ($null -ne $property.Value) {
+                        $matchType = "RoleDocuments"
+                        $match++
+                        break
+                    }
                 }
+            } catch {
+                # fail to match the schema defined in anyOf, proceed to the next one
+                Write-Debug "Failed to match 'RoleDocuments' defined in anyOf (SearchDocuments). Proceeding to the next one if any."
             }
-        } catch {
-            # fail to match the schema defined in oneOf, proceed to the next one
-            Write-Debug "Failed to match 'RoleDocuments' defined in oneOf (SearchDocuments). Proceeding to the next one if any."
         }
 
-        # try to match WorkflowSummaryDocuments defined in the oneOf schemas
-        try {
-            $matchInstance = ConvertFrom-JsonToWorkflowSummaryDocuments $Json
+        if ($match -ne 0) { # no match yet
+            # try to match WorkflowSummaryDocuments defined in the anyOf schemas
+            try {
+                $matchInstance = ConvertFrom-JsonToWorkflowSummaryDocuments $Json
 
-            foreach($property in $matchInstance.PsObject.Properties) {
-                if ($null -ne $property.Value) {
-                    $matchType = "WorkflowSummaryDocuments"
-                    $match++
-                    break
+                foreach($property in $matchInstance.PsObject.Properties) {
+                    if ($null -ne $property.Value) {
+                        $matchType = "WorkflowSummaryDocuments"
+                        $match++
+                        break
+                    }
                 }
+            } catch {
+                # fail to match the schema defined in anyOf, proceed to the next one
+                Write-Debug "Failed to match 'WorkflowSummaryDocuments' defined in anyOf (SearchDocuments). Proceeding to the next one if any."
             }
-        } catch {
-            # fail to match the schema defined in oneOf, proceed to the next one
-            Write-Debug "Failed to match 'WorkflowSummaryDocuments' defined in oneOf (SearchDocuments). Proceeding to the next one if any."
         }
 
-        if ($match -gt 1) {
-            throw "Error! The JSON payload matches more than one type defined in oneOf schemas ([AccessProfileDocuments, AccountActivityDocuments, EntitlementDocuments, EventDocuments, IdentityDocuments, RoleDocuments, WorkflowSummaryDocuments]). JSON Payload: $($Json)"
-        } elseif ($match -eq 1) {
+        if ($match -eq 1) {
             return [PSCustomObject]@{
                 "ActualType" = ${matchType}
                 "ActualInstance" = ${matchInstance}
-                "OneOfSchemas" = @("AccessProfileDocuments", "AccountActivityDocuments", "EntitlementDocuments", "EventDocuments", "IdentityDocuments", "RoleDocuments", "WorkflowSummaryDocuments")
+                "anyOfSchemas" = @("AccessProfileDocuments", "AccountActivityDocuments", "EntitlementDocuments", "EventDocuments", "IdentityDocuments", "RoleDocuments", "WorkflowSummaryDocuments")
             }
         } else {
-            throw "Error! The JSON payload doesn't matches any type defined in oneOf schemas ([AccessProfileDocuments, AccountActivityDocuments, EntitlementDocuments, EventDocuments, IdentityDocuments, RoleDocuments, WorkflowSummaryDocuments]). JSON Payload: $($Json)"
+            throw "Error! The JSON payload doesn't matches any type defined in anyOf schemas ([AccessProfileDocuments, AccountActivityDocuments, EntitlementDocuments, EventDocuments, IdentityDocuments, RoleDocuments, WorkflowSummaryDocuments]). JSON Payload: $($Json)"
         }
     }
 }

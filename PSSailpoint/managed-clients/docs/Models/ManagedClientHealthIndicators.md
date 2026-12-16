@@ -17,7 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'ManagedClientHealthIndicators', 'Mana
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Body** | [**ManagedClientHealthIndicatorsBody**](managed-client-health-indicators-body) |  | [required]
-**Status** |  **Enum** [  "NORMAL",    "UNDEFINED",    "WARNING",    "ERROR",    "FAILED" ] | Top-level status of the Managed Client | [required]
+**Status** |  **Enum** [  "NORMAL",    "UNDEFINED",    "NOT_CONFIGURED",    "NO_CLIENTS",    "CONFIGURING",    "WARNING",    "ERROR",    "FAILED",    "BUSY" ] | Top-level status of the Managed Client | [required]
 **Type** |  **Enum** [  "VA",    "CCG" ] | Type of the Managed Client | [required]
 **Timestamp** | **System.DateTime** | Timestamp when this report was generated | [required]
 

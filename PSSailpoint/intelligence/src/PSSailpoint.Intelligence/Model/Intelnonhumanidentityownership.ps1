@@ -18,6 +18,14 @@ Non-human identities the human owns, grouped by subtype category. Present only w
 Ownership for non-human identities with subtype AI Agent.
 .PARAMETER Applications
 Ownership for non-human identities with subtype Application.
+.PARAMETER McpServers
+Ownership for non-human identities with subtype MCP Server.
+.PARAMETER Credentials
+Ownership for non-human identities with subtype Credential.
+.PARAMETER MachineAccounts
+Ownership for non-human identities with subtype Machine Account.
+.PARAMETER Endpoints
+Ownership for non-human identities with subtype Endpoint.
 .OUTPUTS
 
 Intelnonhumanidentityownership<PSCustomObject>
@@ -31,7 +39,19 @@ function Initialize-Intelnonhumanidentityownership {
         ${Agents},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${Applications}
+        ${Applications},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${McpServers},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${Credentials},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${MachineAccounts},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${Endpoints}
     )
 
     Process {
@@ -50,6 +70,10 @@ function Initialize-Intelnonhumanidentityownership {
         $PSO = [PSCustomObject]@{
             "agents" = ${Agents}
             "applications" = ${Applications}
+            "mcpServers" = ${McpServers}
+            "credentials" = ${Credentials}
+            "machineAccounts" = ${MachineAccounts}
+            "endpoints" = ${Endpoints}
         }
 
         return $PSO
@@ -86,7 +110,7 @@ function ConvertFrom-JsonToIntelnonhumanidentityownership {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in Intelnonhumanidentityownership
-        $AllProperties = ("agents", "applications")
+        $AllProperties = ("agents", "applications", "mcpServers", "credentials", "machineAccounts", "endpoints")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -109,9 +133,37 @@ function ConvertFrom-JsonToIntelnonhumanidentityownership {
             $Applications = $JsonParameters.PSobject.Properties["applications"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "mcpServers"))) { #optional property not found
+            $McpServers = $null
+        } else {
+            $McpServers = $JsonParameters.PSobject.Properties["mcpServers"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "credentials"))) { #optional property not found
+            $Credentials = $null
+        } else {
+            $Credentials = $JsonParameters.PSobject.Properties["credentials"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "machineAccounts"))) { #optional property not found
+            $MachineAccounts = $null
+        } else {
+            $MachineAccounts = $JsonParameters.PSobject.Properties["machineAccounts"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "endpoints"))) { #optional property not found
+            $Endpoints = $null
+        } else {
+            $Endpoints = $JsonParameters.PSobject.Properties["endpoints"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "agents" = ${Agents}
             "applications" = ${Applications}
+            "mcpServers" = ${McpServers}
+            "credentials" = ${Credentials}
+            "machineAccounts" = ${MachineAccounts}
+            "endpoints" = ${Endpoints}
         }
 
         return $PSO

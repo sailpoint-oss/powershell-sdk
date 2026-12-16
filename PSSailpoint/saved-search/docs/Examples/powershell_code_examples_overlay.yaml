@@ -144,19 +144,39 @@
           },
           "sort" : [ "displayName" ],
           "filters" : {
-            "terms" : [ "account_count", "account_count" ],
-            "range" : {
-              "lower" : {
-                "inclusive" : false,
-                "value" : "1"
-              },
-              "upper" : {
-                "inclusive" : false,
-                "value" : "1"
+            "attributes.cloudAuthoritativeSource" : {
+              "type" : "EXISTS",
+              "exclude" : true
+            },
+            "accessCount" : {
+              "type" : "RANGE",
+              "range" : {
+                "lower" : {
+                  "value" : "3"
+                }
               }
             },
-            "exclude" : false,
-            "type" : "RANGE"
+            "created" : {
+              "type" : "RANGE",
+              "range" : {
+                "lower" : {
+                  "value" : "2019-12-01",
+                  "inclusive" : true
+                },
+                "upper" : {
+                  "value" : "2020-01-01"
+                }
+              }
+            },
+            "source.name" : {
+              "type" : "TERMS",
+              "terms" : [ "HR Employees", "Corporate Active Directory" ],
+              "exclude" : true
+            },
+            "protected" : {
+              "type" : "TERMS",
+              "terms" : [ "true" ]
+            }
           },
           "ownerId" : "2c91808568c529c60168cca6f90c1313",
           "indices" : [ "identities" ],

@@ -15,7 +15,7 @@ No summary available.
 No description available.
 
 .PARAMETER Alias
-Human-readable deterministic alias unique per tenant. Letters, numbers, dashes only; no leading/trailing/consecutive dashes. Normalized to lowercase on write.
+Human-readable deterministic alias unique per tenant. Lowercase letters, numbers and dashes only; no leading/trailing/consecutive dashes. The service rejects uppercase letters with 400.
 .PARAMETER Name
 Localized string keyed by locale code. At least one non-empty locale entry is required on create/update. Conventionally includes `en`.
 .PARAMETER Description
@@ -41,7 +41,7 @@ function Initialize-CreateUIPluginRequest {
     [CmdletBinding()]
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidatePattern("^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$")]
+        [ValidatePattern("^[a-z0-9]+(?:-[a-z0-9]+)*$")]
         [String]
         ${Alias},
         [Parameter(ValueFromPipelineByPropertyName = $true)]

@@ -34,6 +34,18 @@ No description available.
 ID of the role.
 .PARAMETER Name
 Name of the role.
+.PARAMETER AccessModelMetadata
+Access model metadata values assigned to the object.
+.PARAMETER GlobalSegment
+Indicates whether the object is visible to all identities, regardless of segments.
+.PARAMETER Owners
+Owners of the object.
+.PARAMETER DimensionCount
+Number of dimensions in the role.
+.PARAMETER PrivilegeLevel
+No description available.
+.PARAMETER RequireEndDate
+Indicates whether a request for the role must have an end date.
 .PARAMETER AccessProfiles
 Access profiles included with the role.
 .PARAMETER AccessProfileCount
@@ -106,6 +118,24 @@ function Initialize-RoleDocuments {
         ${Name},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]
+        ${AccessModelMetadata},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${GlobalSegment} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${Owners},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Int32]]
+        ${DimensionCount},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${PrivilegeLevel},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${RequireEndDate} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
         ${AccessProfiles},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Int32]]
@@ -176,6 +206,12 @@ function Initialize-RoleDocuments {
             "owner" = ${Owner}
             "id" = ${Id}
             "name" = ${Name}
+            "accessModelMetadata" = ${AccessModelMetadata}
+            "globalSegment" = ${GlobalSegment}
+            "owners" = ${Owners}
+            "dimensionCount" = ${DimensionCount}
+            "privilegeLevel" = ${PrivilegeLevel}
+            "requireEndDate" = ${RequireEndDate}
             "accessProfiles" = ${AccessProfiles}
             "accessProfileCount" = ${AccessProfileCount}
             "tags" = ${Tags}
@@ -228,7 +264,7 @@ function ConvertFrom-JsonToRoleDocuments {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in RoleDocuments
-        $AllProperties = ("description", "created", "modified", "synced", "enabled", "requestable", "requestCommentsRequired", "owner", "id", "name", "accessProfiles", "accessProfileCount", "tags", "segments", "segmentCount", "entitlements", "entitlementCount", "dimensional", "dimensionSchemaAttributeCount", "dimensionSchemaAttributes", "dimensions", "pod", "org", "_type", "type", "_index")
+        $AllProperties = ("description", "created", "modified", "synced", "enabled", "requestable", "requestCommentsRequired", "owner", "id", "name", "accessModelMetadata", "globalSegment", "owners", "dimensionCount", "privilegeLevel", "requireEndDate", "accessProfiles", "accessProfileCount", "tags", "segments", "segmentCount", "entitlements", "entitlementCount", "dimensional", "dimensionSchemaAttributeCount", "dimensionSchemaAttributes", "dimensions", "pod", "org", "_type", "type", "_index")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -297,6 +333,42 @@ function ConvertFrom-JsonToRoleDocuments {
             $Owner = $null
         } else {
             $Owner = $JsonParameters.PSobject.Properties["owner"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessModelMetadata"))) { #optional property not found
+            $AccessModelMetadata = $null
+        } else {
+            $AccessModelMetadata = $JsonParameters.PSobject.Properties["accessModelMetadata"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "globalSegment"))) { #optional property not found
+            $GlobalSegment = $null
+        } else {
+            $GlobalSegment = $JsonParameters.PSobject.Properties["globalSegment"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "owners"))) { #optional property not found
+            $Owners = $null
+        } else {
+            $Owners = $JsonParameters.PSobject.Properties["owners"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "dimensionCount"))) { #optional property not found
+            $DimensionCount = $null
+        } else {
+            $DimensionCount = $JsonParameters.PSobject.Properties["dimensionCount"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "privilegeLevel"))) { #optional property not found
+            $PrivilegeLevel = $null
+        } else {
+            $PrivilegeLevel = $JsonParameters.PSobject.Properties["privilegeLevel"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "requireEndDate"))) { #optional property not found
+            $RequireEndDate = $null
+        } else {
+            $RequireEndDate = $JsonParameters.PSobject.Properties["requireEndDate"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "accessProfiles"))) { #optional property not found
@@ -406,6 +478,12 @@ function ConvertFrom-JsonToRoleDocuments {
             "owner" = ${Owner}
             "id" = ${Id}
             "name" = ${Name}
+            "accessModelMetadata" = ${AccessModelMetadata}
+            "globalSegment" = ${GlobalSegment}
+            "owners" = ${Owners}
+            "dimensionCount" = ${DimensionCount}
+            "privilegeLevel" = ${PrivilegeLevel}
+            "requireEndDate" = ${RequireEndDate}
             "accessProfiles" = ${AccessProfiles}
             "accessProfileCount" = ${AccessProfileCount}
             "tags" = ${Tags}

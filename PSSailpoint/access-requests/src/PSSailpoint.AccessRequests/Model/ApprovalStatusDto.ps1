@@ -18,10 +18,18 @@ No description available.
 Unique identifier for the approval. May be null; use the `approvalIds` list on the item status to get the populated approval IDs.
 .PARAMETER Forwarded
 True if the request for this item was forwarded from one owner to another.
+.PARAMETER ForwardHistory
+The history of approval forward action.
 .PARAMETER OriginalOwner
 No description available.
 .PARAMETER CurrentOwner
 No description available.
+.PARAMETER CurrentOwners
+Current owners of the work item, when it is assigned to several owners or owner groups.
+.PARAMETER ReviewedBy
+No description available.
+.PARAMETER ReviewedByIdentities
+Identities or groups that reviewed the item, with their decisions.
 .PARAMETER Modified
 Time at which item was modified.
 .PARAMETER Status
@@ -32,8 +40,16 @@ No description available.
 If the request failed, includes any error messages that were generated.
 .PARAMETER Comment
 Comment, if any, provided by the approver.
+.PARAMETER ApproverComments
+Comments added by approvers on this approval step.
+.PARAMETER StartDate
+The date the access is scheduled to be provisioned (sunrise date), if one was requested.
 .PARAMETER RemoveDate
 The date the role or access profile or entitlement is no longer assigned to the specified identity.
+.PARAMETER TimeoutConfig
+No description available.
+.PARAMETER ApprovalCriteria
+No description available.
 .OUTPUTS
 
 ApprovalStatusDto<PSCustomObject>
@@ -49,11 +65,23 @@ function Initialize-ApprovalStatusDto {
         [System.Nullable[Boolean]]
         ${Forwarded} = $false,
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${ForwardHistory},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
         ${OriginalOwner},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
         ${CurrentOwner},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${CurrentOwners},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${ReviewedBy},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${ReviewedByIdentities},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[System.DateTime]]
         ${Modified},
@@ -72,8 +100,20 @@ function Initialize-ApprovalStatusDto {
         [String]
         ${Comment},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${ApproverComments},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[System.DateTime]]
-        ${RemoveDate}
+        ${StartDate},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[System.DateTime]]
+        ${RemoveDate},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${TimeoutConfig},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${ApprovalCriteria}
     )
 
     Process {
@@ -84,14 +124,22 @@ function Initialize-ApprovalStatusDto {
         $PSO = [PSCustomObject]@{
             "approvalId" = ${ApprovalId}
             "forwarded" = ${Forwarded}
+            "forwardHistory" = ${ForwardHistory}
             "originalOwner" = ${OriginalOwner}
             "currentOwner" = ${CurrentOwner}
+            "currentOwners" = ${CurrentOwners}
+            "reviewedBy" = ${ReviewedBy}
+            "reviewedByIdentities" = ${ReviewedByIdentities}
             "modified" = ${Modified}
             "status" = ${Status}
             "scheme" = ${Scheme}
             "errorMessages" = ${ErrorMessages}
             "comment" = ${Comment}
+            "approverComments" = ${ApproverComments}
+            "startDate" = ${StartDate}
             "removeDate" = ${RemoveDate}
+            "timeoutConfig" = ${TimeoutConfig}
+            "approvalCriteria" = ${ApprovalCriteria}
         }
 
         return $PSO
@@ -128,7 +176,7 @@ function ConvertFrom-JsonToApprovalStatusDto {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ApprovalStatusDto
-        $AllProperties = ("approvalId", "forwarded", "originalOwner", "currentOwner", "modified", "status", "scheme", "errorMessages", "comment", "removeDate")
+        $AllProperties = ("approvalId", "forwarded", "forwardHistory", "originalOwner", "currentOwner", "currentOwners", "reviewedBy", "reviewedByIdentities", "modified", "status", "scheme", "errorMessages", "comment", "approverComments", "startDate", "removeDate", "timeoutConfig", "approvalCriteria")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -147,6 +195,12 @@ function ConvertFrom-JsonToApprovalStatusDto {
             $Forwarded = $JsonParameters.PSobject.Properties["forwarded"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "forwardHistory"))) { #optional property not found
+            $ForwardHistory = $null
+        } else {
+            $ForwardHistory = $JsonParameters.PSobject.Properties["forwardHistory"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "originalOwner"))) { #optional property not found
             $OriginalOwner = $null
         } else {
@@ -157,6 +211,24 @@ function ConvertFrom-JsonToApprovalStatusDto {
             $CurrentOwner = $null
         } else {
             $CurrentOwner = $JsonParameters.PSobject.Properties["currentOwner"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "currentOwners"))) { #optional property not found
+            $CurrentOwners = $null
+        } else {
+            $CurrentOwners = $JsonParameters.PSobject.Properties["currentOwners"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "reviewedBy"))) { #optional property not found
+            $ReviewedBy = $null
+        } else {
+            $ReviewedBy = $JsonParameters.PSobject.Properties["reviewedBy"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "reviewedByIdentities"))) { #optional property not found
+            $ReviewedByIdentities = $null
+        } else {
+            $ReviewedByIdentities = $JsonParameters.PSobject.Properties["reviewedByIdentities"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "modified"))) { #optional property not found
@@ -189,23 +261,55 @@ function ConvertFrom-JsonToApprovalStatusDto {
             $Comment = $JsonParameters.PSobject.Properties["comment"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "approverComments"))) { #optional property not found
+            $ApproverComments = $null
+        } else {
+            $ApproverComments = $JsonParameters.PSobject.Properties["approverComments"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "startDate"))) { #optional property not found
+            $StartDate = $null
+        } else {
+            $StartDate = $JsonParameters.PSobject.Properties["startDate"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "removeDate"))) { #optional property not found
             $RemoveDate = $null
         } else {
             $RemoveDate = $JsonParameters.PSobject.Properties["removeDate"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "timeoutConfig"))) { #optional property not found
+            $TimeoutConfig = $null
+        } else {
+            $TimeoutConfig = $JsonParameters.PSobject.Properties["timeoutConfig"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "approvalCriteria"))) { #optional property not found
+            $ApprovalCriteria = $null
+        } else {
+            $ApprovalCriteria = $JsonParameters.PSobject.Properties["approvalCriteria"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "approvalId" = ${ApprovalId}
             "forwarded" = ${Forwarded}
+            "forwardHistory" = ${ForwardHistory}
             "originalOwner" = ${OriginalOwner}
             "currentOwner" = ${CurrentOwner}
+            "currentOwners" = ${CurrentOwners}
+            "reviewedBy" = ${ReviewedBy}
+            "reviewedByIdentities" = ${ReviewedByIdentities}
             "modified" = ${Modified}
             "status" = ${Status}
             "scheme" = ${Scheme}
             "errorMessages" = ${ErrorMessages}
             "comment" = ${Comment}
+            "approverComments" = ${ApproverComments}
+            "startDate" = ${StartDate}
             "removeDate" = ${RemoveDate}
+            "timeoutConfig" = ${TimeoutConfig}
+            "approvalCriteria" = ${ApprovalCriteria}
         }
 
         return $PSO

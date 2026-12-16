@@ -9,6 +9,7 @@ docs/AccessItemReviewedBy.md
 docs/AccessRequestApprovalsApi.md
 docs/AccessRequestApprovalsApideveloperSite_code_examples.yaml
 docs/AccessRequestApproversListResponse.md
+docs/AccessRequestContext.md
 docs/AccessRequestItemForm.md
 docs/AccessRequestType.md
 docs/ApprovalForwardHistory.md
@@ -19,8 +20,9 @@ docs/CompletedApproval.md
 docs/CompletedApprovalPreApprovalTriggerResult.md
 docs/CompletedApprovalRequestedFor.md
 docs/CompletedApprovalRequesterComment.md
-docs/CompletedApprovalReviewerComment.md
 docs/CompletedApprovalState.md
+docs/ContextAttributeDto.md
+docs/ContextAttributeDtoValue.md
 docs/DtoType.md
 docs/EntitlementStateSnapshotJitDetail.md
 docs/ErrorMessageDto.md
@@ -33,6 +35,7 @@ docs/Methods/Index.md
 docs/OwnerDto.md
 docs/PendingApproval.md
 docs/PendingApprovalAction.md
+docs/PendingApprovalAssignmentContext.md
 docs/PendingApprovalForm.md
 docs/PendingApprovalMaxPermittedAccessDuration.md
 docs/PendingApprovalOwner.md
@@ -52,6 +55,7 @@ src/PSSailpoint.AccessRequestApprovals/Model/AccessItemRequestedFor.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/AccessItemRequester.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/AccessItemReviewedBy.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/AccessRequestApproversListResponse.ps1
+src/PSSailpoint.AccessRequestApprovals/Model/AccessRequestContext.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/AccessRequestItemForm.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/AccessRequestType.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/ApprovalForwardHistory.ps1
@@ -62,8 +66,9 @@ src/PSSailpoint.AccessRequestApprovals/Model/CompletedApproval.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/CompletedApprovalPreApprovalTriggerResult.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/CompletedApprovalRequestedFor.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/CompletedApprovalRequesterComment.ps1
-src/PSSailpoint.AccessRequestApprovals/Model/CompletedApprovalReviewerComment.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/CompletedApprovalState.ps1
+src/PSSailpoint.AccessRequestApprovals/Model/ContextAttributeDto.ps1
+src/PSSailpoint.AccessRequestApprovals/Model/ContextAttributeDtoValue.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/DtoType.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/EntitlementStateSnapshotJitDetail.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/ErrorMessageDto.ps1
@@ -75,6 +80,7 @@ src/PSSailpoint.AccessRequestApprovals/Model/LocaleOrigin.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/OwnerDto.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/PendingApproval.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/PendingApprovalAction.ps1
+src/PSSailpoint.AccessRequestApprovals/Model/PendingApprovalAssignmentContext.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/PendingApprovalForm.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/PendingApprovalMaxPermittedAccessDuration.ps1
 src/PSSailpoint.AccessRequestApprovals/Model/PendingApprovalOwner.ps1
@@ -100,6 +106,7 @@ tests/Model/AccessItemRequestedFor.Tests.ps1
 tests/Model/AccessItemRequester.Tests.ps1
 tests/Model/AccessItemReviewedBy.Tests.ps1
 tests/Model/AccessRequestApproversListResponse.Tests.ps1
+tests/Model/AccessRequestContext.Tests.ps1
 tests/Model/AccessRequestItemForm.Tests.ps1
 tests/Model/AccessRequestType.Tests.ps1
 tests/Model/ApprovalForwardHistory.Tests.ps1
@@ -110,8 +117,9 @@ tests/Model/CompletedApproval.Tests.ps1
 tests/Model/CompletedApprovalPreApprovalTriggerResult.Tests.ps1
 tests/Model/CompletedApprovalRequestedFor.Tests.ps1
 tests/Model/CompletedApprovalRequesterComment.Tests.ps1
-tests/Model/CompletedApprovalReviewerComment.Tests.ps1
 tests/Model/CompletedApprovalState.Tests.ps1
+tests/Model/ContextAttributeDto.Tests.ps1
+tests/Model/ContextAttributeDtoValue.Tests.ps1
 tests/Model/DtoType.Tests.ps1
 tests/Model/EntitlementStateSnapshotJitDetail.Tests.ps1
 tests/Model/ErrorMessageDto.Tests.ps1
@@ -123,6 +131,7 @@ tests/Model/LocaleOrigin.Tests.ps1
 tests/Model/OwnerDto.Tests.ps1
 tests/Model/PendingApproval.Tests.ps1
 tests/Model/PendingApprovalAction.Tests.ps1
+tests/Model/PendingApprovalAssignmentContext.Tests.ps1
 tests/Model/PendingApprovalForm.Tests.ps1
 tests/Model/PendingApprovalMaxPermittedAccessDuration.Tests.ps1
 tests/Model/PendingApprovalOwner.Tests.ps1

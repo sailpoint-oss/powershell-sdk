@@ -652,7 +652,7 @@ Start JIT activation workflow
 
 .DESCRIPTION
 
-Starts a JIT Privileged (JIT P) activation workflow for the given entitlement connection and duration. The service performs quick validation; the workflow performs additional validation.  The response is returned with HTTP 202 Accepted while the workflow initializes. 
+Starts a JIT Privileged (JIT P) activation workflow for the given entitlement connection and duration. The service performs quick validation; the workflow performs additional validation.  The response is returned with HTTP 202 Accepted while the workflow initializes. The service returns 404 when the entitlement connection does not exist. 
 
 .PARAMETER XSailPointExperimental
 Use this header to enable this experimental API.

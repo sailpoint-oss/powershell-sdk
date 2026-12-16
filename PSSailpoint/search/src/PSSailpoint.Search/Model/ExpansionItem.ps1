@@ -14,6 +14,8 @@ No summary available.
 
 No description available.
 
+.PARAMETER AccountUuid
+Unique ID of the account on the source, when the source has one.
 .PARAMETER AccountId
 The ID of the account
 .PARAMETER Cause
@@ -36,6 +38,9 @@ ExpansionItem<PSCustomObject>
 function Initialize-ExpansionItem {
     [CmdletBinding()]
     Param (
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${AccountUuid},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${AccountId},
@@ -65,6 +70,7 @@ function Initialize-ExpansionItem {
 
 
         $PSO = [PSCustomObject]@{
+            "accountUuid" = ${AccountUuid}
             "accountId" = ${AccountId}
             "cause" = ${Cause}
             "name" = ${Name}
@@ -108,11 +114,17 @@ function ConvertFrom-JsonToExpansionItem {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in ExpansionItem
-        $AllProperties = ("accountId", "cause", "name", "attributeRequest", "source", "id", "state")
+        $AllProperties = ("accountUuid", "accountId", "cause", "name", "attributeRequest", "source", "id", "state")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
             }
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "accountUuid"))) { #optional property not found
+            $AccountUuid = $null
+        } else {
+            $AccountUuid = $JsonParameters.PSobject.Properties["accountUuid"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "accountId"))) { #optional property not found
@@ -158,6 +170,7 @@ function ConvertFrom-JsonToExpansionItem {
         }
 
         $PSO = [PSCustomObject]@{
+            "accountUuid" = ${AccountUuid}
             "accountId" = ${AccountId}
             "cause" = ${Cause}
             "name" = ${Name}

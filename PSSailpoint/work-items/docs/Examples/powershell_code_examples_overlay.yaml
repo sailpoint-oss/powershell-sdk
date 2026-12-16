@@ -25,14 +25,20 @@
       label: SDK_tools/sdk/powershell/workitems/methods/work-items#approve-approval-items-in-bulk-v1
       source: |
         $Id = "ef38f94347e94562b5bb8424a56397d8" # String | The ID of the work item
+        $ApprovalItemsPayload = @"
+        {
+          "approvalItemIds" : [ "1a453d4d756240ac8a68ee829899f083", "2b564e5e867351bd9b79ff939900a194" ]
+        }
+        "@
         
         # Bulk approve approval items
         
         try {
-            Approve-ApprovalItemsInBulkV1 -Id $Id 
+            $Result = ConvertFrom-JsonToApprovalItemsPayload -Json $ApprovalItemsPayload
+            Approve-ApprovalItemsInBulkV1 -Id $Id -ApprovalItemsPayload $Result 
     
             # Below is a request that includes all optional parameters
-            # Approve-ApprovalItemsInBulkV1 -Id $Id   
+            # Approve-ApprovalItemsInBulkV1 -Id $Id -ApprovalItemsPayload $Result   
         } catch {
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Approve-ApprovalItemsInBulkV1"
             Write-Host $_.ErrorDetails
@@ -231,14 +237,20 @@
       label: SDK_tools/sdk/powershell/workitems/methods/work-items#reject-approval-items-in-bulk-v1
       source: |
         $Id = "ef38f94347e94562b5bb8424a56397d8" # String | The ID of the work item
+        $ApprovalItemsPayload = @"
+        {
+          "approvalItemIds" : [ "1a453d4d756240ac8a68ee829899f083", "2b564e5e867351bd9b79ff939900a194" ]
+        }
+        "@
         
         # Bulk reject approval items
         
         try {
-            Deny-ApprovalItemsInBulkV1 -Id $Id 
+            $Result = ConvertFrom-JsonToApprovalItemsPayload -Json $ApprovalItemsPayload
+            Deny-ApprovalItemsInBulkV1 -Id $Id -ApprovalItemsPayload $Result 
     
             # Below is a request that includes all optional parameters
-            # Deny-ApprovalItemsInBulkV1 -Id $Id   
+            # Deny-ApprovalItemsInBulkV1 -Id $Id -ApprovalItemsPayload $Result   
         } catch {
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Deny-ApprovalItemsInBulkV1"
             Write-Host $_.ErrorDetails

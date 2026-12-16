@@ -34,7 +34,7 @@ Name | Type | Description | Notes
 **HasEntitlements** | **Boolean** | Indicates if the account has entitlements | [optional] [default to $false]
 **Identity** | [**BaseReferenceDto**](base-reference-dto) |  | [optional] 
 **SourceOwner** | [**BaseReferenceDto**](base-reference-dto) |  | [optional] 
-**Features** | **String** | A string list containing the owning source's features | [optional] 
+**Features** | **String** | A comma-separated list of the features of the owning source. It is null when the source has no features. | [optional] 
 **Created** | **System.DateTime** | Creation date of the Object | [optional] 
 **Modified** | **System.DateTime** | Last modification date of the Object | [optional] 
 

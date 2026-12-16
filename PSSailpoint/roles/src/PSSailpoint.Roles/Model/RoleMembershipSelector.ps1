@@ -15,7 +15,7 @@ No summary available.
 When present, specifies that the Role is to be granted to Identities which either satisfy specific criteria or which are members of a given list of Identities.
 
 .PARAMETER Type
-No description available.
+Type of the Role's membership selector. It can be null in responses from the v2 (Search Lite) APIs when the role has no membership selector.
 .PARAMETER Criteria
 No description available.
 .PARAMETER Identities

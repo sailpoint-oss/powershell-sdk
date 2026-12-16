@@ -17,7 +17,7 @@ No description available.
 .PARAMETER ProductName
 Name of the Product
 .PARAMETER Url
-URL of the Product
+URL of the Product. Null for products that have no user interface URL.
 .PARAMETER ProductTenantId
 An identifier for a specific product-tenant combination
 .PARAMETER ProductRegion
@@ -29,7 +29,7 @@ API URL of the Product
 .PARAMETER Licenses
 No description available.
 .PARAMETER Attributes
-Additional attributes for a product
+Additional attributes for a product. Null when the product has no attributes.
 .PARAMETER Zone
 Zone
 .PARAMETER Status

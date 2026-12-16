@@ -25,9 +25,9 @@ Whether or not the it's a complex attribute assignment.
 .PARAMETER IgnoreCase
 Whether or not the attribute assignment should ignore case.
 .PARAMETER MatchMode
-The match mode of the attribute assignment.
+The match mode of the attribute assignment. This is null when no match mode is set.
 .PARAMETER FilterString
-The filter string of the attribute assignment.
+The filter string of the attribute assignment. This is null for a simple (not complex) assignment.
 .OUTPUTS
 
 CorrelationConfigAttributeAssignmentsInner<PSCustomObject>
@@ -110,7 +110,7 @@ function ConvertFrom-JsonToCorrelationConfigAttributeAssignmentsInner {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in CorrelationConfigAttributeAssignmentsInner
-        $AllProperties = ("property", "value", "operation", "complex", "ignoreCase", "matchMode", "filterString")
+        $AllProperties = ("property", "value", "operation", "complex", "ignoreCase", "matchMode", "filterString", "sequence")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -159,6 +159,12 @@ function ConvertFrom-JsonToCorrelationConfigAttributeAssignmentsInner {
             $FilterString = $JsonParameters.PSobject.Properties["filterString"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "sequence"))) { #optional property not found
+            $Sequence = $null
+        } else {
+            $Sequence = $JsonParameters.PSobject.Properties["sequence"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "property" = ${Property}
             "value" = ${Value}
@@ -167,6 +173,7 @@ function ConvertFrom-JsonToCorrelationConfigAttributeAssignmentsInner {
             "ignoreCase" = ${IgnoreCase}
             "matchMode" = ${MatchMode}
             "filterString" = ${FilterString}
+            "sequence" = ${Sequence}
         }
 
         return $PSO

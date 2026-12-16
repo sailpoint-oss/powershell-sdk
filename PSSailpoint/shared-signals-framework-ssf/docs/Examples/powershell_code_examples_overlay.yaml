@@ -47,7 +47,7 @@
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Remove-StreamV1"
             Write-Host $_.ErrorDetails
         }
-- path: /ssf/v1/jwks
+- path: /ssf/jwks
   method: GET
   xCodeSample:
     - lang: PowerShell
@@ -65,7 +65,7 @@
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-JWKSDataV1"
             Write-Host $_.ErrorDetails
         }
-- path: /.well-known/v1/ssf-configuration
+- path: /.well-known/ssf-configuration
   method: GET
   xCodeSample:
     - lang: PowerShell

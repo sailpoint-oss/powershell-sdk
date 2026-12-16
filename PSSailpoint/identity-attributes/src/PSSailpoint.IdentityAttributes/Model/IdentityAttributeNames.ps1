@@ -16,6 +16,8 @@ Identity attribute IDs.
 
 .PARAMETER Ids
 List of identity attributes' technical names.
+.PARAMETER EnsureNotUsedInCorrelation
+If true, the service checks that no identity attribute in the list is used in a correlation configuration before it deletes them.
 .OUTPUTS
 
 IdentityAttributeNames<PSCustomObject>
@@ -26,7 +28,10 @@ function Initialize-IdentityAttributeNames {
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String[]]
-        ${Ids}
+        ${Ids},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${EnsureNotUsedInCorrelation} = $false
     )
 
     Process {
@@ -36,6 +41,7 @@ function Initialize-IdentityAttributeNames {
 
         $PSO = [PSCustomObject]@{
             "ids" = ${Ids}
+            "ensureNotUsedInCorrelation" = ${EnsureNotUsedInCorrelation}
         }
 
         return $PSO
@@ -72,7 +78,7 @@ function ConvertFrom-JsonToIdentityAttributeNames {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in IdentityAttributeNames
-        $AllProperties = ("ids")
+        $AllProperties = ("ids", "ensureNotUsedInCorrelation")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -85,8 +91,15 @@ function ConvertFrom-JsonToIdentityAttributeNames {
             $Ids = $JsonParameters.PSobject.Properties["ids"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "ensureNotUsedInCorrelation"))) { #optional property not found
+            $EnsureNotUsedInCorrelation = $null
+        } else {
+            $EnsureNotUsedInCorrelation = $JsonParameters.PSobject.Properties["ensureNotUsedInCorrelation"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "ids" = ${Ids}
+            "ensureNotUsedInCorrelation" = ${EnsureNotUsedInCorrelation}
         }
 
         return $PSO

@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** |  **Enum** [  "LIFECYCLE_STATE",    "TASK_RESULT" ] | Deleted lifecycle state's DTO type. | [optional] 
 **Id** | **String** | Deleted lifecycle state ID. | [optional] 
-**Name** | **String** | Deleted lifecycle state's display name. | [optional] 
+**Name** | **String** | Deleted lifecycle state's display name. Can be null, for example for a task result reference. | [optional] 
 
 ## Examples
 

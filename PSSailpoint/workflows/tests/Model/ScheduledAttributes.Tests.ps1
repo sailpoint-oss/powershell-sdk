@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Workflows' -name 'ScheduledAttributes' {
     Context 'ScheduledAttributes' {
         It 'Initialize-ScheduledAttributes' {
             # a simple test to create an object
-            #$NewObject = Initialize-ScheduledAttributes -Frequency "TEST_VALUE" -TimeZone "TEST_VALUE" -CronString "TEST_VALUE" -WeeklyDays "TEST_VALUE" -WeeklyTimes "TEST_VALUE" -YearlyTimes "TEST_VALUE"
+            #$NewObject = Initialize-ScheduledAttributes -Id "TEST_VALUE" -IntegrationId "TEST_VALUE" -Frequency "TEST_VALUE" -TimeZone "TEST_VALUE" -CronString "TEST_VALUE" -DailyTimes "TEST_VALUE" -WeeklyDays "TEST_VALUE" -WeeklyTimes "TEST_VALUE" -MonthlyScheduleType "TEST_VALUE" -MonthlyDates "TEST_VALUE" -MonthlyTimes "TEST_VALUE" -MonthlyRelativeDates "TEST_VALUE" -YearlyScheduleType "TEST_VALUE" -YearlyMonths "TEST_VALUE" -YearlyDates "TEST_VALUE" -YearlyTimes "TEST_VALUE" -YearlyRelativeMonths "TEST_VALUE" -YearlyRelativeDates "TEST_VALUE"
             #$NewObject | Should -BeOfType ScheduledAttributes
             #$NewObject.property | Should -Be 0
         }

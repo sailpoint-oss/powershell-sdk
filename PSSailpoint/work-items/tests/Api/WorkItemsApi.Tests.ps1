@@ -16,7 +16,7 @@ Describe -tag 'PSSailpoint.WorkItems' -name 'WorkItemsApi' {
 
     Context 'Approve-ApprovalItemsInBulkV1' {
         It 'Test Approve-ApprovalItemsInBulkV1' {
-            #$TestResult = Approve-ApprovalItemsInBulkV1 -Id "TEST_VALUE"
+            #$TestResult = Approve-ApprovalItemsInBulkV1 -Id "TEST_VALUE" -ApprovalItemsPayload "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }
@@ -96,7 +96,7 @@ Describe -tag 'PSSailpoint.WorkItems' -name 'WorkItemsApi' {
 
     Context 'Deny-ApprovalItemsInBulkV1' {
         It 'Test Deny-ApprovalItemsInBulkV1' {
-            #$TestResult = Deny-ApprovalItemsInBulkV1 -Id "TEST_VALUE"
+            #$TestResult = Deny-ApprovalItemsInBulkV1 -Id "TEST_VALUE" -ApprovalItemsPayload "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }

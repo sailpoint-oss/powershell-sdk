@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'WorkflowTrigger', 'WorkflowTrigger']
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** |  **Enum** [  "EVENT",    "EXTERNAL",    "SCHEDULED",    "" ] | The trigger type | [required]
+**Type** |  **Enum** [  "EVENT",    "EXTERNAL",    "SCHEDULED",    "AccessRequestTrigger",    "" ] | The trigger type. `AccessRequestTrigger` is used by workflows that are attached to access requests. | [required]
 **DisplayName** | **String** | The trigger display name | [optional] 
 **Mode** |  **Enum** [  "basic",    "advanced" ] | Mode used by the trigger. | [optional] 
 **Attributes** | [**WorkflowTriggerAttributes**](workflow-trigger-attributes) |  | [required]

@@ -15,7 +15,7 @@ No summary available.
 Client Runtime Logging Configuration
 
 .PARAMETER ClientId
-Log configuration's client ID
+Log configuration's client ID. Null when the log configuration applies to all clients of the cluster.
 .PARAMETER DurationMinutes
 Duration in minutes for log configuration to remain in effect before resetting to defaults.
 .PARAMETER Expiration

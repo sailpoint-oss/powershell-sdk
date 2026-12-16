@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.RoleInsights' -name 'CreateRoleInsightRequestsV1401Re
     Context 'CreateRoleInsightRequestsV1401Response' {
         It 'Initialize-CreateRoleInsightRequestsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-CreateRoleInsightRequestsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-CreateRoleInsightRequestsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType CreateRoleInsightRequestsV1401Response
             #$NewObject.property | Should -Be 0
         }

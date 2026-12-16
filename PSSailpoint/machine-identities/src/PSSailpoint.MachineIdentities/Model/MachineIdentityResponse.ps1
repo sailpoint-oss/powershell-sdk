@@ -29,7 +29,7 @@ No description available.
 .PARAMETER SourceId
 The source id associated to the machine identity
 .PARAMETER Uuid
-The UUID associated to the machine identity directly aggregated from a source
+The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually.
 .PARAMETER ManuallyEdited
 Indicates if the machine identity has been manually edited
 .PARAMETER ManuallyCreated
@@ -37,9 +37,11 @@ Indicates if the machine identity has been manually created
 .PARAMETER Source
 The source of the machine identity
 .PARAMETER DatasetId
-The dataset id associated to the source in which the identity was retrieved from
+The dataset id associated to the source in which the identity was retrieved from. Null for machine identities that were created manually.
 .PARAMETER UserEntitlements
 The user entitlements associated to the machine identity
+.PARAMETER BusinessApplicationRefs
+Business Application references associated with this machine identity. Available when Business Applications is enabled for the tenant; null when it is not enabled. On create and patch, at most one reference is allowed and is persisted as a `MANUAL` correlation.
 .OUTPUTS
 
 MachineIdentityResponse<PSCustomObject>
@@ -86,7 +88,10 @@ function Initialize-MachineIdentityResponse {
         ${DatasetId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]
-        ${UserEntitlements}
+        ${UserEntitlements},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject[]]
+        ${BusinessApplicationRefs}
     )
 
     Process {
@@ -99,6 +104,10 @@ function Initialize-MachineIdentityResponse {
 
         if (!$Subtype) {
             throw "invalid value for 'Subtype', 'Subtype' cannot be null."
+        }
+
+        if (!$BusinessApplicationRefs -and $BusinessApplicationRefs.length -gt 1) {
+            throw "invalid value for 'BusinessApplicationRefs', number of items must be less than or equal to 1."
         }
 
 
@@ -116,6 +125,7 @@ function Initialize-MachineIdentityResponse {
             "source" = ${Source}
             "datasetId" = ${DatasetId}
             "userEntitlements" = ${UserEntitlements}
+            "businessApplicationRefs" = ${BusinessApplicationRefs}
         }
 
         return $PSO
@@ -152,7 +162,7 @@ function ConvertFrom-JsonToMachineIdentityResponse {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in MachineIdentityResponse
-        $AllProperties = ("id", "name", "created", "modified", "nativeIdentity", "description", "attributes", "subtype", "owners", "sourceId", "uuid", "manuallyEdited", "manuallyCreated", "source", "datasetId", "userEntitlements")
+        $AllProperties = ("id", "name", "created", "modified", "nativeIdentity", "description", "attributes", "subtype", "owners", "sourceId", "uuid", "manuallyEdited", "manuallyCreated", "source", "datasetId", "userEntitlements", "existsOnSource", "businessApplicationRefs", "effectiveSanctionedStatus", "privilegeLevel")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -259,6 +269,30 @@ function ConvertFrom-JsonToMachineIdentityResponse {
             $UserEntitlements = $JsonParameters.PSobject.Properties["userEntitlements"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "existsOnSource"))) { #optional property not found
+            $ExistsOnSource = $null
+        } else {
+            $ExistsOnSource = $JsonParameters.PSobject.Properties["existsOnSource"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "businessApplicationRefs"))) { #optional property not found
+            $BusinessApplicationRefs = $null
+        } else {
+            $BusinessApplicationRefs = $JsonParameters.PSobject.Properties["businessApplicationRefs"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "effectiveSanctionedStatus"))) { #optional property not found
+            $EffectiveSanctionedStatus = $null
+        } else {
+            $EffectiveSanctionedStatus = $JsonParameters.PSobject.Properties["effectiveSanctionedStatus"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "privilegeLevel"))) { #optional property not found
+            $PrivilegeLevel = $null
+        } else {
+            $PrivilegeLevel = $JsonParameters.PSobject.Properties["privilegeLevel"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
@@ -276,6 +310,10 @@ function ConvertFrom-JsonToMachineIdentityResponse {
             "source" = ${Source}
             "datasetId" = ${DatasetId}
             "userEntitlements" = ${UserEntitlements}
+            "existsOnSource" = ${ExistsOnSource}
+            "businessApplicationRefs" = ${BusinessApplicationRefs}
+            "effectiveSanctionedStatus" = ${EffectiveSanctionedStatus}
+            "privilegeLevel" = ${PrivilegeLevel}
         }
 
         return $PSO

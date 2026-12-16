@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.ParameterStorage' -name 'GetAttestationDocumentV1401R
     Context 'GetAttestationDocumentV1401Response' {
         It 'Initialize-GetAttestationDocumentV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetAttestationDocumentV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetAttestationDocumentV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetAttestationDocumentV1401Response
             #$NewObject.property | Should -Be 0
         }

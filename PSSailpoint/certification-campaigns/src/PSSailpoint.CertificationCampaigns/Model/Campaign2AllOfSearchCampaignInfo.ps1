@@ -18,6 +18,8 @@ Must be set only if the campaign type is SEARCH.
 The type of search campaign represented.
 .PARAMETER Description
 Describes this search campaign. Intended for storing the query used, and possibly the number of identities selected/available.
+.PARAMETER ReviewerId
+The ID of the reviewer identity. Deprecated: use `reviewer` instead. Returned for campaigns and templates that were created with this legacy field, otherwise null.
 .PARAMETER Reviewer
 No description available.
 .PARAMETER Query
@@ -41,6 +43,9 @@ function Initialize-Campaign2AllOfSearchCampaignInfo {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${Description},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${ReviewerId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
         ${Reviewer},
@@ -71,6 +76,7 @@ function Initialize-Campaign2AllOfSearchCampaignInfo {
         $PSO = [PSCustomObject]@{
             "type" = ${Type}
             "description" = ${Description}
+            "reviewerId" = ${ReviewerId}
             "reviewer" = ${Reviewer}
             "query" = ${Query}
             "identityIds" = ${IdentityIds}
@@ -111,7 +117,7 @@ function ConvertFrom-JsonToCampaign2AllOfSearchCampaignInfo {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in Campaign2AllOfSearchCampaignInfo
-        $AllProperties = ("type", "description", "reviewer", "query", "identityIds", "accessConstraints")
+        $AllProperties = ("type", "description", "reviewerId", "reviewer", "query", "identityIds", "accessConstraints")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -132,6 +138,12 @@ function ConvertFrom-JsonToCampaign2AllOfSearchCampaignInfo {
             $Description = $null
         } else {
             $Description = $JsonParameters.PSobject.Properties["description"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "reviewerId"))) { #optional property not found
+            $ReviewerId = $null
+        } else {
+            $ReviewerId = $JsonParameters.PSobject.Properties["reviewerId"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "reviewer"))) { #optional property not found
@@ -161,6 +173,7 @@ function ConvertFrom-JsonToCampaign2AllOfSearchCampaignInfo {
         $PSO = [PSCustomObject]@{
             "type" = ${Type}
             "description" = ${Description}
+            "reviewerId" = ${ReviewerId}
             "reviewer" = ${Reviewer}
             "query" = ${Query}
             "identityIds" = ${IdentityIds}

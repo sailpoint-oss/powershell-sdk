@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.RolePropagation' -name 'StartRolePropagationV1401Resp
     Context 'StartRolePropagationV1401Response' {
         It 'Initialize-StartRolePropagationV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-StartRolePropagationV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-StartRolePropagationV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType StartRolePropagationV1401Response
             #$NewObject.property | Should -Be 0
         }

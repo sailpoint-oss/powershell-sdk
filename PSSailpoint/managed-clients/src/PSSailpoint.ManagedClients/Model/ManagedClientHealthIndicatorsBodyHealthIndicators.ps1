@@ -12,7 +12,7 @@ No summary available.
 
 .DESCRIPTION
 
-Health indicators grouped by category
+Health indicators grouped by category. The categories are keys reported by the client (for example `container`, `memory` or `cpu`). Null when the client has reported no health indicators.
 
 .PARAMETER Container
 No description available.
@@ -82,12 +82,14 @@ function ConvertFrom-JsonToManagedClientHealthIndicatorsBodyHealthIndicators {
         $PSBoundParameters | Out-DebugParameter | Write-Debug
 
         $JsonParameters = ConvertFrom-Json -InputObject $Json
+        $ManagedClientHealthIndicatorsBodyHealthIndicatorsAdditionalProperties = @{}
 
         # check if Json contains properties not defined in ManagedClientHealthIndicatorsBodyHealthIndicators
         $AllProperties = ("container", "memory", "cpu")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
+            # store undefined properties in additionalProperties
             if (!($AllProperties.Contains($name))) {
-                throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
+                $ManagedClientHealthIndicatorsBodyHealthIndicatorsAdditionalProperties[$name] = $JsonParameters.PSobject.Properties[$name].value
             }
         }
 
@@ -113,6 +115,7 @@ function ConvertFrom-JsonToManagedClientHealthIndicatorsBodyHealthIndicators {
             "container" = ${Container}
             "memory" = ${Memory}
             "cpu" = ${Cpu}
+            "AdditionalProperties" = $ManagedClientHealthIndicatorsBodyHealthIndicatorsAdditionalProperties
         }
 
         return $PSO

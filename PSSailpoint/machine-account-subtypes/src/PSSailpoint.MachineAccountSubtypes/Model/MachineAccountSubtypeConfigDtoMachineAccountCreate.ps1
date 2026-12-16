@@ -19,13 +19,13 @@ Specifies if the creation of machine accounts is allowed for this subtype.
 .PARAMETER ApprovalRequired
 Specifies if approval is required for machine account creation requests for this subtype.
 .PARAMETER FormId
-Id of the form linked to subtype.
+Id of the form linked to subtype. Null when no form is linked.
 .PARAMETER EntitlementId
-Id of the system created entitlement entitlement upon enabling account creation for this subtype.
+Id of the system created entitlement upon enabling account creation for this subtype. Null until account creation is enabled.
 .PARAMETER PasswordSetting
 This is required before enabling the account creation to true. Default value will be null.
 .PARAMETER PasswordAttribute
-Name of the account attribute from the source's schema or new custom attribute to use when password settings is enabled.
+Name of the account attribute from the source's schema or new custom attribute to use when password settings is enabled. Null when no password attribute is set.
 .PARAMETER ApprovalConfig
 No description available.
 .OUTPUTS
@@ -49,7 +49,7 @@ function Initialize-MachineAccountSubtypeConfigDtoMachineAccountCreate {
         [String]
         ${EntitlementId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidateSet("DO_NOT_SET_PASSWORD", "SET_TO_EXISTING_ATTRIBUTE", "SET_TO_NEW_ATTRIBUTE")]
+        [ValidateSet("DO_NOT_SET_PASSWORD", "SET_TO_EXISTING_ATTRIBUTE", "SET_TO_NEW_ATTRIBUTE", "")]
         [String]
         ${PasswordSetting},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
@@ -109,7 +109,7 @@ function ConvertFrom-JsonToMachineAccountSubtypeConfigDtoMachineAccountCreate {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in MachineAccountSubtypeConfigDtoMachineAccountCreate
-        $AllProperties = ("accountCreateEnabled", "approvalRequired", "formId", "entitlementId", "passwordSetting", "passwordAttribute", "approvalConfig")
+        $AllProperties = ("accountCreateEnabled", "approvalRequired", "formId", "entitlementId", "passwordSetting", "passwordAttribute", "approvalConfig", "policy")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -158,6 +158,12 @@ function ConvertFrom-JsonToMachineAccountSubtypeConfigDtoMachineAccountCreate {
             $ApprovalConfig = $JsonParameters.PSobject.Properties["approvalConfig"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "policy"))) { #optional property not found
+            $Policy = $null
+        } else {
+            $Policy = $JsonParameters.PSobject.Properties["policy"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "accountCreateEnabled" = ${AccountCreateEnabled}
             "approvalRequired" = ${ApprovalRequired}
@@ -166,6 +172,7 @@ function ConvertFrom-JsonToMachineAccountSubtypeConfigDtoMachineAccountCreate {
             "passwordSetting" = ${PasswordSetting}
             "passwordAttribute" = ${PasswordAttribute}
             "approvalConfig" = ${ApprovalConfig}
+            "policy" = ${Policy}
         }
 
         return $PSO

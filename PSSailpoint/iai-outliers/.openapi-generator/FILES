@@ -10,6 +10,7 @@ docs/GetIdentityOutlierSnapshotsV1429Response.md
 docs/IAIOutliersApi.md
 docs/IAIOutliersApideveloperSite_code_examples.yaml
 docs/LatestOutlierSummary.md
+docs/ListOutliersContributingFeatureAccessItemsV1404Response.md
 docs/LocaleOrigin.md
 docs/Methods/Index.md
 docs/Outlier.md
@@ -28,6 +29,7 @@ src/PSSailpoint.IaiOutliers/Model/ErrorResponseDto.ps1
 src/PSSailpoint.IaiOutliers/Model/GetIdentityOutlierSnapshotsV1401Response.ps1
 src/PSSailpoint.IaiOutliers/Model/GetIdentityOutlierSnapshotsV1429Response.ps1
 src/PSSailpoint.IaiOutliers/Model/LatestOutlierSummary.ps1
+src/PSSailpoint.IaiOutliers/Model/ListOutliersContributingFeatureAccessItemsV1404Response.ps1
 src/PSSailpoint.IaiOutliers/Model/LocaleOrigin.ps1
 src/PSSailpoint.IaiOutliers/Model/Outlier.ps1
 src/PSSailpoint.IaiOutliers/Model/OutlierContributingFeature.ps1
@@ -51,6 +53,7 @@ tests/Model/ErrorResponseDto.Tests.ps1
 tests/Model/GetIdentityOutlierSnapshotsV1401Response.Tests.ps1
 tests/Model/GetIdentityOutlierSnapshotsV1429Response.Tests.ps1
 tests/Model/LatestOutlierSummary.Tests.ps1
+tests/Model/ListOutliersContributingFeatureAccessItemsV1404Response.Tests.ps1
 tests/Model/LocaleOrigin.Tests.ps1
 tests/Model/Outlier.Tests.ps1
 tests/Model/OutlierContributingFeature.Tests.ps1

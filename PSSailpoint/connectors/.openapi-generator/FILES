@@ -5,6 +5,8 @@ README.md
 appveyor.yml
 docs/ArrayInner.md
 docs/ConnectorDetail.md
+docs/ConnectorDetailDatasetsInner.md
+docs/ConnectorDetailPrivilegeCriteriaInner.md
 docs/ConnectorsApi.md
 docs/ConnectorsApideveloperSite_code_examples.yaml
 docs/ErrorMessageDto.md
@@ -28,6 +30,8 @@ src/PSSailpoint.Connectors/Api/ConnectorsApi.ps1
 src/PSSailpoint.Connectors/Client/Configuration.ps1
 src/PSSailpoint.Connectors/Model/ArrayInner.ps1
 src/PSSailpoint.Connectors/Model/ConnectorDetail.ps1
+src/PSSailpoint.Connectors/Model/ConnectorDetailDatasetsInner.ps1
+src/PSSailpoint.Connectors/Model/ConnectorDetailPrivilegeCriteriaInner.ps1
 src/PSSailpoint.Connectors/Model/ErrorMessageDto.ps1
 src/PSSailpoint.Connectors/Model/ErrorResponseDto.ps1
 src/PSSailpoint.Connectors/Model/FieldDetailsDto.ps1
@@ -54,6 +58,8 @@ src/PSSailpoint.Connectors/en-US/about_PSSailpoint.Connectors.help.txt
 tests/Api/ConnectorsApi.Tests.ps1
 tests/Model/ArrayInner.Tests.ps1
 tests/Model/ConnectorDetail.Tests.ps1
+tests/Model/ConnectorDetailDatasetsInner.Tests.ps1
+tests/Model/ConnectorDetailPrivilegeCriteriaInner.Tests.ps1
 tests/Model/ErrorMessageDto.Tests.ps1
 tests/Model/ErrorResponseDto.Tests.ps1
 tests/Model/FieldDetailsDto.Tests.ps1

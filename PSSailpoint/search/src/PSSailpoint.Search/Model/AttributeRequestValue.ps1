@@ -34,6 +34,31 @@ function ConvertFrom-JsonToAttributeRequestValue {
         $matchType = $null
         $matchInstance = $null
 
+        # nullable check
+        if ([string]::IsNullOrEmpty($Json) -or $Json -eq "{}") {
+            return [PSCustomObject]@{
+                "ActualType" = $null
+                "ActualInstance" = $null
+                "OneOfSchemas" = @("Boolean", "String", "String[]")
+            }
+        }
+
+        # try to match Boolean defined in the oneOf schemas
+        try {
+            $matchInstance = ConvertFrom-JsonToBoolean $Json
+
+            foreach($property in $matchInstance.PsObject.Properties) {
+                if ($null -ne $property.Value) {
+                    $matchType = "Boolean"
+                    $match++
+                    break
+                }
+            }
+        } catch {
+            # fail to match the schema defined in oneOf, proceed to the next one
+            Write-Debug "Failed to match 'Boolean' defined in oneOf (AttributeRequestValue). Proceeding to the next one if any."
+        }
+
         # try to match String defined in the oneOf schemas
         try {
             $matchInstance = ConvertFrom-JsonToString $Json
@@ -67,15 +92,15 @@ function ConvertFrom-JsonToAttributeRequestValue {
         }
 
         if ($match -gt 1) {
-            throw "Error! The JSON payload matches more than one type defined in oneOf schemas ([String, String[]]). JSON Payload: $($Json)"
+            throw "Error! The JSON payload matches more than one type defined in oneOf schemas ([Boolean, String, String[]]). JSON Payload: $($Json)"
         } elseif ($match -eq 1) {
             return [PSCustomObject]@{
                 "ActualType" = ${matchType}
                 "ActualInstance" = ${matchInstance}
-                "OneOfSchemas" = @("String", "String[]")
+                "OneOfSchemas" = @("Boolean", "String", "String[]")
             }
         } else {
-            throw "Error! The JSON payload doesn't matches any type defined in oneOf schemas ([String, String[]]). JSON Payload: $($Json)"
+            throw "Error! The JSON payload doesn't matches any type defined in oneOf schemas ([Boolean, String, String[]]). JSON Payload: $($Json)"
         }
     }
 }

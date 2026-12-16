@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.PasswordPolicies' -name 'GetPasswordPolicyByIdV1401Re
     Context 'GetPasswordPolicyByIdV1401Response' {
         It 'Initialize-GetPasswordPolicyByIdV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetPasswordPolicyByIdV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetPasswordPolicyByIdV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetPasswordPolicyByIdV1401Response
             #$NewObject.property | Should -Be 0
         }

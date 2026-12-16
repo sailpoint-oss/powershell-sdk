@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.IdentityAttributes' -name 'IdentityAttributeNames' {
     Context 'IdentityAttributeNames' {
         It 'Initialize-IdentityAttributeNames' {
             # a simple test to create an object
-            #$NewObject = Initialize-IdentityAttributeNames -Ids "TEST_VALUE"
+            #$NewObject = Initialize-IdentityAttributeNames -Ids "TEST_VALUE" -EnsureNotUsedInCorrelation "TEST_VALUE"
             #$NewObject | Should -BeOfType IdentityAttributeNames
             #$NewObject.property | Should -Be 0
         }

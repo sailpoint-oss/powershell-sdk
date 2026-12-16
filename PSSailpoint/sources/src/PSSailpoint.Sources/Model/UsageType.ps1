@@ -48,5 +48,7 @@ enum UsageType {
     UNLOCK
     # enum value: "CHANGE_PASSWORD"
     CHANGE_PASSWORD
+    # enum value: "CREATE_MACHINE_ACCOUNT"
+    CREATE_MACHINE_ACCOUNT
 }
 

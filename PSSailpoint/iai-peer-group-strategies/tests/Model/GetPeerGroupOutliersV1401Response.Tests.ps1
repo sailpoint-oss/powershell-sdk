@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.IaiPeerGroupStrategies' -name 'GetPeerGroupOutliersV1
     Context 'GetPeerGroupOutliersV1401Response' {
         It 'Initialize-GetPeerGroupOutliersV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetPeerGroupOutliersV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetPeerGroupOutliersV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetPeerGroupOutliersV1401Response
             #$NewObject.property | Should -Be 0
         }

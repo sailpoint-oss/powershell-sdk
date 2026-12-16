@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **Name** | **String** | The human readable name of the referenced object. | [optional] 
 **DisplayName** | **String** |  | [optional] 
 **Description** | **String** | Description of access item. | [optional] 
-**Type** | **String** | Type of the access item. | [optional] 
+**Type** |  **Enum** [  "ACCESS_PROFILE",    "ENTITLEMENT",    "ROLE" ] | Type of the access item. | [optional] 
 **Source** | [**Reference**](reference) |  | [optional] 
 **Owner** | [**DisplayReference**](display-reference) |  | [optional] 
 **Revocable** | **Boolean** |  | [optional] 
@@ -38,7 +38,7 @@ $IdentityAccess = Initialize-IdentityAccess  -Id 2c91808568c529c60168cca6f90c131
  -Name John Doe `
  -DisplayName John Q. Doe `
  -Description null `
- -Type ROLE `
+ -Type ACCESS_PROFILE `
  -Source null `
  -Owner null `
  -Revocable null `

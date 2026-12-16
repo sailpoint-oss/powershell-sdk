@@ -51,7 +51,6 @@ function Initialize-LauncherRequest {
         [PSCustomObject]
         ${Reference},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [ValidatePattern("^\{\}$")]
         [String]
         ${Config}
     )

@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.WorkReassignment' -name 'LookupStep' {
     Context 'LookupStep' {
         It 'Initialize-LookupStep' {
             # a simple test to create an object
-            #$NewObject = Initialize-LookupStep -ReassignedToId "TEST_VALUE" -ReassignedFromId "TEST_VALUE" -ReassignmentType "TEST_VALUE"
+            #$NewObject = Initialize-LookupStep -ReassignedToId "TEST_VALUE" -ReassignedToName "TEST_VALUE" -ReassignedFromId "TEST_VALUE" -ReassignedFromName "TEST_VALUE" -ReassignmentType "TEST_VALUE"
             #$NewObject | Should -BeOfType LookupStep
             #$NewObject.property | Should -Be 0
         }

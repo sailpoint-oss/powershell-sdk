@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Sources' -name 'Schedule3' {
     Context 'Schedule3' {
         It 'Initialize-Schedule3' {
             # a simple test to create an object
-            #$NewObject = Initialize-Schedule3 -Type "TEST_VALUE" -CronExpression "TEST_VALUE"
+            #$NewObject = Initialize-Schedule3 -Type "TEST_VALUE" -CronExpression "TEST_VALUE" -Config "TEST_VALUE"
             #$NewObject | Should -BeOfType Schedule3
             #$NewObject.property | Should -Be 0
         }

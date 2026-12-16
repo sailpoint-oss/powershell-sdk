@@ -15,9 +15,9 @@ No summary available.
 Rules to be applied to the config object during the draft process.
 
 .PARAMETER TakeFromTargetRules
-No description available.
+Rules that take the value of a path from the target object instead of the source object. Null when the object type has no such rules.
 .PARAMETER DefaultRules
-No description available.
+Rules that set a default value for a path in the object. Null when the object type has no default rules.
 .PARAMETER Editable
 Indicates whether the object can be edited.
 .OUTPUTS

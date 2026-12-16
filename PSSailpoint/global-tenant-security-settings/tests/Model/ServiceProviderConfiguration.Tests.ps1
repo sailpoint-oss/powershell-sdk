@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.GlobalTenantSecuritySettings' -name 'ServiceProviderC
     Context 'ServiceProviderConfiguration' {
         It 'Initialize-ServiceProviderConfiguration' {
             # a simple test to create an object
-            #$NewObject = Initialize-ServiceProviderConfiguration -Enabled "TEST_VALUE" -BypassIdp "TEST_VALUE" -SamlConfigurationValid "TEST_VALUE" -FederationProtocolDetails "TEST_VALUE"
+            #$NewObject = Initialize-ServiceProviderConfiguration -Enabled "TEST_VALUE" -BypassIDP "TEST_VALUE" -SamlConfigurationValid "TEST_VALUE" -FederationProtocolDetails "TEST_VALUE"
             #$NewObject | Should -BeOfType ServiceProviderConfiguration
             #$NewObject.property | Should -Be 0
         }

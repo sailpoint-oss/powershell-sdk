@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.BusinessApplications' -name 'ListBusinessApplications
     Context 'ListBusinessApplicationsV1401Response' {
         It 'Initialize-ListBusinessApplicationsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListBusinessApplicationsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListBusinessApplicationsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListBusinessApplicationsV1401Response
             #$NewObject.property | Should -Be 0
         }

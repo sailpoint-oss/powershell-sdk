@@ -14,8 +14,8 @@ No summary available.
 
 No description available.
 
-.PARAMETER Response
-No description available.
+.PARAMETER Responses
+The recommendations, one for each item of the request.
 .OUTPUTS
 
 RecommendationResponseDto<PSCustomObject>
@@ -26,7 +26,7 @@ function Initialize-RecommendationResponseDto {
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject[]]
-        ${Response}
+        ${Responses}
     )
 
     Process {
@@ -35,7 +35,7 @@ function Initialize-RecommendationResponseDto {
 
 
         $PSO = [PSCustomObject]@{
-            "response" = ${Response}
+            "responses" = ${Responses}
         }
 
         return $PSO
@@ -72,21 +72,21 @@ function ConvertFrom-JsonToRecommendationResponseDto {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in RecommendationResponseDto
-        $AllProperties = ("response")
+        $AllProperties = ("responses")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
             }
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "response"))) { #optional property not found
-            $Response = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "responses"))) { #optional property not found
+            $Responses = $null
         } else {
-            $Response = $JsonParameters.PSobject.Properties["response"].value
+            $Responses = $JsonParameters.PSobject.Properties["responses"].value
         }
 
         $PSO = [PSCustomObject]@{
-            "response" = ${Response}
+            "responses" = ${Responses}
         }
 
         return $PSO

@@ -17,7 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'CancelledRequestDetails', 'CancelledR
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Comment** | **String** | Comment made by the owner when cancelling the associated request. | [optional] 
-**Owner** | [**OwnerDto**](owner-dto) |  | [optional] 
+**Owner** | [**IdentityReferenceWithEmail**](identity-reference-with-email) |  | [optional] 
 **Modified** | **System.DateTime** | Date comment was added by the owner when cancelling the associated request. | [optional] 
 
 ## Examples

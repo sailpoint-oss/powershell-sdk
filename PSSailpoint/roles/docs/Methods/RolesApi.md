@@ -58,7 +58,7 @@ Method | HTTP request | Description
 [**Remove-BulkRolesV1**](#delete-bulk-roles-v1) | **POST** `/roles/v1/bulk-delete` | Delete role(s)
 [**Remove-MetadataFromRoleByKeyAndValueV1**](#delete-metadata-from-role-by-key-and-value-v1) | **DELETE** `/roles/v1/{id}/access-model-metadata/{attributeKey}/values/{attributeValue}` | Remove a metadata from role.
 [**Remove-RoleV1**](#delete-role-v1) | **DELETE** `/roles/v1/{id}` | Delete a role
-[**Get-BulkUpdateStatusByIdV1**](#get-bulk-update-status-by-id-v1) | **GET** `/roles/v1/access-model-metadata/bulk-update/id` | Get bulk-update status by id
+[**Get-BulkUpdateStatusByIdV1**](#get-bulk-update-status-by-id-v1) | **GET** `/roles/v1/access-model-metadata/bulk-update/{id}` | Get bulk-update status by id
 [**Get-BulkUpdateStatusV1**](#get-bulk-update-status-v1) | **GET** `/roles/v1/access-model-metadata/bulk-update` | Get bulk-update statuses
 [**Get-RoleAssignedIdentitiesV1**](#get-role-assigned-identities-v1) | **GET** `/roles/v1/{id}/assigned-identities` | List identities assigned a role
 [**Get-RoleEntitlementsV1**](#get-role-entitlements-v1) | **GET** `/roles/v1/{id}/entitlements` | List role&#39;s entitlements
@@ -157,6 +157,8 @@ $Role = @"{
         "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
         "children" : [ {
           "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+          "children" : [ "{}", "{}" ],
+          "values" : [ "Engineering", "Product" ],
           "operation" : "EQUALS",
           "key" : {
             "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -165,6 +167,8 @@ $Role = @"{
           }
         }, {
           "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+          "children" : [ "{}", "{}" ],
+          "values" : [ "Engineering", "Product" ],
           "operation" : "EQUALS",
           "key" : {
             "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -172,6 +176,7 @@ $Role = @"{
             "type" : "ACCOUNT"
           }
         } ],
+        "values" : [ "Engineering", "Product" ],
         "operation" : "EQUALS",
         "key" : {
           "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -182,6 +187,8 @@ $Role = @"{
         "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
         "children" : [ {
           "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+          "children" : [ "{}", "{}" ],
+          "values" : [ "Engineering", "Product" ],
           "operation" : "EQUALS",
           "key" : {
             "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -190,6 +197,8 @@ $Role = @"{
           }
         }, {
           "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+          "children" : [ "{}", "{}" ],
+          "values" : [ "Engineering", "Product" ],
           "operation" : "EQUALS",
           "key" : {
             "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -197,6 +206,7 @@ $Role = @"{
             "type" : "ACCOUNT"
           }
         } ],
+        "values" : [ "Engineering", "Product" ],
         "operation" : "EQUALS",
         "key" : {
           "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -204,6 +214,7 @@ $Role = @"{
           "type" : "ACCOUNT"
         }
       } ],
+      "values" : [ "Engineering", "Product" ],
       "operation" : "EQUALS",
       "key" : {
         "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -211,7 +222,7 @@ $Role = @"{
         "type" : "ACCOUNT"
       }
     },
-    "type" : "IDENTITY_LIST"
+    "type" : ""
   },
   "additionalOwners" : [ {
     "name" : "support",
@@ -432,7 +443,7 @@ Path   | Id | **String** | True  | ID of the Role
 Code | Description  | Data Type
 ------------- | ------------- | -------------
 204 | No content - indicates the request was successful but there is no content to be returned in the response. | 
-400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
+400 | Client Error - Returned if the request is invalid. This API returns 400 (not 404) with detail code &quot;&quot;400.1.404 Referenced object not found&quot;&quot; when no role has the given ID. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListRolesV2401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListRolesV2429Response
@@ -470,7 +481,7 @@ A token with ORG_ADMIN, ROLE_ADMIN ROLE_SUBADMIN authority is required to call t
 ### Parameters 
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
-Path   | Id | **String** | True  | The Id of the bulk update task.
+Path   | Id | **String** | True  | The Id of the bulk update task. It must be a UUID, otherwise the API returns 400.
 
 ### Return type
 [**RoleBulkUpdateResponse**](../models/role-bulk-update-response)
@@ -491,7 +502,7 @@ Code | Description  | Data Type
 
 ### Example
 ```powershell
-$Id = "c24359c389374d0fb8585698a2189e3d" # String | The Id of the bulk update task.
+$Id = "2d82ac17-eb0d-4ba6-9918-dcad6ee0294d" # String | The Id of the bulk update task. It must be a UUID, otherwise the API returns 400.
 
 # Get bulk-update status by id
 
@@ -575,6 +586,7 @@ Code | Description  | Data Type
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListRolesV2401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListRolesV2429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
@@ -630,6 +642,7 @@ Code | Description  | Data Type
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListRolesV2401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListRolesV2429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
@@ -752,6 +765,7 @@ Code | Description  | Data Type
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListRolesV2401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListRolesV2429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
@@ -1003,6 +1017,7 @@ Code | Description  | Data Type
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListRolesV2401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListRolesV2429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
@@ -1375,24 +1390,22 @@ Code | Description  | Data Type
 ```powershell
 $RoleMetadataBulkUpdateByQueryRequest = @"{
   "query" : {
-    "query\"" : {
-      "indices" : [ "roles" ],
-      "queryType" : "TEXT",
-      "textQuery" : {
-        "terms" : [ "test123" ],
-        "fields" : [ "id" ],
-        "matchAny" : false,
-        "contains" : true
-      },
-      "includeNested" : false
-    }
+    "indices" : [ "roles" ],
+    "queryType" : "TEXT",
+    "textQuery" : {
+      "terms" : [ "test123" ],
+      "fields" : [ "id" ],
+      "matchAny" : false,
+      "contains" : true
+    },
+    "includeNested" : false
   },
   "values" : [ {
-    "attributeValue" : [ "topSecret" ],
-    "attributeKey" : "iscFederalClassifications"
+    "values" : [ "topSecret" ],
+    "attribute" : "iscFederalClassifications"
   }, {
-    "attributeValue" : [ "topSecret" ],
-    "attributeKey" : "iscFederalClassifications"
+    "values" : [ "topSecret" ],
+    "attribute" : "iscFederalClassifications"
   } ],
   "replaceScope" : "ALL",
   "operation" : "REPLACE"

@@ -103,6 +103,7 @@ This API bulk approves Approval Items. Either an admin, or the owning/current us
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | Id | **String** | True  | The ID of the work item
+ Body  | ApprovalItemsPayload | [**ApprovalItemsPayload**](../models/approval-items-payload) | True  | 
 
 ### Return type
 [**WorkItems**](../models/work-items)
@@ -119,20 +120,24 @@ Code | Description  | Data Type
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
 ### HTTP request headers
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 ### Example
 ```powershell
 $Id = "ef38f94347e94562b5bb8424a56397d8" # String | The ID of the work item
+$ApprovalItemsPayload = @"{
+  "approvalItemIds" : [ "1a453d4d756240ac8a68ee829899f083", "2b564e5e867351bd9b79ff939900a194" ]
+}"@
 
 # Bulk approve approval items
 
 try {
-    Approve-ApprovalItemsInBulkV1 -Id $Id 
+    $Result = ConvertFrom-JsonToApprovalItemsPayload -Json $ApprovalItemsPayload
+    Approve-ApprovalItemsInBulkV1 -Id $Id -ApprovalItemsPayload $Result 
     
     # Below is a request that includes all optional parameters
-    # Approve-ApprovalItemsInBulkV1 -Id $Id  
+    # Approve-ApprovalItemsInBulkV1 -Id $Id -ApprovalItemsPayload $Result  
 } catch {
     Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Approve-ApprovalItemsInBulkV1"
     Write-Host $_.ErrorDetails
@@ -209,6 +214,7 @@ Code | Description  | Data Type
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListWorkItemsV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListWorkItemsV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
@@ -577,6 +583,7 @@ This API bulk rejects Approval Items. Either an admin, or the owning/current use
 Param Type | Name | Data Type | Required  | Description
 ------------- | ------------- | ------------- | ------------- | ------------- 
 Path   | Id | **String** | True  | The ID of the work item
+ Body  | ApprovalItemsPayload | [**ApprovalItemsPayload**](../models/approval-items-payload) | True  | 
 
 ### Return type
 [**WorkItems**](../models/work-items)
@@ -593,20 +600,24 @@ Code | Description  | Data Type
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
 ### HTTP request headers
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 ### Example
 ```powershell
 $Id = "ef38f94347e94562b5bb8424a56397d8" # String | The ID of the work item
+$ApprovalItemsPayload = @"{
+  "approvalItemIds" : [ "1a453d4d756240ac8a68ee829899f083", "2b564e5e867351bd9b79ff939900a194" ]
+}"@
 
 # Bulk reject approval items
 
 try {
-    Deny-ApprovalItemsInBulkV1 -Id $Id 
+    $Result = ConvertFrom-JsonToApprovalItemsPayload -Json $ApprovalItemsPayload
+    Deny-ApprovalItemsInBulkV1 -Id $Id -ApprovalItemsPayload $Result 
     
     # Below is a request that includes all optional parameters
-    # Deny-ApprovalItemsInBulkV1 -Id $Id  
+    # Deny-ApprovalItemsInBulkV1 -Id $Id -ApprovalItemsPayload $Result  
 } catch {
     Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Deny-ApprovalItemsInBulkV1"
     Write-Host $_.ErrorDetails

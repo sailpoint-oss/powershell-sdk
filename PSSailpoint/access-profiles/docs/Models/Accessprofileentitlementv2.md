@@ -36,7 +36,8 @@ Name | Type | Description | Notes
 **Segments** | **[]String** | List of IDs of segments, if any, to which this Entitlement is assigned. | [optional] 
 **DirectPermissions** | [**[]PermissionDTO**](permission-dto) |  | [optional] 
 **Tags** | **[]String** | List of tags assigned to the entitlement | [optional] 
-**PrivilegeLevel** | [**AccessProfileEntitlementPrivilegeLevel**](access-profile-entitlement-privilege-level) |  | [optional] 
+**PrivilegeLevel** | [**EntitlementPrivilegeLevel**](entitlement-privilege-level) | Privilege level of the entitlement. Read-only. It is null when no privilege level is set. | [optional] [readonly] 
+**Jit** | **Boolean** | Indicates whether the entitlement is granted just in time (JIT). Omitted when this information is not available. | [optional] [default to $false]
 
 ## Examples
 
@@ -62,7 +63,8 @@ $Accessprofileentitlementv2 = Initialize-Accessprofileentitlementv2  -Id 2c91808
  -Segments [f7b1b8a3-5fed-4fd4-ad29-82014e137e19, 29cb6c06-1da8-43ea-8be4-b3125f248f2a] `
  -DirectPermissions null `
  -Tags ["tag1","tag2"] `
- -PrivilegeLevel null
+ -PrivilegeLevel null `
+ -Jit false
 ```
 
 - Convert the resource to JSON

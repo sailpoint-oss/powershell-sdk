@@ -144,6 +144,7 @@ $SodPolicy = @"{
     "id" : "2c9180a46faadee4016fb4e018c20639",
     "name" : "Mitigating Control 1"
   } ],
+  "approvalGuidance" : "Approve only when the requester has a documented business need for both access items.",
   "type" : "GENERAL",
   "secondaryOwnerRefs" : [ {
     "type" : "IDENTITY",
@@ -151,12 +152,18 @@ $SodPolicy = @"{
     "name" : "Support"
   } ],
   "tags" : [ "TAG1", "TAG2" ],
+  "creatorRef" : {
+    "name" : "William Wilson",
+    "id" : "2c91808568c529c60168cca6f90c1313",
+    "type" : "IDENTITY"
+  },
   "name" : "policy-xyz",
   "modified" : "2020-01-01T00:00:00Z",
   "policyQuery" : "@access(id:0f11f2a4-7c94-4bf3-a2bd-742580fe3bdg) AND @access(id:0f11f2a4-7c94-4bf3-a2bd-742580fe3bdf)",
   "compensatingControls" : "Have a manager review the transaction decisions for their \"out of compliance\" employee",
   "id" : "0f11f2a4-7c94-4bf3-a2bd-742580fe3bde",
   "state" : "ENFORCED",
+  "preventSetting" : "ALLOW_WITH_JUSTIFICATION",
   "externalPolicyReference" : "XYZ policy"
 }"@
 
@@ -427,6 +434,7 @@ Code | Description  | Data Type
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListSodPoliciesV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
+404 | Not Found - returned if the request URL refers to a resource or object that does not exist | ErrorResponseDto
 429 | Too Many Requests - Returned in response to too many requests in a given period of time - rate limited. The Retry-After header in the response includes how long to wait before trying again. | ListSodPoliciesV1429Response
 500 | Internal Server Error - Returned if there is an unexpected error. | ErrorResponseDto
 
@@ -603,7 +611,7 @@ Param Type | Name | Data Type | Required  | Description
   Query | Limit | **Int32** |   (optional) (default to 250) | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
   Query | Offset | **Int32** |   (optional) (default to 0) | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
   Query | Count | **Boolean** |   (optional) (default to $false) | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
-  Query | Filters | **String** |   (optional) | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in*  **name**: *eq, in, sw, co*  **state**: *eq, in*  **level**: *eq, in*  **type**: *eq*  **description**: *eq, co, sw*  **ownerRef.name**: *eq, sw*
+  Query | Filters | **String** |   (optional) | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in*  **name**: *eq, in*  **state**: *eq, in*  **type**: *eq*
   Query | Sorters | **String** |   (optional) | Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **id, name, created, modified, description, ownerRef.name**
 
 ### Return type
@@ -628,7 +636,7 @@ Code | Description  | Data Type
 $Limit = 250 # Int32 | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 250)
 $Offset = 0 # Int32 | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 0)
 $Count = $true # Boolean | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to $false)
-$Filters = 'id eq "bc693f07e7b645539626c25954c58554"' # String | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in*  **name**: *eq, in, sw, co*  **state**: *eq, in*  **level**: *eq, in*  **type**: *eq*  **description**: *eq, co, sw*  **ownerRef.name**: *eq, sw* (optional)
+$Filters = 'id eq "bc693f07e7b645539626c25954c58554"' # String | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in*  **name**: *eq, in*  **state**: *eq, in*  **type**: *eq* (optional)
 $Sorters = "id,name" # String | Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **id, name, created, modified, description, ownerRef.name** (optional)
 
 # List sod policies
@@ -718,7 +726,8 @@ Path   | Id | **String** | True  | The ID of the SOD policy to update its schedu
 ### Responses
 Code | Description  | Data Type
 ------------- | ------------- | -------------
-200 | Created or updated SOD policy schedule. | SodPolicySchedule
+200 | Updated SOD policy schedule. Returned when the policy already had a schedule. | SodPolicySchedule
+201 | Created SOD policy schedule. Returned when the policy had no schedule before. | SodPolicySchedule
 400 | Client Error - Returned if the request body is invalid. | ErrorResponseDto
 401 | Unauthorized - Returned if there is no authorization header, or if the JWT token is expired. | ListSodPoliciesV1401Response
 403 | Forbidden - Returned if the user you are running as, doesn&#39;t have access to this end-point. | ErrorResponseDto
@@ -871,6 +880,7 @@ $SodPolicy = @"{
     "id" : "2c9180a46faadee4016fb4e018c20639",
     "name" : "Mitigating Control 1"
   } ],
+  "approvalGuidance" : "Approve only when the requester has a documented business need for both access items.",
   "type" : "GENERAL",
   "secondaryOwnerRefs" : [ {
     "type" : "IDENTITY",
@@ -878,12 +888,18 @@ $SodPolicy = @"{
     "name" : "Support"
   } ],
   "tags" : [ "TAG1", "TAG2" ],
+  "creatorRef" : {
+    "name" : "William Wilson",
+    "id" : "2c91808568c529c60168cca6f90c1313",
+    "type" : "IDENTITY"
+  },
   "name" : "policy-xyz",
   "modified" : "2020-01-01T00:00:00Z",
   "policyQuery" : "@access(id:0f11f2a4-7c94-4bf3-a2bd-742580fe3bdg) AND @access(id:0f11f2a4-7c94-4bf3-a2bd-742580fe3bdf)",
   "compensatingControls" : "Have a manager review the transaction decisions for their \"out of compliance\" employee",
   "id" : "0f11f2a4-7c94-4bf3-a2bd-742580fe3bde",
   "state" : "ENFORCED",
+  "preventSetting" : "ALLOW_WITH_JUSTIFICATION",
   "externalPolicyReference" : "XYZ policy"
 }"@
 

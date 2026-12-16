@@ -39,7 +39,7 @@ List of IDs of access profiles
 .PARAMETER AccountSource
 No description available.
 .PARAMETER Owner
-The owner of source app
+No description available.
 .OUTPUTS
 
 SourceAppPatchDto<PSCustomObject>

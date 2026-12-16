@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.PersonalAccessTokens' -name 'ListPersonalAccessTokens
     Context 'ListPersonalAccessTokensV1401Response' {
         It 'Initialize-ListPersonalAccessTokensV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListPersonalAccessTokensV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListPersonalAccessTokensV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListPersonalAccessTokensV1401Response
             #$NewObject.property | Should -Be 0
         }

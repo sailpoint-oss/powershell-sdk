@@ -22,13 +22,14 @@ Name | Type | Description | Notes
 **Modified** | **System.DateTime** | The date and time the Service Desk integration was last modified | [optional] 
 **Description** | **String** | Service Desk integration's description. | [required]
 **Type** | **String** | Service Desk integration types:  - ServiceNowSDIM - ServiceNow  | [required][default to "ServiceNowSDIM"]
-**OwnerRef** | [**OwnerDto**](owner-dto) |  | [optional] 
+**OwnerRef** | [**OwnerDto**](owner-dto) | Owner of the Service Desk integration. This is null when the integration has no owner. | [optional] 
 **ClusterRef** | [**SourceClusterDto**](source-cluster-dto) |  | [optional] 
 **Cluster** | **String** | Deprecated. Use clusterRef instead. Cluster ID for the Service Desk integration. | [optional] 
 **ManagedSources** | **[]String** | Deprecated. Use provisioningConfig.managedResourceRefs instead. Source IDs for the Service Desk integration. | [optional] 
 **ProvisioningConfig** | [**ProvisioningConfig**](provisioning-config) |  | [optional] 
 **Attributes** | **map[string]AnyType** | Service Desk integration's attributes. Validation constraints enforced by the implementation. | [required]
 **BeforeProvisioningRule** | [**BeforeProvisioningRuleDto**](before-provisioning-rule-dto) |  | [optional] 
+**CredentialProviderEnabled** | **Boolean** | Indicates whether a credential provider is used for this Service Desk integration. | [optional] [default to $false]
 
 ## Examples
 
@@ -46,7 +47,8 @@ $ServiceDeskIntegrationDto = Initialize-ServiceDeskIntegrationDto  -Id 62945a496
  -ManagedSources ["2c9180835d191a86015d28455b4a2329","2c5680835d191a85765d28455b4a9823"] `
  -ProvisioningConfig null `
  -Attributes {"property":"value","key":"value"} `
- -BeforeProvisioningRule null
+ -BeforeProvisioningRule null `
+ -CredentialProviderEnabled false
 ```
 
 - Convert the resource to JSON

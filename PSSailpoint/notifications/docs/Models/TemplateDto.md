@@ -32,6 +32,7 @@ Name | Type | Description | Notes
 **Modified** | **System.DateTime** | The time when this template was last modified. This is auto-generated. | [optional] 
 **SlackTemplate** | [**TemplateDtoSlackTemplate**](template-dto-slack-template) |  | [optional] 
 **TeamsTemplate** | [**TemplateDtoTeamsTemplate**](template-dto-teams-template) |  | [optional] 
+**InboxTemplate** | **map[string]AnyType** | The in-app inbox version of the template, for the INBOX medium. It is null for templates that have no inbox version. | [optional] 
 
 ## Examples
 
@@ -52,7 +53,8 @@ $TemplateDto = Initialize-TemplateDto  -Key cloud_manual_work_item_summary `
  -Created 2020-01-01T00:00Z `
  -Modified 2020-01-01T00:00Z `
  -SlackTemplate null `
- -TeamsTemplate null
+ -TeamsTemplate null `
+ -InboxTemplate null
 ```
 
 - Convert the resource to JSON

@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.TaskManagement' -name 'GetTaskStatusV1401Response' {
     Context 'GetTaskStatusV1401Response' {
         It 'Initialize-GetTaskStatusV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetTaskStatusV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetTaskStatusV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetTaskStatusV1401Response
             #$NewObject.property | Should -Be 0
         }

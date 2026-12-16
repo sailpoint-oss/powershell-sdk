@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "sdk": "powershell",
-  "sdkVersion": "2.1.102",
+  "sdkVersion": "2.1.103",
   "operations": {
     "addAccessRequestRecommendationsIgnoredItemV1": {
       "resource": "iai-access-request-recommendations",
@@ -2224,7 +2224,7 @@
       "tag": "Access Profiles",
       "sdkName": "Remove-AccessProfilesInBulkV2",
       "httpMethod": "POST",
-      "path": "/access-profiles/v2/bulk-delete",
+      "path": "/access-profiles/v2/access-profile-bulk-delete",
       "userAuth": [
         "idn:access-profile:manage"
       ],
@@ -2750,7 +2750,7 @@
       "resource": "identity-attributes",
       "tag": "Identity Attributes",
       "sdkName": "Remove-IdentityAttributesInBulkV1",
-      "httpMethod": "DELETE",
+      "httpMethod": "POST",
       "path": "/identity-attributes/v1/bulk-delete",
       "userAuth": [
         "idn:identity-profile-attribute:manage"
@@ -4270,7 +4270,7 @@
       "tag": "Non-Employee Lifecycle Management",
       "sdkName": "Export-NonEmployeeSourceSchemaTemplateV1",
       "httpMethod": "GET",
-      "path": "/non-employee-sources/v1/{id}/schema-attributes-template/download",
+      "path": "/non-employee-sources/v1/{id}/schema-attribute-template/download",
       "userAuth": [
         "idn:nelm:read"
       ],
@@ -5069,7 +5069,7 @@
       "tag": "Roles",
       "sdkName": "Get-BulkUpdateStatusByIdV1",
       "httpMethod": "GET",
-      "path": "/roles/v1/access-model-metadata/bulk-update/id",
+      "path": "/roles/v1/access-model-metadata/bulk-update/{id}",
       "userAuth": [
         "idn:role:update",
         "idn:role-checked:update"
@@ -5951,7 +5951,7 @@
       "tag": "Access Requests",
       "sdkName": "Get-EntitlementDetailsForIdentityV1",
       "httpMethod": "GET",
-      "path": "/revocable-objects/v1",
+      "path": "/revocable-objects/v1/identityId/{identityId}/entitlementId/{entitlementId}",
       "userAuth": [
         "idn:requestable-objects:read"
       ],
@@ -6705,6 +6705,22 @@
         "Any"
       ]
     },
+    "getIntelIdentityChangeHistoryV1": {
+      "resource": "intelligence",
+      "tag": "Intelligence",
+      "sdkName": "Get-IntelIdentityChangeHistoryV1",
+      "httpMethod": "GET",
+      "path": "/intelligence/v1/identities/{id}/change-history",
+      "userAuth": [
+        "sp:identity-sec-intel:read"
+      ],
+      "applicationAuth": [
+        "sp:identity-sec-intel:read"
+      ],
+      "userLevels": [
+        "Any"
+      ]
+    },
     "getIntelIdentityNonHumanIdentityOwnershipV1": {
       "resource": "intelligence",
       "tag": "Intelligence",
@@ -6758,7 +6774,7 @@
       "tag": "Shared Signals Framework (SSF)",
       "sdkName": "Get-JWKSDataV1",
       "httpMethod": "GET",
-      "path": "/ssf/v1/jwks",
+      "path": "/ssf/jwks",
       "userAuth": [],
       "applicationAuth": [],
       "public": true
@@ -8154,7 +8170,7 @@
       "tag": "IAI Role Mining",
       "sdkName": "Get-PotentialRoleApplicationsV1",
       "httpMethod": "GET",
-      "path": "/role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/applications",
+      "path": "/role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/applications",
       "userAuth": [
         "iai:access-modeling:read",
         "iai:access-modeling:manage"
@@ -8172,7 +8188,7 @@
       "tag": "IAI Role Mining",
       "sdkName": "Get-PotentialRoleEntitlementsV1",
       "httpMethod": "GET",
-      "path": "/role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/entitlements",
+      "path": "/role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/entitlements",
       "userAuth": [
         "iai:access-modeling:read",
         "iai:access-modeling:manage"
@@ -8832,7 +8848,7 @@
       "tag": "Shared Signals Framework (SSF)",
       "sdkName": "Get-SSFConfigurationV1",
       "httpMethod": "GET",
-      "path": "/.well-known/v1/ssf-configuration",
+      "path": "/.well-known/ssf-configuration",
       "userAuth": [],
       "applicationAuth": [],
       "public": true
@@ -8887,9 +8903,10 @@
       "sdkName": "Get-ScheduledSearchV1",
       "httpMethod": "GET",
       "path": "/scheduled-searches/v1/{id}",
-      "userAuth": [],
-      "applicationAuth": [],
-      "public": true
+      "userAuth": [
+        "sp:scheduled-search:manage"
+      ],
+      "applicationAuth": null
     },
     "getSchedulesV1": {
       "resource": "data-access-security",
@@ -13280,7 +13297,7 @@
       "tag": "Suggested Entitlement Description",
       "sdkName": "Update-SedV1",
       "httpMethod": "PATCH",
-      "path": "/suggested-entitlement-descriptions/v1",
+      "path": "/suggested-entitlement-descriptions/v1/{id}",
       "userAuth": [
         "idn:sed:write"
       ],
@@ -13491,7 +13508,7 @@
       "tag": "Data Segmentation",
       "sdkName": "Publish-DataSegmentV1",
       "httpMethod": "POST",
-      "path": "/data-segments/v1/{segmentId}",
+      "path": "/data-segments/v1/publish",
       "userAuth": [
         "idn:data-segment:manage"
       ],

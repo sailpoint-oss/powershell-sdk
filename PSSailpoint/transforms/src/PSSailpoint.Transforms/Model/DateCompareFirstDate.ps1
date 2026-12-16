@@ -34,48 +34,48 @@ function ConvertFrom-JsonToDateCompareFirstDate {
         $matchType = $null
         $matchInstance = $null
 
-        # try to match AccountAttribute defined in the oneOf schemas
+        # try to match NestedTransform defined in the oneOf schemas
         try {
-            $matchInstance = ConvertFrom-JsonToAccountAttribute $Json
+            $matchInstance = ConvertFrom-JsonToNestedTransform $Json
 
             foreach($property in $matchInstance.PsObject.Properties) {
                 if ($null -ne $property.Value) {
-                    $matchType = "AccountAttribute"
+                    $matchType = "NestedTransform"
                     $match++
                     break
                 }
             }
         } catch {
             # fail to match the schema defined in oneOf, proceed to the next one
-            Write-Debug "Failed to match 'AccountAttribute' defined in oneOf (DateCompareFirstDate). Proceeding to the next one if any."
+            Write-Debug "Failed to match 'NestedTransform' defined in oneOf (DateCompareFirstDate). Proceeding to the next one if any."
         }
 
-        # try to match DateFormat defined in the oneOf schemas
+        # try to match String defined in the oneOf schemas
         try {
-            $matchInstance = ConvertFrom-JsonToDateFormat $Json
+            $matchInstance = ConvertFrom-JsonToString $Json
 
             foreach($property in $matchInstance.PsObject.Properties) {
                 if ($null -ne $property.Value) {
-                    $matchType = "DateFormat"
+                    $matchType = "String"
                     $match++
                     break
                 }
             }
         } catch {
             # fail to match the schema defined in oneOf, proceed to the next one
-            Write-Debug "Failed to match 'DateFormat' defined in oneOf (DateCompareFirstDate). Proceeding to the next one if any."
+            Write-Debug "Failed to match 'String' defined in oneOf (DateCompareFirstDate). Proceeding to the next one if any."
         }
 
         if ($match -gt 1) {
-            throw "Error! The JSON payload matches more than one type defined in oneOf schemas ([AccountAttribute, DateFormat]). JSON Payload: $($Json)"
+            throw "Error! The JSON payload matches more than one type defined in oneOf schemas ([NestedTransform, String]). JSON Payload: $($Json)"
         } elseif ($match -eq 1) {
             return [PSCustomObject]@{
                 "ActualType" = ${matchType}
                 "ActualInstance" = ${matchInstance}
-                "OneOfSchemas" = @("AccountAttribute", "DateFormat")
+                "OneOfSchemas" = @("NestedTransform", "String")
             }
         } else {
-            throw "Error! The JSON payload doesn't matches any type defined in oneOf schemas ([AccountAttribute, DateFormat]). JSON Payload: $($Json)"
+            throw "Error! The JSON payload doesn't matches any type defined in oneOf schemas ([NestedTransform, String]). JSON Payload: $($Json)"
         }
     }
 }

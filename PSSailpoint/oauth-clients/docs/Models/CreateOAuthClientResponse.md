@@ -17,7 +17,7 @@ tags: ['SDK', 'Software Development Kit', 'CreateOAuthClientResponse', 'CreateOA
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **String** | ID of the OAuth client | [required]
-**Secret** | **String** | Secret of the OAuth client (This field is only returned on the intial create call.) | [required]
+**Secret** | **String** | **Secret.** Secret of the OAuth client. This field is only returned on the initial create call. Store it in a safe place. | [required]
 **BusinessName** | **String** | The name of the business the API Client should belong to | [required]
 **HomepageUrl** | **String** | The homepage URL associated with the owner of the API Client | [required]
 **Name** | **String** | A human-readable name for the API Client | [required]
@@ -34,6 +34,11 @@ Name | Type | Description | Notes
 **ClaimsSupported** | **Boolean** | An indicator of whether the API Client supports the serialization of SAML claims when used with the authorization_code flow | [required]
 **Created** | **System.DateTime** | The date and time, down to the millisecond, when the API Client was created | [required]
 **Modified** | **System.DateTime** | The date and time, down to the millisecond, when the API Client was last updated | [required]
+**LastUsed** | **System.DateTime** | The date and time, down to the millisecond, when this API Client was last used to generate an access token. This timestamp does not get updated on every API Client usage, but only once a day. This property can be useful for identifying which API Clients are no longer actively used and can be removed. | [optional] 
+**Metadata** | **map[string]AnyType** | Additional metadata of the API Client, as key-value pairs. Null when the API Client has no metadata. | [optional] 
+**ConsentRequired** | **Boolean** | An indicator of whether users must give consent before the API Client can act for them in the authorization_code flow | [optional] [default to $false]
+**ConsentNotification** | **AnyType** | Consent notification settings of the API Client. The API returns null when no consent notification is configured. | [optional] 
+**IntegrationId** | **String** | ID of the vendor integration that the API Client belongs to. Null when the API Client does not belong to a vendor integration. | [optional] 
 **Scope** | **[]String** | Scopes of the API Client. | [required]
 
 ## Examples
@@ -58,6 +63,11 @@ $CreateOAuthClientResponse = Initialize-CreateOAuthClientResponse  -Id 2c9180835
  -ClaimsSupported false `
  -Created 2017-07-11T18:45:37.098Z `
  -Modified 2018-06-25T20:22:28.104Z `
+ -LastUsed 2017-07-11T18:45:37.098Z `
+ -Metadata {"clusterId":"76c8c576b729480d8b4c638224b6d20d"} `
+ -ConsentRequired false `
+ -ConsentNotification null `
+ -IntegrationId null `
  -Scope ["demo:api-client-scope:first","demo:api-client-scope:second"]
 ```
 

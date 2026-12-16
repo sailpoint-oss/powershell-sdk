@@ -29,14 +29,16 @@
       label: SDK_tools/sdk/powershell/connectorcustomizers/methods/connector-customizers#create-connector-customizer-version-v1
       source: |
         $Id = "b07dc46a-1498-4de8-bfbb-259a68e70c8a" # String | The id of the connector customizer.
+        $Body =  # System.IO.FileInfo | A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime.
         
         # Creates a connector customizer version
         
         try {
-            New-ConnectorCustomizerVersionV1 -Id $Id 
+            $Result = ConvertFrom-JsonToBody -Json $Body
+            New-ConnectorCustomizerVersionV1 -Id $Id -Body $Result 
     
             # Below is a request that includes all optional parameters
-            # New-ConnectorCustomizerVersionV1 -Id $Id   
+            # New-ConnectorCustomizerVersionV1 -Id $Id -Body $Result   
         } catch {
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling New-ConnectorCustomizerVersionV1"
             Write-Host $_.ErrorDetails

@@ -19,7 +19,7 @@ Type of object being referenced.
 .PARAMETER Id
 Task result ID.
 .PARAMETER Name
-Task result's human-readable display name (this should be null/empty).
+Task result's human-readable display name. This is null for a source delete task.
 .OUTPUTS
 
 DeleteSourceV1202Response<PSCustomObject>

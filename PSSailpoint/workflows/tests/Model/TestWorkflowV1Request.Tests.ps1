@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Workflows' -name 'TestWorkflowV1Request' {
     Context 'TestWorkflowV1Request' {
         It 'Initialize-TestWorkflowV1Request' {
             # a simple test to create an object
-            #$NewObject = Initialize-TestWorkflowV1Request -VarInput "TEST_VALUE"
+            #$NewObject = Initialize-TestWorkflowV1Request -VarInput "TEST_VALUE" -Options "TEST_VALUE"
             #$NewObject | Should -BeOfType TestWorkflowV1Request
             #$NewObject.property | Should -Be 0
         }

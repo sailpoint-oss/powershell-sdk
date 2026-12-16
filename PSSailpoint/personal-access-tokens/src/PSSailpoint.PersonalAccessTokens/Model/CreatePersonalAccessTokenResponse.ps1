@@ -17,7 +17,7 @@ No description available.
 .PARAMETER Id
 The ID of the personal access token (to be used as the username for Basic Auth).
 .PARAMETER Secret
-The secret of the personal access token (to be used as the password for Basic Auth).
+**Secret.** The secret of the personal access token (to be used as the password for Basic Auth). The API returns it only in this response. Store it in a safe place.
 .PARAMETER Scope
 Scopes of the personal  access token.
 .PARAMETER Name
@@ -30,6 +30,12 @@ The date and time, down to the millisecond, when this personal access token was 
 Number of seconds an access token is valid when generated using this Personal Access Token. If no value is specified, the token will be created with the default value of 43200.
 .PARAMETER ExpirationDate
 Date and time, down to the millisecond, when this personal access token will expire. If not provided, the token will expire 6 months after its creation date. The value must be a valid date-time string between the current date and 6 months from the creation date.
+.PARAMETER UserAwareTokenNeverExpires
+Indicates that the user who created this personal access token acknowledged that the token never expires. `true` when the token was created without an `expirationDate`.
+.PARAMETER IntegrationId
+ID of the vendor integration that the personal access token belongs to. Null when the token does not belong to a vendor integration.
+.PARAMETER SendNotifications
+Indicates whether notifications are sent about this personal access token, for example before it expires.
 .OUTPUTS
 
 CreatePersonalAccessTokenResponse<PSCustomObject>
@@ -61,7 +67,16 @@ function Initialize-CreatePersonalAccessTokenResponse {
         ${AccessTokenValiditySeconds},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.DateTime]
-        ${ExpirationDate}
+        ${ExpirationDate},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${UserAwareTokenNeverExpires} = $false,
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${IntegrationId},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[Boolean]]
+        ${SendNotifications} = $false
     )
 
     Process {
@@ -106,6 +121,9 @@ function Initialize-CreatePersonalAccessTokenResponse {
             "created" = ${Created}
             "accessTokenValiditySeconds" = ${AccessTokenValiditySeconds}
             "expirationDate" = ${ExpirationDate}
+            "userAwareTokenNeverExpires" = ${UserAwareTokenNeverExpires}
+            "integrationId" = ${IntegrationId}
+            "sendNotifications" = ${SendNotifications}
         }
 
         return $PSO
@@ -142,7 +160,7 @@ function ConvertFrom-JsonToCreatePersonalAccessTokenResponse {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in CreatePersonalAccessTokenResponse
-        $AllProperties = ("id", "secret", "scope", "name", "owner", "created", "accessTokenValiditySeconds", "expirationDate")
+        $AllProperties = ("id", "secret", "scope", "name", "owner", "created", "accessTokenValiditySeconds", "expirationDate", "userAwareTokenNeverExpires", "integrationId", "sendNotifications")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -201,6 +219,24 @@ function ConvertFrom-JsonToCreatePersonalAccessTokenResponse {
             $ExpirationDate = $JsonParameters.PSobject.Properties["expirationDate"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "userAwareTokenNeverExpires"))) { #optional property not found
+            $UserAwareTokenNeverExpires = $null
+        } else {
+            $UserAwareTokenNeverExpires = $JsonParameters.PSobject.Properties["userAwareTokenNeverExpires"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "integrationId"))) { #optional property not found
+            $IntegrationId = $null
+        } else {
+            $IntegrationId = $JsonParameters.PSobject.Properties["integrationId"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "sendNotifications"))) { #optional property not found
+            $SendNotifications = $null
+        } else {
+            $SendNotifications = $JsonParameters.PSobject.Properties["sendNotifications"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "secret" = ${Secret}
@@ -210,6 +246,9 @@ function ConvertFrom-JsonToCreatePersonalAccessTokenResponse {
             "created" = ${Created}
             "accessTokenValiditySeconds" = ${AccessTokenValiditySeconds}
             "expirationDate" = ${ExpirationDate}
+            "userAwareTokenNeverExpires" = ${UserAwareTokenNeverExpires}
+            "integrationId" = ${IntegrationId}
+            "sendNotifications" = ${SendNotifications}
         }
 
         return $PSO

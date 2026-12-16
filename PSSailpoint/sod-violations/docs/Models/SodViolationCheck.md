@@ -17,14 +17,14 @@ tags: ['SDK', 'Software Development Kit', 'SodViolationCheck', 'SodViolationChec
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **RequestId** | **String** | The id of the original request | [required]
-**Created** | **System.DateTime** | The date-time when this request was created. | [optional] [readonly] 
+**Timestamp** | **System.DateTime** | The date-time when the service received this violation check request. | [optional] [readonly] 
 
 ## Examples
 
 - Prepare the resource
 ```powershell
 $SodViolationCheck = Initialize-SodViolationCheck  -RequestId 089899f13a8f4da7824996191587bab9 `
- -Created 2020-01-01T00:00Z
+ -Timestamp 2020-01-01T00:00Z
 ```
 
 - Convert the resource to JSON

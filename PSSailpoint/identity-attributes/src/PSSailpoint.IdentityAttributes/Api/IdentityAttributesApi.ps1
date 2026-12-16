@@ -233,7 +233,7 @@ function Remove-IdentityAttributesInBulkV1 {
             }
         }
 
-        $LocalVarResult = Invoke-ApiClient -Method 'DELETE' `
+        $LocalVarResult = Invoke-ApiClient -Method 'POST' `
                                 -Uri $LocalVarUri `
                                 -Accepts $LocalVarAccepts `
                                 -ContentTypes $LocalVarContentTypes `

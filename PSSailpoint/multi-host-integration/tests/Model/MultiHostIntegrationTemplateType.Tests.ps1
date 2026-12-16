@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MultiHostIntegration' -name 'MultiHostIntegrationTemp
     Context 'MultiHostIntegrationTemplateType' {
         It 'Initialize-MultiHostIntegrationTemplateType' {
             # a simple test to create an object
-            #$NewObject = Initialize-MultiHostIntegrationTemplateType -Name "TEST_VALUE" -Type "TEST_VALUE" -ScriptName "TEST_VALUE"
+            #$NewObject = Initialize-MultiHostIntegrationTemplateType -Name "TEST_VALUE" -Type "TEST_VALUE" -ScriptName "TEST_VALUE" -Generic "TEST_VALUE"
             #$NewObject | Should -BeOfType MultiHostIntegrationTemplateType
             #$NewObject.property | Should -Be 0
         }

@@ -12,7 +12,7 @@ Enum ConfigTypeEnumCamel.
 
 .DESCRIPTION
 
-Enum list of valid work types that can be selected for a Reassignment Configuration
+Enum list of valid work types that can be selected for a Reassignment Configuration. `genericApprovals` is returned only when generic approvals reassignment is enabled for the tenant.
 #>
 
 enum ConfigTypeEnumCamel {
@@ -22,5 +22,7 @@ enum ConfigTypeEnumCamel {
     certifications
     # enum value: "manualTasks"
     manualTasks
+    # enum value: "genericApprovals"
+    genericApprovals
 }
 

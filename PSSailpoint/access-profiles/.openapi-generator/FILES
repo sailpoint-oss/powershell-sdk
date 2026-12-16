@@ -11,7 +11,6 @@ docs/AccessProfileApprovalScheme.md
 docs/AccessProfileBulkDeleteRequest.md
 docs/AccessProfileBulkDeleteResponse.md
 docs/AccessProfileBulkUpdateRequestInner.md
-docs/AccessProfileEntitlementPrivilegeLevel.md
 docs/AccessProfileListFilterDTO.md
 docs/AccessProfileListFilterDTOAmmKeyValuesInner.md
 docs/AccessProfileListFilterV2.md
@@ -29,7 +28,6 @@ docs/AccessProfilesApi.md
 docs/AccessProfilesApideveloperSite_code_examples.yaml
 docs/Accessprofileentitlementv2.md
 docs/Accessprofilev2.md
-docs/Accessprofilev2PrivilegeLevel.md
 docs/AdditionalOwnerRef.md
 docs/ArrayInner.md
 docs/AttributeDTO.md
@@ -68,7 +66,6 @@ src/PSSailpoint.AccessProfiles/Model/AccessProfileApprovalScheme.ps1
 src/PSSailpoint.AccessProfiles/Model/AccessProfileBulkDeleteRequest.ps1
 src/PSSailpoint.AccessProfiles/Model/AccessProfileBulkDeleteResponse.ps1
 src/PSSailpoint.AccessProfiles/Model/AccessProfileBulkUpdateRequestInner.ps1
-src/PSSailpoint.AccessProfiles/Model/AccessProfileEntitlementPrivilegeLevel.ps1
 src/PSSailpoint.AccessProfiles/Model/AccessProfileListFilterDTO.ps1
 src/PSSailpoint.AccessProfiles/Model/AccessProfileListFilterDTOAmmKeyValuesInner.ps1
 src/PSSailpoint.AccessProfiles/Model/AccessProfileListFilterV2.ps1
@@ -84,7 +81,6 @@ src/PSSailpoint.AccessProfiles/Model/AccessProfileUsage.ps1
 src/PSSailpoint.AccessProfiles/Model/AccessProfileUsageUsedByInner.ps1
 src/PSSailpoint.AccessProfiles/Model/Accessprofileentitlementv2.ps1
 src/PSSailpoint.AccessProfiles/Model/Accessprofilev2.ps1
-src/PSSailpoint.AccessProfiles/Model/Accessprofilev2PrivilegeLevel.ps1
 src/PSSailpoint.AccessProfiles/Model/AdditionalOwnerRef.ps1
 src/PSSailpoint.AccessProfiles/Model/ArrayInner.ps1
 src/PSSailpoint.AccessProfiles/Model/AttributeDTO.ps1
@@ -128,7 +124,6 @@ tests/Model/AccessProfileApprovalScheme.Tests.ps1
 tests/Model/AccessProfileBulkDeleteRequest.Tests.ps1
 tests/Model/AccessProfileBulkDeleteResponse.Tests.ps1
 tests/Model/AccessProfileBulkUpdateRequestInner.Tests.ps1
-tests/Model/AccessProfileEntitlementPrivilegeLevel.Tests.ps1
 tests/Model/AccessProfileListFilterDTO.Tests.ps1
 tests/Model/AccessProfileListFilterDTOAmmKeyValuesInner.Tests.ps1
 tests/Model/AccessProfileListFilterV2.Tests.ps1
@@ -144,7 +139,6 @@ tests/Model/AccessProfileUsage.Tests.ps1
 tests/Model/AccessProfileUsageUsedByInner.Tests.ps1
 tests/Model/Accessprofileentitlementv2.Tests.ps1
 tests/Model/Accessprofilev2.Tests.ps1
-tests/Model/Accessprofilev2PrivilegeLevel.Tests.ps1
 tests/Model/AdditionalOwnerRef.Tests.ps1
 tests/Model/ArrayInner.Tests.ps1
 tests/Model/AttributeDTO.Tests.ps1

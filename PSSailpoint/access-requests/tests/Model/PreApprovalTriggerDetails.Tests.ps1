@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.AccessRequests' -name 'PreApprovalTriggerDetails' {
     Context 'PreApprovalTriggerDetails' {
         It 'Initialize-PreApprovalTriggerDetails' {
             # a simple test to create an object
-            #$NewObject = Initialize-PreApprovalTriggerDetails -Comment "TEST_VALUE" -Reviewer "TEST_VALUE" -Decision "TEST_VALUE"
+            #$NewObject = Initialize-PreApprovalTriggerDetails -Comment "TEST_VALUE" -Reviewer "TEST_VALUE" -Decision "TEST_VALUE" -Date "TEST_VALUE"
             #$NewObject | Should -BeOfType PreApprovalTriggerDetails
             #$NewObject.property | Should -Be 0
         }

@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'CompleteInvocationInput', 'CompleteIn
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LocalizedError** | [**LocalizedMessage**](localized-message) |  | [optional] 
+**LocalizedError** | [**CompleteInvocationInputLocalizedError**](complete-invocation-input-localized-error) |  | [optional] 
 **Output** | **SystemCollectionsHashtable** | Trigger output that completed the invocation. Its schema is defined in the trigger definition. | [optional] 
 
 ## Examples

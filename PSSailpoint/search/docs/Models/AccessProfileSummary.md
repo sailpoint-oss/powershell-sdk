@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **Name** | **String** | The human readable name of the referenced object. | [optional] 
 **DisplayName** | **String** |  | [optional] 
 **Description** | **String** | Description of access item. | [optional] 
-**Type** | **String** | Type of the access item. | [optional] 
+**Type** |  **Enum** [  "ACCESS_PROFILE" ] | Type of the access item. | [optional] 
 **Source** | [**Reference**](reference) |  | [optional] 
 **Owner** | [**DisplayReference**](display-reference) |  | [optional] 
 **Revocable** | **Boolean** |  | [optional] 

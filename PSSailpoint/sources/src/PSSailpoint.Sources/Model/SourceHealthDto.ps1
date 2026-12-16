@@ -14,6 +14,8 @@ No summary available.
 
 Dto for source health data
 
+.PARAMETER ExternalId
+External (legacy numeric) ID of the source. This is null for a source that has no external ID yet.
 .PARAMETER Type
 Specifies the type of system being managed e.g. Active Directory, Workday, etc.. If you are creating a Delimited File source, you must set the `provisionasCsv` query parameter to `true`. 
 .PARAMETER Name
@@ -32,6 +34,8 @@ source's pod
 The version of the iqService
 .PARAMETER Status
 connection test result
+.PARAMETER Since
+Date-time when the source got its current health status.
 .OUTPUTS
 
 SourceHealthDto<PSCustomObject>
@@ -40,6 +44,9 @@ SourceHealthDto<PSCustomObject>
 function Initialize-SourceHealthDto {
     [CmdletBinding()]
     Param (
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${ExternalId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
         ${Type},
@@ -67,7 +74,10 @@ function Initialize-SourceHealthDto {
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [ValidateSet("SOURCE_STATE_ERROR_CLUSTER", "SOURCE_STATE_ERROR_SOURCE", "SOURCE_STATE_ERROR_VA", "SOURCE_STATE_FAILURE_CLUSTER", "SOURCE_STATE_FAILURE_SOURCE", "SOURCE_STATE_HEALTHY", "SOURCE_STATE_UNCHECKED_CLUSTER", "SOURCE_STATE_UNCHECKED_CLUSTER_NO_SOURCES", "SOURCE_STATE_UNCHECKED_SOURCE", "SOURCE_STATE_UNCHECKED_SOURCE_NO_ACCOUNTS", "SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT")]
         [String]
-        ${Status}
+        ${Status},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [System.Nullable[System.DateTime]]
+        ${Since}
     )
 
     Process {
@@ -76,6 +86,7 @@ function Initialize-SourceHealthDto {
 
 
         $PSO = [PSCustomObject]@{
+            "externalId" = ${ExternalId}
             "type" = ${Type}
             "name" = ${Name}
             "org" = ${Org}
@@ -85,6 +96,7 @@ function Initialize-SourceHealthDto {
             "pod" = ${Pod}
             "iqServiceVersion" = ${IqServiceVersion}
             "status" = ${Status}
+            "since" = ${Since}
         }
 
         return $PSO
@@ -121,7 +133,7 @@ function ConvertFrom-JsonToSourceHealthDto {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in SourceHealthDto
-        $AllProperties = ("id", "type", "name", "org", "isAuthoritative", "isCluster", "hostname", "pod", "iqServiceVersion", "status")
+        $AllProperties = ("id", "externalId", "type", "name", "org", "isAuthoritative", "isCluster", "hostname", "pod", "iqServiceVersion", "status", "since")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -132,6 +144,12 @@ function ConvertFrom-JsonToSourceHealthDto {
             $Id = $null
         } else {
             $Id = $JsonParameters.PSobject.Properties["id"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "externalId"))) { #optional property not found
+            $ExternalId = $null
+        } else {
+            $ExternalId = $JsonParameters.PSobject.Properties["externalId"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "type"))) { #optional property not found
@@ -188,8 +206,15 @@ function ConvertFrom-JsonToSourceHealthDto {
             $Status = $JsonParameters.PSobject.Properties["status"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "since"))) { #optional property not found
+            $Since = $null
+        } else {
+            $Since = $JsonParameters.PSobject.Properties["since"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
+            "externalId" = ${ExternalId}
             "type" = ${Type}
             "name" = ${Name}
             "org" = ${Org}
@@ -199,6 +224,7 @@ function ConvertFrom-JsonToSourceHealthDto {
             "pod" = ${Pod}
             "iqServiceVersion" = ${IqServiceVersion}
             "status" = ${Status}
+            "since" = ${Since}
         }
 
         return $PSO

@@ -20,8 +20,8 @@ The template key
 The title of the Teams message
 .PARAMETER Text
 The main text content of the Teams message
-.PARAMETER MessageJSON
-JSON string of the Teams adaptive card
+.PARAMETER MessageJson
+JSON string (a Velocity template) of the Teams adaptive card
 .PARAMETER IsSubscription
 Whether this is a subscription notification
 .PARAMETER ApprovalId
@@ -55,7 +55,7 @@ function Initialize-TemplateDtoTeamsTemplate {
         ${Text},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${MessageJSON},
+        ${MessageJson},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [System.Nullable[Boolean]]
         ${IsSubscription} = $false,
@@ -88,7 +88,7 @@ function Initialize-TemplateDtoTeamsTemplate {
             "key" = ${Key}
             "title" = ${Title}
             "text" = ${Text}
-            "messageJSON" = ${MessageJSON}
+            "messageJson" = ${MessageJson}
             "isSubscription" = ${IsSubscription}
             "approvalId" = ${ApprovalId}
             "requestId" = ${RequestId}
@@ -132,7 +132,7 @@ function ConvertFrom-JsonToTemplateDtoTeamsTemplate {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in TemplateDtoTeamsTemplate
-        $AllProperties = ("key", "title", "text", "messageJSON", "isSubscription", "approvalId", "requestId", "requestedById", "notificationType", "autoApprovalData", "customFields")
+        $AllProperties = ("key", "title", "text", "messageJson", "isSubscription", "approvalId", "requestId", "requestedById", "notificationType", "autoApprovalData", "customFields")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -157,10 +157,10 @@ function ConvertFrom-JsonToTemplateDtoTeamsTemplate {
             $Text = $JsonParameters.PSobject.Properties["text"].value
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "messageJSON"))) { #optional property not found
-            $MessageJSON = $null
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "messageJson"))) { #optional property not found
+            $MessageJson = $null
         } else {
-            $MessageJSON = $JsonParameters.PSobject.Properties["messageJSON"].value
+            $MessageJson = $JsonParameters.PSobject.Properties["messageJson"].value
         }
 
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "isSubscription"))) { #optional property not found
@@ -209,7 +209,7 @@ function ConvertFrom-JsonToTemplateDtoTeamsTemplate {
             "key" = ${Key}
             "title" = ${Title}
             "text" = ${Text}
-            "messageJSON" = ${MessageJSON}
+            "messageJson" = ${MessageJson}
             "isSubscription" = ${IsSubscription}
             "approvalId" = ${ApprovalId}
             "requestId" = ${RequestId}

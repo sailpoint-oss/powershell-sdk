@@ -100,7 +100,7 @@ Delete connector by script name
 
 .DESCRIPTION
 
-Delete a custom connector that using its script name.
+Delete a custom connector using its script name. The delete is idempotent: if no connector with this script name exists, the API returns 204 and deletes nothing.
 
 .PARAMETER ScriptName
 The scriptName value of the connector. ScriptName is the unique id generated at connector creation.

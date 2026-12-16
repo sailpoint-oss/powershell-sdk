@@ -38,6 +38,7 @@ Name | Type | Description | Notes
 **Capabilities** | [**Intelnhicapabilities**](intelnhicapabilities) |  | [required]
 **Risk** | [**Intelnhirisk**](intelnhirisk) |  | [optional] 
 **RiskSignals** | [**Intelnhirisksignals**](intelnhirisksignals) |  | [required]
+**ChangeHistory** | [**Intelnhichangehistory**](intelnhichangehistory) |  | [required]
 **NativeIdentity** | **String** | Native identifier on the source system. | [required]
 **DatasetId** | **String** | Dataset identifier from upstream machine-identity services when present. | [optional] 
 **Source** | [**Intelmachinesourcewire**](intelmachinesourcewire) | Source metadata for the machine identity when present upstream. | [optional] 
@@ -74,6 +75,7 @@ $Intelidentityenvelope = Initialize-Intelidentityenvelope  -Id ef38f94347e94562b
  -Capabilities null `
  -Risk null `
  -RiskSignals null `
+ -ChangeHistory null `
  -NativeIdentity arn:aws:bedrock:us-east-1:336721:agent/ABCDEFGHI `
  -DatasetId dataset-001 `
  -Source null `

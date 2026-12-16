@@ -18,8 +18,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Scope** | **ScopeType** |  | [optional] 
 **Visibility** | **ScopeVisibilityType** |  | [optional] 
-**ScopeFilter** | [**VisibilityCriteria**](visibility-criteria) |  | [optional] 
-**ScopeSelection** | [**[]Ref**](ref) | List of Identities that are assigned to the segment | [optional] 
+**ScopeFilter** | [**VisibilityCriteria**](visibility-criteria) | The filter that selects the objects of the scope. `null` when the visibility is not `FILTER`. | [optional] 
+**ScopeSelection** | [**[]Ref**](ref) | The objects selected for the scope. `null` when the visibility is not `SELECTION`. | [optional] 
 
 ## Examples
 

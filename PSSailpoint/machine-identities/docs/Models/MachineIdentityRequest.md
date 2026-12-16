@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 **Subtype** | **String** | The subtype value associated to the machine identity | [required]
 **Owners** | [**MachineIdentityDtoOwners**](machine-identity-dto-owners) |  | [optional] 
 **SourceId** | **String** | The source id associated to the machine identity | [optional] 
-**Uuid** | **String** | The UUID associated to the machine identity directly aggregated from a source | [optional] 
+**Uuid** | **String** | The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually. | [optional] 
 **UserEntitlements** | [**[]MachineIdentityRequestUserEntitlements**](machine-identity-request-user-entitlements) | The user entitlements associated to the machine identity | [optional] 
 
 ## Examples

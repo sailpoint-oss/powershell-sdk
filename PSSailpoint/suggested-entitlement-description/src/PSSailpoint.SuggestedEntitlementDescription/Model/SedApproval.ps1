@@ -12,10 +12,10 @@ No summary available.
 
 .DESCRIPTION
 
-Sed Approval Request Body
+Sed Approval Request Body. The shape of **items** depends on the tenant: when SED admin approval validation is on, **items** is a map of SED ID to the description being approved; otherwise it is a list of SED IDs.
 
 .PARAMETER Items
-List of SED id's
+No description available.
 .OUTPUTS
 
 SedApproval<PSCustomObject>
@@ -25,13 +25,17 @@ function Initialize-SedApproval {
     [CmdletBinding()]
     Param (
         [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [String[]]
+        [PSCustomObject]
         ${Items}
     )
 
     Process {
         'Creating PSCustomObject: PSSailpoint.SuggestedEntitlementDescription => SedApproval' | Write-Debug
         $PSBoundParameters | Out-DebugParameter | Write-Debug
+
+        if (!$Items) {
+            throw "invalid value for 'Items', 'Items' cannot be null."
+        }
 
 
         $PSO = [PSCustomObject]@{
@@ -79,8 +83,12 @@ function ConvertFrom-JsonToSedApproval {
             }
         }
 
-        if (!([bool]($JsonParameters.PSobject.Properties.name -match "items"))) { #optional property not found
-            $Items = $null
+        If ([string]::IsNullOrEmpty($Json) -or $Json -eq "{}") { # empty json
+            throw "Error! Empty JSON cannot be serialized due to the required property 'items' missing."
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "items"))) {
+            throw "Error! JSON cannot be serialized due to the required property 'items' missing."
         } else {
             $Items = $JsonParameters.PSobject.Properties["items"].value
         }

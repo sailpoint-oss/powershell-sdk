@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MfaConfiguration' -name 'GetMFAOktaConfigV1401Respons
     Context 'GetMFAOktaConfigV1401Response' {
         It 'Initialize-GetMFAOktaConfigV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-GetMFAOktaConfigV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-GetMFAOktaConfigV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType GetMFAOktaConfigV1401Response
             #$NewObject.property | Should -Be 0
         }

@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.Certifications' -name 'Reassignment' {
     Context 'Reassignment' {
         It 'Initialize-Reassignment' {
             # a simple test to create an object
-            #$NewObject = Initialize-Reassignment -VarFrom "TEST_VALUE" -Comment "TEST_VALUE"
+            #$NewObject = Initialize-Reassignment -VarFrom "TEST_VALUE" -Comment "TEST_VALUE" -ReassignmentTrailDTOs "TEST_VALUE"
             #$NewObject | Should -BeOfType Reassignment
             #$NewObject.property | Should -Be 0
         }

@@ -16,13 +16,13 @@ tags: ['SDK', 'Software Development Kit', 'SedApproval', 'SedApproval']
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Items** | **[]String** | List of SED id's | [optional] 
+**Items** | [**SedApprovalItems**](sed-approval-items) |  | [required]
 
 ## Examples
 
 - Prepare the resource
 ```powershell
-$SedApproval = Initialize-SedApproval  -Items 016629d1-1d25-463f-97f3-c6686846650
+$SedApproval = Initialize-SedApproval  -Items null
 ```
 
 - Convert the resource to JSON

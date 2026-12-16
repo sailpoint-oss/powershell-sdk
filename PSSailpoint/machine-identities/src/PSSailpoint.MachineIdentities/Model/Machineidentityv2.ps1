@@ -21,7 +21,7 @@ Description of the machine identity.
 .PARAMETER Attributes
 A map of custom machine identity attributes.
 .PARAMETER ConnectorAttributes
-A map of attributes sourced from the connector during aggregation.
+A map of attributes sourced from the connector during aggregation. Null when connector attributes are not returned separately from `attributes`, or when the machine identity was created manually.
 .PARAMETER ManuallyEdited
 Indicates if the machine identity has been manually edited.
 .PARAMETER ManuallyCreated
@@ -33,15 +33,13 @@ The subtype value associated to the machine identity.
 .PARAMETER SourceId
 The source id associated to the machine identity.
 .PARAMETER Uuid
-The UUID associated to the machine identity directly aggregated from a source.
+The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually.
 .PARAMETER NativeIdentity
 The native identity associated to the machine identity directly aggregated from a source.
 .PARAMETER DatasetId
-The dataset id associated to the source from which the identity was retrieved.
+The dataset id associated to the source from which the identity was retrieved. Null for machine identities that were created manually.
 .PARAMETER Environment
-The environment the machine identity belongs to.
-.PARAMETER ExistsOnSource
-Indicates whether the machine identity still exists on the source.
+The environment the machine identity belongs to. Null when the environment is not known.
 .PARAMETER Status
 Operational status read from stored attributes.status; null when absent.
 .PARAMETER Resource
@@ -53,6 +51,8 @@ The user entitlements associated to the machine identity.
 .PARAMETER BusinessApplicationRefs
 Optional Business Application references associated with this machine identity. Available when Business Applications is enabled for the tenant. On create and patch, at most one reference is allowed and is persisted as a `MANUAL` correlation. When Business Applications is not enabled, this field is null on responses and is rejected (`400`) if supplied on write.
 .PARAMETER Risk
+No description available.
+.PARAMETER PendingLifecycleAction
 No description available.
 .OUTPUTS
 
@@ -103,9 +103,6 @@ function Initialize-Machineidentityv2 {
         ${Environment},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [String]
-        ${ExistsOnSource},
-        [Parameter(ValueFromPipelineByPropertyName = $true)]
-        [String]
         ${Status},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
@@ -121,7 +118,10 @@ function Initialize-Machineidentityv2 {
         ${BusinessApplicationRefs},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
-        ${Risk}
+        ${Risk},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [PSCustomObject]
+        ${PendingLifecycleAction}
     )
 
     Process {
@@ -147,13 +147,13 @@ function Initialize-Machineidentityv2 {
             "nativeIdentity" = ${NativeIdentity}
             "datasetId" = ${DatasetId}
             "environment" = ${Environment}
-            "existsOnSource" = ${ExistsOnSource}
             "status" = ${Status}
             "resource" = ${Resource}
             "source" = ${Source}
             "userEntitlements" = ${UserEntitlements}
             "businessApplicationRefs" = ${BusinessApplicationRefs}
             "risk" = ${Risk}
+            "pendingLifecycleAction" = ${PendingLifecycleAction}
         }
 
         return $PSO
@@ -190,7 +190,7 @@ function ConvertFrom-JsonToMachineidentityv2 {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in Machineidentityv2
-        $AllProperties = ("id", "name", "created", "modified", "description", "attributes", "connectorAttributes", "manuallyEdited", "manuallyCreated", "owners", "subtype", "sourceId", "uuid", "nativeIdentity", "datasetId", "environment", "existsOnSource", "status", "resource", "source", "userEntitlements", "businessApplicationRefs", "effectiveSanctionedStatus", "risk", "entroId", "insights", "sessionCount", "suspiciousSessionCount")
+        $AllProperties = ("id", "name", "created", "modified", "description", "attributes", "connectorAttributes", "manuallyEdited", "manuallyCreated", "owners", "subtype", "sourceId", "uuid", "nativeIdentity", "datasetId", "environment", "existsOnSource", "status", "resource", "source", "userEntitlements", "businessApplicationRefs", "effectiveSanctionedStatus", "risk", "entroId", "insights", "sessionCount", "suspiciousSessionCount", "pendingLifecycleAction", "isPluginInstalled", "kind", "installedAt", "startedAt", "lastSeen", "privilegeLevel")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -369,6 +369,48 @@ function ConvertFrom-JsonToMachineidentityv2 {
             $SuspiciousSessionCount = $JsonParameters.PSobject.Properties["suspiciousSessionCount"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "pendingLifecycleAction"))) { #optional property not found
+            $PendingLifecycleAction = $null
+        } else {
+            $PendingLifecycleAction = $JsonParameters.PSobject.Properties["pendingLifecycleAction"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "isPluginInstalled"))) { #optional property not found
+            $IsPluginInstalled = $null
+        } else {
+            $IsPluginInstalled = $JsonParameters.PSobject.Properties["isPluginInstalled"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "kind"))) { #optional property not found
+            $Kind = $null
+        } else {
+            $Kind = $JsonParameters.PSobject.Properties["kind"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "installedAt"))) { #optional property not found
+            $InstalledAt = $null
+        } else {
+            $InstalledAt = $JsonParameters.PSobject.Properties["installedAt"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "startedAt"))) { #optional property not found
+            $StartedAt = $null
+        } else {
+            $StartedAt = $JsonParameters.PSobject.Properties["startedAt"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "lastSeen"))) { #optional property not found
+            $LastSeen = $null
+        } else {
+            $LastSeen = $JsonParameters.PSobject.Properties["lastSeen"].value
+        }
+
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "privilegeLevel"))) { #optional property not found
+            $PrivilegeLevel = $null
+        } else {
+            $PrivilegeLevel = $JsonParameters.PSobject.Properties["privilegeLevel"].value
+        }
+
         $PSO = [PSCustomObject]@{
             "id" = ${Id}
             "name" = ${Name}
@@ -398,6 +440,13 @@ function ConvertFrom-JsonToMachineidentityv2 {
             "insights" = ${Insights}
             "sessionCount" = ${SessionCount}
             "suspiciousSessionCount" = ${SuspiciousSessionCount}
+            "pendingLifecycleAction" = ${PendingLifecycleAction}
+            "isPluginInstalled" = ${IsPluginInstalled}
+            "kind" = ${Kind}
+            "installedAt" = ${InstalledAt}
+            "startedAt" = ${StartedAt}
+            "lastSeen" = ${LastSeen}
+            "privilegeLevel" = ${PrivilegeLevel}
         }
 
         return $PSO

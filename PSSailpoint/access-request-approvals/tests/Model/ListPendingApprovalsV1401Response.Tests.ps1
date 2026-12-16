@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.AccessRequestApprovals' -name 'ListPendingApprovalsV1
     Context 'ListPendingApprovalsV1401Response' {
         It 'Initialize-ListPendingApprovalsV1401Response' {
             # a simple test to create an object
-            #$NewObject = Initialize-ListPendingApprovalsV1401Response -VarError "TEST_VALUE"
+            #$NewObject = Initialize-ListPendingApprovalsV1401Response -VarError "TEST_VALUE" -ErrorDescription "TEST_VALUE"
             #$NewObject | Should -BeOfType ListPendingApprovalsV1401Response
             #$NewObject.property | Should -Be 0
         }

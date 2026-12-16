@@ -22,13 +22,12 @@
     - lang: PowerShell
       label: SDK_tools/sdk/powershell/tenantcontext/methods/tenant-context#patch-tenant-context-v1
       source: |
-        $JsonPatchOperation = @"
-        {
+        $JsonPatchOperation = @"{
           "op" : "replace",
           "path" : "/description",
           "value" : "New description"
-        }
-        "@
+        }"@ 
+        
         
         # Update tenant context
         

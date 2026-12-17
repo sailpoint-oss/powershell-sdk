@@ -102,7 +102,7 @@ Delete a single profile
 
 .DESCRIPTION
 
-Delete a single profile
+Delete a single profile. Please note, using the DELETE /profiles API from a REST API workflow action will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
 .PARAMETER Id
 ID of the object to retrieve, update, or delete
@@ -176,7 +176,7 @@ Delete multiple profiles
 
 .DESCRIPTION
 
-Delete multiple profiles
+Delete multiple profiles. Please note, using the DELETE /profiles API from a REST API workflow action will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
 .PARAMETER CreateProfilesRequest
 No description available.

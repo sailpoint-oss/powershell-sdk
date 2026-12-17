@@ -1632,7 +1632,7 @@ Create a REST API action
 
 .DESCRIPTION
 
-Create a REST API action. The following supporting objects will need to be created after this action is created (which are tied together via workflow_action_id) - rest_api_action_configuration, api_configuration_attributes. These supporting objects must be created for this action to be complete (APIs for these supporting objects not yet implemented, use UI).
+Create a REST API action. The following supporting objects will need to be created after this action is created (which are tied together via workflow_action_id) - rest_api_action_configuration, api_configuration_attributes. These supporting objects must be created for this action to be complete (APIs for these supporting objects not yet implemented, use UI). Please note, using the DELETE /profiles API will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
 .PARAMETER CreateRestApiActionRequest
 No description available.

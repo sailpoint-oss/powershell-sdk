@@ -6,9 +6,25 @@
 #
 
 Describe -tag 'PSSailpoint.HumanAccountSubtypes' -name 'HumanAccountSubtypesApi' {
+    Context 'New-HumanAccountSubtypeProvisioningPolicyV2' {
+        It 'Test New-HumanAccountSubtypeProvisioningPolicyV2' {
+            #$TestResult = New-HumanAccountSubtypeProvisioningPolicyV2 -SubtypeId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -HumanAccountSubtypeProvisioningPolicy "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
     Context 'New-HumanAccountSubtypeV2' {
         It 'Test New-HumanAccountSubtypeV2' {
             #$TestResult = New-HumanAccountSubtypeV2 -SourceId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -HumanAccountSubtypeCreateRequest "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Remove-HumanAccountSubtypeProvisioningPolicyV2' {
+        It 'Test Remove-HumanAccountSubtypeProvisioningPolicyV2' {
+            #$TestResult = Remove-HumanAccountSubtypeProvisioningPolicyV2 -SubtypeId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }
@@ -25,6 +41,14 @@ Describe -tag 'PSSailpoint.HumanAccountSubtypes' -name 'HumanAccountSubtypesApi'
     Context 'Get-HumanAccountSubtypeConfigV2' {
         It 'Test Get-HumanAccountSubtypeConfigV2' {
             #$TestResult = Get-HumanAccountSubtypeConfigV2 -SubtypeId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Get-HumanAccountSubtypeProvisioningPolicyV2' {
+        It 'Test Get-HumanAccountSubtypeProvisioningPolicyV2' {
+            #$TestResult = Get-HumanAccountSubtypeProvisioningPolicyV2 -SubtypeId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }
@@ -49,6 +73,14 @@ Describe -tag 'PSSailpoint.HumanAccountSubtypes' -name 'HumanAccountSubtypesApi'
     Context 'Update-HumanAccountSubtypeConfigV2' {
         It 'Test Update-HumanAccountSubtypeConfigV2' {
             #$TestResult = Update-HumanAccountSubtypeConfigV2 -SubtypeId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -JsonPatchOperation "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
+    Context 'Update-HumanAccountSubtypeProvisioningPolicyV2' {
+        It 'Test Update-HumanAccountSubtypeProvisioningPolicyV2' {
+            #$TestResult = Update-HumanAccountSubtypeProvisioningPolicyV2 -SubtypeId "TEST_VALUE" -XSailPointExperimental "TEST_VALUE" -JsonPatchOperation "TEST_VALUE"
             #$TestResult | Should -BeOfType TODO
             #$TestResult.property | Should -Be 0
         }

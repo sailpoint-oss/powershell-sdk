@@ -8,6 +8,115 @@
 <#
 .SYNOPSIS
 
+Create human subtype provisioning policy
+
+.DESCRIPTION
+
+Create the CREATE provisioning policy of a human account subtype. A subtype has at most one policy.  The body must not contain `id` or `subtypeId`, and `usageType` must be `CREATE` (**400** otherwise). A blank `name` defaults to the subtype's display name.  Returns **409** when the subtype already has a policy, or when creating human accounts by subtype is not enabled for the tenant. Returns **404** when the subtype is unknown or is not a human account subtype, or when the experimental header is missing or human account subtype management is not enabled for the tenant.  The caller needs `idn:source-subtypes:update`. 
+
+.PARAMETER SubtypeId
+ID of the human account subtype.
+
+.PARAMETER XSailPointExperimental
+Use this header to enable this experimental API.
+
+.PARAMETER HumanAccountSubtypeProvisioningPolicy
+No description available.
+
+.PARAMETER WithHttpInfo
+
+A switch when turned on will return a hash table of Response, StatusCode and Headers instead of just the Response
+
+.OUTPUTS
+
+HumanAccountSubtypeProvisioningPolicy
+#>
+function New-HumanAccountSubtypeProvisioningPolicyV2 {
+    [CmdletBinding()]
+    Param (
+        [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        ${SubtypeId},
+        [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        $XSailPointExperimental = "true",
+        [Parameter(Position = 2, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [PSCustomObject]
+        ${HumanAccountSubtypeProvisioningPolicy},
+        [Switch]
+        $WithHttpInfo
+    )
+
+    Process {
+        'Calling method: New-HumanAccountSubtypeProvisioningPolicyV2' | Write-Debug
+        $PSBoundParameters | Out-DebugParameter | Write-Debug
+
+        $LocalVarAccepts = @()
+        $LocalVarContentTypes = @()
+        $LocalVarQueryParameters = @{}
+        $LocalVarHeaderParameters = @{}
+        $LocalVarFormParameters = @{}
+        $LocalVarPathParameters = @{}
+        $LocalVarCookieParameters = @{}
+        $LocalVarBodyParameter = $null
+
+        # HTTP header 'Accept' (if needed)
+        $LocalVarAccepts = @('application/json')
+
+        # HTTP header 'Content-Type'
+        $LocalVarContentTypes = @('application/json')
+
+        $LocalVarUri = '/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy'
+        if (!$SubtypeId) {
+            throw "Error! The required parameter `SubtypeId` missing when calling createHumanAccountSubtypeProvisioningPolicyV2."
+        }
+        $LocalVarUri = $LocalVarUri.replace('{subtypeId}', [System.Web.HTTPUtility]::UrlEncode($SubtypeId))
+
+        if (!$XSailPointExperimental) {
+            throw "Error! The required parameter `XSailPointExperimental` missing when calling createHumanAccountSubtypeProvisioningPolicyV2."
+        }
+        $LocalVarHeaderParameters['X-SailPoint-Experimental'] = $XSailPointExperimental
+
+        if (!$HumanAccountSubtypeProvisioningPolicy) {
+            throw "Error! The required parameter `HumanAccountSubtypeProvisioningPolicy` missing when calling createHumanAccountSubtypeProvisioningPolicyV2."
+        }
+
+        if ($LocalVarContentTypes.Contains('application/json-patch+json') -or ($HumanAccountSubtypeProvisioningPolicy -is [array])) {
+            $LocalVarBodyParameter = $HumanAccountSubtypeProvisioningPolicy | ConvertTo-Json -AsArray -Depth 100
+        } else {
+            $LocalVarBodyParameter = $HumanAccountSubtypeProvisioningPolicy | ForEach-Object {
+            # Get array of names of object properties that can be cast to boolean TRUE
+            # PSObject.Properties - https://msdn.microsoft.com/en-us/library/system.management.automation.psobject.properties.aspx
+            $NonEmptyProperties = $_.psobject.Properties | Where-Object {$null -ne $_.Value} | Select-Object -ExpandProperty Name
+        
+            # Convert object to JSON with only non-empty properties
+            $_ | Select-Object -Property $NonEmptyProperties | ConvertTo-Json -Depth 100
+            }
+        }
+
+        $LocalVarResult = Invoke-ApiClient -Method 'POST' `
+                                -Uri $LocalVarUri `
+                                -Accepts $LocalVarAccepts `
+                                -ContentTypes $LocalVarContentTypes `
+                                -Body $LocalVarBodyParameter `
+                                -HeaderParameters $LocalVarHeaderParameters `
+                                -QueryParameters $LocalVarQueryParameters `
+                                -FormParameters $LocalVarFormParameters `
+                                -CookieParameters $LocalVarCookieParameters `
+                                -ReturnType "HumanAccountSubtypeProvisioningPolicy" `
+                                -IsBodyNullable $false
+
+        if ($WithHttpInfo.IsPresent) {
+            return $LocalVarResult
+        } else {
+            return $LocalVarResult["Response"]
+        }
+    }
+}
+
+<#
+.SYNOPSIS
+
 Create a human account subtype
 
 .DESCRIPTION
@@ -104,6 +213,89 @@ function New-HumanAccountSubtypeV2 {
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
                                 -ReturnType "HumanAccountSubtype" `
+                                -IsBodyNullable $false
+
+        if ($WithHttpInfo.IsPresent) {
+            return $LocalVarResult
+        } else {
+            return $LocalVarResult["Response"]
+        }
+    }
+}
+
+<#
+.SYNOPSIS
+
+Delete human subtype provisioning policy
+
+.DESCRIPTION
+
+Delete the CREATE provisioning policy of a human account subtype. New accounts of the subtype no longer get its attributes. This works whether or not creating human accounts by subtype is enabled for the tenant.  Returns **404** when the subtype has no policy, when the subtype is unknown or is not a human account subtype, or when the experimental header is missing or human account subtype management is not enabled for the tenant.  The caller needs `idn:source-subtypes:delete`. 
+
+.PARAMETER SubtypeId
+ID of the human account subtype.
+
+.PARAMETER XSailPointExperimental
+Use this header to enable this experimental API.
+
+.PARAMETER WithHttpInfo
+
+A switch when turned on will return a hash table of Response, StatusCode and Headers instead of just the Response
+
+.OUTPUTS
+
+None
+#>
+function Remove-HumanAccountSubtypeProvisioningPolicyV2 {
+    [CmdletBinding()]
+    Param (
+        [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        ${SubtypeId},
+        [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        $XSailPointExperimental = "true",
+        [Switch]
+        $WithHttpInfo
+    )
+
+    Process {
+        'Calling method: Remove-HumanAccountSubtypeProvisioningPolicyV2' | Write-Debug
+        $PSBoundParameters | Out-DebugParameter | Write-Debug
+
+        $LocalVarAccepts = @()
+        $LocalVarContentTypes = @()
+        $LocalVarQueryParameters = @{}
+        $LocalVarHeaderParameters = @{}
+        $LocalVarFormParameters = @{}
+        $LocalVarPathParameters = @{}
+        $LocalVarCookieParameters = @{}
+        $LocalVarBodyParameter = $null
+
+        # HTTP header 'Accept' (if needed)
+        $LocalVarAccepts = @('application/json')
+
+        $LocalVarUri = '/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy'
+        if (!$SubtypeId) {
+            throw "Error! The required parameter `SubtypeId` missing when calling deleteHumanAccountSubtypeProvisioningPolicyV2."
+        }
+        $LocalVarUri = $LocalVarUri.replace('{subtypeId}', [System.Web.HTTPUtility]::UrlEncode($SubtypeId))
+
+        if (!$XSailPointExperimental) {
+            throw "Error! The required parameter `XSailPointExperimental` missing when calling deleteHumanAccountSubtypeProvisioningPolicyV2."
+        }
+        $LocalVarHeaderParameters['X-SailPoint-Experimental'] = $XSailPointExperimental
+
+        $LocalVarResult = Invoke-ApiClient -Method 'DELETE' `
+                                -Uri $LocalVarUri `
+                                -Accepts $LocalVarAccepts `
+                                -ContentTypes $LocalVarContentTypes `
+                                -Body $LocalVarBodyParameter `
+                                -HeaderParameters $LocalVarHeaderParameters `
+                                -QueryParameters $LocalVarQueryParameters `
+                                -FormParameters $LocalVarFormParameters `
+                                -CookieParameters $LocalVarCookieParameters `
+                                -ReturnType "" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {
@@ -280,6 +472,89 @@ function Get-HumanAccountSubtypeConfigV2 {
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
                                 -ReturnType "HumanAccountSubtypeConfig" `
+                                -IsBodyNullable $false
+
+        if ($WithHttpInfo.IsPresent) {
+            return $LocalVarResult
+        } else {
+            return $LocalVarResult["Response"]
+        }
+    }
+}
+
+<#
+.SYNOPSIS
+
+Get human subtype provisioning policy
+
+.DESCRIPTION
+
+Get the CREATE provisioning policy of a human account subtype. The policy lists the attributes a new account of the subtype gets.  Returns **404** when the subtype is unknown or is not a human account subtype, when it has no policy, or when the experimental header is missing or human account subtype management is not enabled for the tenant.  The caller needs `idn:source-subtypes:read`. 
+
+.PARAMETER SubtypeId
+ID of the human account subtype.
+
+.PARAMETER XSailPointExperimental
+Use this header to enable this experimental API.
+
+.PARAMETER WithHttpInfo
+
+A switch when turned on will return a hash table of Response, StatusCode and Headers instead of just the Response
+
+.OUTPUTS
+
+HumanAccountSubtypeProvisioningPolicy
+#>
+function Get-HumanAccountSubtypeProvisioningPolicyV2 {
+    [CmdletBinding()]
+    Param (
+        [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        ${SubtypeId},
+        [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        $XSailPointExperimental = "true",
+        [Switch]
+        $WithHttpInfo
+    )
+
+    Process {
+        'Calling method: Get-HumanAccountSubtypeProvisioningPolicyV2' | Write-Debug
+        $PSBoundParameters | Out-DebugParameter | Write-Debug
+
+        $LocalVarAccepts = @()
+        $LocalVarContentTypes = @()
+        $LocalVarQueryParameters = @{}
+        $LocalVarHeaderParameters = @{}
+        $LocalVarFormParameters = @{}
+        $LocalVarPathParameters = @{}
+        $LocalVarCookieParameters = @{}
+        $LocalVarBodyParameter = $null
+
+        # HTTP header 'Accept' (if needed)
+        $LocalVarAccepts = @('application/json')
+
+        $LocalVarUri = '/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy'
+        if (!$SubtypeId) {
+            throw "Error! The required parameter `SubtypeId` missing when calling getHumanAccountSubtypeProvisioningPolicyV2."
+        }
+        $LocalVarUri = $LocalVarUri.replace('{subtypeId}', [System.Web.HTTPUtility]::UrlEncode($SubtypeId))
+
+        if (!$XSailPointExperimental) {
+            throw "Error! The required parameter `XSailPointExperimental` missing when calling getHumanAccountSubtypeProvisioningPolicyV2."
+        }
+        $LocalVarHeaderParameters['X-SailPoint-Experimental'] = $XSailPointExperimental
+
+        $LocalVarResult = Invoke-ApiClient -Method 'GET' `
+                                -Uri $LocalVarUri `
+                                -Accepts $LocalVarAccepts `
+                                -ContentTypes $LocalVarContentTypes `
+                                -Body $LocalVarBodyParameter `
+                                -HeaderParameters $LocalVarHeaderParameters `
+                                -QueryParameters $LocalVarQueryParameters `
+                                -FormParameters $LocalVarFormParameters `
+                                -CookieParameters $LocalVarCookieParameters `
+                                -ReturnType "HumanAccountSubtypeProvisioningPolicy" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {
@@ -605,6 +880,115 @@ function Update-HumanAccountSubtypeConfigV2 {
                                 -FormParameters $LocalVarFormParameters `
                                 -CookieParameters $LocalVarCookieParameters `
                                 -ReturnType "HumanAccountSubtypeConfig" `
+                                -IsBodyNullable $false
+
+        if ($WithHttpInfo.IsPresent) {
+            return $LocalVarResult
+        } else {
+            return $LocalVarResult["Response"]
+        }
+    }
+}
+
+<#
+.SYNOPSIS
+
+Update human subtype provisioning policy
+
+.DESCRIPTION
+
+Update the CREATE provisioning policy of a human account subtype with [JSON Patch](https://tools.ietf.org/html/rfc6902) operations. Only `/name`, `/description` and `/fields` (and paths under them) can be patched (**400** otherwise). The operations can be sent as `application/json-patch+json` or `application/json`.  Returns **404** when the subtype has no policy, when the subtype is unknown or is not a human account subtype, or when the experimental header is missing or human account subtype management is not enabled for the tenant. Returns **409** when creating human accounts by subtype is not enabled for the tenant.  The caller needs `idn:source-subtypes:update`. 
+
+.PARAMETER SubtypeId
+ID of the human account subtype.
+
+.PARAMETER XSailPointExperimental
+Use this header to enable this experimental API.
+
+.PARAMETER JsonPatchOperation
+JSON Patch operations on `/name`, `/description` or `/fields`, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902).
+
+.PARAMETER WithHttpInfo
+
+A switch when turned on will return a hash table of Response, StatusCode and Headers instead of just the Response
+
+.OUTPUTS
+
+HumanAccountSubtypeProvisioningPolicy
+#>
+function Update-HumanAccountSubtypeProvisioningPolicyV2 {
+    [CmdletBinding()]
+    Param (
+        [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        ${SubtypeId},
+        [Parameter(Position = 1, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        $XSailPointExperimental = "true",
+        [Parameter(Position = 2, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [PSCustomObject[]]
+        ${JsonPatchOperation},
+        [Switch]
+        $WithHttpInfo
+    )
+
+    Process {
+        'Calling method: Update-HumanAccountSubtypeProvisioningPolicyV2' | Write-Debug
+        $PSBoundParameters | Out-DebugParameter | Write-Debug
+
+        $LocalVarAccepts = @()
+        $LocalVarContentTypes = @()
+        $LocalVarQueryParameters = @{}
+        $LocalVarHeaderParameters = @{}
+        $LocalVarFormParameters = @{}
+        $LocalVarPathParameters = @{}
+        $LocalVarCookieParameters = @{}
+        $LocalVarBodyParameter = $null
+
+        # HTTP header 'Accept' (if needed)
+        $LocalVarAccepts = @('application/json')
+
+        # HTTP header 'Content-Type'
+        $LocalVarContentTypes = @('application/json-patch+json', 'application/json')
+
+        $LocalVarUri = '/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy'
+        if (!$SubtypeId) {
+            throw "Error! The required parameter `SubtypeId` missing when calling updateHumanAccountSubtypeProvisioningPolicyV2."
+        }
+        $LocalVarUri = $LocalVarUri.replace('{subtypeId}', [System.Web.HTTPUtility]::UrlEncode($SubtypeId))
+
+        if (!$XSailPointExperimental) {
+            throw "Error! The required parameter `XSailPointExperimental` missing when calling updateHumanAccountSubtypeProvisioningPolicyV2."
+        }
+        $LocalVarHeaderParameters['X-SailPoint-Experimental'] = $XSailPointExperimental
+
+        if (!$JsonPatchOperation) {
+            throw "Error! The required parameter `JsonPatchOperation` missing when calling updateHumanAccountSubtypeProvisioningPolicyV2."
+        }
+
+        if ($LocalVarContentTypes.Contains('application/json-patch+json') -or ($JsonPatchOperation -is [array])) {
+            $LocalVarBodyParameter = $JsonPatchOperation | ConvertTo-Json -AsArray -Depth 100
+        } else {
+            $LocalVarBodyParameter = $JsonPatchOperation | ForEach-Object {
+            # Get array of names of object properties that can be cast to boolean TRUE
+            # PSObject.Properties - https://msdn.microsoft.com/en-us/library/system.management.automation.psobject.properties.aspx
+            $NonEmptyProperties = $_.psobject.Properties | Where-Object {$null -ne $_.Value} | Select-Object -ExpandProperty Name
+        
+            # Convert object to JSON with only non-empty properties
+            $_ | Select-Object -Property $NonEmptyProperties | ConvertTo-Json -Depth 100
+            }
+        }
+
+        $LocalVarResult = Invoke-ApiClient -Method 'PATCH' `
+                                -Uri $LocalVarUri `
+                                -Accepts $LocalVarAccepts `
+                                -ContentTypes $LocalVarContentTypes `
+                                -Body $LocalVarBodyParameter `
+                                -HeaderParameters $LocalVarHeaderParameters `
+                                -QueryParameters $LocalVarQueryParameters `
+                                -FormParameters $LocalVarFormParameters `
+                                -CookieParameters $LocalVarCookieParameters `
+                                -ReturnType "HumanAccountSubtypeProvisioningPolicy" `
                                 -IsBodyNullable $false
 
         if ($WithHttpInfo.IsPresent) {

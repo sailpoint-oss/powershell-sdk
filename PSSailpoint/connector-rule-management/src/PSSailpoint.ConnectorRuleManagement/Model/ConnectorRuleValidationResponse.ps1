@@ -15,7 +15,7 @@ No summary available.
 ConnectorRuleValidationResponse
 
 .PARAMETER State
-No description available.
+`OK` when the code has no issues, `ERROR` when `details` lists issues to fix.
 .PARAMETER Details
 No description available.
 .OUTPUTS

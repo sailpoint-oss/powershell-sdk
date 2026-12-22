@@ -12,7 +12,7 @@ Create connector rule
 
 .DESCRIPTION
 
-Create a connector rule from the available types.
+Create a connector rule from the available types.  When connector rule changes require approval, the rule is saved as a pending change and the response is `202 Accepted`. Until the change is approved, the rule is not listed and getting it by ID returns `404`. Use the returned `id` to get the pending change.  Returns `400` when the name is already used by a connector rule or by a pending change, or when connector rule changes are disabled for the tenant.
 
 .PARAMETER ConnectorRuleCreateRequest
 Connector rule to create.
@@ -100,7 +100,7 @@ Delete connector rule
 
 .DESCRIPTION
 
-Delete the connector rule for the given ID.
+Delete the connector rule for the given ID. Returns `400` when the rule has a pending change, or when connector rule changes are disabled for the tenant.
 
 .PARAMETER Id
 ID of the connector rule to delete.
@@ -168,11 +168,83 @@ function Remove-ConnectorRuleV1 {
 <#
 .SYNOPSIS
 
+Get pending connector rule change
+
+.DESCRIPTION
+
+Get the pending change to a connector rule, whether it is under review, waiting for approval, rejected by the review, or rejected, cancelled or expired in approval. When the approval ended without approving the change, the response includes how it ended and the approval's comments. This works for a new rule as well as for an update to an existing rule. Returns `404` when the rule has no pending change.
+
+.PARAMETER Id
+ID of the connector rule, as returned when the change was submitted.
+
+.PARAMETER WithHttpInfo
+
+A switch when turned on will return a hash table of Response, StatusCode and Headers instead of just the Response
+
+.OUTPUTS
+
+ConnectorRuleDraftResponse
+#>
+function Get-ConnectorRuleDraftV1 {
+    [CmdletBinding()]
+    Param (
+        [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true, Mandatory = $false)]
+        [String]
+        ${Id},
+        [Switch]
+        $WithHttpInfo
+    )
+
+    Process {
+        'Calling method: Get-ConnectorRuleDraftV1' | Write-Debug
+        $PSBoundParameters | Out-DebugParameter | Write-Debug
+
+        $LocalVarAccepts = @()
+        $LocalVarContentTypes = @()
+        $LocalVarQueryParameters = @{}
+        $LocalVarHeaderParameters = @{}
+        $LocalVarFormParameters = @{}
+        $LocalVarPathParameters = @{}
+        $LocalVarCookieParameters = @{}
+        $LocalVarBodyParameter = $null
+
+        # HTTP header 'Accept' (if needed)
+        $LocalVarAccepts = @('application/json')
+
+        $LocalVarUri = '/connector-rules/v1/{id}/draft'
+        if (!$Id) {
+            throw "Error! The required parameter `Id` missing when calling getConnectorRuleDraftV1."
+        }
+        $LocalVarUri = $LocalVarUri.replace('{id}', [System.Web.HTTPUtility]::UrlEncode($Id))
+
+        $LocalVarResult = Invoke-ApiClient -Method 'GET' `
+                                -Uri $LocalVarUri `
+                                -Accepts $LocalVarAccepts `
+                                -ContentTypes $LocalVarContentTypes `
+                                -Body $LocalVarBodyParameter `
+                                -HeaderParameters $LocalVarHeaderParameters `
+                                -QueryParameters $LocalVarQueryParameters `
+                                -FormParameters $LocalVarFormParameters `
+                                -CookieParameters $LocalVarCookieParameters `
+                                -ReturnType "ConnectorRuleDraftResponse" `
+                                -IsBodyNullable $false
+
+        if ($WithHttpInfo.IsPresent) {
+            return $LocalVarResult
+        } else {
+            return $LocalVarResult["Response"]
+        }
+    }
+}
+
+<#
+.SYNOPSIS
+
 List connector rules
 
 .DESCRIPTION
 
-List existing connector rules.
+List existing connector rules. New rules that are waiting for approval are not included.
 
 .PARAMETER Limit
 Note that for this API the maximum value for limit is 50. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
@@ -264,7 +336,7 @@ Get connector rule
 
 .DESCRIPTION
 
-Get a connector rule by ID.
+Get a connector rule by ID. Returns `404` for a new rule that is waiting for approval. While an update is waiting for approval, this returns the active version of the rule.
 
 .PARAMETER Id
 ID of the connector rule to get.
@@ -336,7 +408,7 @@ Update connector rule
 
 .DESCRIPTION
 
-Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
+Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`.  When connector rule changes require approval, the change is saved as a pending change and the response is `202 Accepted`. The active rule is not changed until the change is approved.  Returns `400` when the rule already has a pending change, or when connector rule changes are disabled for the tenant.
 
 .PARAMETER Id
 ID of the connector rule to update.

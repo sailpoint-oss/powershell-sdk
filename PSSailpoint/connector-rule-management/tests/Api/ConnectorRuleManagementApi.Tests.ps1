@@ -22,6 +22,14 @@ Describe -tag 'PSSailpoint.ConnectorRuleManagement' -name 'ConnectorRuleManageme
         }
     }
 
+    Context 'Get-ConnectorRuleDraftV1' {
+        It 'Test Get-ConnectorRuleDraftV1' {
+            #$TestResult = Get-ConnectorRuleDraftV1 -Id "TEST_VALUE"
+            #$TestResult | Should -BeOfType TODO
+            #$TestResult.property | Should -Be 0
+        }
+    }
+
     Context 'Get-ConnectorRuleListV1' {
         It 'Test Get-ConnectorRuleListV1' {
             #$TestResult = Get-ConnectorRuleListV1 -Limit "TEST_VALUE" -Offset "TEST_VALUE" -Count "TEST_VALUE"

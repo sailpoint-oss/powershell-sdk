@@ -64,6 +64,25 @@
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Remove-ConnectorRuleV1"
             Write-Host $_.ErrorDetails
         }
+- path: /connector-rules/v1/{id}/draft
+  method: GET
+  xCodeSample:
+    - lang: PowerShell
+      label: SDK_tools/sdk/powershell/connectorrulemanagement/methods/connector-rule-management#get-connector-rule-draft-v1
+      source: |
+        $Id = "8c190e6787aa4ed9a90bd9d5344523fb" # String | ID of the connector rule, as returned when the change was submitted.
+        
+        # Get pending connector rule change
+        
+        try {
+            Get-ConnectorRuleDraftV1 -Id $Id 
+    
+            # Below is a request that includes all optional parameters
+            # Get-ConnectorRuleDraftV1 -Id $Id   
+        } catch {
+            Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-ConnectorRuleDraftV1"
+            Write-Host $_.ErrorDetails
+        }
 - path: /connector-rules/v1
   method: GET
   xCodeSample:

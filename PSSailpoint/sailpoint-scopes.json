@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "sdk": "powershell",
-  "sdkVersion": "2.1.106",
+  "sdkVersion": "2.1.107",
   "operations": {
     "addAccessRequestRecommendationsIgnoredItemV1": {
       "resource": "iai-access-request-recommendations",
@@ -5508,6 +5508,21 @@
         "ORG_ADMIN",
         "SOURCE_ADMIN",
         "SOURCE_SUBADMIN"
+      ]
+    },
+    "getConnectorRuleDraftV1": {
+      "resource": "connector-rule-management",
+      "tag": "Connector Rule Management",
+      "sdkName": "Get-ConnectorRuleDraftV1",
+      "httpMethod": "GET",
+      "path": "/connector-rules/v1/{id}/draft",
+      "userAuth": [
+        "idn:rule-management-connector:read",
+        "idn:rule-management-connector:manage"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "ORG_ADMIN"
       ]
     },
     "getConnectorRuleListV1": {

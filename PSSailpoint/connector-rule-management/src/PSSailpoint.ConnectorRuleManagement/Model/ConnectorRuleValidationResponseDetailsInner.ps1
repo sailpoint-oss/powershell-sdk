@@ -19,7 +19,7 @@ The line number where the issue occurred
 .PARAMETER Column
 the column number where the issue occurred
 .PARAMETER Message
-a description of the issue in the code
+a description of the issue in the code. Some uses of APIs that are not permitted in connector rules are reported as a single generic message at line 1, column 1.
 .OUTPUTS
 
 ConnectorRuleValidationResponseDetailsInner<PSCustomObject>

@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'ConnectorRuleValidationResponse', 'Co
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**State** |  **Enum** [  "OK",    "ERROR" ] |  | [required]
+**State** |  **Enum** [  "OK",    "ERROR" ] | `OK` when the code has no issues, `ERROR` when `details` lists issues to fix. | [required]
 **Details** | [**[]ConnectorRuleValidationResponseDetailsInner**](connector-rule-validation-response-details-inner) |  | [required]
 
 ## Examples

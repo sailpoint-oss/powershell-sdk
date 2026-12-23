@@ -35,9 +35,9 @@ SailPoint has built a number of connectors to come out of the box and connect to
 Refer to [SailPoint Identity Security Connectors](https://documentation.sailpoint.com/connectors/identitynow/landingpages/help/landingpages/identitynow_connectivity_landing.html) for more information about these SailPoint supported connectors. 
 Refer to the following links for more information about two useful connectors: 
 
-- [JDBC Connector](https://documentation.sailpoint.com/connectors/jdbc/help/integrating_jdbc/introduction.html): This customizable connector an directly connect to databases that support JDBC (Java Database Connectivity).
+- [JDBC Connector](https://documentation.sailpoint.com/connectors/jdbc/va/help/index.html): This customizable connector an directly connect to databases that support JDBC (Java Database Connectivity).
 
-- [Web Services Connector](https://documentation.sailpoint.com/connectors/webservices/help/integrating_webservices/introduction.html): This connector can directly connect to databases that support Web Services. 
+- [Web Services Connector](https://documentation.sailpoint.com/connectors/web_services/va/help/index.html): This connector can directly connect to databases that support Web Services. 
 
 Refer to [SaaS Connectivity](https://developer.sailpoint.com/docs/connectivity/saas-connectivity/) for more information about SailPoint&#39;s new connectivity framework that makes it easy to build and manage custom connectors to SaaS sources. 
 

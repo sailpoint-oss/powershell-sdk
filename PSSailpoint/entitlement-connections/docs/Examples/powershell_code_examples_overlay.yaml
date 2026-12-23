@@ -46,29 +46,3 @@
             Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Get-EntitlementConnectionsV1"
             Write-Host $_.ErrorDetails
         }
-- path: /entitlement-connections/v1/{connectionId}
-  method: PATCH
-  xCodeSample:
-    - lang: PowerShell
-      label: SDK_tools/sdk/powershell/entitlementconnections/methods/entitlement-connections#patch-entitlement-connection-by-id-v1
-      source: |
-        $ConnectionId = "6c692d9972f8400ca4560a68f62c4c5f" # String | Connection ID (UUID with or without hyphens).
-        $JsonPatchOperation = @"{
-          "op" : "replace",
-          "path" : "/description",
-          "value" : "New description"
-        }"@ 
-        
-        
-        # Update entitlement connection
-        
-        try {
-            $Result = ConvertFrom-JsonToJsonPatchOperation -Json $JsonPatchOperation
-            Update-EntitlementConnectionByIdV1 -ConnectionId $ConnectionId -JsonPatchOperation $Result 
-    
-            # Below is a request that includes all optional parameters
-            # Update-EntitlementConnectionByIdV1 -ConnectionId $ConnectionId -JsonPatchOperation $Result   
-        } catch {
-            Write-Host $_.Exception.Response.StatusCode.value__ "Exception occurred when calling Update-EntitlementConnectionByIdV1"
-            Write-Host $_.ErrorDetails
-        }

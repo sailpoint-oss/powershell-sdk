@@ -22,12 +22,4 @@ Describe -tag 'PSSailpoint.EntitlementConnections' -name 'EntitlementConnections
         }
     }
 
-    Context 'Update-EntitlementConnectionByIdV1' {
-        It 'Test Update-EntitlementConnectionByIdV1' {
-            #$TestResult = Update-EntitlementConnectionByIdV1 -ConnectionId "TEST_VALUE" -JsonPatchOperation "TEST_VALUE"
-            #$TestResult | Should -BeOfType TODO
-            #$TestResult.property | Should -Be 0
-        }
-    }
-
 }

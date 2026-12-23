@@ -134,10 +134,9 @@ Each configured action uses one scheme:
 IDs must be unique and must exist. `comments` is one of `ALL`, `APPROVAL`, `REJECTION`, or `OFF`.
 
 
-**WORKFLOW**: requires `workflowId`, the UUID of a workflow. The same workflow can't be used for more than one
-action. When workflow approvals are enabled for the tenant, the workflow must exist, be enabled, and use the
-trigger for its action (`idn:machine-identity-activate` for ACTIVATE, `idn:machine-identity-deactivate` for
-DEACTIVATE).
+**WORKFLOW**: requires `workflowId`, the UUID of an enabled workflow that uses the
+`idn:machine-identity-request-submitted` trigger. Supported for `ACTIVATE` and `DEACTIVATE` actions, and the same
+workflow can be used for both actions.
 
 
 The **GLOBAL** scope only accepts the **WORKFLOW** scheme.

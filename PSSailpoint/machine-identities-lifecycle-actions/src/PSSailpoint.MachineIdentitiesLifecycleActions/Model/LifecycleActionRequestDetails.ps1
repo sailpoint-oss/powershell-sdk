@@ -46,6 +46,8 @@ No description available.
 ID of the approval request created for this lifecycle request.
 .PARAMETER ApprovalSettingsId
 ID of the approval settings used for the request.
+.PARAMETER WorkflowId
+ID of the workflow definition used when the request uses the WORKFLOW approval scheme.
 .PARAMETER Provisioning
 No description available.
 .OUTPUTS
@@ -107,6 +109,9 @@ function Initialize-LifecycleActionRequestDetails {
         [String]
         ${ApprovalSettingsId},
         [Parameter(ValueFromPipelineByPropertyName = $true)]
+        [String]
+        ${WorkflowId},
+        [Parameter(ValueFromPipelineByPropertyName = $true)]
         [PSCustomObject]
         ${Provisioning}
     )
@@ -133,6 +138,7 @@ function Initialize-LifecycleActionRequestDetails {
             "requester" = ${Requester}
             "approvalRequestId" = ${ApprovalRequestId}
             "approvalSettingsId" = ${ApprovalSettingsId}
+            "workflowId" = ${WorkflowId}
             "provisioning" = ${Provisioning}
         }
 
@@ -170,7 +176,7 @@ function ConvertFrom-JsonToLifecycleActionRequestDetails {
         $JsonParameters = ConvertFrom-Json -InputObject $Json
 
         # check if Json contains properties not defined in LifecycleActionRequestDetails
-        $AllProperties = ("status", "action", "approver", "approvedAt", "canceller", "canceledAt", "cancelComment", "comments", "failurePhase", "failureReason", "resource", "resourceOwners", "sourceOwner", "requester", "approvalRequestId", "approvalSettingsId", "provisioning")
+        $AllProperties = ("status", "action", "approver", "approvedAt", "canceller", "canceledAt", "cancelComment", "comments", "failurePhase", "failureReason", "resource", "resourceOwners", "sourceOwner", "requester", "approvalRequestId", "approvalSettingsId", "workflowId", "provisioning")
         foreach ($name in $JsonParameters.PsObject.Properties.Name) {
             if (!($AllProperties.Contains($name))) {
                 throw "Error! JSON key '$name' not found in the properties: $($AllProperties)"
@@ -273,6 +279,12 @@ function ConvertFrom-JsonToLifecycleActionRequestDetails {
             $ApprovalSettingsId = $JsonParameters.PSobject.Properties["approvalSettingsId"].value
         }
 
+        if (!([bool]($JsonParameters.PSobject.Properties.name -match "workflowId"))) { #optional property not found
+            $WorkflowId = $null
+        } else {
+            $WorkflowId = $JsonParameters.PSobject.Properties["workflowId"].value
+        }
+
         if (!([bool]($JsonParameters.PSobject.Properties.name -match "provisioning"))) { #optional property not found
             $Provisioning = $null
         } else {
@@ -296,6 +308,7 @@ function ConvertFrom-JsonToLifecycleActionRequestDetails {
             "requester" = ${Requester}
             "approvalRequestId" = ${ApprovalRequestId}
             "approvalSettingsId" = ${ApprovalSettingsId}
+            "workflowId" = ${WorkflowId}
             "provisioning" = ${Provisioning}
         }
 

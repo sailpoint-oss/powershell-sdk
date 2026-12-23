@@ -32,6 +32,7 @@ Name | Type | Description | Notes
 **Requester** | [**LifecycleRequesterReference**](lifecycle-requester-reference) |  | [optional] 
 **ApprovalRequestId** | **String** | ID of the approval request created for this lifecycle request. | [optional] 
 **ApprovalSettingsId** | **String** | ID of the approval settings used for the request. | [optional] 
+**WorkflowId** | **String** | ID of the workflow definition used when the request uses the WORKFLOW approval scheme. | [optional] 
 **Provisioning** | [**LifecycleProvisioning**](lifecycle-provisioning) |  | [optional] 
 
 ## Examples
@@ -54,6 +55,7 @@ $LifecycleActionRequestDetails = Initialize-LifecycleActionRequestDetails  -Stat
  -Requester null `
  -ApprovalRequestId a0220198-4b01-444b-8ac3-7a8a147a3791 `
  -ApprovalSettingsId 6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa_aws:bedrock:agent-42 `
+ -WorkflowId 5a7c9e1b-2d4f-4a6c-8e0b-1d3f5a7c9e2b `
  -Provisioning null
 ```
 

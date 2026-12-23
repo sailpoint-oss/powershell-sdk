@@ -16,24 +16,24 @@ Once an administrator builds this integration between SailPoint Identity Securit
 In SailPoint Identity Security, administrators can create a service desk integration (sometimes also called an SDIM, or Service Desk Integration Module) by going to Admin &gt; Connections &gt; Service Desk and selecting &#39;Create.&#39;
 
 To create a Generic Service Desk integration, for example, administrators must provide the required information on the General Settings page, the Connectivity and Authentication information, Ticket Creation information, Status Mapping information, and Requester Source information on the Configure page. 
-Refer to [Integrating SailPoint with Generic Service Desk](https://documentation.sailpoint.com/connectors/generic_sd/help/integrating_generic_service_desk/intro.html) for more information about the process of setting up a Generic Service Desk in SailPoint Identity Security.
+Refer to [Integrating SailPoint with Generic Service Desk](https://documentation.sailpoint.com/connectors/service_desk_integrations/generic/help/index.html) for more information about the process of setting up a Generic Service Desk in SailPoint Identity Security.
 
 Administrators can create various service desk integrations, all with their own nuances. 
 The following service desk integrations are available: 
 
-- [Atlassian Cloud Jira Service Management](https://documentation.sailpoint.com/connectors/atlassian/jira_cloud/help/integrating_jira_cloud_sd/introduction.html)
+- [Atlassian Cloud Jira Service Management](https://documentation.sailpoint.com/connectors/service_desk_integrations/atlassian_jira_cloud/help/index.html)
 
 - [Atlassian Server Jira Service Management](https://documentation.sailpoint.com/connectors/atlassian/jira_server/help/integrating_jira_server_sd/introduction.html)
 
-- [BMC Helix ITSM Service Desk](https://documentation.sailpoint.com/connectors/bmc/helix_ITSM_sd/help/integrating_bmc_helix_itsm_sd/intro.html)
+- [BMC Helix ITSM Service Desk](https://documentation.sailpoint.com/connectors/service_desk_integrations/bmc_helix_itsm/help/index.html)
 
-- [BMC Helix Remedyforce Service Desk](https://documentation.sailpoint.com/connectors/bmc/helix_remedyforce_sd/help/integrating_bmc_helix_remedyforce_sd/intro.html)
+- [BMC Helix Remedyforce Service Desk](https://documentation.sailpoint.com/connectors/service_desk_integrations/bmc_helix_remedyforce/help/index.html)
 
-- [Generic Service Desk](https://documentation.sailpoint.com/connectors/generic_sd/help/integrating_generic_service_desk/intro.html)
+- [Generic Service Desk](https://documentation.sailpoint.com/connectors/service_desk_integrations/generic/help/index.html)
 
-- [ServiceNow Service Desk](https://documentation.sailpoint.com/connectors/servicenow/sdim/help/integrating_servicenow_sdim/intro.html)
+- [ServiceNow Service Desk](https://documentation.sailpoint.com/connectors/service_desk_integrations/servicenow/help/index.html)
 
-- [Zendesk Service Desk](https://documentation.sailpoint.com/connectors/zendesk/help/integrating_zendesk_sd/introduction.html)
+- [Zendesk Service Desk](https://documentation.sailpoint.com/connectors/service_desk_integrations/zendesk/help/index.html)
  
   
 

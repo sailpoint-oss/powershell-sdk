@@ -9,7 +9,7 @@ Describe -tag 'PSSailpoint.MachineIdentitiesLifecycleActions' -name 'LifecycleAc
     Context 'LifecycleActionRequestDetails' {
         It 'Initialize-LifecycleActionRequestDetails' {
             # a simple test to create an object
-            #$NewObject = Initialize-LifecycleActionRequestDetails -Status "TEST_VALUE" -Action "TEST_VALUE" -Approver "TEST_VALUE" -ApprovedAt "TEST_VALUE" -Canceller "TEST_VALUE" -CanceledAt "TEST_VALUE" -CancelComment "TEST_VALUE" -Comments "TEST_VALUE" -FailurePhase "TEST_VALUE" -FailureReason "TEST_VALUE" -Resource "TEST_VALUE" -ResourceOwners "TEST_VALUE" -SourceOwner "TEST_VALUE" -Requester "TEST_VALUE" -ApprovalRequestId "TEST_VALUE" -ApprovalSettingsId "TEST_VALUE" -Provisioning "TEST_VALUE"
+            #$NewObject = Initialize-LifecycleActionRequestDetails -Status "TEST_VALUE" -Action "TEST_VALUE" -Approver "TEST_VALUE" -ApprovedAt "TEST_VALUE" -Canceller "TEST_VALUE" -CanceledAt "TEST_VALUE" -CancelComment "TEST_VALUE" -Comments "TEST_VALUE" -FailurePhase "TEST_VALUE" -FailureReason "TEST_VALUE" -Resource "TEST_VALUE" -ResourceOwners "TEST_VALUE" -SourceOwner "TEST_VALUE" -Requester "TEST_VALUE" -ApprovalRequestId "TEST_VALUE" -ApprovalSettingsId "TEST_VALUE" -WorkflowId "TEST_VALUE" -Provisioning "TEST_VALUE"
             #$NewObject | Should -BeOfType LifecycleActionRequestDetails
             #$NewObject.property | Should -Be 0
         }
